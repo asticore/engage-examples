@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "slug": "gallery-image-layers",
+    "kind": "section",
+    "category": "gallery",
+    "version": "1.0.0",
+    "title": "Stacked photo layers with text",
+    "description": "Three overlapping tilted photos beside a headline and button. Photos lift on hover; they stack under the text on mobile.",
+    "tags": [
+      "gallery",
+      "layers",
+      "overlap",
+      "photos",
+      "split"
+    ],
+    "industry": [
+      "general",
+      "agency",
+      "personal"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ]
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center"
+        }
+      },
+      "columns": [
+        {
+          "label": "Text",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Our space",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13,
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Every corner has a story",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 30
+                },
+                "reveal": "fade-up",
+                "revealDelay": 1
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "Come and see where the work happens."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17,
+                "lineHeight": 1.65,
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Visit us",
+                "url": "/contact",
+                "variant": "primary",
+                "align": "left",
+                "size": "lg"
+              },
+              "design": {}
+            }
+          ],
+          "layout": {
+            "gap": 18
+          }
+        },
+        {
+          "label": "Layers",
+          "width": 8,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:office@1000|Open plan office",
+                "alt": "Open plan office",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 70,
+                "align": "left"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "lg",
+                "tfRotate": -4,
+                "tfhRotate": 0,
+                "zIndex": 1
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:workspace@1000|Bright workspace",
+                "alt": "Bright workspace",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 60,
+                "align": "right"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "lg",
+                "tfRotate": 3,
+                "tfTranslateY": -80,
+                "zIndex": 2,
+                "tfhRotate": 0
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:desk@800|Tidy desk",
+                "alt": "Tidy desk",
+                "ratio": "1:1",
+                "fit": "cover",
+                "width": 40,
+                "align": "left"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "lg",
+                "tfRotate": -2,
+                "tfTranslateY": -140,
+                "tfTranslateX": 40,
+                "zIndex": 3,
+                "tfhRotate": 0
+              }
+            }
+          ],
+          "layout": {
+            "gap": 0
+          }
+        }
+      ]
+    }
+  ]
+}
