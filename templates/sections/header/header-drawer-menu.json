@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "slug": "header-drawer-menu",
+    "kind": "section",
+    "category": "header",
+    "version": "1.0.0",
+    "title": "Header with slide-open menu drawer",
+    "description": "Logo and a Menu button that opens a panel of links over the page. Works the same on mobile and desktop.",
+    "tags": [
+      "header",
+      "drawer",
+      "menu",
+      "modal",
+      "minimal"
+    ],
+    "industry": [
+      "general",
+      "agency",
+      "personal"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine"
+    ]
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 20,
+        "paddingBottom": 20,
+        "mobile": {
+          "paddingTop": 16,
+          "paddingBottom": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "row"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center",
+          "justify": "between",
+          "wrap": false
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {},
+              "design": {}
+            }
+          ]
+        },
+        {
+          "label": "Menu",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.bg}}",
+                "textColor": "{{color.text}}",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 0,
+                "paddingBottom": 0,
+                "mobile": {
+                  "paddingTop": 0,
+                  "paddingBottom": 0
+                },
+                "layout": {
+                  "display": "modal",
+                  "direction": {
+                    "desktop": "column",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 48,
+                    "mobile": 28
+                  },
+                  "contentWidth": "boxed",
+                  "boxedWidth": 1200,
+                  "alignItems": "center",
+                  "modalLabel": "Menu",
+                  "modalWidth": 420,
+                  "modalStyle": "button"
+                }
+              },
+              "columns": [
+                {
+                  "label": "Links",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Home",
+                        "url": "/",
+                        "variant": "plain",
+                        "align": "left",
+                        "size": "lg"
+                      },
+                      "design": {}
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Services",
+                        "url": "/services",
+                        "variant": "plain",
+                        "align": "left",
+                        "size": "lg"
+                      },
+                      "design": {}
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "About",
+                        "url": "/about",
+                        "variant": "plain",
+                        "align": "left",
+                        "size": "lg"
+                      },
+                      "design": {}
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Contact",
+                        "url": "/contact",
+                        "variant": "plain",
+                        "align": "left",
+                        "size": "lg"
+                      },
+                      "design": {}
+                    }
+                  ],
+                  "layout": {
+                    "gap": 12
+                  }
+                }
+              ]
+            }
+          ],
+          "layout": {
+            "hAlign": "end"
+          }
+        }
+      ]
+    }
+  ]
+}

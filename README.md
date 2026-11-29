@@ -25,7 +25,7 @@ your own from the Media gallery after inserting.
 
 | | Count | Categories |
 | --- | --- | --- |
-| Sections | 50 | Announcement, Header, Hero, Logos, Features, Content, Stats, Process, Testimonials, Pricing, Team, FAQ, Call to action, Newsletter, Contact, Gallery, Blog, Commerce, Footer |
+| Sections | 59 | Announcement, Header, Hero, Logos, Features, Content, Stats, Process, Testimonials, Pricing, Team, FAQ, Call to action, Newsletter, Contact, Gallery, Blog, Commerce, Footer |
 | Pages | 13 | Landing, Business, About, Services, Contact, Pricing, Portfolio, Hospitality, Events, Health & wellness, Shop |
 
 Every item carries search metadata in `catalog.json`: category, tags, description, industries
