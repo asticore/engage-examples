@@ -8,8 +8,22 @@
   "additionalProperties": false,
   "properties": {
     "format": { "const": "engage-template" },
-    "schemaVersion": { "const": 1 },
-    "kind": { "enum": ["section", "page"] },
+    "schemaVersion": { "enum": [1, 2] },
+    "kind": { "enum": ["section", "page", "site-template", "loop", "popup"] },
+    "loops": {
+      "type": "array",
+      "description": "Loops this item references with $loop, compiled and shipped beside it (schema version 2).",
+      "items": {
+        "type": "object",
+        "required": ["slug", "title", "tree"],
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+          "title": { "type": "string" },
+          "tree": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/node" } }
+        }
+      }
+    },
     "tree": {
       "type": "array",
       "minItems": 1,
@@ -45,7 +59,41 @@
             "enum": ["saas", "ai", "agency", "ecommerce", "fintech", "devtools", "media", "education", "health", "fitness", "restaurant", "real-estate", "legal", "events", "travel", "nonprofit", "personal", "general"]
           }
         },
-        "theme": { "enum": ["light", "dark", "mixed"] },
+        "theme": { "enum": ["light", "dark", "mixed", "both"] },
+        "siteKind": { "enum": ["header", "footer", "single-post", "single-product", "single-event", "archive-blog", "archive-shop", "not-found", "search-results", "archive-category", "archive-tag", "archive-author", "sidebar-left", "sidebar-right"], "description": "Required for kind site-template. Same ids as Engage site template kinds." },
+        "pairWith": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$", "description": "Slug of the same design in the other theme. Both items must point at each other." },
+        "colourSet": { "type": "string", "description": "Id from taxonomy/styles.json colourSets." },
+        "parameters": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["name", "type", "label", "targets"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]{0,39}$" },
+              "type": { "enum": ["text", "link", "image", "colour", "number", "choice"] },
+              "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+              "default": {},
+              "options": { "type": "array", "items": { "type": "string" } },
+              "targets": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Dotted paths into the built item, for example tree.0.columns.0.blocks.2.props.columns." }
+            }
+          }
+        },
+        "_x": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": ["path", "alt"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string", "pattern": "^images/[A-Za-z0-9._-]+\\.(jpg|png|webp|svg)$" },
+              "alt": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        
         "style": { "enum": ["shine-light", "shine-dark", "ocean", "sunset", "forest", "mono", "luxe", "candy"] },
         "frameworks": {
           "type": "array",
@@ -108,7 +156,52 @@
           }
         }
       }
-    }
+    },
+    {
+          "if": { "properties": { "kind": { "const": "site-template" } }, "required": ["kind"] },
+          "then": {
+        "properties": {
+          "meta": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "enum": ["header", "footer", "not-found", "search-results", "archive-blog", "archive-shop", "single-post", "single-product", "single-event", "archive-category", "archive-tag", "archive-author", "sidebar-left", "sidebar-right"]
+              }
+            }
+          }
+        }
+      }
+        },
+    {
+          "if": { "properties": { "kind": { "const": "loop" } }, "required": ["kind"] },
+          "then": {
+        "properties": {
+          "meta": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "enum": ["post-card", "product-card", "event-card", "list-row"]
+              }
+            }
+          }
+        }
+      }
+        },
+    {
+          "if": { "properties": { "kind": { "const": "popup" } }, "required": ["kind"] },
+          "then": {
+        "properties": {
+          "meta": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "enum": ["newsletter-popup", "offer-popup", "age-gate", "cookie-banner", "announcement-drawer"]
+              }
+            }
+          }
+        }
+      }
+        }
   ],
   "$defs": {
     "node": {

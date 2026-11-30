@@ -10,6 +10,9 @@ authors only write files under `templates/`.
 ```
 templates/sections/<category>/<slug>.json   one section (authoring source)
 templates/pages/<slug>.json                 one page (authoring source)
+templates/site-templates/<siteKind>/<slug>.json   one site template (header, footer, archive, ...)
+templates/loops/<slug>.json                 one loop card, drawn once per item
+templates/popups/<slug>.json                one popup, banner or drawer
         │  npm run build
         ▼
 items/<slug>.json      engage-template file the builder inserts
@@ -50,6 +53,59 @@ previews/<slug>.png    picture shown in the builder (npm run previews)
 | `style` | A style id from `taxonomy/styles.json`. Sets the theme (light / dark / mixed) and fills the `{{tokens}}` below. |
 | `frameworks` | `["shine"]`, `["effix"]` or both. See section 6. |
 | `version` | Optional semver; bump when you change a published template. |
+
+## 1b. Kinds added in schema version 2
+
+| `kind` | Holds | Authoring path | Engage target |
+| --- | --- | --- | --- |
+| `section` | one section | `templates/sections/<category>/<slug>.json` | unchanged |
+| `page` | a whole page | `templates/pages/<slug>.json` | unchanged |
+| `site-template` | a template that shows on the live site | `templates/site-templates/<siteKind>/<slug>.json` | Templates hub, site template of that kind |
+| `loop` | one card drawn once per item | `templates/loops/<slug>.json` | Templates hub, kind `loop` |
+| `popup` | a popup, banner or drawer | `templates/popups/<slug>.json` | popup preset |
+
+`siteKind` is required for `site-template` and must be one of: `header`, `footer`, `single-post`,
+`single-product`, `single-event`, `archive-blog`, `archive-shop`, `not-found`, `search-results`,
+`archive-category`, `archive-tag`, `archive-author`, `sidebar-left`, `sidebar-right` (the kinds in Engage
+`src/features/siteTemplates/kinds.ts`). Its `category` is the same id. Categories for each new kind are in
+`taxonomy/categories.json` (`siteTemplates`, `loops`, `popups`).
+
+A loop card is built from dynamic elements (`post-featured-image`, `post-title`, `post-meta`, `post-excerpt`,
+`product-price`) that Engage fills per item. There are no merge tags.
+
+**`$loop`.** A `loop-grid` element in a site template can carry its loop by reference:
+`"loop": { "$loop": "<slug>" }` beside `props`. The build removes the key, sets `props.loopRef` to the slug, and
+adds the compiled loop to the built item as `loops: [{ slug, title, tree }]`. The built item then holds both the
+template and the loop, so Engage can insert both. The slug must be a `loop` source.
+
+## 1c. Bundled pictures
+
+- Pictures live next to the source: `templates/<path>/<slug>/images/<name>.<jpg|png|webp|svg>`.
+- Every picture is listed in `meta.assets`: `[{ "path": "images/hero.jpg", "alt": "..." }]`. Alt text is required.
+- The build copies them to `items/<slug>/images/` and writes `assets: [{ "path", "alt", "bytes" }]` in the item.
+- A tree refers to one with `{ "$asset": "images/hero.jpg" }` (becomes the path string).
+- Rules: at most 20 pictures per item, each at most 5 MB, a file in `images/` must be listed, a listed file must
+  exist, a `$asset` must be listed. Licences go in `docs/IMAGES.md` (MIT or CC0).
+
+## 1d. Theme pair and colour set
+
+- `theme`: `light`, `dark` or `both`. Optional; the default is the theme of the style.
+- `pairWith`: slug of the same design in the other theme. Both items must exist and point at each other.
+  Engage shows a light and dark switch and inserts the one matching the site's theme.
+- `colourSet`: id from `taxonomy/styles.json` `colourSets`. Templates use only Shine tokens
+  (`{{color.primary}}`, `var(--sh-primary)`) so Engage can map them onto the site's theme.
+
+## 1e. Parameters and schema version
+
+- `parameters`: up to 12 entries `{ "name", "type": "text|link|image|colour|number|choice", "label", "default",
+  "options" (choice only), "targets": ["tree.0.columns.0.blocks.2.props.columns"] }`. Each target is a dotted path
+  into the built item and must exist. Engage shows them as a small form on insert (Engage Task 32c).
+- `schemaVersion` is 2 on an item that uses anything from sections 1b to 1e, and stays 1 on every other item, so
+  older items are byte for byte unchanged. `library.json` and `catalog.json` say 2 once any item is version 2.
+  Engage accepts both.
+- `npm run check` also fails on: an unknown `siteKind`, a `pairWith` that does not point back, an asset over 5 MB
+  or more than 20 assets, an unknown `$loop` or `$section`, a parameter target that does not resolve, and any raw
+  HTML, script or iframe element (rule 7 in the checklist).
 
 ## 2. The tree
 
