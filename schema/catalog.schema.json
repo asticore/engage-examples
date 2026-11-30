@@ -8,7 +8,7 @@
   "additionalProperties": false,
   "properties": {
     "name": { "type": "string", "pattern": "\\S", "maxLength": 120 },
-    "schemaVersion": { "const": 1 },
+    "schemaVersion": { "enum": [1, 2] },
     "frameworks": {
       "type": "object",
       "required": ["shine", "effix"],
@@ -61,7 +61,60 @@
               "count": { "type": "integer", "minimum": 0 }
             }
           }
+        },
+        "siteTemplates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "description", "keywords", "count"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "enum": ["header", "footer", "not-found", "search-results", "archive-blog", "archive-shop", "single-post", "single-product", "single-event", "archive-category", "archive-tag", "archive-author", "sidebar-left", "sidebar-right"] },
+              "label": { "type": "string" },
+              "description": { "type": "string" },
+              "keywords": { "type": "array", "items": { "type": "string" } },
+              "count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "loops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "description", "keywords", "count"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "enum": ["post-card", "product-card", "event-card", "list-row"] },
+              "label": { "type": "string" },
+              "description": { "type": "string" },
+              "keywords": { "type": "array", "items": { "type": "string" } },
+              "count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "popups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "description", "keywords", "count"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "enum": ["newsletter-popup", "offer-popup", "age-gate", "cookie-banner", "announcement-drawer"] },
+              "label": { "type": "string" },
+              "description": { "type": "string" },
+              "keywords": { "type": "array", "items": { "type": "string" } },
+              "count": { "type": "integer", "minimum": 0 }
+            }
+          }
         }
+      }
+    },
+    "colourSets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "tokens"],
+        "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "tokens": { "type": "array", "items": { "type": "string" } } }
       }
     },
     "styles": {
@@ -112,7 +165,10 @@
         "additionalProperties": false,
         "properties": {
           "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
-          "kind": { "enum": ["section", "page"] },
+          "kind": { "enum": ["section", "page", "site-template", "loop", "popup"] },
+          "siteKind": { "enum": ["header", "footer", "single-post", "single-product", "single-event", "archive-blog", "archive-shop", "not-found", "search-results", "archive-category", "archive-tag", "archive-author", "sidebar-left", "sidebar-right"] },
+          "pairWith": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+          "colourSet": { "type": "string" },
           "title": { "type": "string", "pattern": "\\S", "maxLength": 120 },
           "category": { "type": "string" },
           "categoryLabel": { "type": "string", "maxLength": 60 },
@@ -130,7 +186,7 @@
               "enum": ["saas", "ai", "agency", "ecommerce", "fintech", "devtools", "media", "education", "health", "fitness", "restaurant", "real-estate", "legal", "events", "travel", "nonprofit", "personal", "general"]
             }
           },
-          "theme": { "enum": ["light", "dark", "mixed"] },
+          "theme": { "enum": ["light", "dark", "mixed", "both"] },
           "style": { "enum": ["shine-light", "shine-dark", "ocean", "sunset", "forest", "mono", "luxe", "candy"] },
           "frameworks": {
             "type": "array",

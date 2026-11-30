@@ -6,10 +6,10 @@
 // Usage: node scripts/build.mjs           write outputs
 //        node scripts/build.mjs --check   validate and fail if outputs are missing or stale
 //        node scripts/build.mjs --dry     validate only
-import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { ROOT, categoryById, compileTree, imageById, loadSources, styleById, taxonomy, validateItem, validateMeta } from './lib.mjs'
+import { ASSET_LIMITS, KINDS, ROOT, V2_KINDS, categoryById, categoryList, compileTree, imageById, loadSources, pathResolves, styleById, taxonomy, validateItem, validateMeta } from './lib.mjs'
 
 const CHECK = process.argv.includes('--check')
 const DRY = process.argv.includes('--dry') // validate only, write nothing
@@ -21,7 +21,10 @@ const warnings = []
 const outputs = new Map()
 const items = []
 
-const order = (kind) => (kind === 'page' ? taxonomy.categories.pages : taxonomy.categories.sections).map((c) => c.id)
+const order = (kind) => categoryList(kind).map((c) => c.id)
+const kindDir = { section: (m) => `templates/sections/${m.category}/`, page: () => 'templates/pages/', 'site-template': (m) => `templates/site-templates/${m.siteKind}/`, loop: () => 'templates/loops/', popup: () => 'templates/popups/' }
+const assetFiles = new Map() // items/<slug>/images/<name> -> source file
+
 
 for (const [slug, { file, data }] of sources) {
   const metaErrors = validateMeta(data.meta, file)
@@ -30,11 +33,11 @@ for (const [slug, { file, data }] of sources) {
     continue
   }
   const meta = data.meta
-  const expectedDir = meta.kind === 'page' ? 'templates/pages/' : `templates/sections/${meta.category}/`
+  const expectedDir = kindDir[meta.kind](meta)
   if (!file.startsWith(expectedDir)) warnings.push(`${file}: expected under ${expectedDir}`)
 
   const style = styleById(meta.style)
-  const ctx = { slug, style, sources, images: new Set(), sections: [], stack: [slug] }
+  const ctx = { slug, style, sources, images: new Set(), sections: [], stack: [slug], loops: new Set(), assetRefs: new Set() }
   let tree
   try {
     tree = compileTree(data.tree, ctx)
@@ -43,13 +46,41 @@ for (const [slug, { file, data }] of sources) {
     continue
   }
 
+  // Bundled pictures: declared in meta.assets, stored beside the source in <slug>/images/.
+  const assets = []
+  const declared = meta.assets || []
+  const imgDir = join(ROOT, file.replace(/\.json$/, ''), 'images')
+  const onDisk = existsSync(imgDir) ? readdirSync(imgDir).filter((n) => !n.startsWith('.')) : []
+  for (const a of declared) {
+    const name = a.path.replace(/^images\//, '')
+    if (!onDisk.includes(name)) { errors.push(`${slug}: asset ${a.path} is missing from ${file.replace(/\.json$/, '')}/images/`); continue }
+    const bytes = statSync(join(imgDir, name)).size
+    if (bytes > ASSET_LIMITS.bytes) errors.push(`${slug}: asset ${a.path} is ${bytes} bytes (limit ${ASSET_LIMITS.bytes})`)
+    assets.push({ path: a.path, alt: a.alt, bytes })
+    assetFiles.set(`items/${slug}/${a.path}`, join(imgDir, name))
+  }
+  for (const n of onDisk) if (!declared.some((a) => a.path === `images/${n}`)) errors.push(`${slug}: images/${n} is not listed in meta.assets`)
+  for (const ref of ctx.assetRefs) if (!declared.some((a) => a.path === ref)) errors.push(`${slug}: $asset "${ref}" is not listed in meta.assets`)
+
+  // Everything introduced in schema version 2 makes the item version 2; older items stay byte for byte as they were.
+  const v2 = V2_KINDS.includes(meta.kind) || meta.pairWith !== undefined || meta.colourSet !== undefined || meta.parameters !== undefined || meta.theme !== undefined || assets.length > 0 || ctx.loops.size > 0
+
   const item = {
     format: 'engage-template',
-    schemaVersion: 1,
+    schemaVersion: v2 ? 2 : 1,
     kind: meta.kind,
     tree,
-    assets: [],
+    assets,
     requires: {},
+    ...(ctx.loops.size
+      ? {
+          loops: [...ctx.loops].sort().map((loopSlug) => {
+            const src = sources.get(loopSlug)
+            const loopCtx = { slug: loopSlug, style: styleById(src.data.meta.style), sources, images: new Set(), sections: [], stack: [loopSlug], loops: new Set(), assetRefs: new Set() }
+            return { slug: loopSlug, title: src.data.meta.title, tree: compileTree(src.data.tree, loopCtx) }
+          }),
+        }
+      : {}),
     meta: {
       slug,
       title: meta.title,
@@ -57,8 +88,12 @@ for (const [slug, { file, data }] of sources) {
       description: meta.description,
       tags: meta.tags,
       industry: meta.industry,
-      theme: style.theme,
+      theme: meta.theme ?? style.theme,
       style: style.id,
+      ...(meta.siteKind ? { siteKind: meta.siteKind } : {}),
+      ...(meta.pairWith ? { pairWith: meta.pairWith } : {}),
+      ...(meta.colourSet ? { colourSet: meta.colourSet } : {}),
+      ...(meta.parameters ? { parameters: meta.parameters } : {}),
       frameworks: meta.frameworks,
       ...(ctx.sections.length ? { sections: ctx.sections } : {}),
       images: [...ctx.images].sort().map((id) => {
@@ -72,6 +107,10 @@ for (const [slug, { file, data }] of sources) {
   errors.push(...result.errors)
   warnings.push(...result.warnings)
 
+  for (const p of meta.parameters || []) {
+    for (const t of p.targets) if (!pathResolves(item, t)) errors.push(`${slug}: parameter "${p.name}" target ${t} does not resolve in the built item`)
+  }
+
   const category = categoryById(meta.kind, meta.category)
   const libraryEntry = {
     slug,
@@ -81,25 +120,47 @@ for (const [slug, { file, data }] of sources) {
     tags: meta.tags,
     preview: `previews/${slug}.png`,
     file: `items/${slug}.json`,
+    ...(v2
+      ? {
+          ...(meta.siteKind ? { siteKind: meta.siteKind } : {}),
+          ...(meta.pairWith ? { pairWith: meta.pairWith } : {}),
+          theme: item.meta.theme,
+          industry: meta.industry[0],
+          style: style.id,
+        }
+      : {}),
   }
   items.push({ libraryEntry, meta: item.meta, nodes: result.nodes })
   outputs.set(`items/${slug}.json`, JSON.stringify(item, null, 2) + '\n')
 }
 
+// pairWith must point both ways, at an item of the other theme.
+const bySlug = new Map(items.map((i) => [i.meta.slug, i]))
+for (const { meta } of items) {
+  if (!meta.pairWith) continue
+  const other = bySlug.get(meta.pairWith)
+  if (!other) errors.push(`${meta.slug}: pairWith "${meta.pairWith}" does not exist`)
+  else if (other.meta.pairWith !== meta.slug) errors.push(`${meta.slug}: pairWith "${meta.pairWith}" does not point back`)
+}
+const anyV2 = outputsAnyV2()
+function outputsAnyV2() {
+  return [...outputs.values()].some((text) => text.includes('"schemaVersion": 2'))
+}
+
 items.sort((a, b) => {
-  if (a.libraryEntry.kind !== b.libraryEntry.kind) return a.libraryEntry.kind === 'section' ? -1 : 1
+  if (a.libraryEntry.kind !== b.libraryEntry.kind) return KINDS.indexOf(a.libraryEntry.kind) - KINDS.indexOf(b.libraryEntry.kind)
   const o = order(a.libraryEntry.kind)
   const d = o.indexOf(a.meta.category) - o.indexOf(b.meta.category)
   return d || a.libraryEntry.title.localeCompare(b.libraryEntry.title)
 })
 
-const library = { format: 'engage-library', schemaVersion: 1, name: LIBRARY_NAME, items: items.map((i) => i.libraryEntry) }
+const library = { format: 'engage-library', schemaVersion: anyV2 ? 2 : 1, name: LIBRARY_NAME, items: items.map((i) => i.libraryEntry) }
 outputs.set('library.json', JSON.stringify(library, null, 2) + '\n')
 
 const count = (kind, id) => items.filter((i) => i.libraryEntry.kind === kind && i.meta.category === id).length
 const catalog = {
   name: LIBRARY_NAME,
-  schemaVersion: 1,
+  schemaVersion: anyV2 ? 2 : 1,
   frameworks: {
     shine: { css: 'https://cdn.jsdelivr.net/gh/asticore/shine@main/dist/shine.min.css', repo: 'https://github.com/asticore/shine' },
     effix: {
@@ -111,7 +172,11 @@ const catalog = {
   categories: {
     sections: taxonomy.categories.sections.map((c) => ({ ...c, count: count('section', c.id) })),
     pages: taxonomy.categories.pages.map((c) => ({ ...c, count: count('page', c.id) })),
+    siteTemplates: taxonomy.categories.siteTemplates.map((c) => ({ ...c, count: count('site-template', c.id) })),
+    loops: taxonomy.categories.loops.map((c) => ({ ...c, count: count('loop', c.id) })),
+    popups: taxonomy.categories.popups.map((c) => ({ ...c, count: count('popup', c.id) })),
   },
+  colourSets: taxonomy.colourSets,
   styles: taxonomy.styles.map(({ id, label, theme, colors, fonts }) => ({ id, label, theme, colors, fonts })),
   items: items.map(({ libraryEntry, meta }) => ({
     slug: meta.slug,
@@ -125,6 +190,9 @@ const catalog = {
     theme: meta.theme,
     style: meta.style,
     frameworks: meta.frameworks,
+    ...(meta.siteKind ? { siteKind: meta.siteKind } : {}),
+    ...(meta.pairWith ? { pairWith: meta.pairWith } : {}),
+    ...(meta.colourSet ? { colourSet: meta.colourSet } : {}),
     ...(meta.sections ? { sections: meta.sections } : {}),
     preview: libraryEntry.preview,
     file: libraryEntry.file,
@@ -142,21 +210,36 @@ for (const e of errors) console.error(`error ${e}`)
 const stale = []
 const expectedItems = new Set([...outputs.keys()].filter((p) => p.startsWith('items/')))
 const existingItems = existsSync(join(ROOT, 'items')) ? readdirSync(join(ROOT, 'items')).map((n) => `items/${n}`) : []
+const expectedDirs = new Set([...assetFiles.keys()].map((p) => p.split('/').slice(0, 2).join('/')))
+const isDir = (p) => statSync(join(ROOT, p)).isDirectory()
 
 if (CHECK) {
   for (const [p, text] of outputs) {
     const abs = join(ROOT, p)
     if (!existsSync(abs) || readFileSync(abs, 'utf8') !== text) stale.push(p)
   }
-  for (const p of existingItems) if (!expectedItems.has(p)) stale.push(`${p} (orphan)`)
+  for (const p of existingItems) if (!expectedItems.has(p) && !(isDir(p) && expectedDirs.has(p))) stale.push(`${p} (orphan)`)
+  for (const [p, src] of assetFiles) {
+    const abs = join(ROOT, p)
+    if (!existsSync(abs) || !readFileSync(abs).equals(readFileSync(src))) stale.push(p)
+  }
   for (const { libraryEntry } of items) if (!existsSync(join(ROOT, libraryEntry.preview))) stale.push(`${libraryEntry.preview} (missing; run npm run previews)`)
   for (const s of stale) console.error(`stale ${s}`)
 } else if (!errors.length && !DRY) {
   mkdirSync(join(ROOT, 'items'), { recursive: true })
-  for (const p of existingItems) if (!expectedItems.has(p)) unlinkSync(join(ROOT, p))
+  for (const p of existingItems) {
+    if (expectedItems.has(p)) continue
+    if (isDir(p)) rmSync(join(ROOT, p), { recursive: true, force: true })
+    else unlinkSync(join(ROOT, p))
+  }
   for (const [p, text] of outputs) writeFileSync(join(ROOT, p), text)
+  for (const [p, src] of assetFiles) {
+    mkdirSync(join(ROOT, p, '..'), { recursive: true })
+    copyFileSync(src, join(ROOT, p))
+  }
 }
 
 const sections = items.filter((i) => i.libraryEntry.kind === 'section').length
-console.log(`${items.length} items (${sections} sections, ${items.length - sections} pages), ${warnings.length} warnings, ${errors.length} errors${CHECK ? `, ${stale.length} stale` : ''}`)
+const pages = items.filter((i) => i.libraryEntry.kind === 'page').length
+console.log(`${items.length} items (${sections} sections, ${pages} pages, ${items.length - sections - pages} other), ${warnings.length} warnings, ${errors.length} errors${CHECK ? `, ${stale.length} stale` : ''}`)
 process.exit(errors.length || stale.length ? 1 : 0)

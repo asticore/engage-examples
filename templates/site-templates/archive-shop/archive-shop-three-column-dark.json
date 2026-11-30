@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "slug": "archive-shop-three-column-dark",
+    "kind": "site-template",
+    "siteKind": "archive-shop",
+    "title": "Shop archive with filter bar and three column loop (dark)",
+    "category": "archive-shop",
+    "description": "Filter bar above a three column grid of product cards with numbered pages. One column on small screens. Dark twin.",
+    "tags": [
+      "shop",
+      "archive",
+      "grid",
+      "filters",
+      "loop"
+    ],
+    "industry": [
+      "ecommerce",
+      "general"
+    ],
+    "style": "shine-dark",
+    "theme": "dark",
+    "pairWith": "archive-shop-three-column",
+    "colourSet": "shine-dark-set",
+    "frameworks": [
+      "shine"
+    ],
+    "version": "1.0.0",
+    "parameters": [
+      {
+        "name": "columns",
+        "type": "number",
+        "label": "Columns",
+        "default": 3,
+        "targets": [
+          "tree.0.columns.0.blocks.1.props.columns"
+        ]
+      }
+    ]
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "paddingTop": 48,
+        "paddingBottom": 48
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "archive-filter",
+              "props": {
+                "showPrice": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "loop-grid",
+              "props": {
+                "source": "",
+                "columns": 3,
+                "orderBy": "newest",
+                "pagination": true
+              },
+              "loop": {
+                "$loop": "product-card-standard"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

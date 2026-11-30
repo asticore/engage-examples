@@ -37,6 +37,9 @@ Every item carries search metadata in `catalog.json`: category, tags, descriptio
 ```
 templates/sections/<category>/<slug>.json  authoring sources (edit these)
 templates/pages/<slug>.json                pages, composed from sections with {"$section": "<slug>"}
+templates/site-templates/<siteKind>/<slug>.json  headers, footers, archives, singles (schema version 2)
+templates/loops/<slug>.json                loop cards, drawn once per item (schema version 2)
+templates/popups/<slug>.json               popups, banners, drawers (schema version 2)
 items/<slug>.json                          generated engage-template files the builder inserts
 library.json                               generated engage-library manifest the builder reads
 catalog.json                               generated search index with full metadata

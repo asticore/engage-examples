@@ -8,7 +8,7 @@
   "additionalProperties": false,
   "properties": {
     "format": { "const": "engage-library" },
-    "schemaVersion": { "const": 1 },
+    "schemaVersion": { "enum": [1, 2] },
     "name": {
       "type": "string",
       "pattern": "\\S",
@@ -34,7 +34,12 @@
           "type": "string",
           "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
         },
-        "kind": { "enum": ["section", "page"] },
+        "kind": { "enum": ["section", "page", "site-template", "loop", "popup"] },
+        "siteKind": { "enum": ["header", "footer", "single-post", "single-product", "single-event", "archive-blog", "archive-shop", "not-found", "search-results", "archive-category", "archive-tag", "archive-author", "sidebar-left", "sidebar-right"] },
+        "pairWith": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+        "theme": { "enum": ["light", "dark", "both"] },
+        "industry": { "type": "string", "maxLength": 40 },
+        "style": { "type": "string", "maxLength": 40 },
         "title": {
           "type": "string",
           "pattern": "\\S",

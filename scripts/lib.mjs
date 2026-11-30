@@ -12,6 +12,7 @@ const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'))
 export const taxonomy = {
   categories: readJson('taxonomy/categories.json'),
   styles: readJson('taxonomy/styles.json').styles,
+  colourSets: readJson('taxonomy/styles.json').colourSets || [],
   images: readJson('taxonomy/images.json').images,
 }
 export const reference = {
@@ -22,6 +23,14 @@ export const reference = {
 
 export const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/
 export const FRAMEWORKS = ['shine', 'effix']
+export const KINDS = ['section', 'page', 'site-template', 'loop', 'popup']
+/** Kinds that are new in schema version 2. */
+export const V2_KINDS = ['site-template', 'loop', 'popup']
+// Exactly the kinds in Engage src/features/siteTemplates/kinds.ts.
+export const SITE_KINDS = ['header', 'footer', 'single-post', 'single-product', 'single-event', 'archive-blog', 'archive-shop', 'not-found', 'search-results', 'archive-category', 'archive-tag', 'archive-author', 'sidebar-left', 'sidebar-right']
+export const THEMES = ['light', 'dark', 'both']
+export const PARAMETER_TYPES = ['text', 'link', 'image', 'colour', 'number', 'choice']
+export const ASSET_LIMITS = { count: 20, bytes: 5 * 1024 * 1024 }
 
 /* ---------------------------------------------------------------- files */
 
@@ -56,8 +65,16 @@ export function loadSources() {
 
 /* ---------------------------------------------------------------- lookups */
 
-export const categoryById = (kind, id) =>
-  (kind === 'page' ? taxonomy.categories.pages : taxonomy.categories.sections).find((c) => c.id === id)
+export const categoryList = (kind) => {
+  const c = taxonomy.categories
+  if (kind === 'page') return c.pages
+  if (kind === 'site-template') return c.siteTemplates
+  if (kind === 'loop') return c.loops
+  if (kind === 'popup') return c.popups
+  return c.sections
+}
+
+export const categoryById = (kind, id) => categoryList(kind).find((c) => c.id === id)
 
 export const styleById = (id) => taxonomy.styles.find((s) => s.id === id)
 
@@ -136,8 +153,27 @@ export function compileTree(tree, ctx) {
       return out
     }
     if (value && typeof value === 'object') {
+      if (typeof value.$asset === 'string') {
+        ctx.assetRefs.add(value.$asset)
+        return value.$asset
+      }
       const out = {}
-      for (const [k, v] of Object.entries(value)) out[k] = visit(v, k)
+      for (const [k, v] of Object.entries(value)) {
+        if (k === 'loop' && v && typeof v === 'object' && typeof v.$loop === 'string') {
+          const src = ctx.sources.get(v.$loop)
+          if (!src) throw new Error(`${ctx.slug}: unknown $loop "${v.$loop}"`)
+          if (src.data.meta.kind !== 'loop') throw new Error(`${ctx.slug}: $loop "${v.$loop}" is not a loop`)
+          ctx.loops.add(v.$loop)
+          out.loopRef = v.$loop
+          continue
+        }
+        out[k] = visit(v, k)
+      }
+      if (out.loopRef !== undefined) {
+        // The loop slug travels beside the element props so Engage can match the loop shipped in the same item.
+        if (out.props && typeof out.props === 'object') out.props = { ...out.props, loopRef: out.loopRef }
+        delete out.loopRef
+      }
       if (out.blockType === 'element' && out.elementType === 'text-editor' && out.props && typeof out.props.content === 'string') {
         out.props.content = toLexical(out.props.content)
       }
@@ -192,7 +228,7 @@ export function validateItem(item, { slug, kind }) {
   const warn = (m) => warnings.push(`${slug}: ${m}`)
 
   if (item.format !== 'engage-template') err('format must be "engage-template"')
-  if (item.schemaVersion !== 1) err('schemaVersion must be 1')
+  if (item.schemaVersion !== 1 && item.schemaVersion !== 2) err('schemaVersion must be 1 or 2')
   if (item.kind !== kind) err(`kind "${item.kind}" does not match library kind "${kind}"`)
   if (!Array.isArray(item.tree) || item.tree.length === 0) err('tree must be a non-empty list')
 
@@ -271,7 +307,7 @@ export function validateItem(item, { slug, kind }) {
   ;(item.tree || []).forEach((n, i) => checkNode(n, `tree[${i}]`, 1))
   if (nodes > 5000) err(`more than 5000 nodes (${nodes})`)
   checkValue(item.tree, 'tree', 0)
-  if (item.assets !== undefined && (!Array.isArray(item.assets) || item.assets.length > 20)) err('assets must be a list of up to 20')
+  if (item.assets !== undefined && (!Array.isArray(item.assets) || item.assets.length > ASSET_LIMITS.count)) err(`assets must be a list of up to ${ASSET_LIMITS.count}`)
   if (item.requires !== undefined && (typeof item.requires !== 'object' || Object.keys(item.requires).length > 50)) err('requires must be an object of up to 50 keys')
   const bytes = Buffer.byteLength(JSON.stringify(item))
   if (bytes > 1024 * 1024) err(`item file is ${bytes} bytes (limit 1 MB)`)
@@ -283,7 +319,36 @@ export function validateMeta(meta, file) {
   const err = (m) => errors.push(`${file}: ${m}`)
   if (!meta || typeof meta !== 'object') return [`${file}: missing "meta"`]
   if (!SLUG_RE.test(meta.slug || '')) err('meta.slug must match ^[a-z0-9][a-z0-9-]{0,63}$')
-  if (meta.kind !== 'section' && meta.kind !== 'page') err('meta.kind must be "section" or "page"')
+  if (!KINDS.includes(meta.kind)) err(`meta.kind must be one of ${KINDS.join(', ')}`)
+  if (meta.kind === 'site-template' && !SITE_KINDS.includes(meta.siteKind)) err(`meta.siteKind must be one of ${SITE_KINDS.join(', ')}`)
+  if (meta.kind !== 'site-template' && meta.siteKind !== undefined) err('meta.siteKind is only for kind "site-template"')
+  if (meta.theme !== undefined && !THEMES.includes(meta.theme)) err('meta.theme must be light, dark or both')
+  if (meta.pairWith !== undefined && (!SLUG_RE.test(meta.pairWith) || meta.pairWith === meta.slug)) err('meta.pairWith must be the slug of another item')
+  if (meta.colourSet !== undefined && !(taxonomy.colourSets || []).some((c) => c.id === meta.colourSet)) err(`meta.colourSet "${meta.colourSet}" is not in taxonomy/styles.json colourSets`)
+  if (meta.parameters !== undefined) {
+    if (!Array.isArray(meta.parameters) || meta.parameters.length > 12) err('meta.parameters must be a list of up to 12')
+    else {
+      const names = new Set()
+      for (const [i, p] of meta.parameters.entries()) {
+        const at = `meta.parameters[${i}]`
+        if (!p || typeof p !== 'object') { err(`${at} must be an object`); continue }
+        if (typeof p.name !== 'string' || !/^[a-zA-Z][a-zA-Z0-9]{0,39}$/.test(p.name)) err(`${at}.name must be a short word`)
+        else if (names.has(p.name)) err(`${at}.name "${p.name}" appears twice`)
+        else names.add(p.name)
+        if (!PARAMETER_TYPES.includes(p.type)) err(`${at}.type must be one of ${PARAMETER_TYPES.join(', ')}`)
+        if (typeof p.label !== 'string' || !p.label.trim() || p.label.length > 80) err(`${at}.label must be 1-80 characters`)
+        if (!Array.isArray(p.targets) || p.targets.length === 0 || p.targets.some((t) => typeof t !== 'string')) err(`${at}.targets must list at least one path`)
+        if (p.type === 'choice' && (!Array.isArray(p.options) || p.options.length === 0)) err(`${at}.options is required for a choice`)
+      }
+    }
+  }
+  if (meta.assets !== undefined) {
+    if (!Array.isArray(meta.assets) || meta.assets.length > ASSET_LIMITS.count) err(`meta.assets must be a list of up to ${ASSET_LIMITS.count}`)
+    else for (const [i, a] of meta.assets.entries()) {
+      if (!a || typeof a.path !== 'string' || !/^images\/[A-Za-z0-9._-]+\.(jpg|png|webp|svg)$/.test(a.path)) err(`meta.assets[${i}].path must look like images/name.jpg (jpg, png, webp or svg)`)
+      if (!a || typeof a.alt !== 'string' || !a.alt.trim()) err(`meta.assets[${i}].alt is required`)
+    }
+  }
   if (typeof meta.title !== 'string' || !meta.title.trim() || meta.title.length > 120) err('meta.title must be 1-120 characters')
   if (!categoryById(meta.kind, meta.category)) err(`meta.category "${meta.category}" is not a ${meta.kind} category in taxonomy/categories.json`)
   if (typeof meta.description !== 'string' || meta.description.length < 10 || meta.description.length > 300) err('meta.description must be 10-300 characters')
@@ -294,4 +359,14 @@ export function validateMeta(meta, file) {
   else for (const i of meta.industry) if (!taxonomy.categories.industries.includes(i)) err(`industry "${i}" is not in taxonomy/categories.json`)
   if (!Array.isArray(meta.frameworks) || meta.frameworks.some((f) => !FRAMEWORKS.includes(f))) err('meta.frameworks must list "shine" and/or "effix"')
   return errors
+}
+
+/** Whether a dotted path such as `tree.0.columns.0.blocks.2.props.columns` exists in a built item. */
+export function pathResolves(root, path) {
+  let node = root
+  for (const part of path.split('.')) {
+    if (node === null || typeof node !== 'object' || !(part in node)) return false
+    node = node[part]
+  }
+  return true
 }
