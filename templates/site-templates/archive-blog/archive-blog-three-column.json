@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "slug": "archive-blog-three-column",
+    "kind": "site-template",
+    "siteKind": "archive-blog",
+    "title": "Blog archive with three-column post loop",
+    "category": "archive-blog",
+    "description": "Centered archive heading and filter bar above a three-column grid of post cards with pagination. Collapses to one column on mobile.",
+    "tags": ["blog", "archive", "grid", "loop", "posts"],
+    "industry": ["media", "saas", "agency", "general"],
+    "style": "shine-light",
+    "theme": "light",
+    "colourSet": "shine-light-set",
+    "frameworks": ["shine"],
+    "version": "1.0.0",
+    "parameters": [
+      {
+        "name": "columns",
+        "type": "number",
+        "label": "Columns",
+        "default": 3,
+        "targets": ["tree.0.columns.0.blocks.2.props.columns"]
+      }
+    ]
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 64,
+        "mobile": { "paddingTop": 40, "paddingBottom": 40 },
+        "layout": { "display": "columns", "direction": { "desktop": "column", "mobile": "column" }, "gap": { "desktop": 32, "mobile": 24 }, "contentWidth": "boxed", "boxedWidth": 1200 }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": { "gap": 24 },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Journal & Guides", "tag": "h1", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 42, "fontWeight": 800, "mobile": { "fontSize": 30 } } },
+            { "blockType": "element", "elementType": "archive-filter", "props": { "showPrice": false } },
+            {
+              "blockType": "element",
+              "elementType": "loop-grid",
+              "props": { "source": "", "columns": 3, "orderBy": "newest", "pagination": true },
+              "loop": { "$loop": "post-card-standard" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "slug": "hero-split-newsletter",
+    "kind": "section",
+    "title": "Split hero with embedded signup form",
+    "category": "hero",
+    "description": "Two-column hero with headline, pitch, and embedded signup form on the left, paired with a rounded photo on the right. Stacks on mobile.",
+    "tags": ["hero", "split", "form", "newsletter", "photo"],
+    "industry": ["saas", "media", "fintech", "general"],
+    "style": "shine-light",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
+        "layout": { "display": "columns", "direction": { "desktop": "row", "mobile": "column" }, "gap": { "desktop": 48, "mobile": 32 }, "alignItems": "center", "contentWidth": "boxed", "boxedWidth": 1200 }
+      },
+      "columns": [
+        {
+          "label": "Copy & Form",
+          "width": 6,
+          "layout": { "gap": 18, "vAlign": "middle" },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Weekly briefing", "tag": "h6", "align": "left", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Sharp market notes, delivered every Monday", "tag": "h1", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 48, "fontWeight": 800, "lineHeight": 1.08, "mobile": { "fontSize": 34 }, "reveal": "fade-up" } },
+            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Read by 25,000+ founders and operators. Five minutes to read, zero fluff.", "align": "left" }, "design": { "fontSize": 17, "textColor": "{{color.muted}}", "lineHeight": 1.6, "reveal": "fade-up", "revealDelay": 2 } },
+            { "blockType": "form", "showTitle": false }
+          ]
+        },
+        {
+          "label": "Photo",
+          "width": 6,
+          "blocks": [
+            { "blockType": "element", "elementType": "image", "props": { "image": "img:woman-laptop@1200|Founder reading briefing on laptop", "alt": "Founder reading briefing on laptop", "ratio": "4:3", "fit": "cover", "width": 100, "align": "center" }, "design": { "borderRadius": "{{radius}}", "boxShadow": "lg", "reveal": "zoom" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

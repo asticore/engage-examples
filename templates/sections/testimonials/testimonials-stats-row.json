@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slug": "testimonials-stats-row",
+    "kind": "section",
+    "title": "Featured testimonial with outcome metrics",
+    "category": "testimonials",
+    "description": "Large customer quote and portrait on top, paired with three animated outcome counters below. Stacks cleanly on mobile.",
+    "tags": ["testimonials", "stats", "counters", "quote", "case study"],
+    "industry": ["saas", "fintech", "agency"],
+    "style": "ocean",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
+        "layout": { "display": "columns", "direction": { "desktop": "column", "mobile": "column" }, "gap": { "desktop": 40, "mobile": 28 }, "contentWidth": "boxed", "boxedWidth": 1060 }
+      },
+      "columns": [
+        {
+          "label": "Quote",
+          "width": 12,
+          "layout": { "gap": 16 },
+          "design": { "bgType": "color", "bgColor": "{{color.bg}}", "paddingTop": 36, "paddingBottom": 36, "paddingLeft": 32, "paddingRight": 32, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}", "textAlign": "center", "reveal": "fade-up" },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "\"Moving our marketing pages to shared templates cut our launch cycle from three weeks to two days.\"", "tag": "h3", "align": "center", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 28, "fontWeight": 700, "lineHeight": 1.3, "mobile": { "fontSize": 22 } } },
+            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Rachel Foster — VP of Marketing, Clearview Financial", "align": "center" }, "design": { "fontSize": 15, "textColor": "{{color.muted}}" } }
+          ]
+        },
+        {
+          "label": "Metrics",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": { "layout": { "display": "grid", "gridColumns": 3, "gridColumnsTablet": 3, "gridColumnsMobile": 1, "gridGap": 20, "gridGapMobile": 16 } },
+              "columns": [
+                {
+                  "label": "Metric 1",
+                  "width": 4,
+                  "design": { "bgType": "color", "bgColor": "{{color.bg}}", "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 20, "paddingRight": 20, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}" },
+                  "blocks": [ { "blockType": "element", "elementType": "counter", "props": { "number": 38, "decimals": 0, "suffix": "%", "title": "Higher demo conversion", "separator": false, "animate": true, "align": "center" }, "design": { "textColor": "{{color.primary}}", "fontWeight": 800 } } ]
+                },
+                {
+                  "label": "Metric 2",
+                  "width": 4,
+                  "design": { "bgType": "color", "bgColor": "{{color.bg}}", "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 20, "paddingRight": 20, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}" },
+                  "blocks": [ { "blockType": "element", "elementType": "counter", "props": { "number": 4, "decimals": 0, "suffix": "x", "title": "Faster campaign launches", "separator": false, "animate": true, "align": "center" }, "design": { "textColor": "{{color.primary}}", "fontWeight": 800 } } ]
+                },
+                {
+                  "label": "Metric 3",
+                  "width": 4,
+                  "design": { "bgType": "color", "bgColor": "{{color.bg}}", "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 20, "paddingRight": 20, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}" },
+                  "blocks": [ { "blockType": "element", "elementType": "counter", "props": { "number": 99, "decimals": 0, "suffix": "/100", "title": "Mobile performance score", "separator": false, "animate": true, "align": "center" }, "design": { "textColor": "{{color.primary}}", "fontWeight": 800 } } ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

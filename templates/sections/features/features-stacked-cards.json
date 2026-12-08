@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "slug": "features-stacked-cards",
+    "kind": "section",
+    "title": "Stacking feature cards on scroll",
+    "category": "features",
+    "description": "Centered heading above three full-width feature cards that pin and stack neatly as the visitor scrolls down the page.",
+    "tags": ["features", "stack", "scroll", "cards", "animated"],
+    "industry": ["saas", "ai", "agency"],
+    "style": "shine-dark",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
+        "layout": { "display": "columns", "direction": { "desktop": "column", "mobile": "column" }, "gap": { "desktop": 40, "mobile": 28 }, "contentWidth": "boxed", "boxedWidth": 960 }
+      },
+      "columns": [
+        {
+          "label": "Heading",
+          "width": 12,
+          "layout": { "gap": 12 },
+          "design": { "textAlign": "center" },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Core pillars", "tag": "h6", "align": "center", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Three steps that scale with your team", "tag": "h2", "align": "center", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 40, "fontWeight": 700, "lineHeight": 1.12, "mobile": { "fontSize": 28 } } }
+          ]
+        },
+        {
+          "label": "Stack",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": { "display": "stack", "stackTop": 32, "stackOffset": 18, "stackMinHeight": 50 }
+              },
+              "columns": [
+                {
+                  "label": "01 Design",
+                  "width": 12,
+                  "layout": { "gap": 12 },
+                  "design": { "bgType": "color", "bgColor": "{{color.surface}}", "paddingTop": 36, "paddingBottom": 36, "paddingLeft": 32, "paddingRight": 32, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}" },
+                  "blocks": [
+                    { "blockType": "element", "elementType": "heading", "props": { "text": "01 · Unified design tokens", "tag": "h3", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 26, "fontWeight": 700, "textColor": "{{color.primary}}" } },
+                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "Every heading, button, card, and spacing unit stays consistent across all pages.", "align": "left" }, "design": { "fontSize": 17, "textColor": "{{color.muted}}", "lineHeight": 1.6 } }
+                  ]
+                },
+                {
+                  "label": "02 Motion",
+                  "width": 12,
+                  "layout": { "gap": 12 },
+                  "design": { "bgType": "color", "bgColor": "{{color.surface2}}", "paddingTop": 36, "paddingBottom": 36, "paddingLeft": 32, "paddingRight": 32, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}" },
+                  "blocks": [
+                    { "blockType": "element", "elementType": "heading", "props": { "text": "02 · Built-in scroll and pointer motion", "tag": "h3", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 26, "fontWeight": 700, "textColor": "{{color.secondary}}" } },
+                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "Add reveals, spotlights, and magnetic buttons declaratively without writing custom scripts.", "align": "left" }, "design": { "fontSize": 17, "textColor": "{{color.muted}}", "lineHeight": 1.6 } }
+                  ]
+                },
+                {
+                  "label": "03 Speed",
+                  "width": 12,
+                  "layout": { "gap": 12 },
+                  "design": { "bgType": "color", "bgColor": "{{color.surface}}", "paddingTop": 36, "paddingBottom": 36, "paddingLeft": 32, "paddingRight": 32, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}" },
+                  "blocks": [
+                    { "blockType": "element", "elementType": "heading", "props": { "text": "03 · Fast pages out of the box", "tag": "h3", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 26, "fontWeight": 700, "textColor": "{{color.accent}}" } },
+                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "Lightweight CSS and lazy-loaded effects keep mobile performance high on every device.", "align": "left" }, "design": { "fontSize": 17, "textColor": "{{color.muted}}", "lineHeight": 1.6 } }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

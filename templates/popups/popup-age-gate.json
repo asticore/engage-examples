@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "slug": "popup-age-gate",
+    "kind": "popup",
+    "title": "Age verification gate modal",
+    "category": "age-gate",
+    "description": "Centered verification modal asking visitors to confirm their age before entering, with primary confirm button and secondary exit link.",
+    "tags": ["popup", "age gate", "modal", "verification"],
+    "industry": ["restaurant", "ecommerce", "general"],
+    "style": "luxe",
+    "frameworks": ["shine"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 36,
+        "paddingBottom": 36,
+        "paddingLeft": 32,
+        "paddingRight": 32,
+        "borderRadius": "{{radius}}",
+        "mobile": { "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 20, "paddingRight": 20 },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Age verification",
+          "modalWidth": 480,
+          "modalStyle": "button",
+          "popupDelay": 0,
+          "popupFrequency": "days",
+          "popupDays": 30,
+          "contentWidth": "boxed",
+          "boxedWidth": 480
+        }
+      },
+      "columns": [
+        {
+          "label": "Gate",
+          "width": 12,
+          "layout": { "gap": 16 },
+          "design": { "textAlign": "center" },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Please verify your age", "tag": "h3", "align": "center", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 28, "fontWeight": 700 } },
+            { "blockType": "element", "elementType": "text-editor", "props": { "content": "You must be of legal age in your region to view this catalogue.", "align": "center" }, "design": { "fontSize": 15, "textColor": "{{color.muted}}", "lineHeight": 1.6 } },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": { "desktop": "row", "mobile": "row" },
+                  "gap": { "desktop": 12, "mobile": 10 },
+                  "justify": "center",
+                  "wrap": true
+                }
+              },
+              "columns": [
+                {
+                  "widthDesktop": { "value": 0, "unit": "auto" },
+                  "widthMobile": { "value": 0, "unit": "auto" },
+                  "blocks": [ { "blockType": "element", "elementType": "button", "props": { "text": "I am of legal age", "url": "#enter", "variant": "primary", "size": "md", "align": "center" } } ]
+                },
+                {
+                  "widthDesktop": { "value": 0, "unit": "auto" },
+                  "widthMobile": { "value": 0, "unit": "auto" },
+                  "blocks": [ { "blockType": "element", "elementType": "button", "props": { "text": "Exit", "url": "https://example.com", "variant": "secondary", "size": "md", "align": "center" } } ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
