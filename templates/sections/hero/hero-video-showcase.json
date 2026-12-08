@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "slug": "hero-video-showcase",
+    "kind": "section",
+    "title": "Centered hero with wide product showcase",
+    "category": "hero",
+    "description": "Centered headline, supporting copy, and two action buttons above a large 16:9 product showcase image with soft shadow.",
+    "tags": ["hero", "centered", "showcase", "product", "buttons"],
+    "industry": ["saas", "devtools", "agency"],
+    "style": "ocean",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 80,
+        "mobile": { "paddingTop": 56, "paddingBottom": 48 },
+        "layout": {
+          "display": "columns",
+          "direction": { "desktop": "column", "mobile": "column" },
+          "gap": { "desktop": 48, "mobile": 32 },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1100
+        }
+      },
+      "columns": [
+        {
+          "label": "Copy",
+          "width": 12,
+          "layout": { "gap": 20 },
+          "design": { "textAlign": "center" },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": { "text": "Built for modern teams", "tag": "h6", "align": "center", "effect": "none" },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": { "text": "See every project milestone in one clear view", "tag": "h1", "align": "center", "effect": "none" },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 54,
+                "fontWeight": 800,
+                "lineHeight": 1.06,
+                "letterSpacing": -1,
+                "mobile": { "fontSize": 36 },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": { "content": "Track progress, share live updates, and keep stakeholders aligned without endless status meetings.", "align": "center" },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 19,
+                "lineHeight": 1.6,
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "reveal": "fade-up",
+                "revealDelay": 3,
+                "layout": {
+                  "display": "columns",
+                  "direction": { "desktop": "row", "mobile": "row" },
+                  "gap": { "desktop": 12, "mobile": 10 },
+                  "justify": "center",
+                  "wrap": true
+                }
+              },
+              "columns": [
+                {
+                  "widthDesktop": { "value": 0, "unit": "auto" },
+                  "widthMobile": { "value": 0, "unit": "auto" },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": { "text": "Start free trial", "url": "/signup", "variant": "primary", "size": "lg", "align": "center" },
+                      "design": { "pointerFx": "magnetic" }
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": { "value": 0, "unit": "auto" },
+                  "widthMobile": { "value": 0, "unit": "auto" },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": { "text": "Watch walkthrough", "url": "#demo", "variant": "secondary", "size": "lg", "align": "center" }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Showcase",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": { "image": "img:analytics@1600|Analytics dashboard preview on laptop screen", "alt": "Analytics dashboard preview on laptop screen", "ratio": "16:9", "fit": "cover", "width": 100, "align": "center" },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "lg",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}",
+                "reveal": "zoom",
+                "revealDelay": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
