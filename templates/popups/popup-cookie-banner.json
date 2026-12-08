@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "slug": "popup-cookie-banner",
+    "kind": "popup",
+    "title": "Cookie consent bar with preferences",
+    "category": "cookie-banner",
+    "description": "Compact bottom cookie notice with privacy summary, settings link, and accept button. Wraps cleanly on mobile.",
+    "tags": ["popup", "cookie", "consent", "banner", "privacy"],
+    "industry": ["general", "saas", "ecommerce"],
+    "style": "shine-dark",
+    "frameworks": ["shine"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 20,
+        "paddingBottom": 20,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "mobile": { "paddingTop": 16, "paddingBottom": 16, "paddingLeft": 16, "paddingRight": 16 },
+        "layout": {
+          "display": "columns",
+          "direction": { "desktop": "row", "mobile": "column" },
+          "gap": { "desktop": 24, "mobile": 16 },
+          "alignItems": "center",
+          "justify": "between",
+          "contentWidth": "boxed",
+          "boxedWidth": 1100
+        }
+      },
+      "columns": [
+        {
+          "label": "Notice",
+          "width": 8,
+          "layout": { "gap": 4, "vAlign": "middle" },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Cookie preferences", "tag": "h5", "align": "left", "effect": "none" }, "design": { "fontSize": 16, "fontWeight": 700 } },
+            { "blockType": "element", "elementType": "text-editor", "props": { "content": "We use essential cookies to keep this site fast and reliable, plus optional analytics cookies.", "align": "left" }, "design": { "fontSize": 14, "textColor": "{{color.muted}}", "lineHeight": 1.5 } }
+          ]
+        },
+        {
+          "label": "Actions",
+          "width": 4,
+          "layout": { "vAlign": "middle" },
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": { "desktop": "row", "mobile": "row" },
+                  "gap": { "desktop": 10, "mobile": 10 },
+                  "justify": "end",
+                  "wrap": true
+                }
+              },
+              "columns": [
+                {
+                  "widthDesktop": { "value": 0, "unit": "auto" },
+                  "widthMobile": { "value": 0, "unit": "auto" },
+                  "blocks": [
+                    { "blockType": "element", "elementType": "button", "props": { "text": "Privacy policy", "url": "/privacy", "variant": "secondary", "size": "sm", "align": "center" } }
+                  ]
+                },
+                {
+                  "widthDesktop": { "value": 0, "unit": "auto" },
+                  "widthMobile": { "value": 0, "unit": "auto" },
+                  "blocks": [
+                    { "blockType": "element", "elementType": "button", "props": { "text": "Accept all", "url": "#accept-cookies", "variant": "primary", "size": "sm", "align": "center" } }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
