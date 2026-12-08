@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slug": "header-floating-pill",
+    "kind": "section",
+    "title": "Floating pill navbar with CTA",
+    "category": "header",
+    "description": "Rounded floating pill header bar with logo, centered navigation menu, and primary button, padded cleanly inside a boxed container.",
+    "tags": ["header", "floating", "pill", "navbar", "modern"],
+    "industry": ["saas", "ai", "agency"],
+    "style": "shine-light",
+    "frameworks": ["shine"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "mobile": { "paddingTop": 12, "paddingBottom": 12 },
+        "layout": { "display": "columns", "direction": { "desktop": "column", "mobile": "column" }, "contentWidth": "boxed", "boxedWidth": 1160 }
+      },
+      "columns": [
+        {
+          "label": "Pill Bar",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface}}",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}",
+                "borderRadius": 999,
+                "boxShadow": "sm",
+                "paddingTop": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 20,
+                "paddingRight": 14,
+                "layout": { "display": "columns", "direction": { "desktop": "row", "mobile": "row" }, "gap": { "desktop": 20, "mobile": 10 }, "justify": "between", "alignItems": "center" }
+              },
+              "columns": [
+                {
+                  "widthDesktop": { "value": 0, "unit": "auto" },
+                  "widthMobile": { "value": 0, "unit": "auto" },
+                  "blocks": [ { "blockType": "element", "elementType": "site-logo", "props": { "width": 120, "alt": "" } } ]
+                },
+                {
+                  "widthDesktop": { "value": 0, "unit": "fill" },
+                  "widthMobile": { "value": 0, "unit": "auto" },
+                  "blocks": [ { "blockType": "element", "elementType": "nav-menu", "props": { "layout": "horizontal", "label": "Floating menu", "mobileBreakpoint": "768", "mobileStyle": "offcanvas", "submenuStyle": "dropdown", "sticky": false, "onePage": false } } ]
+                },
+                {
+                  "widthDesktop": { "value": 0, "unit": "auto" },
+                  "widthMobile": { "value": 0, "unit": "auto" },
+                  "blocks": [ { "blockType": "element", "elementType": "button", "props": { "text": "Get started", "url": "/signup", "variant": "primary", "size": "sm", "align": "right" } } ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

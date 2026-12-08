@@ -44,13 +44,20 @@
     html[data-theme="dark"] .site-header {
       background: var(--sh-bg, #0b1020);
     }
-    .tpl-modal-img {
-      width: 100%;
-      max-height: 55vh;
-      object-fit: contain;
+    .tpl-modal-preview {
+      max-height: 60vh;
+      overflow-y: auto;
       background: var(--sh-surface-2, #eef2ff);
       border: 1px solid var(--sh-border, #e2e8f0);
       border-radius: var(--sh-radius, 8px);
+      padding: 12px;
+    }
+    .tpl-modal-img {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      display: block;
+      margin-inline: auto;
     }
     .tpl-json {
       max-height: 260px;
@@ -155,7 +162,9 @@
       </form>
     </div>
     <div class="modal-body stack" style="gap:1rem">
-      <img id="modal-img" class="tpl-modal-img" src="" alt="">
+      <div class="tpl-modal-preview">
+        <img id="modal-img" class="tpl-modal-img" src="" alt="">
+      </div>
       <p id="modal-desc" class="text-sm"></p>
       <div id="modal-tags" class="cluster" style="gap:.4rem"></div>
       <div class="flex flex-wrap items-center gap-2">
