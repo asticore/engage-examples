@@ -1,0 +1,153 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "site-template",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 64,
+        "paddingBottom": 64,
+        "mobile": {
+          "paddingTop": 40,
+          "paddingBottom": 40
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Tagged articles",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 40,
+                "fontWeight": 800,
+                "mobile": {
+                  "fontSize": 28
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "loop-grid",
+              "props": {
+                "source": "",
+                "columns": 3,
+                "orderBy": "newest",
+                "pagination": true,
+                "loopRef": "post-card-standard"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "loops": [
+    {
+      "slug": "post-card-standard",
+      "title": "Post card with image, meta, title and excerpt",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "paddingTop": 0,
+            "paddingBottom": 20,
+            "borderRadius": 12
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 10
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "post-featured-image",
+                  "props": {}
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "post-meta",
+                  "props": {}
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "post-title",
+                  "props": {
+                    "level": "h3"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "post-excerpt",
+                  "props": {}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "slug": "archive-tag-grid",
+    "title": "Tag archive with three-column post loop",
+    "category": "archive-tag",
+    "description": "Tag archive heading above a three-column grid of matching post cards with pagination.",
+    "tags": [
+      "archive",
+      "tag",
+      "grid",
+      "loop",
+      "posts"
+    ],
+    "industry": [
+      "media",
+      "saas",
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "siteKind": "archive-tag",
+    "colourSet": "shine-light-set",
+    "frameworks": [
+      "shine"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "slug": "pricing-tier-with-faq",
+    "kind": "section",
+    "title": "Featured pricing plan with billing FAQ",
+    "category": "pricing",
+    "description": "Highlighted single pricing card on the left paired with three common billing questions on the right. Stacks on mobile.",
+    "tags": ["pricing", "faq", "split", "saas", "plan"],
+    "industry": ["saas", "devtools", "general"],
+    "style": "ocean",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
+        "layout": { "display": "columns", "direction": { "desktop": "row", "mobile": "column" }, "gap": { "desktop": 48, "mobile": 32 }, "alignItems": "start", "contentWidth": "boxed", "boxedWidth": 1160 }
+      },
+      "columns": [
+        {
+          "label": "Plan Card",
+          "width": 6,
+          "layout": { "gap": 18 },
+          "design": { "bgType": "color", "bgColor": "{{color.surface}}", "paddingTop": 32, "paddingBottom": 32, "paddingLeft": 28, "paddingRight": 28, "borderRadius": "{{radius}}", "borderWidth": 2, "borderStyle": "solid", "borderColor": "{{color.primary}}", "boxShadow": "md" },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Pro Workspace", "tag": "h3", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 24, "fontWeight": 700, "textColor": "{{color.primary}}" } },
+            { "blockType": "element", "elementType": "heading", "props": { "text": "$39 / month", "tag": "h2", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 40, "fontWeight": 800 } },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": { "items": [ { "text": "Unlimited pages and custom domains" }, { "text": "Full template and section library" }, { "text": "Priority email & chat support" } ], "marker": "check", "iconColour": "{{color.primary}}", "gap": 10, "align": "left" },
+              "design": { "fontSize": 15 }
+            },
+            { "blockType": "element", "elementType": "button", "props": { "text": "Start 14-day free trial", "url": "/signup?plan=pro", "variant": "primary", "size": "lg", "align": "left" } }
+          ]
+        },
+        {
+          "label": "Billing FAQ",
+          "width": 6,
+          "layout": { "gap": 20 },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Billing questions", "tag": "h3", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 26, "fontWeight": 700 } },
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Can I switch between monthly and annual?", "tag": "h5", "align": "left", "effect": "none" }, "design": { "fontSize": 17, "fontWeight": 700 } },
+            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Yes, switch anytime in billing settings and any remaining balance is prorated.", "align": "left" }, "design": { "fontSize": 15, "textColor": "{{color.muted}}" } },
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Do you offer team or agency discounts?", "tag": "h5", "align": "left", "effect": "none" }, "design": { "fontSize": 17, "fontWeight": 700 } },
+            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Yes, agencies managing five or more sites qualify for volume pricing.", "align": "left" }, "design": { "fontSize": 15, "textColor": "{{color.muted}}" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

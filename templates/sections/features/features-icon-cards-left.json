@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "slug": "features-icon-cards-left",
+    "kind": "section",
+    "title": "Six horizontal icon-left feature cards",
+    "category": "features",
+    "description": "Centered heading above a 2x3 grid of compact horizontal cards with icons on the left and title + summary on the right. Stacks on mobile.",
+    "tags": ["features", "cards", "horizontal", "icons", "grid"],
+    "industry": ["saas", "agency", "ecommerce", "general"],
+    "style": "shine-light",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
+        "layout": { "display": "columns", "direction": { "desktop": "column", "mobile": "column" }, "gap": { "desktop": 48, "mobile": 32 }, "contentWidth": "boxed", "boxedWidth": 1200 }
+      },
+      "columns": [
+        {
+          "label": "Heading",
+          "width": 12,
+          "layout": { "gap": 10 },
+          "design": { "textAlign": "center" },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Included", "tag": "h6", "align": "center", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Practical details that save hours", "tag": "h2", "align": "center", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 40, "fontWeight": 700, "mobile": { "fontSize": 28 }, "reveal": "fade-up" } }
+          ]
+        },
+        {
+          "label": "Cards",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": { "layout": { "display": "grid", "gridColumns": 2, "gridColumnsTablet": 2, "gridColumnsMobile": 1, "gridGap": 20, "gridGapMobile": 16 } },
+              "columns": [
+                { "label": "C1", "width": 6, "blocks": [ { "blockType": "element", "elementType": "card", "props": { "media": "icon", "icon": "bolt", "title": "Instant previews", "titleTag": "h5", "text": "Inspect desktop and mobile layouts before publishing.", "layout": "left", "align": "left", "bgColour": "{{color.surface}}", "borderRadius": 12, "shadow": "none", "hoverEffect": "lift" } } ] },
+                { "label": "C2", "width": 6, "blocks": [ { "blockType": "element", "elementType": "card", "props": { "media": "icon", "icon": "shield", "title": "Role permissions", "titleTag": "h5", "text": "Control who can edit copy, swap media, or publish.", "layout": "left", "align": "left", "bgColour": "{{color.surface}}", "borderRadius": 12, "shadow": "none", "hoverEffect": "lift" } } ] },
+                { "label": "C3", "width": 6, "blocks": [ { "blockType": "element", "elementType": "card", "props": { "media": "icon", "icon": "sparkle", "title": "Theme tokens", "titleTag": "h5", "text": "Swap colours and fonts globally in a single click.", "layout": "left", "align": "left", "bgColour": "{{color.surface}}", "borderRadius": 12, "shadow": "none", "hoverEffect": "lift" } } ] },
+                { "label": "C4", "width": 6, "blocks": [ { "blockType": "element", "elementType": "card", "props": { "media": "icon", "icon": "clock", "title": "Scheduled publishing", "titleTag": "h5", "text": "Queue seasonal campaigns and announcements ahead of time.", "layout": "left", "align": "left", "bgColour": "{{color.surface}}", "borderRadius": 12, "shadow": "none", "hoverEffect": "lift" } } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

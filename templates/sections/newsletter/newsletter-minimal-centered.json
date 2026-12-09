@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "slug": "newsletter-minimal-centered",
+    "kind": "section",
+    "title": "Minimal centered newsletter signup",
+    "category": "newsletter",
+    "description": "Compact centered newsletter band with short headline, one-line pitch, and embedded signup form.",
+    "tags": ["newsletter", "minimal", "centered", "form"],
+    "industry": ["media", "personal", "general"],
+    "style": "shine-light",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "mobile": { "paddingTop": 48, "paddingBottom": 48 },
+        "layout": { "display": "columns", "direction": { "desktop": "column", "mobile": "column" }, "gap": { "desktop": 20, "mobile": 16 }, "alignItems": "center", "contentWidth": "boxed", "boxedWidth": 640 }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": { "gap": 14 },
+          "design": { "textAlign": "center" },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Subscribe to our newsletter", "tag": "h3", "align": "center", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 30, "fontWeight": 700 } },
+            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Monthly notes on design, product, and launches. No spam.", "align": "center" }, "design": { "fontSize": 16, "textColor": "{{color.muted}}" } },
+            { "blockType": "form", "showTitle": false }
+          ]
+        }
+      ]
+    }
+  ]
+}
