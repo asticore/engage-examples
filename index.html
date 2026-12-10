@@ -386,14 +386,18 @@
       if (state.liveMode) {
         if (!state.styles) {
           try {
-            const res = await fetch('./taxonomy/styles.json');
+            const res = await fetch('./taxonomy/styles.json', { cache: 'no-cache' });
             const data = await res.json();
             state.styles = data.styles || [];
           } catch {
             state.styles = [];
           }
         }
-        els.modalLiveFrame.srcdoc = window.renderLiveTemplate(state.activeItemData, state.styles);
+        if (typeof window.renderLiveTemplate !== 'function') {
+          els.modalLiveFrame.srcdoc = '<body style="font-family:sans-serif;padding:24px;color:#334155">Live renderer still loading — hard-refresh (Cmd+Shift+R) and retry.</body>';
+        } else {
+          els.modalLiveFrame.srcdoc = window.renderLiveTemplate(state.activeItemData, state.styles);
+        }
         els.modalImg.hidden = true;
         els.modalLiveFrame.hidden = false;
         els.toggleLiveBtn.textContent = 'Show Screenshot';
@@ -454,7 +458,7 @@
       els.themeToggle.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
     });
 
-    fetch('./catalog.json')
+    fetch('./catalog.json', { cache: 'no-cache' })
       .then((r) => r.json())
       .then((catalog) => {
         state.items = catalog.items || [];
