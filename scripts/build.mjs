@@ -60,10 +60,25 @@ function classifyHex(hex) {
   return 'pink'
 }
 
-function extractColorsAndEffects(tree, styleId, theme, meta) {
+const IND_SORTED = [...taxonomy.categories.industries].sort((a, b) => b.length - a.length)
+const STYLE_SORTED = taxonomy.styles.map((s) => s.id).sort((a, b) => b.length - a.length)
+function designKeyOf(slug, kind, category) {
+  let s = slug.replace(/-\d+$/, '')
+  for (const st of STYLE_SORTED) {
+    if (s.endsWith('-' + st)) { s = s.slice(0, -(st.length + 1)); break }
+  }
+  for (const ind of IND_SORTED) {
+    s = s.replace(new RegExp('-' + ind + '(?=-|$)'), '')
+  }
+  return `${kind}|${category}|${s}`
+}
+
+function extractColorsAndEffects(tree, style, theme, meta) {
+  const styleId = style.id
   const colors = new Set(STYLE_BASE_COLORS[styleId] || [])
   colors.add(theme === 'dark' ? 'black' : 'white')
   for (const c of meta.colors || []) colors.add(c)
+  const accent = meta.accent || classifyHex(style.colors?.accent) || classifyHex(style.colors?.primary) || 'indigo'
 
   const effects = new Set(meta.effects || [])
   const walk = (n) => {
@@ -104,7 +119,13 @@ function extractColorsAndEffects(tree, styleId, theme, meta) {
     for (const b of n.blocks || []) walk(b)
   }
   for (const s of tree || []) walk(s)
-  return { colors: [...colors].sort(), shade: theme === 'dark' ? 'dark' : 'light', effects: [...effects].sort() }
+  return {
+    colors: [...colors].sort(),
+    shade: theme === 'dark' ? 'dark' : 'light',
+    accent,
+    designKey: designKeyOf(meta.slug, meta.kind, meta.category),
+    effects: [...effects].sort(),
+  }
 }
 
 const order = (kind) => categoryList(kind).map((c) => c.id)
@@ -216,7 +237,7 @@ for (const [slug, { file, data }] of sources) {
         }
       : {}),
   }
-  const extra = extractColorsAndEffects(tree, style.id, item.meta.theme, meta)
+  const extra = extractColorsAndEffects(tree, style, item.meta.theme, meta)
   items.push({ libraryEntry, meta: item.meta, nodes: result.nodes, extra })
   outputs.set(`items/${slug}.json`, JSON.stringify(item, null, 2) + '\n')
 }
@@ -276,6 +297,8 @@ const catalog = {
     industry: meta.industry,
     theme: meta.theme,
     shade: extra.shade,
+    accent: extra.accent,
+    designKey: extra.designKey,
     colors: extra.colors,
     effects: extra.effects,
     style: meta.style,
