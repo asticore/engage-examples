@@ -185,8 +185,15 @@
       <div id="modal-tags" class="cluster" style="gap:.4rem"></div>
       <div class="flex flex-wrap items-center gap-2">
         <button id="toggle-live-btn" type="button" class="btn btn-sm">Interact Live</button>
+        <button id="copy-html-btn" type="button" class="btn btn-sm btn-outline">Copy HTML</button>
         <button id="copy-json-btn" type="button" class="btn btn-sm btn-outline">Copy item JSON</button>
         <a id="open-item-link" class="btn btn-sm btn-outline" href="#" target="_blank" rel="noopener">Open JSON</a>
+      </div>
+      <div class="text-xs text-muted" style="line-height:1.6">
+        <strong>Using HTML?</strong> Include Shine &amp; Spark in your <code>&lt;head&gt;</code> (already included in Copy HTML):
+        <code>https://cdn.jsdelivr.net/gh/asticore/shine@main/dist/shine.min.css</code> ·
+        <code>https://cdn.jsdelivr.net/gh/asticore/spark@main/dist/spark.auto.min.js</code>
+        <button id="copy-cdn-btn" type="button" class="btn btn-xs btn-outline" style="margin-left:.35rem">Copy head tags</button>
       </div>
       <pre id="modal-json" class="tpl-json"></pre>
     </div>
@@ -229,6 +236,8 @@
       modalTags: document.getElementById('modal-tags'),
       modalJson: document.getElementById('modal-json'),
       toggleLiveBtn: document.getElementById('toggle-live-btn'),
+      copyHtmlBtn: document.getElementById('copy-html-btn'),
+      copyCdnBtn: document.getElementById('copy-cdn-btn'),
       copyJsonBtn: document.getElementById('copy-json-btn'),
       openItemLink: document.getElementById('open-item-link')
     };
@@ -358,6 +367,8 @@
       els.modalLiveFrame.srcdoc = '';
       els.toggleLiveBtn.textContent = 'Interact Live';
       els.toggleLiveBtn.disabled = true;
+      els.copyHtmlBtn.disabled = true;
+      els.copyHtmlBtn.textContent = 'Copy HTML';
       els.modalTitle.textContent = item.title;
       els.modalMeta.textContent = `${item.kind} · ${item.category} · ${item.style || ''} · ${item.theme || ''}`;
       els.modalImg.src = item.preview;
@@ -375,28 +386,33 @@
         els.modalJson.textContent = text;
         state.activeItemData = JSON.parse(text);
         els.toggleLiveBtn.disabled = false;
+        els.copyHtmlBtn.disabled = false;
       } catch (err) {
         els.modalJson.textContent = 'Could not load item JSON.';
       }
+    }
+
+    async function ensureStyles() {
+      if (state.styles) return state.styles;
+      try {
+        const res = await fetch('./taxonomy/styles.json', { cache: 'no-cache' });
+        const data = await res.json();
+        state.styles = data.styles || [];
+      } catch {
+        state.styles = [];
+      }
+      return state.styles;
     }
 
     els.toggleLiveBtn.addEventListener('click', async () => {
       if (!state.activeItemData) return;
       state.liveMode = !state.liveMode;
       if (state.liveMode) {
-        if (!state.styles) {
-          try {
-            const res = await fetch('./taxonomy/styles.json', { cache: 'no-cache' });
-            const data = await res.json();
-            state.styles = data.styles || [];
-          } catch {
-            state.styles = [];
-          }
-        }
+        const styles = await ensureStyles();
         if (typeof window.renderLiveTemplate !== 'function') {
           els.modalLiveFrame.srcdoc = '<body style="font-family:sans-serif;padding:24px;color:#334155">Live renderer still loading — hard-refresh (Cmd+Shift+R) and retry.</body>';
         } else {
-          els.modalLiveFrame.srcdoc = window.renderLiveTemplate(state.activeItemData, state.styles);
+          els.modalLiveFrame.srcdoc = window.renderLiveTemplate(state.activeItemData, styles);
         }
         els.modalImg.hidden = true;
         els.modalLiveFrame.hidden = false;
@@ -407,6 +423,25 @@
         els.modalImg.hidden = false;
         els.toggleLiveBtn.textContent = 'Interact Live';
       }
+    });
+
+    els.copyHtmlBtn.addEventListener('click', async () => {
+      if (!state.activeItemData || typeof window.renderLiveTemplate !== 'function') return;
+      const styles = await ensureStyles();
+      const html = window.renderLiveTemplate(state.activeItemData, styles);
+      await navigator.clipboard.writeText(html);
+      els.copyHtmlBtn.textContent = 'Copied HTML!';
+      setTimeout(() => { els.copyHtmlBtn.textContent = 'Copy HTML'; }, 1500);
+    });
+
+    els.copyCdnBtn.addEventListener('click', async () => {
+      const tags = [
+        '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@main/dist/shine.min.css">',
+        '<script src="https://cdn.jsdelivr.net/gh/asticore/spark@main/dist/spark.auto.min.js" defer><\/script>'
+      ].join('\n');
+      await navigator.clipboard.writeText(tags);
+      els.copyCdnBtn.textContent = 'Copied!';
+      setTimeout(() => { els.copyCdnBtn.textContent = 'Copy head tags'; }, 1500);
     });
 
     els.copyJsonBtn.addEventListener('click', async () => {

@@ -344,7 +344,7 @@
     CTX = { c: st.colors, primary: st.colors.primary, radius: st.radius ?? 12 };
     const body = (item.tree || []).map((s) => section(s)).join('');
     const bodyFont = fontStack(st.fonts?.body) || fontStack('inter');
-    return `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${fontsUrl}"><style>
+    return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${fontsUrl}"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@main/dist/shine.min.css"><script src="https://cdn.jsdelivr.net/gh/asticore/spark@main/dist/spark.auto.min.js" defer></script><style>
 *{box-sizing:border-box}html,body{margin:0}body{width:100%;font-family:${bodyFont};background:${st.colors.bg};color:${st.colors.text};line-height:1.55;font-size:16px}
 .blk{position:relative;overflow:hidden}.blk>div:first-child,.col>*{position:relative;z-index:1}
 .layer{position:absolute;inset:0;pointer-events:none;z-index:0}.div{position:absolute;left:0;width:100%;z-index:0;display:block}
