@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "slug": "announcement-shipping-bar",
+    "kind": "section",
+    "title": "Free shipping threshold bar",
+    "category": "announcement",
+    "description": "Slim top announcement strip highlighting free express shipping and a shop link.",
+    "tags": [
+      "announcement",
+      "strip",
+      "promo"
+    ],
+    "industry": [
+      "general",
+      "ecommerce",
+      "saas"
+    ],
+    "style": "forest",
+    "frameworks": [
+      "shine"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.primary}}",
+        "textColor": "{{color.onPrimary}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 10,
+        "paddingBottom": 10,
+        "mobile": {
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 6
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "justify": "center",
+          "alignItems": "center",
+          "wrap": true
+        }
+      },
+      "columns": [
+        {
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "widthMobile": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Free express shipping on all orders over $75",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "{{color.onPrimary}}"
+              }
+            }
+          ]
+        },
+        {
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "widthMobile": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Shop now",
+                "url": "/shop",
+                "variant": "plain",
+                "size": "sm",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.onPrimary}}",
+                "fontWeight": 700,
+                "textDecoration": "underline"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

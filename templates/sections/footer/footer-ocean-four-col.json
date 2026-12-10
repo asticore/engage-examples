@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "slug": "footer-ocean-four-col",
+    "kind": "section",
+    "title": "Ocean four-column footer",
+    "category": "footer",
+    "description": "Ocean-themed four-column footer with logo, links, and copyright.",
+    "tags": [
+      "footer",
+      "links",
+      "sitemap"
+    ],
+    "industry": [
+      "general",
+      "saas",
+      "agency"
+    ],
+    "style": "ocean",
+    "frameworks": [
+      "shine"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 40,
+        "mobile": {
+          "paddingTop": 38,
+          "paddingBottom": 24
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "start"
+        }
+      },
+      "columns": [
+        {
+          "label": "Brand",
+          "width": 4,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 130,
+                "alt": ""
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Dependable templates for modern websites.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links 1",
+          "width": 4,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Explore",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontSize": 13,
+                "fontWeight": 700,
+                "textTransform": "uppercase"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Features",
+                    "href": "/features"
+                  },
+                  {
+                    "text": "Pricing",
+                    "href": "/pricing"
+                  },
+                  {
+                    "text": "Blog",
+                    "href": "/blog"
+                  }
+                ],
+                "marker": "none",
+                "gap": 8,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links 2",
+          "width": 4,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Company",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontSize": 13,
+                "fontWeight": 700,
+                "textTransform": "uppercase"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "About",
+                    "href": "/about"
+                  },
+                  {
+                    "text": "Contact",
+                    "href": "/contact"
+                  },
+                  {
+                    "text": "Privacy",
+                    "href": "/privacy"
+                  }
+                ],
+                "marker": "none",
+                "gap": 8,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

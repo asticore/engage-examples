@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "slug": "faq-ecommerce-shipping",
+    "kind": "section",
+    "title": "Storefront shipping and returns FAQ",
+    "category": "faq",
+    "description": "Compact FAQ accordion tailored for online stores covering shipping, returns, and warranties.",
+    "tags": [
+      "faq",
+      "questions",
+      "accordion"
+    ],
+    "industry": [
+      "saas",
+      "ecommerce",
+      "general"
+    ],
+    "style": "sunset",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "mobile": {
+          "paddingTop": 53,
+          "paddingBottom": 53
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 840
+        }
+      },
+      "columns": [
+        {
+          "label": "Head",
+          "width": 12,
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "FAQ",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Frequently asked questions",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Questions",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "accordion",
+                  "tabsColor": "{{color.primary}}"
+                }
+              },
+              "columns": [
+                {
+                  "label": "How long does shipping take?",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Standard orders arrive in 2–4 business days; express is next-day.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "What is your return policy?",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Free 30-day returns on all unused items in original packaging.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Do products include a warranty?",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Every item is covered by a two-year workmanship guarantee.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
