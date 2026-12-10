@@ -1,0 +1,126 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "popup",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#1a1815",
+        "textColor": "#f5efe3",
+        "fontFamily": "jost",
+        "paddingTop": 26,
+        "paddingBottom": 26,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": 2,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#2e2a23",
+        "layout": {
+          "display": "modal",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 420,
+          "modalLabel": "Open Cart",
+          "modalWidth": 420,
+          "modalStyle": "button"
+        }
+      },
+      "columns": [
+        {
+          "label": "Cart",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Your bag (2 items)",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#c8a45d",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Media Cart Drawer",
+                "tag": "h3",
+                "align": "left"
+              },
+              "design": {
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Item | Total\nMedia Kit | $12/mo\nShipping | Free"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Checkout now",
+                "url": "/checkout",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "cart-drawer-media-luxe",
+    "title": "Media cart drawer (luxe)",
+    "category": "cart-drawer",
+    "description": "Media cart drawer (luxe). Styled with luxe tokens and responsive layout.",
+    "tags": [
+      "popup",
+      "cart-drawer",
+      "media",
+      "luxe"
+    ],
+    "industry": [
+      "media",
+      "general"
+    ],
+    "theme": "dark",
+    "style": "luxe",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

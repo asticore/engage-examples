@@ -19,6 +19,8 @@
     { "id": "gallery", "label": "Gallery", "description": "Picture galleries, carousels and portfolio grids.", "keywords": ["images", "portfolio", "photos", "carousel"] },
     { "id": "blog", "label": "Blog", "description": "Post lists, article cards and news grids.", "keywords": ["posts", "articles", "news"] },
     { "id": "commerce", "label": "Commerce", "description": "Product highlights, collections and shop promos.", "keywords": ["shop", "products", "store", "ecommerce"] },
+    { "id": "comparison", "label": "Comparison", "description": "Feature comparison tables, charts and vs blocks.", "keywords": ["table", "compare", "chart", "vs"] },
+    { "id": "video", "label": "Video & Media", "description": "Video showcases, demos and media embeds.", "keywords": ["video", "demo", "player", "media"] },
     { "id": "footer", "label": "Footer", "description": "Site footers with links, contact and social icons.", "keywords": ["sitemap", "bottom", "links", "social"] }
   ],
   "pages": [
@@ -32,7 +34,22 @@
     { "id": "hospitality", "label": "Hospitality pages", "description": "Restaurants, cafes and hotels.", "keywords": ["restaurant", "menu", "cafe", "hotel"] },
     { "id": "events", "label": "Event pages", "description": "Conferences, launches and weddings.", "keywords": ["conference", "speakers", "schedule"] },
     { "id": "health", "label": "Health & wellness pages", "description": "Clinics, gyms, studios and salons.", "keywords": ["clinic", "fitness", "yoga", "salon"] },
-    { "id": "shop", "label": "Shop pages", "description": "Store front and product launch pages.", "keywords": ["store", "product", "ecommerce"] }
+    { "id": "shop", "label": "Shop pages", "description": "Store front and product launch pages.", "keywords": ["store", "product", "ecommerce"] },
+    { "id": "blog-archive", "label": "Blog archive pages", "description": "Full blog listing page with filters and featured posts.", "keywords": ["blog", "archive", "articles", "news"] },
+    { "id": "blog-post", "label": "Blog post pages", "description": "Individual article page with author, content and related posts.", "keywords": ["blog", "post", "article", "single"] },
+    { "id": "product-page", "label": "Product pages", "description": "Individual product page with gallery, specs, reviews and buy box.", "keywords": ["product", "ecommerce", "pdp", "shop"] },
+    { "id": "cart", "label": "Cart pages", "description": "Shopping cart page with line items, summary and upsells.", "keywords": ["cart", "bag", "basket", "ecommerce"] },
+    { "id": "checkout", "label": "Checkout pages", "description": "Checkout flow with shipping, payment and order summary.", "keywords": ["checkout", "payment", "order", "ecommerce"] },
+    { "id": "membership", "label": "Membership pages", "description": "Gated membership tiers, perks and community access pages.", "keywords": ["membership", "member", "community", "subscription"] },
+    { "id": "login-signup", "label": "Login & signup pages", "description": "Authentication, sign-in and registration pages.", "keywords": ["login", "signup", "auth", "register"] },
+    { "id": "account", "label": "Account & dashboard pages", "description": "Member account, billing and profile settings pages.", "keywords": ["account", "profile", "dashboard", "billing"] },
+    { "id": "documentation", "label": "Documentation pages", "description": "Docs, guides and knowledge base pages.", "keywords": ["docs", "documentation", "help", "kb"] },
+    { "id": "changelog", "label": "Changelog pages", "description": "Product release notes and version history pages.", "keywords": ["changelog", "releases", "updates"] },
+    { "id": "careers", "label": "Careers pages", "description": "Open roles, culture and hiring pages.", "keywords": ["careers", "jobs", "hiring", "team"] },
+    { "id": "case-study", "label": "Case study pages", "description": "Detailed customer story and results page.", "keywords": ["case study", "results", "story"] },
+    { "id": "legal-page", "label": "Legal & policy pages", "description": "Privacy policy, terms of service and compliance pages.", "keywords": ["legal", "privacy", "terms", "policy"] },
+    { "id": "thank-you", "label": "Thank-you pages", "description": "Order confirmation and post-signup thank-you pages.", "keywords": ["thank you", "confirmation", "success"] },
+    { "id": "coming-soon", "label": "Coming soon pages", "description": "Pre-launch countdown and waitlist pages.", "keywords": ["coming soon", "waitlist", "launch"] }
   ],
   "industries": ["saas", "ai", "agency", "ecommerce", "fintech", "devtools", "media", "education", "health", "fitness", "restaurant", "real-estate", "legal", "events", "travel", "nonprofit", "personal", "general"],
   "themes": ["light", "dark", "mixed"],
@@ -50,19 +67,29 @@
     {"id": "archive-tag", "label": "Tag archives", "description": "Listing for one tag.", "keywords": ["tag"]},
     {"id": "archive-author", "label": "Author archives", "description": "Listing and bio for one author.", "keywords": ["author"]},
     {"id": "sidebar-left", "label": "Left sidebars", "description": "Sidebar shown left of content.", "keywords": ["sidebar", "widgets"]},
-    {"id": "sidebar-right", "label": "Right sidebars", "description": "Sidebar shown right of content.", "keywords": ["sidebar", "widgets"]}
+    {"id": "sidebar-right", "label": "Right sidebars", "description": "Sidebar shown right of content.", "keywords": ["sidebar", "widgets"]},
+    {"id": "full-site-kit", "label": "Full site kits", "description": "Whole-site layout kit combining header, main system and footer.", "keywords": ["site", "kit", "full", "theme"]},
+    {"id": "membership-portal", "label": "Membership portals", "description": "Complete membership site shell with gated navigation and member area.", "keywords": ["membership", "portal", "gated"]},
+    {"id": "docs-portal", "label": "Documentation portals", "description": "Whole-site docs shell with sidebar navigation and content.", "keywords": ["docs", "portal", "knowledge base"]}
   ],
   "loops": [
     {"id": "post-card", "label": "Post cards", "description": "A card for one blog post.", "keywords": ["blog", "post", "card"]},
     {"id": "product-card", "label": "Product cards", "description": "A card for one product with price and button.", "keywords": ["shop", "product", "card"]},
     {"id": "event-card", "label": "Event cards", "description": "A card for one event.", "keywords": ["event", "card"]},
-    {"id": "list-row", "label": "List rows", "description": "A compact row for one item.", "keywords": ["list", "row"]}
+    {"id": "list-row", "label": "List rows", "description": "A compact row for one item.", "keywords": ["list", "row"]},
+    {"id": "testimonial-card", "label": "Testimonial cards", "description": "A card for one customer review or quote.", "keywords": ["review", "quote", "testimonial"]},
+    {"id": "team-card", "label": "Team cards", "description": "A card for one team member or speaker.", "keywords": ["team", "author", "profile"]},
+    {"id": "job-card", "label": "Job cards", "description": "A card or row for one open role.", "keywords": ["job", "career", "hiring"]},
+    {"id": "pricing-card", "label": "Pricing cards", "description": "A card for one pricing tier.", "keywords": ["pricing", "plan", "tier"]}
   ],
   "popups": [
     {"id": "newsletter-popup", "label": "Newsletter popups", "description": "Email signup popup.", "keywords": ["email", "signup"]},
     {"id": "offer-popup", "label": "Offer popups", "description": "Discount or offer popup.", "keywords": ["offer", "discount", "exit intent"]},
     {"id": "age-gate", "label": "Age gates", "description": "Age or yes-no check overlay.", "keywords": ["age", "gate"]},
     {"id": "cookie-banner", "label": "Cookie banners", "description": "Consent banner.", "keywords": ["cookies", "consent"]},
-    {"id": "announcement-drawer", "label": "Drawers", "description": "Side drawer or bar.", "keywords": ["drawer", "bar"]}
+    {"id": "announcement-drawer", "label": "Drawers", "description": "Side drawer or bar.", "keywords": ["drawer", "bar"]},
+    {"id": "cart-drawer", "label": "Cart drawers", "description": "Slide-out shopping cart drawer.", "keywords": ["cart", "drawer", "ecommerce"]},
+    {"id": "video-popup", "label": "Video popups", "description": "Lightbox modal for product demo or video.", "keywords": ["video", "modal", "demo"]},
+    {"id": "login-popup", "label": "Login popups", "description": "Sign-in or member access modal.", "keywords": ["login", "auth", "modal"]}
   ]
 }

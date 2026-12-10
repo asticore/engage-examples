@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "slug": "comparison-agency-ocean",
+    "kind": "section",
+    "title": "Agency comparison (ocean)",
+    "category": "comparison",
+    "description": "Agency comparison (ocean). Styled with ocean tokens and responsive layout.",
+    "tags": [
+      "section",
+      "comparison",
+      "agency",
+      "ocean"
+    ],
+    "industry": [
+      "agency",
+      "general"
+    ],
+    "style": "ocean",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Head",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Compare plans",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Agency plan & feature comparison",
+                "tag": "h2",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 34,
+                "fontWeight": 700
+              }
+            }
+          ]
+        },
+        {
+          "label": "Table",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Feature | Starter | Pro | Enterprise\nSeats | Up to 5 | Unlimited | Unlimited\nAnalytics & charts | Basic | Full | Custom\nPriority support | Email | 24/7 Chat | Dedicated SLA"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

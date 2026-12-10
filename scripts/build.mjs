@@ -21,6 +21,82 @@ const warnings = []
 const outputs = new Map()
 const items = []
 
+const STYLE_BASE_COLORS = {
+  'shine-light': ['white', 'indigo', 'purple', 'blue'],
+  'shine-dark': ['black', 'indigo', 'purple', 'blue'],
+  ocean: ['white', 'blue', 'teal', 'silver'],
+  sunset: ['white', 'orange', 'red', 'gold'],
+  forest: ['white', 'green', 'teal', 'gold'],
+  mono: ['silver'],
+  luxe: ['gold', 'silver'],
+  candy: ['white', 'pink', 'purple', 'gold'],
+}
+
+function classifyHex(hex) {
+  if (typeof hex !== 'string' || !/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) return null
+  let h = hex.slice(1)
+  if (h.length === 3) h = h.split('').map((c) => c + c).join('')
+  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16)
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min
+  if (max < 45) return 'black'
+  if (min > 235) return 'white'
+  if (d < 22) return max > 150 ? 'silver' : 'black'
+  let hue = 0
+  if (max === r) hue = ((g - b) / d + (g < b ? 6 : 0)) * 60
+  else if (max === g) hue = ((b - r) / d + 2) * 60
+  else hue = ((r - g) / d + 4) * 60
+  if (hue < 18 || hue >= 340) return 'red'
+  if (hue < 42) return 'orange'
+  if (hue < 65) return 'gold'
+  if (hue < 160) return 'green'
+  if (hue < 195) return 'teal'
+  if (hue < 235) return 'blue'
+  if (hue < 260) return 'indigo'
+  if (hue < 305) return 'purple'
+  return 'pink'
+}
+
+function extractColorsAndEffects(tree, styleId, theme, meta) {
+  const colors = new Set(STYLE_BASE_COLORS[styleId] || [])
+  colors.add(theme === 'dark' ? 'black' : 'white')
+  for (const c of meta.colors || []) colors.add(c)
+
+  const effects = new Set(meta.effects || [])
+  const walk = (n) => {
+    if (!n || typeof n !== 'object') return
+    const d = n.design || {}
+    const l = d.layout || {}
+    for (const k of ['bgColor', 'bgGradientFrom', 'bgGradientTo', 'bgEffectColor', 'bgEffectColor2', 'borderFxColor']) {
+      const c = classifyHex(d[k])
+      if (c) colors.add(c)
+    }
+    if (d.bgEffect === 'particles') effects.add('particles')
+    if (d.bgEffect === 'aurora' || d.bgEffect === 'mesh' || d.bgEffect === 'gradient-shift') effects.add('aurora')
+    if (d.bgEffect === 'grid' || d.bgEffect === 'dots' || d.bgEffect === 'grain') effects.add('grid-pattern')
+    if ((d.dividerTop && d.dividerTop !== 'none') || (d.dividerBottom && d.dividerBottom !== 'none')) effects.add('shape-divider')
+    if (d.parallax || d.bgParallax || d.scrollFx === 'parallax' || (d.motion && String(d.motion).includes('parallax'))) effects.add('parallax')
+    if (d.glass) effects.add('glass')
+    if (d.borderFx === 'glow') effects.add('glow')
+    if (d.hoverFx || d.pointerFx) effects.add('hover-lift')
+    if (l.display === 'accordion') effects.add('accordion')
+    if (l.display === 'tabs') effects.add('tabs')
+    if (l.display === 'carousel') effects.add('carousel')
+    if (d.bgType === 'video') effects.add('video')
+    const et = n.elementType
+    if (et === 'counter' || et === 'count-up' || et === 'progress-bar') effects.add('charts')
+    if (et === 'table' || et === 'pricing-table') effects.add('table')
+    if (et === 'accordion' || et === 'toggle') effects.add('accordion')
+    if (et === 'tabs') effects.add('tabs')
+    if (et === 'image-carousel') effects.add('carousel')
+    if (et === 'countdown') effects.add('countdown')
+    if (et === 'video') effects.add('video')
+    for (const c of n.columns || []) walk(c)
+    for (const b of n.blocks || []) walk(b)
+  }
+  for (const s of tree || []) walk(s)
+  return { colors: [...colors].sort(), shade: theme === 'dark' ? 'dark' : 'light', effects: [...effects].sort() }
+}
+
 const order = (kind) => categoryList(kind).map((c) => c.id)
 const kindDir = { section: (m) => `templates/sections/${m.category}/`, page: () => 'templates/pages/', 'site-template': (m) => `templates/site-templates/${m.siteKind}/`, loop: () => 'templates/loops/', popup: () => 'templates/popups/' }
 const assetFiles = new Map() // items/<slug>/images/<name> -> source file
@@ -130,7 +206,8 @@ for (const [slug, { file, data }] of sources) {
         }
       : {}),
   }
-  items.push({ libraryEntry, meta: item.meta, nodes: result.nodes })
+  const extra = extractColorsAndEffects(tree, style.id, item.meta.theme, meta)
+  items.push({ libraryEntry, meta: item.meta, nodes: result.nodes, extra })
   outputs.set(`items/${slug}.json`, JSON.stringify(item, null, 2) + '\n')
 }
 
@@ -178,7 +255,7 @@ const catalog = {
   },
   colourSets: taxonomy.colourSets,
   styles: taxonomy.styles.map(({ id, label, theme, colors, fonts }) => ({ id, label, theme, colors, fonts })),
-  items: items.map(({ libraryEntry, meta }) => ({
+  items: items.map(({ libraryEntry, meta, extra }) => ({
     slug: meta.slug,
     kind: libraryEntry.kind,
     title: meta.title,
@@ -188,6 +265,9 @@ const catalog = {
     tags: meta.tags,
     industry: meta.industry,
     theme: meta.theme,
+    shade: extra.shade,
+    colors: extra.colors,
+    effects: extra.effects,
     style: meta.style,
     frameworks: meta.frameworks,
     ...(meta.siteKind ? { siteKind: meta.siteKind } : {}),

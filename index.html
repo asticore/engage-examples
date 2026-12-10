@@ -84,6 +84,14 @@
       background: var(--sh-surface-2, #f1f5f9);
       border: 1px solid var(--sh-border, #e2e8f0);
     }
+    .color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 1px solid rgba(148, 163, 184, .55);
+      flex: none;
+    }
     dialog:modal { overscroll-behavior: contain; }
     dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
   </style>
@@ -137,11 +145,19 @@
               <option value="all">All industries</option>
             </select>
           </div>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-3 gap-2">
             <div>
               <label class="label text-xs" for="style-select">Style</label>
               <select id="style-select" class="select input-sm w-full">
                 <option value="all">All styles</option>
+              </select>
+            </div>
+            <div>
+              <label class="label text-xs" for="shade-select">Shade</label>
+              <select id="shade-select" class="select input-sm w-full">
+                <option value="all">All shades</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
               </select>
             </div>
             <div>
@@ -153,6 +169,16 @@
                 <option value="category">Category</option>
               </select>
             </div>
+          </div>
+        </div>
+        <div class="stack" style="gap:.5rem; margin-top:.75rem; padding-top:.75rem; border-top:1px solid var(--sh-border, #e2e8f0)">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-muted" style="min-width:52px">Colors:</span>
+            <div id="color-pills" class="cluster" style="gap:.35rem"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-muted" style="min-width:52px">Effects:</span>
+            <div id="effect-pills" class="cluster" style="gap:.35rem"></div>
           </div>
         </div>
       </div>
@@ -208,11 +234,20 @@
       category: 'all',
       industry: 'all',
       style: 'all',
+      shade: 'all',
+      colors: new Set(),
+      effects: new Set(),
       sort: 'default',
       activeItem: null,
       activeItemData: null,
       liveMode: false,
       styles: null
+    };
+
+    const COLOR_HEX = {
+      purple: '#8b5cf6', blue: '#3b82f6', indigo: '#4f46e5', teal: '#14b8a6',
+      green: '#22c55e', gold: '#eab308', orange: '#f97316', red: '#ef4444',
+      pink: '#ec4899', silver: '#cbd5e1', white: '#ffffff', black: '#0f172a'
     };
 
     const els = {
@@ -223,8 +258,11 @@
       category: document.getElementById('category-select'),
       industry: document.getElementById('industry-select'),
       style: document.getElementById('style-select'),
+      shade: document.getElementById('shade-select'),
       sort: document.getElementById('sort-select'),
       kindPills: document.getElementById('kind-pills'),
+      colorPills: document.getElementById('color-pills'),
+      effectPills: document.getElementById('effect-pills'),
       reset: document.getElementById('reset-filters'),
       themeToggle: document.getElementById('theme-toggle'),
       modal: document.getElementById('item-modal'),
@@ -245,9 +283,13 @@
     function populateFilters(catalog) {
       const inds = new Set();
       const styles = new Set();
+      const colors = new Set();
+      const effects = new Set();
       for (const item of catalog.items || []) {
         for (const ind of item.industry || []) inds.add(ind);
         if (item.style) styles.add(item.style);
+        for (const c of item.colors || []) colors.add(c);
+        for (const ef of item.effects || []) effects.add(ef);
       }
       for (const i of [...inds].sort()) {
         els.industry.add(new Option(i, i));
@@ -255,24 +297,55 @@
       for (const s of [...styles].sort()) {
         els.style.add(new Option(s, s));
       }
+      const colorOrder = Object.keys(COLOR_HEX);
+      for (const c of [...colors].sort((a, b) => colorOrder.indexOf(a) - colorOrder.indexOf(b))) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-xs btn-outline';
+        b.dataset.color = c;
+        b.innerHTML = `<span class="color-dot" style="background:${COLOR_HEX[c] || '#94a3b8'}"></span>${c}`;
+        els.colorPills.appendChild(b);
+      }
+      for (const ef of [...effects].sort()) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-xs btn-outline';
+        b.dataset.effect = ef;
+        b.textContent = ef;
+        els.effectPills.appendChild(b);
+      }
       updateCategoryOptions();
     }
 
-    function updateCategoryOptions() {
+    function matchesFilters(item, ignoreCategory = false) {
       const q = state.search.trim().toLowerCase();
+      if (state.kind !== 'all' && item.kind !== state.kind) return false;
+      if (!ignoreCategory && state.category !== 'all' && item.category !== state.category) return false;
+      if (state.industry !== 'all' && !(item.industry || []).includes(state.industry)) return false;
+      if (state.style !== 'all' && item.style !== state.style) return false;
+      if (state.shade !== 'all' && (item.shade || item.theme) !== state.shade) return false;
+      if (state.colors.size) {
+        const itemCols = item.colors || [];
+        for (const c of state.colors) if (!itemCols.includes(c)) return false;
+      }
+      if (state.effects.size) {
+        const itemEfs = item.effects || [];
+        for (const ef of state.effects) if (!itemEfs.includes(ef)) return false;
+      }
+      if (q) {
+        const hay = [
+          item.slug, item.title, item.description, item.category,
+          ...(item.tags || []), ...(item.industry || []), ...(item.colors || []), ...(item.effects || [])
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function updateCategoryOptions() {
       const cats = new Set();
       for (const item of state.items) {
-        if (state.kind !== 'all' && item.kind !== state.kind) continue;
-        if (state.industry !== 'all' && !(item.industry || []).includes(state.industry)) continue;
-        if (state.style !== 'all' && item.style !== state.style) continue;
-        if (q) {
-          const hay = [
-            item.slug, item.title, item.description, item.category,
-            ...(item.tags || []), ...(item.industry || [])
-          ].join(' ').toLowerCase();
-          if (!hay.includes(q)) continue;
-        }
-        if (item.category) cats.add(item.category);
+        if (matchesFilters(item, true) && item.category) cats.add(item.category);
       }
 
       const prev = state.category;
@@ -289,21 +362,7 @@
     }
 
     function getFiltered() {
-      const q = state.search.trim().toLowerCase();
-      const filtered = state.items.filter((item) => {
-        if (state.kind !== 'all' && item.kind !== state.kind) return false;
-        if (state.category !== 'all' && item.category !== state.category) return false;
-        if (state.industry !== 'all' && !(item.industry || []).includes(state.industry)) return false;
-        if (state.style !== 'all' && item.style !== state.style) return false;
-        if (q) {
-          const hay = [
-            item.slug, item.title, item.description, item.category,
-            ...(item.tags || []), ...(item.industry || [])
-          ].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+      const filtered = state.items.filter((item) => matchesFilters(item, false));
 
       if (state.sort === 'title-asc') {
         filtered.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
@@ -466,7 +525,30 @@
     els.category.addEventListener('change', (e) => { state.category = e.target.value; render(); });
     els.industry.addEventListener('change', (e) => { state.industry = e.target.value; updateCategoryOptions(); render(); });
     els.style.addEventListener('change', (e) => { state.style = e.target.value; updateCategoryOptions(); render(); });
+    els.shade.addEventListener('change', (e) => { state.shade = e.target.value; updateCategoryOptions(); render(); });
     els.sort.addEventListener('change', (e) => { state.sort = e.target.value; render(); });
+
+    els.colorPills.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-color]');
+      if (!b) return;
+      const c = b.dataset.color;
+      if (state.colors.has(c)) state.colors.delete(c);
+      else state.colors.add(c);
+      b.classList.toggle('btn-outline', !state.colors.has(c));
+      updateCategoryOptions();
+      render();
+    });
+
+    els.effectPills.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-effect]');
+      if (!b) return;
+      const ef = b.dataset.effect;
+      if (state.effects.has(ef)) state.effects.delete(ef);
+      else state.effects.add(ef);
+      b.classList.toggle('btn-outline', !state.effects.has(ef));
+      updateCategoryOptions();
+      render();
+    });
 
     els.reset.addEventListener('click', () => {
       state.kind = 'all';
@@ -474,14 +556,20 @@
       state.category = 'all';
       state.industry = 'all';
       state.style = 'all';
+      state.shade = 'all';
+      state.colors.clear();
+      state.effects.clear();
       state.sort = 'default';
       els.search.value = '';
       els.industry.value = 'all';
       els.style.value = 'all';
+      els.shade.value = 'all';
       els.sort.value = 'default';
       for (const b of els.kindPills.querySelectorAll('button')) {
         b.classList.toggle('btn-outline', b.dataset.kind !== 'all');
       }
+      for (const b of els.colorPills.querySelectorAll('button')) b.classList.add('btn-outline');
+      for (const b of els.effectPills.querySelectorAll('button')) b.classList.add('btn-outline');
       updateCategoryOptions();
       render();
     });
