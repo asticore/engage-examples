@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "slug": "single-event-ecommerce-forest",
+    "kind": "site-template",
+    "siteKind": "single-event",
+    "title": "Ecommerce single events (forest)",
+    "category": "single-event",
+    "description": "Ecommerce single events (forest). Styled with forest tokens and responsive layout.",
+    "tags": [
+      "site-template",
+      "single-event",
+      "ecommerce",
+      "forest"
+    ],
+    "industry": [
+      "ecommerce",
+      "general"
+    ],
+    "style": "forest",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 880
+        }
+      },
+      "columns": [
+        {
+          "label": "Single",
+          "width": 12,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Ecommerce · event",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Ecommerce: Curated modern goods",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 38,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:store@800|Ecommerce detail",
+                "alt": "Ecommerce detail",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Full ecommerce details, specifications, and key takeaways formatted with Shine typography."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "fontSize": 16,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Shop collection",
+                "url": "/action",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

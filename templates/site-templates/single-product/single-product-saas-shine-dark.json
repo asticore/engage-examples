@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "slug": "single-product-saas-shine-dark",
+    "kind": "site-template",
+    "siteKind": "single-product",
+    "title": "SaaS single products (shine-dark)",
+    "category": "single-product",
+    "description": "SaaS single products (shine-dark). Styled with shine-dark tokens and responsive layout.",
+    "tags": [
+      "site-template",
+      "single-product",
+      "saas",
+      "shine-dark"
+    ],
+    "industry": [
+      "saas",
+      "general"
+    ],
+    "style": "shine-dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 880
+        }
+      },
+      "columns": [
+        {
+          "label": "Single",
+          "width": 12,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "SaaS · product",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "SaaS: Cloud workspace platform",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 38,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:analytics@800|SaaS detail",
+                "alt": "SaaS detail",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Full saas details, specifications, and key takeaways formatted with Shine typography."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "fontSize": 16,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Start free trial",
+                "url": "/action",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

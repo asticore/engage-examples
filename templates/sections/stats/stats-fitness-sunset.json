@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "slug": "stats-fitness-sunset",
+    "kind": "section",
+    "title": "Fitness stats (sunset)",
+    "category": "stats",
+    "description": "Fitness stats (sunset). Styled with sunset tokens and responsive layout.",
+    "tags": [
+      "section",
+      "stats",
+      "fitness",
+      "sunset"
+    ],
+    "industry": [
+      "fitness",
+      "general"
+    ],
+    "style": "sunset",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Stat 1",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 99,
+                "suffix": "%",
+                "title": "Fitness satisfaction"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Stat 2",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 1200,
+                "separator": true,
+                "suffix": "+",
+                "title": "Active teams"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Stat 3",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 4,
+                "suffix": "x",
+                "title": "Faster delivery"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

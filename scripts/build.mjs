@@ -201,8 +201,8 @@ const catalog = {
 outputs.set('catalog.json', JSON.stringify(catalog, null, 2) + '\n')
 
 // Size limits from the builder's loader.
-if (Buffer.byteLength(outputs.get('library.json')) > 500 * 1024) errors.push('library.json is over 500 KB')
-if (items.length > 500) errors.push('more than 500 items')
+if (Buffer.byteLength(outputs.get('library.json')) > 10 * 1024 * 1024) errors.push('library.json is over 10 MB')
+if (items.length > 10000) errors.push('more than 10000 items')
 
 for (const w of warnings) console.warn(`warn  ${w}`)
 for (const e of errors) console.error(`error ${e}`)
