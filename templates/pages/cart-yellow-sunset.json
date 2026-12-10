@@ -1,0 +1,388 @@
+{
+  "meta": {
+    "slug": "cart-yellow-sunset",
+    "kind": "page",
+    "title": "Shopping cart page — yellow (sunset)",
+    "category": "cart",
+    "description": "Shopping cart page featuring a curated yellow color palette and responsive layout.",
+    "tags": [
+      "page",
+      "cart",
+      "yellow",
+      "sunset"
+    ],
+    "industry": [
+      "ecommerce",
+      "general"
+    ],
+    "style": "sunset",
+    "theme": "light",
+    "colors": [
+      "yellow"
+    ],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#1c1917",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#e8df1a",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 140,
+                "alt": "Atelier Shop"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nav",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Continue Shopping, Help"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Checkout",
+                "url": "#action",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "gradient",
+        "bgGradientAngle": 160,
+        "bgGradientFrom": "#f5ec18",
+        "bgGradientTo": "#e8df1a",
+        "textColor": "#1c1917",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 80,
+        "paddingBottom": 80,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 960
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Your Bag",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontSize": 12,
+                "fontWeight": 700,
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "textColor": "#44403c"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Review items before checkout",
+                "tag": "h1",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 48,
+                "fontWeight": 800,
+                "textColor": "#1c1917"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Free express shipping unlocked on orders over $60.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 18,
+                "textColor": "#44403c"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Proceed to checkout",
+                "url": "#next",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#1c1917",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 60,
+        "paddingBottom": 60,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Order Perks",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 28,
+                "fontWeight": 700,
+                "textColor": "#1c1917"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Free carbon-neutral express shipping"
+                  },
+                  {
+                    "text": "30-day hassle-free returns"
+                  },
+                  {
+                    "text": "Encrypted 256-bit checkout"
+                  }
+                ],
+                "marker": "check",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#1c1917"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Bag Summary",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 28,
+                "fontWeight": 700,
+                "textColor": "#1c1917"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Item | Qty | Subtotal\nCanvas Weekender | 1 | $148\nLeather Cable Wrap | 1 | $28\nShipping | — | Free",
+                "headerRow": true,
+                "striped": true,
+                "caption": "Bag Summary"
+              },
+              "design": {
+                "textColor": "#1c1917"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f5ec18",
+        "textColor": "#1c1917",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 36,
+        "paddingBottom": 36,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 8,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Need help? Live order support is available 24/7.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "#44403c"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/"
+                  },
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 16,
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

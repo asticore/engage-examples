@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "slug": "documentation-brown-forest",
+    "kind": "page",
+    "title": "Documentation guide page — brown (forest)",
+    "category": "documentation",
+    "description": "Documentation guide page featuring a curated brown color palette and responsive layout.",
+    "tags": [
+      "page",
+      "documentation",
+      "brown",
+      "forest"
+    ],
+    "industry": [
+      "devtools",
+      "saas"
+    ],
+    "style": "forest",
+    "theme": "light",
+    "colors": [
+      "brown"
+    ],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f5ede4",
+        "textColor": "#2d1b0e",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#78350f",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 140,
+                "alt": "Docs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nav",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Quickstart, API, Changelog"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "API Reference",
+                "url": "#action",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#faf6f0",
+        "textColor": "#2d1b0e",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 52,
+        "paddingBottom": 60,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Guide Index",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontSize": 15,
+                "fontWeight": 700,
+                "textColor": "#2d1b0e"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "1. Installation"
+                  },
+                  {
+                    "text": "2. Design Tokens"
+                  },
+                  {
+                    "text": "3. Section Composition"
+                  },
+                  {
+                    "text": "4. Exporting JSON"
+                  }
+                ],
+                "marker": "arrow",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#2d1b0e"
+              }
+            }
+          ]
+        },
+        {
+          "width": 9,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Getting Started with Engage Templates",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 36,
+                "fontWeight": 800,
+                "textColor": "#2d1b0e"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Compose full pages from modular section trees and style tokens. Every color, font, and spacing value resolves cleanly at build time.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 16,
+                "textColor": "#6b4f3a"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": "npm install @engage/templates\nnpm run build",
+                "language": "bash"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "title": "Note",
+                "message": "Run npm run check before publishing to verify schema integrity.",
+                "type": "info"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#4a2c18",
+        "textColor": "#fdf8f3",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 36,
+        "paddingBottom": 36,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 8,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Documentation v2.4 · MIT Licensed.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "#e7d5c3"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/"
+                  },
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 16,
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

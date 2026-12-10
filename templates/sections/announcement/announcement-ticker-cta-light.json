@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "slug": "announcement-ticker-cta-light",
+    "kind": "section",
+    "title": "Marquee ticker and CTA split strip (light)",
+    "category": "announcement",
+    "description": "Scrolling marquee news ticker paired with a dedicated action button on the right. Styled in Shine Light.",
+    "tags": [
+      "announcement",
+      "marquee",
+      "ticker",
+      "cta",
+      "light"
+    ],
+    "industry": [
+      "ecommerce",
+      "media",
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "pairWith": "announcement-ticker-cta-dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.primary}}",
+        "textColor": "{{color.onPrimary}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 12,
+        "paddingBottom": 12,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 8
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Ticker",
+          "width": 9,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "Spring collection now live\nFree priority delivery on orders over $60\nMembers earn double points all week",
+                "speed": 32,
+                "direction": "left",
+                "pauseOnHover": true
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "{{color.onPrimary}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Shop release",
+                "url": "/shop",
+                "variant": "secondary",
+                "size": "sm",
+                "align": "right"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "slug": "announcement-glass-aurora-light",
+    "kind": "section",
+    "title": "Glass pill banner with aurora backdrop (light)",
+    "category": "announcement",
+    "description": "Floating frosted-glass announcement pill layered over a soft animated aurora background. Styled in Shine Light.",
+    "tags": [
+      "announcement",
+      "glass",
+      "aurora",
+      "pill",
+      "light"
+    ],
+    "industry": [
+      "ai",
+      "saas",
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "pairWith": "announcement-glass-aurora-dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#eef2ff",
+        "bgEffect": "aurora",
+        "bgEffectColor": "#818cf8",
+        "bgEffectColor2": "#38bdf8",
+        "bgEffectIntensity": 60,
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "row"
+          },
+          "justify": "center",
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Glass Pill",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "glass": true,
+                "glassBlur": 14,
+                "glassOpacity": 55,
+                "borderRadius": 999,
+                "paddingTop": 8,
+                "paddingBottom": 8,
+                "paddingLeft": 20,
+                "paddingRight": 20,
+                "boxShadow": "sm",
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 14,
+                    "mobile": 6
+                  },
+                  "justify": "center",
+                  "alignItems": "center",
+                  "wrap": true
+                }
+              },
+              "columns": [
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Introducing instant AI layout presets for every section.",
+                        "align": "center"
+                      },
+                      "design": {
+                        "fontSize": 14,
+                        "fontWeight": 600,
+                        "textColor": "{{color.text}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Try it free",
+                        "url": "/signup",
+                        "variant": "primary",
+                        "size": "sm",
+                        "align": "center"
+                      },
+                      "design": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

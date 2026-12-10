@@ -99,15 +99,23 @@
       border: 2px solid transparent;
       padding: 0;
       cursor: pointer;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 1;
       box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .25);
     }
     .swatch-btn.active {
       border-color: var(--sh-primary, #4f46e5);
       transform: scale(1.15);
     }
+    .swatch-btn.light-shade {
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .85), 0 0 0 1px rgba(15, 23, 42, .2);
+    }
     .swatch-btn.dark-shade {
-      box-shadow: inset 0 0 0 2px #0f172a;
+      box-shadow: inset 0 0 0 2px #0f172a, 0 0 0 1px rgba(15, 23, 42, .35);
     }
     dialog:modal { overscroll-behavior: contain; }
     dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
@@ -148,6 +156,30 @@
         <div class="flex flex-wrap items-center gap-2" style="flex:1; min-width:240px">
           <input id="search-input" class="input input-sm" style="max-width:300px; flex:1" type="search" placeholder="Search hero, pricing, masonry, charts…">
           <button id="toggle-filters-btn" type="button" class="btn btn-sm btn-outline">Filters</button>
+          <div class="flex items-center gap-1">
+            <label class="text-xs text-muted" for="content-industry-select">Preview as:</label>
+            <select id="content-industry-select" class="select input-sm" style="max-width:165px">
+              <option value="default">Default sample text</option>
+              <option value="saas">SaaS &amp; Software</option>
+              <option value="ai">AI &amp; Automation</option>
+              <option value="agency">Creative Agency</option>
+              <option value="ecommerce">Ecommerce &amp; Retail</option>
+              <option value="fintech">Fintech &amp; Banking</option>
+              <option value="devtools">Developer Tools</option>
+              <option value="media">Media &amp; Podcast</option>
+              <option value="education">Education &amp; Courses</option>
+              <option value="health">Health &amp; Dental</option>
+              <option value="fitness">Fitness &amp; Gym</option>
+              <option value="restaurant">Restaurant &amp; Cafe</option>
+              <option value="real-estate">Real Estate</option>
+              <option value="legal">Legal &amp; Law Firm</option>
+              <option value="events">Events &amp; Conferences</option>
+              <option value="travel">Travel &amp; Hospitality</option>
+              <option value="nonprofit">Nonprofit &amp; Charity</option>
+              <option value="personal">Creator &amp; Portfolio</option>
+              <option value="general">General Business</option>
+            </select>
+          </div>
           <label class="flex items-center gap-1 text-xs text-muted" style="cursor:pointer; user-select:none">
             <input id="consolidate-toggle" type="checkbox" checked>
             Group similar designs
@@ -268,11 +300,13 @@
       accent: 'all',
       shade: 'all',
       consolidate: true,
+      contentIndustry: 'default',
       colors: new Set(),
       effects: new Set(),
       sort: 'default',
       activeItem: null,
       activeItemData: null,
+      activeItemRawJson: '',
       liveMode: false,
       styles: null
     };
@@ -294,6 +328,7 @@
       totalBadge: document.getElementById('total-badge'),
       resultsCount: document.getElementById('results-count'),
       toggleFiltersBtn: document.getElementById('toggle-filters-btn'),
+      contentIndustry: document.getElementById('content-industry-select'),
       consolidateToggle: document.getElementById('consolidate-toggle'),
       filtersPanel: document.getElementById('filters-panel'),
       search: document.getElementById('search-input'),
@@ -434,22 +469,49 @@
       els.toggleFiltersBtn.textContent = active ? `Filters (${active})` : 'Filters';
     }
 
+    function getIndustryLabel(id) {
+      if (!id || id === 'default') return '';
+      if (window.INDUSTRY_PRESETS?.[id]?.label) return window.INDUSTRY_PRESETS[id].label;
+      const opt = [...els.contentIndustry.options].find((o) => o.value === id);
+      return opt ? opt.textContent : id;
+    }
+
+    function getAdaptedTitleDesc(item) {
+      if (state.contentIndustry !== 'default' && typeof window.adaptCardTitleForIndustry === 'function') {
+        return window.adaptCardTitleForIndustry(item.title, item.description, state.contentIndustry);
+      }
+      return { title: item.title || '', description: item.description || '' };
+    }
+
+    function getAdaptedItemData() {
+      if (!state.activeItemData) return null;
+      if (state.contentIndustry !== 'default' && typeof window.adaptTemplateForIndustry === 'function') {
+        return window.adaptTemplateForIndustry(state.activeItemData, state.contentIndustry);
+      }
+      return state.activeItemData;
+    }
+
+    function isLightHex(hex) {
+      const m = String(hex || '').match(/^#([0-9a-f]{6})$/i);
+      if (!m) return false;
+      const n = parseInt(m[1], 16);
+      const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+      return lum > 0.62;
+    }
+
     function applyCardVariant(card, variants, activeItem) {
       card._active = activeItem;
-      card.querySelector('.tpl-preview-wrap img').src = activeItem.preview;
-      card.querySelector('.tpl-preview-wrap img').alt = activeItem.title;
-      card.querySelector('.card-title').textContent = activeItem.title;
-      card.querySelector('.tpl-desc').textContent = activeItem.description || '';
+      const adapted = getAdaptedTitleDesc(activeItem);
+      const img = card.querySelector('.tpl-preview-wrap img');
+      img.src = activeItem.preview;
+      img.alt = adapted.title;
+      card.querySelector('.card-title').textContent = adapted.title;
+      card.querySelector('.tpl-desc').textContent = adapted.description;
       card.querySelector('.tpl-slug').textContent = activeItem.slug;
       const stBadge = card.querySelector('.tpl-style-badge');
       if (stBadge) stBadge.textContent = `${activeItem.style || ''} · ${activeItem.shade || activeItem.theme || ''}`;
       for (const sw of card.querySelectorAll('.swatch-btn')) {
         sw.classList.toggle('active', sw.dataset.slug === activeItem.slug);
-      }
-      const indSel = card.querySelector('.tpl-ind-select');
-      if (indSel) {
-        const ind = (activeItem.industry || [])[0] || 'general';
-        if ([...indSel.options].some((o) => o.value === ind)) indSel.value = ind;
       }
     }
 
@@ -482,41 +544,63 @@
         els.resultsCount.textContent = `${list.length} of ${state.items.length} templates`;
       }
 
+      const selectedColor = state.colors.size === 1 ? [...state.colors][0] : null;
+      const neutralOrDefaultColors = new Set(['white', 'black', 'silver', 'indigo', 'blue', 'purple', 'gold']);
+      const getSwatchColor = (v) => {
+        if (selectedColor && COLOR_HEX[selectedColor]) return COLOR_HEX[selectedColor];
+        const customCol = (v.colors || []).find((c) => !neutralOrDefaultColors.has(c));
+        if (customCol && COLOR_HEX[customCol]) return COLOR_HEX[customCol];
+        return STYLE_SWATCH[v.style] || '#4f46e5';
+      };
+
       const frag = document.createDocumentFragment();
       for (const variants of groups) {
         const item = variants[0];
+        const adapted = getAdaptedTitleDesc(item);
         const card = document.createElement('article');
         card.className = 'card spark-tilt';
         card._active = item;
 
-        // Unique style+shade swatches (up to 8)
-        const byStyleShade = new Map();
+        // Deduplicate swatches by (style, shade, colors) and sort so light & dark shades pair cleanly (up to 12)
+        const bySwatch = new Map();
         for (const v of variants) {
-          const sk = `${v.style}|${v.shade || v.theme}`;
-          if (!byStyleShade.has(sk)) byStyleShade.set(sk, v);
+          const shade = v.shade || v.theme || 'light';
+          const sk = `${v.style || ''}|${shade}|${(v.colors || []).join(',')}`;
+          if (!bySwatch.has(sk)) bySwatch.set(sk, v);
         }
-        const swatches = [...byStyleShade.values()];
-
-        // Unique primary industries
-        const indMap = new Map();
-        for (const v of variants) {
-          const ind = (v.industry || [])[0] || 'general';
-          if (!indMap.has(ind)) indMap.set(ind, v);
+        const sortedSwatches = [...bySwatch.values()].sort((a, b) => {
+          const as = a.style || '';
+          const bs = b.style || '';
+          const ac = (a.colors || []).join(',');
+          const bc = (b.colors || []).join(',');
+          const ash = (a.shade || a.theme) === 'dark' ? 1 : 0;
+          const bsh = (b.shade || b.theme) === 'dark' ? 1 : 0;
+          return as.localeCompare(bs) || ac.localeCompare(bc) || (ash - bsh);
+        });
+        const swatches = sortedSwatches.slice(0, 12);
+        if (swatches.length && !swatches.some((v) => v.slug === item.slug)) {
+          swatches[swatches.length - 1] = item;
         }
-        const inds = [...indMap.keys()].sort();
 
         const variantsHtml = variants.length > 1 ? `
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2" style="border-top:1px solid var(--sh-border, #e2e8f0)">
-            <div class="flex items-center gap-1" title="Color / style & shade variants">
-              ${swatches.map((v) => `<button type="button" class="swatch-btn${v.slug === item.slug ? ' active' : ''}${(v.shade || v.theme) === 'dark' ? ' dark-shade' : ''}" data-slug="${v.slug}" title="${v.style} (${v.shade || v.theme}, accent: ${v.accent || ''})" style="background:${STYLE_SWATCH[v.style] || '#4f46e5'}"></button>`).join('')}
+            <div class="flex flex-wrap items-center gap-1" title="Color / style & shade variants">
+              ${swatches.map((v) => {
+                const shade = v.shade || v.theme || 'light';
+                const isDark = shade === 'dark';
+                const hex = getSwatchColor(v);
+                const textCol = isLightHex(hex) ? '#0f172a' : '#ffffff';
+                const label = selectedColor ? (isDark ? 'D' : 'L') : '';
+                const tip = `${v.style || ''} · ${shade}${v.accent ? ` · accent: ${v.accent}` : ''}`;
+                return `<button type="button" class="swatch-btn${v.slug === item.slug ? ' active' : ''} ${isDark ? 'dark-shade' : 'light-shade'}" data-slug="${v.slug}" title="${tip}" style="background:${hex};color:${textCol}">${label}</button>`;
+              }).join('')}
             </div>
-            ${inds.length > 1 ? `<select class="select input-xs tpl-ind-select" aria-label="Industry variant" style="max-width:130px">${inds.map((ind) => `<option value="${ind}">${ind}</option>`).join('')}</select>` : ''}
           </div>
         ` : '';
 
         card.innerHTML = `
           <div class="tpl-preview-wrap">
-            <img src="${item.preview}" alt="${item.title}" loading="lazy">
+            <img src="${item.preview}" alt="" loading="lazy">
           </div>
           <div class="card-body stack" style="gap:.6rem">
             <div class="cluster" style="gap:.35rem">
@@ -524,8 +608,8 @@
               <span class="badge">${item.category}</span>
               ${item.style ? `<span class="badge badge-outline tpl-style-badge">${item.style} · ${item.shade || item.theme || ''}</span>` : ''}
             </div>
-            <h3 class="card-title text-base font-semibold">${item.title}</h3>
-            <p class="text-sm text-muted tpl-desc">${item.description || ''}</p>
+            <h3 class="card-title text-base font-semibold"></h3>
+            <p class="text-sm text-muted tpl-desc"></p>
             ${variantsHtml}
           </div>
           <div class="card-footer flex items-center justify-between gap-2">
@@ -533,6 +617,9 @@
             <button type="button" class="btn btn-sm btn-outline tpl-inspect-btn">Inspect</button>
           </div>
         `;
+        card.querySelector('.tpl-preview-wrap img').alt = adapted.title;
+        card.querySelector('.card-title').textContent = adapted.title;
+        card.querySelector('.tpl-desc').textContent = adapted.description;
         card.querySelector('.tpl-inspect-btn').addEventListener('click', () => openModal(card._active));
         card.querySelector('.tpl-preview-wrap').addEventListener('click', () => openModal(card._active));
         card.querySelector('.tpl-preview-wrap').style.cursor = 'pointer';
@@ -542,25 +629,46 @@
             if (target) applyCardVariant(card, variants, target);
           });
         }
-        const indSel = card.querySelector('.tpl-ind-select');
-        if (indSel) {
-          indSel.value = (item.industry || [])[0] || 'general';
-          indSel.addEventListener('change', () => {
-            const chosenInd = indSel.value;
-            const curStyle = card._active.style;
-            const target = variants.find((v) => (v.industry || [])[0] === chosenInd && v.style === curStyle)
-              || variants.find((v) => (v.industry || [])[0] === chosenInd);
-            if (target) applyCardVariant(card, variants, target);
-          });
-        }
         frag.appendChild(card);
       }
       els.grid.appendChild(frag);
     }
 
+    function updateModalMeta(item) {
+      const parts = [item.kind, item.category, item.style || '', item.shade || item.theme || ''].filter(Boolean);
+      if (state.contentIndustry !== 'default') {
+        parts.push(`Previewing as: ${getIndustryLabel(state.contentIndustry)}`);
+      }
+      els.modalMeta.textContent = parts.join(' · ');
+    }
+
+    async function syncModalContent() {
+      if (!state.activeItem) return;
+      const adapted = getAdaptedTitleDesc(state.activeItem);
+      els.modalTitle.textContent = adapted.title;
+      els.modalImg.alt = adapted.title;
+      els.modalDesc.textContent = adapted.description;
+      updateModalMeta(state.activeItem);
+
+      if (state.activeItemData) {
+        const adaptedData = getAdaptedItemData();
+        els.modalJson.textContent = state.contentIndustry === 'default'
+          ? state.activeItemRawJson
+          : JSON.stringify(adaptedData, null, 2);
+
+        if (state.liveMode) {
+          const styles = await ensureStyles();
+          if (typeof window.renderLiveTemplate === 'function') {
+            els.modalLiveFrame.srcdoc = window.renderLiveTemplate(adaptedData, styles);
+          }
+        }
+      }
+    }
+
     async function openModal(item) {
       state.activeItem = item;
       state.activeItemData = null;
+      state.activeItemRawJson = '';
       state.liveMode = false;
       els.modalImg.hidden = false;
       els.modalLiveFrame.hidden = true;
@@ -569,11 +677,12 @@
       els.toggleLiveBtn.disabled = true;
       els.copyHtmlBtn.disabled = true;
       els.copyHtmlBtn.textContent = 'Copy HTML';
-      els.modalTitle.textContent = item.title;
-      els.modalMeta.textContent = `${item.kind} · ${item.category} · ${item.style || ''} · ${item.theme || ''}`;
+      const adapted = getAdaptedTitleDesc(item);
+      els.modalTitle.textContent = adapted.title;
+      updateModalMeta(item);
       els.modalImg.src = item.preview;
-      els.modalImg.alt = item.title;
-      els.modalDesc.textContent = item.description || '';
+      els.modalImg.alt = adapted.title;
+      els.modalDesc.textContent = adapted.description;
       els.modalTags.innerHTML = (item.tags || []).map((t) => `<span class="badge">${t}</span>`).join('');
       els.openItemLink.href = item.file;
       els.modalJson.textContent = 'Loading JSON…';
@@ -583,8 +692,12 @@
       try {
         const res = await fetch(item.file);
         const text = await res.text();
-        els.modalJson.textContent = text;
+        state.activeItemRawJson = text;
         state.activeItemData = JSON.parse(text);
+        const adaptedData = getAdaptedItemData();
+        els.modalJson.textContent = state.contentIndustry === 'default'
+          ? text
+          : JSON.stringify(adaptedData, null, 2);
         els.toggleLiveBtn.disabled = false;
         els.copyHtmlBtn.disabled = false;
       } catch (err) {
@@ -612,7 +725,7 @@
         if (typeof window.renderLiveTemplate !== 'function') {
           els.modalLiveFrame.srcdoc = '<body style="font-family:sans-serif;padding:24px;color:#334155">Live renderer still loading — hard-refresh (Cmd+Shift+R) and retry.</body>';
         } else {
-          els.modalLiveFrame.srcdoc = window.renderLiveTemplate(state.activeItemData, styles);
+          els.modalLiveFrame.srcdoc = window.renderLiveTemplate(getAdaptedItemData(), styles);
         }
         els.modalImg.hidden = true;
         els.modalLiveFrame.hidden = false;
@@ -628,7 +741,7 @@
     els.copyHtmlBtn.addEventListener('click', async () => {
       if (!state.activeItemData || typeof window.renderLiveTemplate !== 'function') return;
       const styles = await ensureStyles();
-      const html = window.renderLiveTemplate(state.activeItemData, styles);
+      const html = window.renderLiveTemplate(getAdaptedItemData(), styles);
       await navigator.clipboard.writeText(html);
       els.copyHtmlBtn.textContent = 'Copied HTML!';
       setTimeout(() => { els.copyHtmlBtn.textContent = 'Copy HTML'; }, 1500);
@@ -668,6 +781,11 @@
       els.toggleFiltersBtn.classList.toggle('btn-outline', !open);
     });
 
+    els.contentIndustry.addEventListener('change', (e) => {
+      state.contentIndustry = e.target.value;
+      render();
+      if (els.modal.open && state.activeItem) syncModalContent();
+    });
     els.consolidateToggle.addEventListener('change', (e) => { state.consolidate = e.target.checked; render(); });
     els.search.addEventListener('input', (e) => { state.search = e.target.value; updateCategoryOptions(); render(); });
     els.category.addEventListener('change', (e) => { state.category = e.target.value; render(); });

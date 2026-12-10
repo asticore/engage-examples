@@ -39,7 +39,559 @@
   };
   const lines = (s) => String(s || '').split('\n').map((l) => l.trim()).filter(Boolean);
 
-  let CTX = { c: {}, primary: '#4f46e5', radius: 12 };
+  const INDUSTRY_PRESETS = {
+    saas: {
+      label: 'SaaS & Software',
+      shortLabel: 'SaaS',
+      brand: 'PulseCloud',
+      eyebrow: 'Cloud Platform',
+      headlines: [
+        'Ship customer workflows 3x faster',
+        'Real-time visibility for every team',
+        'Automate handoffs from lead to renewal',
+        'Built to scale with your workspace',
+      ],
+      paragraphs: [
+        'Connect your billing, product telemetry, and customer ops in a single workspace without brittle scripts.',
+        'Start in minutes with role-based permissions, audit trails, and instant team alerts.',
+      ],
+      ctas: { primary: 'Start free trial', secondary: 'Book a demo' },
+      price: '$29/mo',
+      images: ['saas-dashboard', 'cloud-workspace', 'software-team'],
+    },
+    ai: {
+      label: 'AI & Automation',
+      shortLabel: 'AI',
+      brand: 'SynthFlow AI',
+      eyebrow: 'Autonomous Agents',
+      headlines: [
+        'Deploy domain-tuned AI copilots in minutes',
+        'Turn unstructured docs into instant answers',
+        'Human-in-the-loop guardrails by default',
+        'Grounded retrieval at production scale',
+      ],
+      paragraphs: [
+        'Orchestrate multi-step reasoning pipelines across your knowledge base with full citation tracking and latency budgets.',
+        'Evaluate prompts, compare models, and ship safer AI features with built-in observability.',
+      ],
+      ctas: { primary: 'Launch playground', secondary: 'Read model docs' },
+      price: '$49/mo',
+      images: ['ai-neural', 'data-automation', 'future-workspace'],
+    },
+    agency: {
+      label: 'Creative Agency',
+      shortLabel: 'Agency',
+      brand: 'Atelier North',
+      eyebrow: 'Brand & Digital Studio',
+      headlines: [
+        'Design systems that move culture forward',
+        'Crafting unmistakable digital flagships',
+        'Strategy, identity, and web under one roof',
+        'Work built to outlast the trend cycle',
+      ],
+      paragraphs: [
+        'We partner with ambitious founders to shape brand worlds, high-converting sites, and flagship product experiences.',
+        'From research sprints to launch day, senior designers and engineers stay hands-on at every step.',
+      ],
+      ctas: { primary: 'Start a project', secondary: 'View case studies' },
+      price: '$4,500',
+      images: ['design-studio', 'creative-atelier', 'brand-editorial'],
+    },
+    ecommerce: {
+      label: 'Ecommerce & Retail',
+      shortLabel: 'Ecommerce',
+      brand: 'Kestrel Goods',
+      eyebrow: 'New Season Drop',
+      headlines: [
+        'Everyday essentials crafted to last decades',
+        'Small-batch ceramics, linen, and brass',
+        'Free express shipping on orders over $75',
+        'Designed for slower mornings at home',
+      ],
+      paragraphs: [
+        'Responsibly sourced materials, honest pricing, and a lifetime repair guarantee on every core piece.',
+        'Order before 2 PM for same-day dispatch and hassle-free 30-day exchanges.',
+      ],
+      ctas: { primary: 'Shop collection', secondary: 'Explore lookbook' },
+      price: '$85',
+      images: ['minimal-ceramics', 'retail-lifestyle', 'artisan-goods'],
+    },
+    fintech: {
+      label: 'Fintech & Banking',
+      shortLabel: 'Fintech',
+      brand: 'LedgerPeak',
+      eyebrow: 'Treasury & Spend',
+      headlines: [
+        'Modern business banking without hidden fees',
+        'Earn 4.85% APY on idle operating cash',
+        'Virtual cards with instant spend controls',
+        'Close your monthly books in hours, not weeks',
+      ],
+      paragraphs: [
+        'Issue team cards, automate vendor approvals, and sync categorized transactions straight to your general ledger.',
+        'Protected by multi-region encryption, SOC 2 compliance, and insured sweep accounts.',
+      ],
+      ctas: { primary: 'Open an account', secondary: 'Compare plans' },
+      price: '$0/mo',
+      images: ['fintech-cards', 'modern-finance', 'executive-desk'],
+    },
+    devtools: {
+      label: 'Developer Tools',
+      shortLabel: 'DevTools',
+      brand: 'StackForge',
+      eyebrow: 'Developer Infrastructure',
+      headlines: [
+        'Zero-config previews for every pull request',
+        'Edge compute with sub-20ms cold starts',
+        'Typed SDKs, local mocks, and instant rollbacks',
+        'Ship faster without babysitting pipelines',
+      ],
+      paragraphs: [
+        'Push a branch and get an isolated environment, seeded database, and live trace logs in under fifteen seconds.',
+        'Built for TypeScript, Go, and Python teams who care about clean primitives and predictable pricing.',
+      ],
+      ctas: { primary: 'Get API key', secondary: 'Read the docs' },
+      price: '$19/mo',
+      images: ['developer-code', 'server-rack', 'terminal-setup'],
+    },
+    media: {
+      label: 'Media & Podcast',
+      shortLabel: 'Media',
+      brand: 'Signal Dispatch',
+      eyebrow: 'Weekly Audio & Essays',
+      headlines: [
+        'Deep conversations with builders and editors',
+        'Independent reporting without noise or spin',
+        'New episodes every Tuesday morning',
+        'Listen anywhere, read every full transcript',
+      ],
+      paragraphs: [
+        'Long-form interviews, investigative newsletters, and member-only roundtables covering technology, design, and culture.',
+        'Join 85,000 readers who start their week with curated analysis and ad-free audio.',
+      ],
+      ctas: { primary: 'Listen to latest', secondary: 'Subscribe free' },
+      price: '$8/mo',
+      images: ['podcast-mic', 'editorial-desk', 'audio-studio'],
+    },
+    education: {
+      label: 'Education & Courses',
+      shortLabel: 'Education',
+      brand: 'Brightleaf Academy',
+      eyebrow: 'Cohort Learning',
+      headlines: [
+        'Master practical skills with live mentors',
+        'Project-based cohorts built for working pros',
+        'Learn by shipping real-world capstones',
+        'Lifetime access to lessons and community',
+      ],
+      paragraphs: [
+        'Small-group workshops, weekly office hours, and structured feedback from practitioners who have done the work.',
+        'Graduate with a verified portfolio project and an active peer network in your field.',
+      ],
+      ctas: { primary: 'Enroll in cohort', secondary: 'Download syllabus' },
+      price: '$240',
+      images: ['online-learning', 'library-study', 'workshop-class'],
+    },
+    health: {
+      label: 'Health & Dental',
+      shortLabel: 'Health',
+      brand: 'Harbor Dental',
+      eyebrow: 'Clinical Care',
+      headlines: [
+        'Gentle, modern dentistry for the whole family',
+        'Same-week visits and transparent pricing',
+        'Preventive care in a calm, welcoming studio',
+        'Digital diagnostics with zero guesswork',
+      ],
+      paragraphs: [
+        'Board-certified clinicians delivering unhurried checkups, cosmetic restorations, and emergency care under one roof.',
+        'Evening and Saturday appointments available, with direct insurance billing and clear treatment plans upfront.',
+      ],
+      ctas: { primary: 'Book an appointment', secondary: 'Meet the doctors' },
+      price: '$95',
+      images: ['dental-clinic', 'wellness-care', 'medical-studio'],
+    },
+    fitness: {
+      label: 'Fitness & Gym',
+      shortLabel: 'Fitness',
+      brand: 'Ironwood Athletics',
+      eyebrow: 'Strength & Conditioning',
+      headlines: [
+        'Train smarter with coach-led small groups',
+        'Strength, mobility, and recovery in one club',
+        'Your first seven days are on us',
+        'Measurable progress every training block',
+      ],
+      paragraphs: [
+        'Structured 12-week programming, lifting platforms, and guided breathwork recovery sessions.',
+        'Whether you are chasing a personal record or building a steady routine, our coaches meet you where you are.',
+      ],
+      ctas: { primary: 'Claim 7-day pass', secondary: 'View schedule' },
+      price: '$119/mo',
+      images: ['gym-training', 'fitness-studio', 'athletic-run'],
+    },
+    restaurant: {
+      label: 'Restaurant & Cafe',
+      shortLabel: 'Restaurant',
+      brand: 'Ember Kitchen',
+      eyebrow: 'Wood-Fired Dining',
+      headlines: [
+        'Seasonal plates cooked over white oak',
+        'Handmade pasta, local farms, natural wines',
+        'Open nightly for dinner & weekend brunch',
+        'Reserve a seat at the chef’s counter',
+      ],
+      paragraphs: [
+        'Our menu changes weekly with the harvest, pairing hearth-roasted meats and coastal seafood with small-producer vintages.',
+        'Walk-ins are always welcome at the bar, or book ahead for our five-course tasting menu.',
+      ],
+      ctas: { primary: 'Reserve a table', secondary: 'Explore the menu' },
+      price: '$34',
+      images: ['restaurant-dining', 'woodfired-food', 'artisan-coffee'],
+    },
+    'real-estate': {
+      label: 'Real Estate',
+      shortLabel: 'Real Estate',
+      brand: 'Meridian Realty',
+      eyebrow: 'Architectural Homes',
+      headlines: [
+        'Thoughtfully curated homes in every neighborhood',
+        'Private tours and data-backed market advice',
+        'Light-filled residences for your next chapter',
+        'Local advisors who know every block',
+      ],
+      paragraphs: [
+        'From mid-century renovations to waterfront estates, we pair neighborhood expertise with seamless closing coordination.',
+        'Schedule a private walkthrough or request a complimentary valuation for your current property.',
+      ],
+      ctas: { primary: 'Browse listings', secondary: 'Schedule a tour' },
+      price: '$890,000',
+      images: ['modern-architecture', 'living-room', 'luxury-home'],
+    },
+    legal: {
+      label: 'Legal & Law Firm',
+      shortLabel: 'Legal',
+      brand: 'Apex Legal',
+      eyebrow: 'Counsel & Advocacy',
+      headlines: [
+        'Clear legal strategy for complex moments',
+        'Corporate, IP, and commercial counsel',
+        'Decisive representation with clear retainers',
+        'Protecting what you have spent years building',
+      ],
+      paragraphs: [
+        'Senior trial and transactional attorneys advising founders, executives, and family enterprises across high-stakes matters.',
+        'Request a confidential 30-minute consultation to review your options and next steps.',
+      ],
+      ctas: { primary: 'Request consultation', secondary: 'Practice areas' },
+      price: '$350/hr',
+      images: ['law-office', 'boardroom-meeting', 'architecture-columns'],
+    },
+    events: {
+      label: 'Events & Conferences',
+      shortLabel: 'Events',
+      brand: 'Horizon Summit',
+      eyebrow: 'Oct 14–16 · San Francisco',
+      headlines: [
+        'Three days of talks, workshops, and connection',
+        '40+ speakers shaping what comes next',
+        'Early-bird passes available through Friday',
+        'Unfiltered lessons from practitioners on stage',
+      ],
+      paragraphs: [
+        'Join 1,500 operators, designers, and founders for hands-on sessions, curated dinners, and live product demos.',
+        'Every ticket includes full stage access, workshop materials, and on-demand session recordings.',
+      ],
+      ctas: { primary: 'Get your pass', secondary: 'See lineup' },
+      price: '$399',
+      images: ['conference-stage', 'event-audience', 'workshop-networking'],
+    },
+    travel: {
+      label: 'Travel & Hospitality',
+      shortLabel: 'Travel',
+      brand: 'Solstice Retreats',
+      eyebrow: 'Boutique Stays',
+      headlines: [
+        'Slow-paced escapes along the Pacific coast',
+        'Architect-designed cabins tucked in the pines',
+        'Wake up to ocean mist and local breakfast',
+        'Book direct for flexible dates and perks',
+      ],
+      paragraphs: [
+        'Twelve private suites with cedar soaking tubs, curated trail maps, and wood-burning fireplaces steps from the water.',
+        'Stay three nights and enjoy complimentary late checkout plus a guided coastal walk.',
+      ],
+      ctas: { primary: 'Check availability', secondary: 'Explore suites' },
+      price: '$280/night',
+      images: ['coastal-cabin', 'boutique-hotel', 'mountain-retreat'],
+    },
+    nonprofit: {
+      label: 'Nonprofit & Charity',
+      shortLabel: 'Nonprofit',
+      brand: 'Canopy Relief',
+      eyebrow: 'Community Impact',
+      headlines: [
+        'Clean water and solar power for rural clinics',
+        '100% of public gifts fund field projects',
+        'Partnering directly with local engineers',
+        'Help us reach 25,000 families this year',
+      ],
+      paragraphs: [
+        'Every community-led installation is maintained locally and tracked with open impact reporting from day one.',
+        'Become a monthly supporter or sponsor a neighborhood microgrid with transparent quarterly updates.',
+      ],
+      ctas: { primary: 'Donate today', secondary: 'Impact report' },
+      price: '$35/mo',
+      images: ['community-garden', 'clean-water', 'solar-village'],
+    },
+    personal: {
+      label: 'Creator & Portfolio',
+      shortLabel: 'Creator',
+      brand: 'Maya Lin',
+      eyebrow: 'Product Designer & Writer',
+      headlines: [
+        'Designing calm software for curious teams',
+        'Selected product work, essays, and tools',
+        'Ten years building zero-to-one interfaces',
+        'Available for Q3 advisory & design sprints',
+      ],
+      paragraphs: [
+        'I help early-stage teams clarify their product story, simplify complex workflows, and ship cohesive design systems.',
+        'Explore recent case studies or subscribe to my monthly notes on interaction craft.',
+      ],
+      ctas: { primary: 'View selected work', secondary: 'Get in touch' },
+      price: '$150',
+      images: ['creator-portrait', 'minimal-desk', 'design-notebook'],
+    },
+    general: {
+      label: 'General Business',
+      shortLabel: 'Business',
+      brand: 'Northstar Co.',
+      eyebrow: 'Trusted Services',
+      headlines: [
+        'Dependable solutions built around your goals',
+        'Practical expertise with measurable results',
+        'A responsive team from kickoff to delivery',
+        'Simple onboarding, clear milestones, real value',
+      ],
+      paragraphs: [
+        'We help growing organizations streamline operations, serve customers better, and deliver projects on schedule.',
+        'Reach out for a tailored proposal and a transparent timeline before you commit.',
+      ],
+      ctas: { primary: 'Get started', secondary: 'Learn more' },
+      price: '$149',
+      images: ['modern-office', 'team-collaboration', 'business-meeting'],
+    },
+  };
+
+  const PREFIX_RE = new RegExp(
+    '^(' +
+      Object.values(INDUSTRY_PRESETS)
+        .map((p) => p.shortLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .sort((a, b) => b.length - a.length)
+        .join('|') +
+      ')\\b\\s*',
+    'i'
+  );
+
+  function adaptCardTitleForIndustry(title, description, industryId) {
+    if (!industryId || industryId === 'default') {
+      return { title: title || '', description: description || '' };
+    }
+    const preset = INDUSTRY_PRESETS[industryId];
+    if (!preset) return { title: title || '', description: description || '' };
+
+    const rawTitle = String(title || '');
+    const rawDesc = String(description || '');
+    const nextTitle = PREFIX_RE.test(rawTitle)
+      ? rawTitle.replace(PREFIX_RE, preset.shortLabel + ' ')
+      : rawTitle
+        ? `${preset.shortLabel} · ${rawTitle}`
+        : preset.brand;
+
+    let nextDesc = rawDesc;
+    if (PREFIX_RE.test(rawDesc)) {
+      nextDesc = rawDesc.replace(PREFIX_RE, preset.shortLabel + ' ');
+    } else if (rawDesc) {
+      nextDesc = `${rawDesc} · Sampled for ${preset.brand}`;
+    } else {
+      nextDesc = `Sampled for ${preset.brand} (${preset.label})`;
+    }
+    return { title: nextTitle, description: nextDesc };
+  }
+
+  function isPreservedText(text, allowShortWords = false) {
+    const s = String(text || '').trim();
+    if (!s) return true;
+    if (/^[$€£¥]?\s*[\d,.]+(\s*[%+×xKkMmBb★*]|\s*\/\s*[a-zA-Z]+)?$/.test(s)) return true;
+    if (/^\d{1,4}\s*[–-]\s*\d{1,4}$/.test(s)) return true;
+    if (!allowShortWords && s.length <= 5 && /^[A-Z0-9.+/-]+$/.test(s)) return true;
+    return false;
+  }
+
+  function adaptTemplateForIndustry(itemData, industryId) {
+    if (!itemData || !industryId || industryId === 'default') return itemData;
+    const preset = INDUSTRY_PRESETS[industryId];
+    if (!preset) return itemData;
+
+    const clone = JSON.parse(JSON.stringify(itemData));
+    clone.meta = { ...(clone.meta || {}), brand: preset.brand, previewIndustry: industryId };
+    if (clone.meta.title || clone.meta.description) {
+      const td = adaptCardTitleForIndustry(clone.meta.title, clone.meta.description, industryId);
+      if (clone.meta.title) clone.meta.title = td.title;
+      if (clone.meta.description) clone.meta.description = td.description;
+    }
+
+    let hIdx = 0;
+    let h6Idx = 0;
+    let pIdx = 0;
+    let bIdx = 0;
+    let cIdx = 0;
+    let imgIdx = 0;
+
+    const nextImg = (cur) => {
+      const seed = preset.images[(imgIdx++) % preset.images.length];
+      if (typeof cur === 'string' && cur.startsWith('img:')) {
+        const pipeIdx = cur.indexOf('|');
+        const spec = pipeIdx >= 0 ? cur.slice(4, pipeIdx) : cur.slice(4);
+        const rest = pipeIdx >= 0 ? cur.slice(pipeIdx) : '';
+        const atIdx = spec.indexOf('@');
+        const w = atIdx >= 0 ? spec.slice(atIdx) : '';
+        return `img:${seed}${w}${rest}`;
+      }
+      return `img:${seed}@800`;
+    };
+
+    const adaptRichContainer = (rNode, isHeading) => {
+      if (!rNode || !Array.isArray(rNode.children)) return;
+      let replaced = false;
+      const nextChildren = [];
+      for (const ch of rNode.children) {
+        if (ch && ch.type === 'text') {
+          if (isPreservedText(ch.text)) {
+            nextChildren.push(ch);
+          } else if (!replaced) {
+            ch.text = isHeading
+              ? preset.headlines[(hIdx++) % preset.headlines.length]
+              : preset.paragraphs[(pIdx++) % preset.paragraphs.length];
+            replaced = true;
+            nextChildren.push(ch);
+          }
+          continue;
+        }
+        if (ch && (ch.type === 'link' || ch.type === 'autolink')) {
+          adaptRichContainer(ch, isHeading);
+        } else if (ch && ch.type === 'list') {
+          for (const li of ch.children || []) adaptRichContainer(li, false);
+        }
+        nextChildren.push(ch);
+      }
+      rNode.children = nextChildren;
+    };
+
+    const walk = (n) => {
+      if (!n) return;
+      if (Array.isArray(n)) {
+        for (const item of n) walk(item);
+        return;
+      }
+      if (n.design && typeof n.design.bgImageUrl === 'string' && n.design.bgImageUrl.startsWith('img:')) {
+        n.design.bgImageUrl = nextImg(n.design.bgImageUrl);
+      }
+      if (n.blockType === 'element' || n.elementType) {
+        const p = n.props || (n.props = {});
+        const d = n.design || {};
+        switch (n.elementType) {
+          case 'site-logo':
+          case 'site-title':
+            p.text = preset.brand;
+            p.brand = preset.brand;
+            break;
+          case 'heading':
+            if (p.text && !isPreservedText(p.text)) {
+              const isEyebrow = p.tag === 'h6' || (d.textTransform === 'uppercase' && num(d.fontSize, 20) <= 15);
+              if (isEyebrow) {
+                p.text = h6Idx === 0 ? preset.eyebrow : preset.headlines[(hIdx++) % preset.headlines.length];
+                h6Idx++;
+              } else {
+                p.text = preset.headlines[(hIdx++) % preset.headlines.length];
+              }
+            }
+            break;
+          case 'dual-heading':
+            if (p.first || p.second) {
+              const hl = preset.headlines[(hIdx++) % preset.headlines.length];
+              const words = hl.split(' ');
+              if (words.length >= 3) {
+                const split = Math.ceil(words.length / 2);
+                p.first = words.slice(0, split).join(' ');
+                p.second = words.slice(split).join(' ');
+              } else {
+                p.first = hl;
+                p.second = preset.brand;
+              }
+            }
+            break;
+          case 'text-editor':
+            if (typeof p.content === 'string') {
+              if (!isPreservedText(p.content)) {
+                p.content = preset.paragraphs[(pIdx++) % preset.paragraphs.length];
+              }
+            } else if (p.content && p.content.root && Array.isArray(p.content.root.children)) {
+              for (const child of p.content.root.children) {
+                if (!child) continue;
+                if (child.type === 'heading') adaptRichContainer(child, true);
+                else if (child.type === 'list') {
+                  for (const li of child.children || []) adaptRichContainer(li, false);
+                } else {
+                  adaptRichContainer(child, false);
+                }
+              }
+            }
+            break;
+          case 'button':
+            if (!isPreservedText(p.text, true)) {
+              p.text = (p.variant === 'secondary' || p.variant === 'plain')
+                ? preset.ctas.secondary
+                : (bIdx % 2 === 0 ? preset.ctas.primary : preset.ctas.secondary);
+              bIdx++;
+            }
+            break;
+          case 'card':
+            if (p.title && !isPreservedText(p.title)) {
+              p.title = preset.headlines[(cIdx++) % preset.headlines.length];
+            }
+            if (p.text && !isPreservedText(p.text)) {
+              p.text = preset.paragraphs[(pIdx++) % preset.paragraphs.length];
+            }
+            if (typeof p.image === 'string' && p.image.startsWith('img:')) {
+              p.image = nextImg(p.image);
+            }
+            break;
+          case 'image':
+            if (typeof p.image === 'string' && p.image.startsWith('img:')) {
+              p.image = nextImg(p.image);
+            } else if (!p.image && typeof p.url === 'string' && p.url.startsWith('img:')) {
+              p.url = nextImg(p.url);
+            }
+            break;
+          default:
+            break;
+        }
+      }
+      if (Array.isArray(n.columns)) {
+        for (const col of n.columns) {
+          if (col && Array.isArray(col.blocks)) walk(col.blocks);
+        }
+      }
+      if (Array.isArray(n.blocks)) walk(n.blocks);
+    };
+
+    walk(clone.tree);
+    return clone;
+  }
+
+  let CTX = { c: {}, primary: '#4f46e5', radius: 12, brand: 'Brand' };
   const color = (c) => {
     if (!c) return c;
     const s = String(c);
@@ -190,7 +742,7 @@
 
   const E = {
     heading: (p, d) => heading(p.text, p.tag, d, al(p.align) + ';'),
-    'text-editor': (p) => `<div class="rt" style="${al(p.align)}">${lexical(p.content?.root)}</div>`,
+    'text-editor': (p) => `<div class="rt" style="${al(p.align)}">${typeof p.content === 'string' ? `<p>${esc(p.content)}</p>` : lexical(p.content?.root)}</div>`,
     button: (p) => `<div style="${flexAl(p.align)}">${btn(p.text || 'Learn more', p.variant, p.size)}</div>`,
     image: (p) => `<figure style="margin:0;${flexAl(p.align)};flex-direction:column;align-items:${p.align === 'center' ? 'center' : p.align === 'right' ? 'flex-end' : 'flex-start'}"><div style="width:${num(p.width, 100)}%">${imgBox(urlOf(p.image) || p.url, p.ratio, p.fit)}</div>${p.caption ? `<figcaption class="muted">${esc(p.caption)}</figcaption>` : ''}</figure>`,
     card: (p) => cardBox(`${p.media === 'image' ? imgBox(urlOf(p.image), p.imageRatio === 'auto' ? '16:10' : p.imageRatio, p.imageFit) : ''}<div style="padding:20px">${p.media === 'icon' ? `<div style="color:${CTX.primary};margin-bottom:12px">${icon(p.icon, 36)}</div>` : ''}${heading(p.title, p.titleTag || 'h3').replace('font-size:26px', 'font-size:20px')}<p class="muted" style="margin:8px 0 0">${esc(p.text)}</p>${p.linkLabel ? `<p style="margin:12px 0 0"><a href="#" class="demo-link" style="color:${CTX.primary};font-weight:600">${esc(p.linkLabel)} →</a></p>` : ''}</div>`, p),
@@ -208,8 +760,8 @@
     toggle: (p) => E.accordion({ openFirst: p.openFirst, items: lines(p.items).map((l) => ({ heading: l.split('|')[0], content: l.split('|')[1] })) }),
     'social-icons': (p) => `<div style="${flexAl(p.align)};gap:10px">${(p.items || []).map((it) => `<a href="#" class="demo-link" style="width:${num(p.size, 20) + 20}px;height:${num(p.size, 20) + 20}px;border-radius:${p.shape === 'square' ? 6 : 50}%;background:${p.shape === 'plain' ? 'transparent' : CTX.primary};color:${p.shape === 'plain' ? CTX.primary : CTX.c.onPrimary || '#fff'};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${num(p.size, 20) * 0.7}px;text-decoration:none">${esc((it.network || '?')[0].toUpperCase())}</a>`).join('')}</div>`,
     'nav-menu': (p) => `<nav style="display:flex;gap:${p.layout === 'vertical' ? 10 : 28}px;flex-direction:${p.layout === 'vertical' ? 'column' : 'row'};font-weight:500">${['Home', 'Features', 'Pricing', 'Contact'].map((t) => `<a href="#" class="demo-link" style="color:inherit;text-decoration:none">${t}</a>`).join('')}</nav>`,
-    'site-logo': () => `<div class="logo"><span style="background:${CTX.primary};width:28px;height:28px;border-radius:8px;display:inline-block"></span>Brand</div>`,
-    'site-title': () => `<div class="logo">Brand</div>`,
+    'site-logo': (p) => `<div class="logo"><span style="background:${CTX.primary};width:28px;height:28px;border-radius:8px;display:inline-block"></span>${esc(p.text || p.brand || CTX.brand || 'Brand')}</div>`,
+    'site-title': (p) => `<div class="logo">${esc(p.text || p.brand || CTX.brand || 'Brand')}</div>`,
     map: () => `<div class="imgph" style="min-height:240px;display:flex;align-items:center;justify-content:center;border-radius:${CTX.radius}px;color:#64748b">${icon('pin', 44, CTX.primary)}</div>`,
     'post-list': () => `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">${faux(3, (i) => cardBox(`${imgBox('', '16:10')}<div style="padding:16px"><h4 class="h" style="font-size:18px">Post title ${i + 1}</h4><p class="muted" style="margin:6px 0 0;font-size:14px">A short excerpt of the post appears here.</p></div>`))}</div>`,
     'price-list': (p) => `<div>${(p.items || []).map((it) => `<div style="display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed ${CTX.c.border || '#ddd'}"><div style="flex:1"><b>${esc(it.name)}</b><div class="muted" style="font-size:14px">${esc(it.description)}</div></div><b>${esc(it.price)}</b></div>`).join('')}</div>`,
@@ -341,7 +893,8 @@
       fonts: { body: 'inter', heading: 'inter' },
       radius: 12,
     };
-    CTX = { c: st.colors, primary: st.colors.primary, radius: st.radius ?? 12 };
+    const brand = item.meta?.brand || item.brand || 'Brand';
+    CTX = { c: st.colors, primary: st.colors.primary, radius: st.radius ?? 12, brand };
     const body = (item.tree || []).map((s) => section(s)).join('');
     const bodyFont = fontStack(st.fonts?.body) || fontStack('inter');
     return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${fontsUrl}"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@main/dist/shine.min.css"><script src="https://cdn.jsdelivr.net/gh/asticore/spark@main/dist/spark.auto.min.js" defer></script><style>
@@ -426,4 +979,8 @@ document.addEventListener('submit', (e) => {
 });
 </script></body></html>`;
   };
+
+  global.INDUSTRY_PRESETS = INDUSTRY_PRESETS;
+  global.adaptTemplateForIndustry = adaptTemplateForIndustry;
+  global.adaptCardTitleForIndustry = adaptCardTitleForIndustry;
 })(window);

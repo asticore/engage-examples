@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "slug": "announcement-utility-social-light",
+    "kind": "section",
+    "title": "Split utility bar with social icons (light)",
+    "category": "announcement",
+    "description": "Top utility strip with support notice on the left and social follow icons on the right. Styled in Shine Light.",
+    "tags": [
+      "announcement",
+      "utility",
+      "social",
+      "strip",
+      "light"
+    ],
+    "industry": [
+      "ecommerce",
+      "agency",
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "pairWith": "announcement-utility-social-dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 10,
+        "paddingBottom": 10,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "mobile": {
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 8
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Notice",
+          "width": 8,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Free express shipping over $75  ·  Studio support: hello@engage.co",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 13,
+                "fontWeight": 500,
+                "textColor": "{{color.text}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Social",
+          "width": 4,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "x",
+                    "address": "https://x.com/"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/"
+                  }
+                ],
+                "shape": "plain",
+                "size": 16,
+                "align": "right",
+                "mode": "follow"
+              },
+              "design": {
+                "textColor": "{{color.text}}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

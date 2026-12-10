@@ -6,6 +6,7 @@
 // Usage: node scripts/build.mjs           write outputs
 //        node scripts/build.mjs --check   validate and fail if outputs are missing or stale
 //        node scripts/build.mjs --dry     validate only
+import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -60,17 +61,81 @@ function classifyHex(hex) {
   return 'pink'
 }
 
-const IND_SORTED = [...taxonomy.categories.industries].sort((a, b) => b.length - a.length)
-const STYLE_SORTED = taxonomy.styles.map((s) => s.id).sort((a, b) => b.length - a.length)
-function designKeyOf(slug, kind, category) {
-  let s = slug.replace(/-\d+$/, '')
-  for (const st of STYLE_SORTED) {
-    if (s.endsWith('-' + st)) { s = s.slice(0, -(st.length + 1)); break }
+function normColWidth(col) {
+  if (col.width !== undefined) return String(col.width)
+  const wd = col.widthDesktop
+  if (wd && typeof wd === 'object') {
+    if (wd.unit === 'auto' || wd.unit === 'fill') return 'auto'
+    if (wd.unit === 'fraction') return `f${wd.value}`
+    return `${wd.value}${wd.unit}`
   }
-  for (const ind of IND_SORTED) {
-    s = s.replace(new RegExp('-' + ind + '(?=-|$)'), '')
+  return 'auto'
+}
+
+function hasDescendantGlass(node) {
+  if (!node || typeof node !== 'object') return false
+  if (node.design?.glass) return true
+  for (const c of node.columns || []) if (hasDescendantGlass(c)) return true
+  for (const b of node.blocks || []) if (hasDescendantGlass(b)) return true
+  return false
+}
+
+function unwrapWrapperSection(sec) {
+  let cur = sec
+  let mergedDesign = { ...(cur?.design || {}) }
+  while (
+    cur &&
+    cur.blockType === 'section' &&
+    Array.isArray(cur.columns) &&
+    cur.columns.length === 1 &&
+    Array.isArray(cur.columns[0].blocks) &&
+    cur.columns[0].blocks.length === 1 &&
+    cur.columns[0].blocks[0]?.blockType === 'section'
+  ) {
+    const inner = cur.columns[0].blocks[0]
+    mergedDesign = { ...mergedDesign, ...(inner.design || {}) }
+    cur = inner
   }
-  return `${kind}|${category}|${s}`
+  return { sec: cur, design: mergedDesign }
+}
+
+function sectionSignature(rawSec) {
+  const { sec, design: d } = unwrapWrapperSection(rawSec)
+  const l = d.layout || {}
+  const display = l.display || 'columns'
+  const dir = l.direction?.desktop || (display === 'columns' ? 'row' : 'column')
+  const padTop = d.paddingTop
+  const isThinStrip = display === 'columns' && dir === 'row' && typeof padTop === 'number' && padTop <= 24
+  const cols = (sec?.columns || []).map((col) => {
+    const w = normColWidth(col)
+    const blocks = (col.blocks || []).map((b) => {
+      if (b.blockType === 'section') return sectionSignature(b)
+      if (b.blockType === 'element') {
+        const et = b.elementType
+        if (isThinStrip && (et === 'heading' || et === 'text-editor')) return 'copy'
+        return et
+      }
+      return b.blockType
+    })
+    return `${w}:[${blocks.join(',')}]`
+  })
+  const fx = [
+    d.bgEffect || '',
+    d.dividerTop && d.dividerTop !== 'none' ? d.dividerTop : '',
+    d.dividerBottom && d.dividerBottom !== 'none' ? d.dividerBottom : '',
+    d.parallax || d.bgParallax || d.scrollFx === 'parallax' || (d.motion && String(d.motion).includes('parallax')) ? 'px' : '',
+    d.glass || hasDescendantGlass(sec) ? 'gl' : '',
+    d.borderFx || '',
+    d.pointerFx || '',
+  ].join('|')
+  return `{${display}|${dir}|${cols.length}|${cols.join(';')}|${fx}}`
+}
+
+export function structuralKey(kind, category, tree) {
+  const list = tree || []
+  const sig = `${list.length}:${list.map(sectionSignature).join('+')}`
+  const shortHash = createHash('sha1').update(sig).digest('hex').slice(0, 8)
+  return `${kind}|${category}|${shortHash}`
 }
 
 function extractColorsAndEffects(tree, style, theme, meta) {
@@ -123,7 +188,7 @@ function extractColorsAndEffects(tree, style, theme, meta) {
     colors: [...colors].sort(),
     shade: theme === 'dark' ? 'dark' : 'light',
     accent,
-    designKey: designKeyOf(meta.slug, meta.kind, meta.category),
+    designKey: structuralKey(meta.kind, meta.category, tree),
     effects: [...effects].sort(),
   }
 }
