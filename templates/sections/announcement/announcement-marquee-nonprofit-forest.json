@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "slug": "announcement-marquee-nonprofit-forest",
+    "kind": "section",
+    "title": "Nonprofit announcement (marquee) (forest)",
+    "category": "announcement",
+    "description": "Nonprofit announcement (marquee) (forest). Styled with forest tokens and responsive layout.",
+    "tags": [
+      "section",
+      "announcement",
+      "nonprofit",
+      "forest",
+      "marquee"
+    ],
+    "industry": [
+      "nonprofit",
+      "general"
+    ],
+    "style": "forest",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "effects": [
+      "marquee"
+    ]
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.primary}}",
+        "textColor": "{{color.onPrimary}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Ticker",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "Nonprofit Live Updates\nFast Shine Tokens\nZero Dependencies\nCommunity impact & conservation"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

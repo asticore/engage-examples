@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "slug": "full-site-kit-devtools-shine-light",
+    "kind": "site-template",
+    "siteKind": "full-site-kit",
+    "title": "DevTools full site kits (shine-light)",
+    "category": "full-site-kit",
+    "description": "DevTools full site kits (shine-light). Styled with shine-light tokens and responsive layout.",
+    "tags": [
+      "site-template",
+      "full-site-kit",
+      "devtools",
+      "shine-light"
+    ],
+    "industry": [
+      "devtools",
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {}
+            }
+          ]
+        },
+        {
+          "label": "Nav",
+          "width": 8,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 64,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Main",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "DevTools · full-site-kit",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "DevTools full site-kit",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 34,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Fast developer infrastructure"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:code@800|DevTools",
+                "alt": "DevTools",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

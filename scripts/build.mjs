@@ -45,12 +45,16 @@ function classifyHex(hex) {
   if (max === r) hue = ((g - b) / d + (g < b ? 6 : 0)) * 60
   else if (max === g) hue = ((b - r) / d + 2) * 60
   else hue = ((r - g) / d + 4) * 60
-  if (hue < 18 || hue >= 340) return 'red'
-  if (hue < 42) return 'orange'
-  if (hue < 65) return 'gold'
+  const l = (max + min) / 2
+  if (d < 32) return l < 110 ? 'gray' : 'silver'
+  if (hue < 18 || hue >= 340) return l < 80 ? 'brown' : 'red'
+  if (hue < 42) return l < 95 ? 'brown' : 'orange'
+  if (hue < 56) return 'gold'
+  if (hue < 72) return 'yellow'
   if (hue < 160) return 'green'
-  if (hue < 195) return 'teal'
-  if (hue < 235) return 'blue'
+  if (hue < 185) return 'teal'
+  if (hue < 205) return 'cyan'
+  if (hue < 235) return l < 85 ? 'navy' : 'blue'
   if (hue < 260) return 'indigo'
   if (hue < 305) return 'purple'
   return 'pink'
@@ -78,18 +82,24 @@ function extractColorsAndEffects(tree, styleId, theme, meta) {
     if (d.glass) effects.add('glass')
     if (d.borderFx === 'glow') effects.add('glow')
     if (d.hoverFx || d.pointerFx) effects.add('hover-lift')
+    if (d.pointerFx === 'tilt' || d.hoverFx === 'tilt' || d.pointerFx === 'magnetic') effects.add('tilt')
     if (l.display === 'accordion') effects.add('accordion')
     if (l.display === 'tabs') effects.add('tabs')
     if (l.display === 'carousel') effects.add('carousel')
+    if (l.display === 'sticky-steps') effects.add('sticky-steps')
+    if (l.display === 'hscroll') effects.add('marquee')
     if (d.bgType === 'video') effects.add('video')
     const et = n.elementType
     if (et === 'counter' || et === 'count-up' || et === 'progress-bar') effects.add('charts')
+    if (et === 'progress-bar') effects.add('bar-chart')
     if (et === 'table' || et === 'pricing-table') effects.add('table')
     if (et === 'accordion' || et === 'toggle') effects.add('accordion')
     if (et === 'tabs') effects.add('tabs')
     if (et === 'image-carousel') effects.add('carousel')
     if (et === 'countdown') effects.add('countdown')
     if (et === 'video') effects.add('video')
+    if (et === 'text-ticker') effects.add('marquee')
+    if (et === 'flip-box') effects.add('flip-card')
     for (const c of n.columns || []) walk(c)
     for (const b of n.blocks || []) walk(b)
   }

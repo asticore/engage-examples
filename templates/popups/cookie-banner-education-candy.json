@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "slug": "cookie-banner-education-candy",
+    "kind": "popup",
+    "title": "Education cookie banners (candy)",
+    "category": "cookie-banner",
+    "description": "Education cookie banners (candy). Styled with candy tokens and responsive layout.",
+    "tags": [
+      "popup",
+      "cookie-banner",
+      "education",
+      "candy"
+    ],
+    "industry": [
+      "education",
+      "general"
+    ],
+    "style": "candy",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 28,
+        "paddingBottom": 28,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "modal",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 480,
+          "modalLabel": "Enroll today",
+          "modalWidth": 480,
+          "modalStyle": "button"
+        }
+      },
+      "columns": [
+        {
+          "label": "Pop",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Education",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Education cookie banner",
+                "tag": "h3",
+                "align": "center"
+              },
+              "design": {
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "center",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Cohort-based online learning"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Enroll today",
+                "url": "/action",
+                "variant": "primary",
+                "size": "md",
+                "align": "center"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

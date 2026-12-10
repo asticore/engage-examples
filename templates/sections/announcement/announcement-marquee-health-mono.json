@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "slug": "announcement-marquee-health-mono",
+    "kind": "section",
+    "title": "Health announcement (marquee) (mono)",
+    "category": "announcement",
+    "description": "Health announcement (marquee) (mono). Styled with mono tokens and responsive layout.",
+    "tags": [
+      "section",
+      "announcement",
+      "health",
+      "mono",
+      "marquee"
+    ],
+    "industry": [
+      "health",
+      "general"
+    ],
+    "style": "mono",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "effects": [
+      "marquee"
+    ]
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.primary}}",
+        "textColor": "{{color.onPrimary}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Ticker",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "Health Live Updates\nFast Shine Tokens\nZero Dependencies\nPatient-first clinical care"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

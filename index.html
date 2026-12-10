@@ -127,12 +127,16 @@
         </div>
       </div>
 
-      <div class="card card-flat p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2" style="flex:1; min-width:240px">
+          <input id="search-input" class="input input-sm" style="max-width:300px; flex:1" type="search" placeholder="Search hero, pricing, masonry, charts…">
+          <button id="toggle-filters-btn" type="button" class="btn btn-sm btn-outline">Filters</button>
+        </div>
+        <div id="results-count" class="text-sm text-muted">0 templates</div>
+      </div>
+
+      <div id="filters-panel" class="card card-flat p-4" hidden>
         <div class="grid md:grid-cols-4 gap-3">
-          <div>
-            <label class="label text-xs" for="search-input">Search</label>
-            <input id="search-input" class="input input-sm w-full" type="search" placeholder="Hero, pricing, split, SaaS…">
-          </div>
           <div>
             <label class="label text-xs" for="category-select">Category</label>
             <select id="category-select" class="select input-sm w-full">
@@ -145,13 +149,13 @@
               <option value="all">All industries</option>
             </select>
           </div>
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="label text-xs" for="style-select">Style</label>
-              <select id="style-select" class="select input-sm w-full">
-                <option value="all">All styles</option>
-              </select>
-            </div>
+          <div>
+            <label class="label text-xs" for="style-select">Style</label>
+            <select id="style-select" class="select input-sm w-full">
+              <option value="all">All styles</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="label text-xs" for="shade-select">Shade</label>
               <select id="shade-select" class="select input-sm w-full">
@@ -180,14 +184,12 @@
             <span class="text-xs font-semibold text-muted" style="min-width:52px">Effects:</span>
             <div id="effect-pills" class="cluster" style="gap:.35rem"></div>
           </div>
+          <div class="flex justify-end">
+            <button id="reset-filters" type="button" class="btn btn-xs btn-link">Reset all filters</button>
+          </div>
         </div>
       </div>
     </section>
-
-    <div class="flex items-center justify-between text-sm text-muted">
-      <span id="results-count">0 templates</span>
-      <button id="reset-filters" type="button" class="btn btn-sm btn-link">Reset filters</button>
-    </div>
 
     <section id="grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
   </main>
@@ -246,14 +248,17 @@
 
     const COLOR_HEX = {
       purple: '#8b5cf6', blue: '#3b82f6', indigo: '#4f46e5', teal: '#14b8a6',
-      green: '#22c55e', gold: '#eab308', orange: '#f97316', red: '#ef4444',
-      pink: '#ec4899', silver: '#cbd5e1', white: '#ffffff', black: '#0f172a'
+      cyan: '#06b6d4', green: '#22c55e', yellow: '#facc15', gold: '#eab308',
+      orange: '#f97316', red: '#ef4444', pink: '#ec4899', brown: '#92400e',
+      navy: '#1e3a8a', gray: '#64748b', silver: '#cbd5e1', white: '#ffffff', black: '#0f172a'
     };
 
     const els = {
       grid: document.getElementById('grid'),
       totalBadge: document.getElementById('total-badge'),
       resultsCount: document.getElementById('results-count'),
+      toggleFiltersBtn: document.getElementById('toggle-filters-btn'),
+      filtersPanel: document.getElementById('filters-panel'),
       search: document.getElementById('search-input'),
       category: document.getElementById('category-select'),
       industry: document.getElementById('industry-select'),
@@ -374,7 +379,18 @@
       return filtered;
     }
 
+    function updateFilterBadge() {
+      let active = 0;
+      if (state.category !== 'all') active++;
+      if (state.industry !== 'all') active++;
+      if (state.style !== 'all') active++;
+      if (state.shade !== 'all') active++;
+      active += state.colors.size + state.effects.size;
+      els.toggleFiltersBtn.textContent = active ? `Filters (${active})` : 'Filters';
+    }
+
     function render() {
+      updateFilterBadge();
       const list = getFiltered();
       els.resultsCount.textContent = `${list.length} of ${state.items.length} templates`;
       els.grid.innerHTML = '';
@@ -519,6 +535,12 @@
       }
       updateCategoryOptions();
       render();
+    });
+
+    els.toggleFiltersBtn.addEventListener('click', () => {
+      const open = els.filtersPanel.hidden;
+      els.filtersPanel.hidden = !open;
+      els.toggleFiltersBtn.classList.toggle('btn-outline', !open);
     });
 
     els.search.addEventListener('input', (e) => { state.search = e.target.value; updateCategoryOptions(); render(); });

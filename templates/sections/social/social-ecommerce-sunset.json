@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "slug": "social-ecommerce-sunset",
+    "kind": "section",
+    "title": "Ecommerce social & community (sunset)",
+    "category": "social",
+    "description": "Ecommerce social & community (sunset). Styled with sunset tokens and responsive layout.",
+    "tags": [
+      "section",
+      "social",
+      "ecommerce",
+      "sunset"
+    ],
+    "industry": [
+      "ecommerce",
+      "general"
+    ],
+    "style": "sunset",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Head",
+          "width": 12,
+          "layout": {
+            "gap": 8
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "@ecommerce",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Follow Ecommerce on social",
+                "tag": "h2",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 34,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x"
+                  },
+                  {
+                    "network": "instagram"
+                  },
+                  {
+                    "network": "linkedin"
+                  },
+                  {
+                    "network": "youtube"
+                  }
+                ],
+                "shape": "circle",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "S1",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:store@800|Social 1",
+                "title": "Community highlight",
+                "text": "Curated modern goods"
+              }
+            }
+          ]
+        },
+        {
+          "label": "S2",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:store@800|Social 2",
+                "title": "Behind the scenes",
+                "text": "How our ecommerce team builds."
+              }
+            }
+          ]
+        },
+        {
+          "label": "S3",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:store@800|Social 3",
+                "title": "Customer spotlight",
+                "text": "Shared by our community."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
