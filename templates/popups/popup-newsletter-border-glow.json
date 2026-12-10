@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "slug": "popup-newsletter-border-glow",
+    "kind": "popup",
+    "title": "Dark newsletter popup with border glow",
+    "category": "newsletter-popup",
+    "description": "Dark newsletter popup with border glow. Works on desktop and mobile.",
+    "tags": [
+      "popup",
+      "modal",
+      "newsletter",
+      "signup"
+    ],
+    "industry": [
+      "saas",
+      "general"
+    ],
+    "style": "sunset",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 28,
+        "paddingRight": 28,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.primary}}",
+        "borderFx": "glow",
+        "borderFxColor": "{{color.primary}}",
+        "mobile": {
+          "paddingTop": 24,
+          "paddingBottom": 24,
+          "paddingLeft": 20,
+          "paddingRight": 20
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Subscribe",
+          "modalWidth": 500,
+          "modalStyle": "button",
+          "popupDelay": 8,
+          "popupFrequency": "session",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 500
+        }
+      },
+      "columns": [
+        {
+          "label": "Signup",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Newsletter",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Dark newsletter with border glow",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 26,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Get concise weekly updates straight to your inbox. Unsubscribe anytime.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

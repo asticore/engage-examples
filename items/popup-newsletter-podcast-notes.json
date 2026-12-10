@@ -1,0 +1,193 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "popup",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0c1a2b",
+        "fontFamily": "inter",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 28,
+        "paddingRight": 28,
+        "borderRadius": 8,
+        "mobile": {
+          "paddingTop": 24,
+          "paddingBottom": 24,
+          "paddingLeft": 20,
+          "paddingRight": 20
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Subscribe",
+          "modalWidth": 680,
+          "modalStyle": "button",
+          "popupDelay": 10,
+          "popupFrequency": "session",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 680
+        }
+      },
+      "columns": [
+        {
+          "label": "Photo",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Podcast show notes signup popup"
+                },
+                "alt": "Podcast show notes signup popup",
+                "ratio": "3:4",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": 8
+              }
+            }
+          ]
+        },
+        {
+          "label": "Signup",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "textAlign": "left"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Newsletter",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#0369a1",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Podcast show notes signup",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "montserrat",
+                "fontSize": 26,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Get concise weekly updates straight to your inbox. Unsubscribe anytime.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "#475569"
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "popup-newsletter-podcast-notes",
+    "title": "Podcast show notes signup popup",
+    "category": "newsletter-popup",
+    "description": "Podcast show notes signup popup. Works on desktop and mobile.",
+    "tags": [
+      "popup",
+      "modal",
+      "newsletter",
+      "signup"
+    ],
+    "industry": [
+      "media",
+      "general"
+    ],
+    "theme": "light",
+    "style": "ocean",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "podcast",
+        "url": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "slug": "popup-drawer-fintech-rate",
+    "kind": "popup",
+    "title": "Updated savings rate notice bar",
+    "category": "announcement-drawer",
+    "description": "Updated savings rate notice bar with headline, summary, and action button.",
+    "tags": [
+      "popup",
+      "drawer",
+      "announcement",
+      "bar",
+      "light"
+    ],
+    "industry": [
+      "fintech",
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "mobile": {
+          "paddingTop": 14,
+          "paddingBottom": 14,
+          "paddingLeft": 16,
+          "paddingRight": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "justify": "between",
+          "contentWidth": "boxed",
+          "boxedWidth": 1140
+        }
+      },
+      "columns": [
+        {
+          "width": 8,
+          "layout": {
+            "gap": 4
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "New 4.85% business treasury yield",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontSize": 16,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Earn daily yield with instant liquidity.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Learn more",
+                "url": "/treasury",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "slug": "popup-newsletter-dev-changelog",
+    "kind": "popup",
+    "title": "Dark developer changelog popup",
+    "category": "newsletter-popup",
+    "description": "Dark developer changelog popup. Works on desktop and mobile.",
+    "tags": [
+      "popup",
+      "modal",
+      "newsletter",
+      "signup"
+    ],
+    "industry": [
+      "devtools",
+      "general"
+    ],
+    "style": "sunset",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 28,
+        "paddingRight": 28,
+        "borderRadius": "{{radius}}",
+        "mobile": {
+          "paddingTop": 24,
+          "paddingBottom": 24,
+          "paddingLeft": 20,
+          "paddingRight": 20
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Subscribe",
+          "modalWidth": 500,
+          "modalStyle": "button",
+          "popupDelay": 12,
+          "popupFrequency": "session",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 500
+        }
+      },
+      "columns": [
+        {
+          "label": "Signup",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Newsletter",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Dark developer changelog",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 26,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Get concise weekly updates straight to your inbox. Unsubscribe anytime.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "slug": "popup-offer-travel-earlybird",
+    "kind": "popup",
+    "title": "Early-bird travel booking popup",
+    "category": "offer-popup",
+    "description": "Early-bird travel booking popup. Adapts cleanly on mobile.",
+    "tags": [
+      "popup",
+      "offer",
+      "discount",
+      "modal"
+    ],
+    "industry": [
+      "travel",
+      "general"
+    ],
+    "style": "forest",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 28,
+        "paddingRight": 28,
+        "borderRadius": "{{radius}}",
+        "mobile": {
+          "paddingTop": 24,
+          "paddingBottom": 24,
+          "paddingLeft": 20,
+          "paddingRight": 20
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "View stays",
+          "modalWidth": 680,
+          "modalStyle": "button",
+          "popupExit": true,
+          "popupDelay": 10,
+          "popupFrequency": "days",
+          "popupDays": 7,
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 680
+        }
+      },
+      "columns": [
+        {
+          "label": "Photo",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:hotel@800|Early-bird travel booking popup",
+                "alt": "Early-bird travel booking popup",
+                "ratio": "3:4",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Offer",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "textAlign": "left"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Special offer",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Save 15% on early-bird stays",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 28,
+                "fontWeight": 700,
+                "lineHeight": 1.15
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Limited-time offer for visitors. Apply automatically at checkout or signup.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "View stays",
+                "url": "/offers",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              },
+              "design": {
+                "pointerFx": "magnetic"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

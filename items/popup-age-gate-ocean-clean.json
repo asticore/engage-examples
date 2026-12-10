@@ -1,0 +1,202 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "popup",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#1c1917",
+        "fontFamily": "inter",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 28,
+        "paddingRight": 28,
+        "borderRadius": 16,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#fed7aa",
+        "mobile": {
+          "paddingTop": 24,
+          "paddingBottom": 24,
+          "paddingLeft": 20,
+          "paddingRight": 20
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Verify age",
+          "modalWidth": 460,
+          "modalStyle": "button",
+          "popupDelay": 0,
+          "popupFrequency": "days",
+          "popupDays": 30,
+          "contentWidth": "boxed",
+          "boxedWidth": 460
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Please confirm your age before browsing",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "jost",
+                "fontSize": 26,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "By entering this site you confirm that you meet the legal age requirement in your region.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "#78716c"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 12,
+                    "mobile": 10
+                  },
+                  "justify": "center",
+                  "wrap": true
+                }
+              },
+              "columns": [
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Yes, enter site",
+                        "url": "#enter",
+                        "variant": "primary",
+                        "size": "md",
+                        "align": "center"
+                      },
+                      "design": {}
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "No, exit",
+                        "url": "https://example.com",
+                        "variant": "secondary",
+                        "size": "md",
+                        "align": "center"
+                      },
+                      "design": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "popup-age-gate-ocean-clean",
+    "title": "Ocean clean age confirmation",
+    "category": "age-gate",
+    "description": "Ocean clean age confirmation with confirm and exit actions.",
+    "tags": [
+      "popup",
+      "age gate",
+      "verification",
+      "light"
+    ],
+    "industry": [
+      "general",
+      "general"
+    ],
+    "theme": "mixed",
+    "style": "sunset",
+    "frameworks": [
+      "shine"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

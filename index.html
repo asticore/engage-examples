@@ -211,22 +211,48 @@
     };
 
     function populateFilters(catalog) {
-      const cats = new Set();
       const inds = new Set();
       const styles = new Set();
       for (const item of catalog.items || []) {
-        if (item.category) cats.add(item.category);
         for (const ind of item.industry || []) inds.add(ind);
         if (item.style) styles.add(item.style);
-      }
-      for (const c of [...cats].sort()) {
-        els.category.add(new Option(c, c));
       }
       for (const i of [...inds].sort()) {
         els.industry.add(new Option(i, i));
       }
       for (const s of [...styles].sort()) {
         els.style.add(new Option(s, s));
+      }
+      updateCategoryOptions();
+    }
+
+    function updateCategoryOptions() {
+      const q = state.search.trim().toLowerCase();
+      const cats = new Set();
+      for (const item of state.items) {
+        if (state.kind !== 'all' && item.kind !== state.kind) continue;
+        if (state.industry !== 'all' && !(item.industry || []).includes(state.industry)) continue;
+        if (state.style !== 'all' && item.style !== state.style) continue;
+        if (q) {
+          const hay = [
+            item.slug, item.title, item.description, item.category,
+            ...(item.tags || []), ...(item.industry || [])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) continue;
+        }
+        if (item.category) cats.add(item.category);
+      }
+
+      const prev = state.category;
+      els.category.innerHTML = '<option value="all">All categories</option>';
+      for (const c of [...cats].sort()) {
+        els.category.add(new Option(c, c));
+      }
+      if (prev !== 'all' && cats.has(prev)) {
+        els.category.value = prev;
+      } else {
+        state.category = 'all';
+        els.category.value = 'all';
       }
     }
 
@@ -336,13 +362,14 @@
       for (const b of els.kindPills.querySelectorAll('button')) {
         b.classList.toggle('btn-outline', b !== btn);
       }
+      updateCategoryOptions();
       render();
     });
 
-    els.search.addEventListener('input', (e) => { state.search = e.target.value; render(); });
+    els.search.addEventListener('input', (e) => { state.search = e.target.value; updateCategoryOptions(); render(); });
     els.category.addEventListener('change', (e) => { state.category = e.target.value; render(); });
-    els.industry.addEventListener('change', (e) => { state.industry = e.target.value; render(); });
-    els.style.addEventListener('change', (e) => { state.style = e.target.value; render(); });
+    els.industry.addEventListener('change', (e) => { state.industry = e.target.value; updateCategoryOptions(); render(); });
+    els.style.addEventListener('change', (e) => { state.style = e.target.value; updateCategoryOptions(); render(); });
     els.sort.addEventListener('change', (e) => { state.sort = e.target.value; render(); });
 
     els.reset.addEventListener('click', () => {
@@ -353,13 +380,13 @@
       state.style = 'all';
       state.sort = 'default';
       els.search.value = '';
-      els.category.value = 'all';
       els.industry.value = 'all';
       els.style.value = 'all';
       els.sort.value = 'default';
       for (const b of els.kindPills.querySelectorAll('button')) {
         b.classList.toggle('btn-outline', b.dataset.kind !== 'all');
       }
+      updateCategoryOptions();
       render();
     });
 
