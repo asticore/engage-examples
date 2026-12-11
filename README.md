@@ -13,7 +13,7 @@ This repository is only a library: JSON files and preview pictures. Nothing in i
 ## Use it in the builder
 
 1. In the builder's admin, open **Settings > Template libraries**.
-2. Add `https://github.com/asticore/engage-templates` (or `…/tree/<tag>` to pin a version).
+2. Add `https://github.com/asticore/engage-examples` (or `…/tree/<tag>` to pin a version).
    The repository must be public.
 3. Open the visual editor's templates panel, or **Templates > Library**. Filter by category, search by
    title or tag, and insert a section or create a page.
