@@ -2,13 +2,25 @@
   "meta": {
     "slug": "contact-booking-split",
     "kind": "section",
-    "title": "Book a demo split with checklist and form",
+    "title": "Book a demo split with checklist and form — Shine Light",
     "category": "contact",
     "description": "Demo booking section with value points on the left and a scheduling/request form card on the right. Stacks on mobile.",
-    "tags": ["contact", "demo", "booking", "form", "split"],
-    "industry": ["saas", "fintech", "agency"],
+    "tags": [
+      "contact",
+      "demo",
+      "booking",
+      "form",
+      "split",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "shine-light",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,44 +33,151 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 96,
         "paddingBottom": 96,
-        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
-        "layout": { "display": "columns", "direction": { "desktop": "row", "mobile": "column" }, "gap": { "desktop": 48, "mobile": 32 }, "alignItems": "center", "contentWidth": "boxed", "boxedWidth": 1160 }
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
       },
       "columns": [
         {
           "label": "Walkthrough",
           "width": 6,
-          "layout": { "gap": 18, "vAlign": "middle" },
+          "layout": {
+            "gap": 18,
+            "vAlign": "middle"
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Book a demo", "tag": "h6", "align": "left", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "See how it fits your team in 20 minutes", "tag": "h2", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 38, "fontWeight": 700, "lineHeight": 1.12, "mobile": { "fontSize": 28 }, "reveal": "fade-up" } },
-            { "blockType": "element", "elementType": "text-editor", "props": { "content": "A product specialist will walk through your use case, answer technical questions, and help plan your rollout.", "align": "left" }, "design": { "fontSize": 16, "textColor": "{{color.muted}}", "lineHeight": 1.65 } },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Book a demo",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "See how it fits your team in 20 minutes",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "A product specialist will walk through your use case, answer technical questions, and help plan your rollout.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 16,
+                "textColor": "{{color.muted}}",
+                "lineHeight": 1.65
+              }
+            },
             {
               "blockType": "element",
               "elementType": "list",
               "props": {
                 "items": [
-                  { "text": "Live walkthrough tailored to your workflow" },
-                  { "text": "Pricing and migration checklist for your team" },
-                  { "text": "Free sandbox workspace included after the call" }
+                  {
+                    "text": "Live walkthrough tailored to your workflow"
+                  },
+                  {
+                    "text": "Pricing and migration checklist for your team"
+                  },
+                  {
+                    "text": "Free sandbox workspace included after the call"
+                  }
                 ],
                 "marker": "check",
                 "iconColour": "{{color.primary}}",
                 "gap": 10,
                 "align": "left"
               },
-              "design": { "fontSize": 15 }
+              "design": {
+                "fontSize": 15
+              }
             }
           ]
         },
         {
           "label": "Request Form",
           "width": 6,
-          "layout": { "gap": 14 },
-          "design": { "bgType": "color", "bgColor": "{{color.surface}}", "paddingTop": 28, "paddingBottom": 28, "paddingLeft": 28, "paddingRight": 28, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}", "boxShadow": "md", "reveal": "fade-up", "revealDelay": 2 },
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "paddingTop": 28,
+            "paddingBottom": 28,
+            "paddingLeft": 28,
+            "paddingRight": 28,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "boxShadow": "md",
+            "reveal": "fade-up",
+            "revealDelay": 2
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Request a time", "tag": "h4", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 20, "fontWeight": 700 } },
-            { "blockType": "form", "showTitle": false }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Request a time",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 20,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": false
+            }
           ]
         }
       ]

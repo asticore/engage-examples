@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "slug": "hero-search-bar-forest",
+    "kind": "section",
+    "title": "Centered hero with site search bar — Forest",
+    "category": "hero",
+    "description": "Centered knowledge-base or directory hero with eyebrow, bold headline, short subtext, and an embedded search box. Stacks cleanly on mobile.",
+    "tags": [
+      "hero",
+      "search",
+      "centered",
+      "help center",
+      "directory",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "forest",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 104,
+        "paddingBottom": 104,
+        "mobile": {
+          "paddingTop": 64,
+          "paddingBottom": 64
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 780
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Help centre",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "How can we help today?",
+                "tag": "h1",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 52,
+                "fontWeight": 800,
+                "lineHeight": 1.08,
+                "mobile": {
+                  "fontSize": 34
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Search guides, setup walkthroughs, and billing answers across our library.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 18,
+                "textColor": "{{color.muted}}",
+                "lineHeight": 1.6,
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

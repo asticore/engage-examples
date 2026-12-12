@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "slug": "site-header-standard-forest",
+    "kind": "site-template",
+    "siteKind": "header",
+    "title": "Standard site header with logo, menu and CTA — Forest",
+    "category": "header",
+    "description": "Responsive site header template with brand logo on the left, horizontal nav menu in the center, and primary action button on the right.",
+    "tags": [
+      "header",
+      "navbar",
+      "site template",
+      "menu",
+      "cta",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "forest",
+    "theme": "light",
+    "colourSet": "shine-light-set",
+    "frameworks": [
+      "shine"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "mobile": {
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "row"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 12
+          },
+          "justify": "between",
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "widthMobile": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": ""
+              }
+            }
+          ]
+        },
+        {
+          "label": "Menu",
+          "widthDesktop": {
+            "value": 0,
+            "unit": "fill"
+          },
+          "widthMobile": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Primary menu",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "widthMobile": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Get started",
+                "url": "/contact",
+                "variant": "primary",
+                "size": "md",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

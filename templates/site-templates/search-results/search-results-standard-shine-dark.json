@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "slug": "search-results-standard-shine-dark",
+    "kind": "site-template",
+    "siteKind": "search-results",
+    "title": "Search results page with compact list loop — Shine Dark",
+    "category": "search-results",
+    "description": "Search input header above a single-column list loop of matching results with pagination.",
+    "tags": [
+      "search",
+      "results",
+      "loop",
+      "list",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-dark",
+    "theme": "dark",
+    "colourSet": "shine-dark-set",
+    "frameworks": [
+      "shine"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 64,
+        "mobile": {
+          "paddingTop": 40,
+          "paddingBottom": 40
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 900
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Search results",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 800,
+                "mobile": {
+                  "fontSize": 28
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "loop-grid",
+              "props": {
+                "source": "",
+                "columns": 1,
+                "orderBy": "newest",
+                "pagination": true
+              },
+              "loop": {
+                "$loop": "list-row-compact"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

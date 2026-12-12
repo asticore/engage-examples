@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "slug": "gallery-two-col-wide-shine-dark",
+    "kind": "section",
+    "title": "Two-column wide studio gallery — Shine Dark",
+    "category": "gallery",
+    "description": "Two large 16:9 photos side by side showcasing interiors and workspaces.",
+    "tags": [
+      "gallery",
+      "photos",
+      "grid",
+      "portfolio",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "mobile": {
+          "paddingTop": 53,
+          "paddingBottom": 53
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Head",
+          "width": 12,
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Gallery",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "A closer look at our work",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Grid",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 2,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 20
+                }
+              },
+              "columns": [
+                {
+                  "label": "P1",
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:interior@900|Gallery photo 1",
+                        "alt": "Gallery photo 1",
+                        "ratio": "16:9",
+                        "fit": "cover",
+                        "width": 100,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": "{{radius}}",
+                        "boxShadow": "md"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "P2",
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:modern-house@900|Gallery photo 2",
+                        "alt": "Gallery photo 2",
+                        "ratio": "16:9",
+                        "fit": "cover",
+                        "width": 100,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": "{{radius}}",
+                        "boxShadow": "md"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

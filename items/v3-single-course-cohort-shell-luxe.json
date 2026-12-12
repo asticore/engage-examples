@@ -1,0 +1,677 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "site-template",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#1a1815",
+        "textColor": "#f5efe3",
+        "fontFamily": "jost",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#2e2a23",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Cohort Course"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Roadmap, Mentors, FAQ",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Join Cohort",
+                "url": "#join",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "gradient",
+        "bgGradientAngle": 135,
+        "bgGradientFrom": "#c8a45d",
+        "bgGradientTo": "#e7d5ae",
+        "textColor": "#111111",
+        "fontFamily": "jost",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 21
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Cohort-Based Product Engineering",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "cormorant",
+                "fontWeight": 700,
+                "textColor": "#111111"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "6 weeks of live workshops, peer critiques, and production launches.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#111111"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "countdown",
+              "props": {
+                "target": "2027-09-01T17:00",
+                "expiredText": "Enrollment closed",
+                "units": 4
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Apply for Cohort",
+                "url": "#apply",
+                "variant": "secondary",
+                "size": "lg",
+                "align": "left",
+                "newTab": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Cohort workshop"
+                },
+                "alt": "Cohort workshop",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#0e0d0b",
+        "textColor": "#f5efe3",
+        "fontFamily": "jost",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "sticky-steps",
+          "stickyStepsSide": "left",
+          "stickyStepsTop": 96,
+          "stickyStepsGap": 36,
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          }
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "label": "Week 1",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Week 1: Discovery & Scope",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "cormorant",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Frame user problems and design resilient product specs.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Week 2",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Week 2: Build & Test",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "cormorant",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Ship end-to-end features with automated test coverage.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Week 3",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Week 3: Launch & Measure",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "cormorant",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Instrument telemetry and present outcomes to mentors.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#1a1815",
+        "textColor": "#f5efe3",
+        "fontFamily": "jost",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 900
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "The clearest, most practical engineering cohort I have ever taken.",
+                "cite": "Nadia Kim — Senior Product Engineer",
+                "style": "large",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#1a1815",
+        "textColor": "#f5efe3",
+        "fontFamily": "jost",
+        "paddingTop": 44,
+        "paddingBottom": 44,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#2e2a23",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 128,
+                "alt": "Cohort Course"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Cohort Course — Structured workspaces, curated catalogs, and community tools built on shared design tokens.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/engage"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/engage"
+                  }
+                ],
+                "shape": "circle",
+                "size": 20,
+                "align": "left",
+                "mode": "follow"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Curriculum",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "cormorant",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Overview",
+                    "href": "/overview"
+                  },
+                  {
+                    "text": "Catalog",
+                    "href": "/catalog"
+                  },
+                  {
+                    "text": "Pricing",
+                    "href": "/pricing"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "#c8a45d",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Admissions",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "cormorant",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Help Center",
+                    "href": "/help"
+                  },
+                  {
+                    "text": "Community",
+                    "href": "/community"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "#c8a45d",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "v3-single-course-cohort-shell-luxe",
+    "title": "Single Course Cohort Roadmap Shell — Luxe",
+    "category": "single-course",
+    "description": "LMS single course shell with countdown split hero, sticky-steps modules, and alumni quote.",
+    "tags": [
+      "site-template",
+      "single-course",
+      "cohort",
+      "sticky-steps",
+      "luxe"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "dark",
+    "style": "luxe",
+    "siteKind": "single-course",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "students",
+        "url": "https://images.unsplash.com/photo-1523240795612-9a054b0db644",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

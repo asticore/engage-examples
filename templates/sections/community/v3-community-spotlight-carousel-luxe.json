@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "slug": "v3-community-spotlight-carousel-luxe",
+    "kind": "section",
+    "title": "Featured Threads Carousel & Weekly Digest — Luxe",
+    "category": "community",
+    "description": "Carousel of editor-picked community threads paired with a weekly community digest alert.",
+    "tags": [
+      "forum",
+      "community",
+      "carousel",
+      "spotlight",
+      "luxe"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "luxe",
+    "theme": "dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "carousel",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "carouselPerView": 3,
+          "carouselArrows": true
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:team-laptop@800|Design System Audit Checklist",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Design System Audit Checklist",
+                "titleTag": "h3",
+                "text": "Pinned · 64 replies · By Elena V.",
+                "link": {
+                  "url": "#t1"
+                },
+                "linkLabel": "Read Thread",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:code@800|Zero-Downtime Schema Migrations",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Zero-Downtime Schema Migrations",
+                "titleTag": "h3",
+                "text": "Featured · 51 replies · By Marcus C.",
+                "link": {
+                  "url": "#t2"
+                },
+                "linkLabel": "Read Thread",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:workspace@800|Show Your Workspace Setup 2026",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Show Your Workspace Setup 2026",
+                "titleTag": "h3",
+                "text": "Popular · 112 replies · By Priya N.",
+                "link": {
+                  "url": "#t3"
+                },
+                "linkLabel": "Read Thread",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:conference@800|Community Meetup Recap & Slides",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Community Meetup Recap & Slides",
+                "titleTag": "h3",
+                "text": "Notes · 29 replies · By Jordan L.",
+                "link": {
+                  "url": "#t4"
+                },
+                "linkLabel": "Read Thread",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 10,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 960
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "info",
+                "title": "Weekly Community Digest",
+                "text": "Get the top 5 solved threads and community spotlights every Friday morning.",
+                "placement": "inline",
+                "buttonText": "Subscribe",
+                "buttonUrl": {
+                  "url": "#digest"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

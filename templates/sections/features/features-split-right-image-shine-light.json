@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "slug": "features-split-right-image-shine-light",
+    "kind": "section",
+    "title": "Split features with checklist left and photo right — Shine Light",
+    "category": "features",
+    "description": "Feature summary and check-marked list on the left paired with a workspace photo on the right.",
+    "tags": [
+      "features",
+      "split",
+      "checklist",
+      "photo",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 58,
+          "paddingBottom": 58
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center"
+        }
+      },
+      "columns": [
+        {
+          "label": "Copy",
+          "width": 6,
+          "layout": {
+            "gap": 18,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Why teams love it",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Everything needed to publish faster",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Skip repetitive layout fixes and focus on your message.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 17,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Responsive mobile grids included"
+                  },
+                  {
+                    "text": "Consistent Shine colour tokens"
+                  },
+                  {
+                    "text": "Lightweight Spark interactions"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.text}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Explore features",
+                "url": "/features",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              },
+              "design": {}
+            }
+          ]
+        },
+        {
+          "label": "Photo",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:meeting2@1200|Team collaborating",
+                "alt": "Team collaborating",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "lg",
+                "reveal": "zoom"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

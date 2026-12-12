@@ -1,0 +1,717 @@
+{
+  "meta": {
+    "slug": "v3-product-gallery-tabs-luxe",
+    "kind": "page",
+    "title": "Product Page with Gallery, Buy Box & Spec Tabs — Luxe",
+    "category": "product-page",
+    "description": "6/6 product gallery and buy-box with rating/price/checklist, tabbed specs table, and customer reviews grid.",
+    "tags": [
+      "shop",
+      "product-page",
+      "gallery",
+      "specs",
+      "luxe"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "luxe",
+    "theme": "dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Northwind Goods"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Shop, Audio, Support",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Cart (1)",
+                "url": "#cart",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 8,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 8,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "breadcrumbs",
+              "props": {
+                "items": [
+                  {
+                    "label": "Shop",
+                    "url": "/shop"
+                  },
+                  {
+                    "label": "Audio",
+                    "url": "/shop/audio"
+                  },
+                  {
+                    "label": "Studio Reference Headphones",
+                    "url": ""
+                  }
+                ],
+                "separator": "/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 23
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:headphones@800|Studio Reference Headphones",
+                "alt": "Studio Reference Headphones",
+                "ratio": "1:1",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.bg}}",
+                "textColor": "{{color.text}}",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 12,
+                "paddingBottom": 0,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 3,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 12,
+                  "contentWidth": "boxed",
+                  "boxedWidth": 1200
+                }
+              },
+              "columns": [
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:headphones@800|Angle 1",
+                        "alt": "Angle 1",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 100,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": "{{radius}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:desk@800|Angle 2",
+                        "alt": "Angle 2",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 100,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": "{{radius}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:laptop@800|Angle 3",
+                        "alt": "Angle 3",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 100,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": "{{radius}}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Studio Reference Wireless Headphones",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 4.9,
+                "scale": 5,
+                "title": "4.9 (418 verified reviews)",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "$249.00",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "textColor": "{{color.primary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Custom 45mm planar drivers, lossless USB-C audio, and breathable memory-foam ear cushions for all-day focus.",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "40-hour battery with 10-minute fast charge"
+                  },
+                  {
+                    "text": "Multipoint Bluetooth 5.3 + USB-C DAC mode"
+                  },
+                  {
+                    "text": "Includes hardshell travel case & braided cable"
+                  },
+                  {
+                    "text": "2-year full hardware warranty"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Add to Cart — $249",
+                "url": "#cart",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left",
+                "newTab": false
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Save to Wishlist",
+                "url": "#wishlist",
+                "variant": "secondary",
+                "size": "md",
+                "align": "left",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "tabs",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1080
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "label": "Technical Specs",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Specification | Value\nDriver Size | 45mm Custom Planar Magnetic\nFrequency Response | 10Hz – 42kHz\nBattery Life | 40 hrs (ANC On) / 55 hrs (ANC Off)\nWeight | 265g",
+                "headerRow": true,
+                "striped": true
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Shipping & Returns",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Orders ship free within 24 hours via express courier. Try risk-free for 30 days with prepaid return labels.",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Care & Repair",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Wipe ear cushions with a dry microfiber cloth. Replacement pads and headbands are modular and user-serviceable.",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "grid",
+          "gridColumns": 3,
+          "gridColumnsTablet": 2,
+          "gridColumnsMobile": 1,
+          "gridGap": 22,
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "bgType": "color",
+          "bgColor": "{{color.surface}}",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "{{color.border}}",
+          "borderRadius": "{{radius}}",
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "Best neutral tuning I have heard under $400.",
+                "cite": "Alex M. — Audio Engineer",
+                "style": "bar",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "bgType": "color",
+          "bgColor": "{{color.surface}}",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "{{color.border}}",
+          "borderRadius": "{{radius}}",
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "Zero clamping fatigue even on 10-hour flights.",
+                "cite": "Hannah R. — Product Lead",
+                "style": "bar",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "bgType": "color",
+          "bgColor": "{{color.surface}}",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "{{color.border}}",
+          "borderRadius": "{{radius}}",
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "USB-C lossless mode replaces my desktop DAC.",
+                "cite": "Sam K. — Producer",
+                "style": "bar",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 44,
+        "paddingBottom": 44,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 128,
+                "alt": "Northwind Goods"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Northwind Goods — Structured workspaces, curated catalogs, and community tools built on shared design tokens.",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/engage"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/engage"
+                  }
+                ],
+                "shape": "circle",
+                "size": 20,
+                "align": "left",
+                "mode": "follow"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Products",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Overview",
+                    "href": "/overview"
+                  },
+                  {
+                    "text": "Catalog",
+                    "href": "/catalog"
+                  },
+                  {
+                    "text": "Pricing",
+                    "href": "/pricing"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "{{color.primary}}",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Warranty",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Help Center",
+                    "href": "/help"
+                  },
+                  {
+                    "text": "Community",
+                    "href": "/community"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "{{color.primary}}",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

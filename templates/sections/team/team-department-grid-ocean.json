@@ -1,0 +1,362 @@
+{
+  "meta": {
+    "slug": "team-department-grid-ocean",
+    "kind": "section",
+    "title": "Team cards with portraits and bios — Ocean",
+    "category": "team",
+    "description": "Centered heading above a three-column grid of team member cards with square portraits, names, roles, and short bios. Collapses to one column on mobile.",
+    "tags": [
+      "team",
+      "cards",
+      "grid",
+      "portraits",
+      "bios",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "ocean",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Heading",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Our team",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Meet the specialists behind the work",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Members",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 3,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 24,
+                  "gridGapMobile": 20
+                }
+              },
+              "columns": [
+                {
+                  "label": "Member 1",
+                  "width": 4,
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 24,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "reveal": "fade-up",
+                    "revealDelay": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:portrait-w4@600|Maya Chen",
+                        "alt": "Maya Chen",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 100,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": "{{radius}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Maya Chen",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 20,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Design Director",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "fontWeight": 600,
+                        "textColor": "{{color.primary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Leads brand systems, typography, and accessible web layouts.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "textColor": "{{color.muted}}",
+                        "lineHeight": 1.55
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Member 2",
+                  "width": 4,
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 24,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "reveal": "fade-up",
+                    "revealDelay": 2
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:portrait-m4@600|Ethan Brooks",
+                        "alt": "Ethan Brooks",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 100,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": "{{radius}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Ethan Brooks",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 20,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Engineering Lead",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "fontWeight": 600,
+                        "textColor": "{{color.primary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Builds fast, zero-bloat front-end architecture and tooling.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "textColor": "{{color.muted}}",
+                        "lineHeight": 1.55
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Member 3",
+                  "width": 4,
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 24,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "reveal": "fade-up",
+                    "revealDelay": 4
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:portrait-w5@600|Nadia Patel",
+                        "alt": "Nadia Patel",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 100,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": "{{radius}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Nadia Patel",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 20,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Client Strategy",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "fontWeight": 600,
+                        "textColor": "{{color.primary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Helps growing teams plan launches and measure conversion.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "textColor": "{{color.muted}}",
+                        "lineHeight": 1.55
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

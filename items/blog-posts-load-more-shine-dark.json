@@ -1,0 +1,105 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 1,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#0b1020",
+        "textColor": "#f8fafc",
+        "fontFamily": "inter",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          }
+        }
+      },
+      "columns": [
+        {
+          "label": "Posts",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "From the journal",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 30
+                },
+                "reveal": "fade-up",
+                "revealDelay": 1
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "loop",
+              "props": {
+                "source": "posts",
+                "count": 6,
+                "orderBy": "date",
+                "order": "desc",
+                "layout": "grid",
+                "columns": 3,
+                "showImage": true,
+                "showExcerpt": true,
+                "showDate": true,
+                "emptyText": "Nothing to show yet.",
+                "loadMore": true,
+                "pagination": false
+              },
+              "design": {}
+            }
+          ],
+          "layout": {
+            "gap": 32
+          }
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "blog-posts-load-more-shine-dark",
+    "title": "Latest posts with Load more button — Shine Dark",
+    "category": "blog",
+    "description": "Three-column grid of posts with a Load more button that adds the next batch without leaving the page.",
+    "tags": [
+      "blog",
+      "posts",
+      "load-more",
+      "grid",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "dark",
+    "style": "shine-dark",
+    "frameworks": [
+      "shine"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

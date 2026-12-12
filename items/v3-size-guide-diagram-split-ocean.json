@@ -1,0 +1,159 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "popup",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f0f9ff",
+        "textColor": "#0c1a2b",
+        "fontFamily": "inter",
+        "paddingTop": 26,
+        "paddingBottom": 26,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#dbeafe",
+        "borderRadius": 8,
+        "layout": {
+          "display": "modal",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 740,
+          "modalLabel": "Fit & Sizing",
+          "modalWidth": 740,
+          "modalStyle": "button"
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Garment fit guide reference"
+                },
+                "alt": "Garment fit guide reference",
+                "ratio": "3:4",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": 8
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Chest: measure around fullest part"
+                  },
+                  {
+                    "text": "Waist: measure at natural narrowest point"
+                  },
+                  {
+                    "text": "Length: top of shoulder seam to hem"
+                  }
+                ],
+                "marker": "numbers",
+                "iconColour": "#0369a1",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Footwear & Apparel Sizing",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "montserrat",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "US | EU | UK | Foot (cm)\n8 | 41 | 7 | 26.0\n9 | 42 | 8 | 27.0\n10 | 43 | 9 | 28.0\n11 | 44 | 10 | 29.0",
+                "headerRow": true,
+                "striped": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Close & Pick Size",
+                "url": "#select-size",
+                "variant": "primary",
+                "size": "md",
+                "align": "left",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "v3-size-guide-diagram-split-ocean",
+    "title": "Split Fit Diagram & Measurement Modal — Ocean",
+    "category": "size-guide-popup",
+    "description": "6/6 split size guide modal with garment fit reference photo, how-to-measure checklist, and sizing table.",
+    "tags": [
+      "popup",
+      "size-guide-popup",
+      "diagram",
+      "modal",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "ocean",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "fashion",
+        "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

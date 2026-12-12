@@ -1,0 +1,565 @@
+{
+  "meta": {
+    "slug": "v3-booking-page-studio-shine-dark",
+    "kind": "page",
+    "title": "Full Booking Page with Menu, Form, Hours & Map — Shine Dark",
+    "category": "booking-page",
+    "description": "Service menu tabs, 6/6 scheduling form and business hours, location map, and booking policy FAQ accordion.",
+    "tags": [
+      "booking",
+      "booking-page",
+      "appointments",
+      "map",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-dark",
+    "theme": "dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "BookStudio"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Services, Specialists, Location",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Book Now",
+                "url": "#book-form",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 40,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 880
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Schedule Your Session Online",
+                "tag": "h1",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Pick a service package, choose your preferred date, and receive an instant calendar confirmation.",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "tabs",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1080
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "label": "Individual Sessions",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Service | Duration | Price\nIntro Discovery | 30 min | Free\nStandard Session | 60 min | $140\nExtended Intensive | 90 min | $210",
+                "headerRow": true,
+                "striped": true
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Group Workshops",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Workshop | Group Size | Price\nTeam Sprint | Up to 8 | $680\nDepartment Bootcamp | Up to 20 | $1,450",
+                "headerRow": true,
+                "striped": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 21
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "bgType": "color",
+          "bgColor": "{{color.surface}}",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "{{color.border}}",
+          "borderRadius": "{{radius}}",
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "form",
+              "showTitle": true,
+              "heading": "Appointment Request Form",
+              "intro": "Confirmations and reschedule links are sent automatically."
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "bgType": "color",
+          "bgColor": "{{color.surface}}",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "{{color.border}}",
+          "borderRadius": "{{radius}}",
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "business-hours",
+              "props": {
+                "title": "Opening & Appointment Hours",
+                "rows": [
+                  {
+                    "day": "mon",
+                    "open": "09:00",
+                    "close": "18:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "tue",
+                    "open": "09:00",
+                    "close": "18:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "wed",
+                    "open": "09:00",
+                    "close": "18:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "thu",
+                    "open": "09:00",
+                    "close": "18:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "fri",
+                    "open": "09:00",
+                    "close": "17:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "sat",
+                    "open": "10:00",
+                    "close": "14:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "sun",
+                    "open": "09:00",
+                    "close": "17:00",
+                    "closed": true
+                  }
+                ],
+                "timezone": "UTC",
+                "showStatus": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "map",
+              "props": {
+                "address": "420 Market St, San Francisco, CA",
+                "zoom": 14,
+                "height": 240,
+                "title": "Studio map"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "accordion",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 920
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "label": "What is your cancellation and rescheduling policy?",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Reschedule or cancel free of charge up to 24 hours before your scheduled time.",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Can I switch between remote and in-person?",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Yes — every appointment supports both in-person studio attendance and HD video conferencing.",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 44,
+        "paddingBottom": 44,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 128,
+                "alt": "BookStudio"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "BookStudio — Structured workspaces, curated catalogs, and community tools built on shared design tokens.",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/engage"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/engage"
+                  }
+                ],
+                "shape": "circle",
+                "size": 20,
+                "align": "left",
+                "mode": "follow"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Scheduling",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Overview",
+                    "href": "/overview"
+                  },
+                  {
+                    "text": "Catalog",
+                    "href": "/catalog"
+                  },
+                  {
+                    "text": "Pricing",
+                    "href": "/pricing"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "{{color.primary}}",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Policies",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Help Center",
+                    "href": "/help"
+                  },
+                  {
+                    "text": "Community",
+                    "href": "/community"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "{{color.primary}}",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "slug": "blog-featured-shine-light",
+    "kind": "section",
+    "title": "Two-column featured articles section — Shine Light",
+    "category": "blog",
+    "description": "Dark-mode two-column editorial cards for product engineering blogs.",
+    "tags": [
+      "blog",
+      "articles",
+      "cards",
+      "grid",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "mobile": {
+          "paddingTop": 53,
+          "paddingBottom": 53
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Head",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Journal",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Latest articles",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Posts",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 2,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 20
+                }
+              },
+              "columns": [
+                {
+                  "label": "Designing calmer team workflows",
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": "img:office@800",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Designing calmer team workflows",
+                        "titleTag": "h4",
+                        "text": "Practical habits for async product teams.",
+                        "link": {
+                          "url": "/blog"
+                        },
+                        "linkLabel": "Read more",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.bg}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Shipping faster with shared tokens",
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": "img:code@800",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Shipping faster with shared tokens",
+                        "titleTag": "h4",
+                        "text": "How semantic tokens prevent CSS drift.",
+                        "link": {
+                          "url": "/blog"
+                        },
+                        "linkLabel": "Read more",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.bg}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

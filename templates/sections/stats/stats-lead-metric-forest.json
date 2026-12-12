@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "slug": "stats-lead-metric-forest",
+    "kind": "section",
+    "title": "Lead metric paired with three supporting stats — Forest",
+    "category": "stats",
+    "description": "Large hero-sized metric on the left paired with a three-column row of supporting counters on the right. Stacks cleanly on mobile.",
+    "tags": [
+      "stats",
+      "lead metric",
+      "counters",
+      "split",
+      "kpi",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "forest",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Lead Metric",
+          "width": 4,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface2}}",
+            "paddingTop": 32,
+            "paddingBottom": 32,
+            "paddingLeft": 28,
+            "paddingRight": 28,
+            "borderRadius": "{{radius}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 98,
+                "decimals": 0,
+                "suffix": "%",
+                "title": "Customer satisfaction",
+                "separator": false,
+                "animate": true,
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Measured across 4,200+ post-launch surveys in 2026.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Supporting Stats",
+          "width": 8,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 3,
+                  "gridColumnsTablet": 3,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 20,
+                  "gridGapMobile": 16
+                }
+              },
+              "columns": [
+                {
+                  "label": "S1",
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 140,
+                        "decimals": 0,
+                        "suffix": "+",
+                        "title": "Countries served",
+                        "separator": false,
+                        "animate": true,
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontWeight": 800
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "S2",
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 250,
+                        "decimals": 0,
+                        "suffix": "K",
+                        "title": "Sites published",
+                        "separator": false,
+                        "animate": true,
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontWeight": 800
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "S3",
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 15,
+                        "decimals": 0,
+                        "suffix": "m",
+                        "title": "Median reply time",
+                        "separator": false,
+                        "animate": true,
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontWeight": 800
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

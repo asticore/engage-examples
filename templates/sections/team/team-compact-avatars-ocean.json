@@ -1,0 +1,347 @@
+{
+  "meta": {
+    "slug": "team-compact-avatars-ocean",
+    "kind": "section",
+    "title": "Compact four-column avatar team strip — Ocean",
+    "category": "team",
+    "description": "Centered heading above four compact circular portrait cards with names and job titles. Wraps to two columns on tablet and one on mobile.",
+    "tags": [
+      "team",
+      "avatars",
+      "compact",
+      "grid",
+      "people",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "ocean",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 80,
+        "paddingBottom": 80,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Heading",
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "People",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "The team behind every release",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Avatars",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 4,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 24,
+                  "gridGapMobile": 20
+                }
+              },
+              "columns": [
+                {
+                  "label": "Person 1",
+                  "width": 3,
+                  "layout": {
+                    "gap": 8
+                  },
+                  "design": {
+                    "textAlign": "center",
+                    "reveal": "fade-up",
+                    "revealDelay": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:portrait-w1@400|Claire Bennett",
+                        "alt": "Claire Bennett",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 60,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": 999
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Claire Bennett",
+                        "tag": "h5",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 17,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Co-founder & CEO",
+                        "align": "center"
+                      },
+                      "design": {
+                        "fontSize": 14,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Person 2",
+                  "width": 3,
+                  "layout": {
+                    "gap": 8
+                  },
+                  "design": {
+                    "textAlign": "center",
+                    "reveal": "fade-up",
+                    "revealDelay": 1
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:portrait-m1@400|David Morales",
+                        "alt": "David Morales",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 60,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": 999
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "David Morales",
+                        "tag": "h5",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 17,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Head of Design",
+                        "align": "center"
+                      },
+                      "design": {
+                        "fontSize": 14,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Person 3",
+                  "width": 3,
+                  "layout": {
+                    "gap": 8
+                  },
+                  "design": {
+                    "textAlign": "center",
+                    "reveal": "fade-up",
+                    "revealDelay": 2
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:portrait-w2@400|Hannah Kim",
+                        "alt": "Hannah Kim",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 60,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": 999
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Hannah Kim",
+                        "tag": "h5",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 17,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Lead Engineer",
+                        "align": "center"
+                      },
+                      "design": {
+                        "fontSize": 14,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Person 4",
+                  "width": 3,
+                  "layout": {
+                    "gap": 8
+                  },
+                  "design": {
+                    "textAlign": "center",
+                    "reveal": "fade-up",
+                    "revealDelay": 3
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:portrait-m2@400|Liam Patel",
+                        "alt": "Liam Patel",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 60,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": 999
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Liam Patel",
+                        "tag": "h5",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 17,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Customer Success",
+                        "align": "center"
+                      },
+                      "design": {
+                        "fontSize": 14,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

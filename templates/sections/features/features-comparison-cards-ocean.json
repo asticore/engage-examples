@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "slug": "features-comparison-cards-ocean",
+    "kind": "section",
+    "title": "Before and after comparison cards — Ocean",
+    "category": "features",
+    "description": "Centered heading above two side-by-side comparison cards contrasting the old manual workflow with the streamlined new workflow. Stacks on mobile.",
+    "tags": [
+      "features",
+      "comparison",
+      "before after",
+      "cards",
+      "split",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "ocean",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1100
+        }
+      },
+      "columns": [
+        {
+          "label": "Heading",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Why switch",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "A faster way to build and update pages",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Comparison",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 2,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 24,
+                  "gridGapMobile": 20
+                }
+              },
+              "columns": [
+                {
+                  "label": "Before",
+                  "width": 6,
+                  "layout": {
+                    "gap": 16
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 28,
+                    "paddingRight": 28,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "reveal": "fade-up",
+                    "revealDelay": 1
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "The old way",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 22,
+                        "fontWeight": 700,
+                        "textColor": "{{color.muted}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "list",
+                      "props": {
+                        "items": [
+                          {
+                            "text": "Weeks spent wiring custom stylesheets from scratch"
+                          },
+                          {
+                            "text": "Broken spacing and overlapping columns on phones"
+                          },
+                          {
+                            "text": "Manual colour updates across dozens of files"
+                          },
+                          {
+                            "text": "Heavy scripts slowing down first paint"
+                          }
+                        ],
+                        "marker": "dash",
+                        "gap": 12,
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "After",
+                  "width": 6,
+                  "layout": {
+                    "gap": 16
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 28,
+                    "paddingRight": 28,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.primary}}",
+                    "boxShadow": "md",
+                    "reveal": "fade-up",
+                    "revealDelay": 3
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "With Engage + Shine",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 22,
+                        "fontWeight": 700,
+                        "textColor": "{{color.primary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "list",
+                      "props": {
+                        "items": [
+                          {
+                            "text": "Drop in tested sections and publish the same day"
+                          },
+                          {
+                            "text": "Mobile stacking and padding tuned at 375 px"
+                          },
+                          {
+                            "text": "One theme preset restyles every block together"
+                          },
+                          {
+                            "text": "Lightweight CSS and lazy-loaded Spark motion"
+                          }
+                        ],
+                        "marker": "check",
+                        "iconColour": "{{color.primary}}",
+                        "gap": 12,
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "textColor": "{{color.text}}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

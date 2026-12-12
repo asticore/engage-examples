@@ -10,8 +10,8 @@
         "bgColor": "#0b1020",
         "textColor": "#f8fafc",
         "fontFamily": "inter",
-        "paddingTop": 20,
-        "paddingBottom": 20,
+        "paddingTop": 16,
+        "paddingBottom": 16,
         "mobile": {
           "paddingTop": 12,
           "paddingBottom": 12
@@ -22,19 +22,15 @@
             "desktop": "row",
             "mobile": "row"
           },
-          "contentWidth": "boxed",
-          "boxedWidth": 1200,
-          "alignItems": "center",
-          "justify": "between",
           "gap": {
             "desktop": 24,
             "mobile": 12
           },
-          "wrap": false
-        },
-        "borderWidth": 1,
-        "borderColor": "#1f2937",
-        "borderStyle": "solid"
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "justify": "between",
+          "alignItems": "center"
+        }
       },
       "columns": [
         {
@@ -47,15 +43,13 @@
             "value": 0,
             "unit": "auto"
           },
-          "layout": {
-            "vAlign": "middle"
-          },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "site-logo",
               "props": {
-                "width": 132
+                "width": 136,
+                "alt": ""
               }
             }
           ]
@@ -70,31 +64,24 @@
             "value": 0,
             "unit": "auto"
           },
-          "layout": {
-            "vAlign": "middle"
-          },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "nav-menu",
               "props": {
                 "layout": "horizontal",
-                "label": "Main menu",
+                "label": "Main navigation",
                 "mobileBreakpoint": "768",
                 "mobileStyle": "offcanvas",
-                "submenuStyle": "dropdown"
-              },
-              "design": {
-                "fontWeight": 500,
-                "fontSize": 15,
-                "textAlign": "center",
-                "textColor": "#94a3b8"
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
               }
             }
           ]
         },
         {
-          "label": "Action",
+          "label": "CTA",
           "widthDesktop": {
             "value": 0,
             "unit": "auto"
@@ -103,28 +90,18 @@
             "value": 0,
             "unit": "auto"
           },
-          "layout": {
-            "vAlign": "middle"
-          },
-          "design": {
-            "hideOnMobile": true
-          },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "button",
               "props": {
-                "text": "Start building",
-                "url": "/signup",
-                "variant": "secondary",
+                "text": "Start free",
+                "url": "/contact",
+                "variant": "primary",
                 "size": "md",
                 "align": "right"
               },
-              "design": {
-                "borderFx": "glow",
-                "borderFxColor": "#818cf8",
-                "borderRadius": 12
-              }
+              "design": {}
             }
           ]
         }
@@ -934,7 +911,7 @@
   "requires": {},
   "meta": {
     "slug": "coming-soon-waitlist",
-    "title": "Dark coming soon and waitlist page",
+    "title": "Coming soon and waitlist landing page — Shine Dark",
     "category": "landing",
     "description": "Focused pre-launch waitlist page: transparent dark header, waitlist form hero, stacking feature cards, 3-tier dark pricing preview, glow CTA, and minimal footer.",
     "tags": [
@@ -942,11 +919,10 @@
       "waitlist",
       "launch",
       "dark",
-      "landing"
+      "landing",
+      "shine-dark"
     ],
     "industry": [
-      "saas",
-      "ai",
       "general"
     ],
     "theme": "dark",
@@ -956,7 +932,7 @@
       "effix"
     ],
     "sections": [
-      "header-dark-transparent",
+      "header-split-cta-dark",
       "hero-waitlist-form",
       "features-stacked-cards",
       "cta-border-glow",

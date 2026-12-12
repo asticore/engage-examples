@@ -1,0 +1,121 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "site-template",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "paddingTop": 48,
+        "paddingBottom": 48
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "archive-filter",
+              "props": {
+                "showPrice": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "loop-grid",
+              "props": {
+                "source": "",
+                "columns": 3,
+                "orderBy": "newest",
+                "pagination": true,
+                "loopRef": "product-card-standard"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "loops": [
+    {
+      "slug": "product-card-standard",
+      "title": "Product card with image, name and price — Shine Light",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "paddingTop": 0,
+            "paddingBottom": 16
+          },
+          "columns": [
+            {
+              "width": 12,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "post-featured-image",
+                  "props": {}
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "post-title",
+                  "props": {
+                    "level": "h3"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "product-price",
+                  "props": {}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "slug": "archive-shop-three-column-ocean",
+    "title": "Shop archive with filter bar and three column loop — Ocean",
+    "category": "archive-shop",
+    "description": "Filter bar above a three column grid of product cards with numbered pages. One column on small screens.",
+    "tags": [
+      "shop",
+      "archive",
+      "grid",
+      "filters",
+      "loop",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "ocean",
+    "siteKind": "archive-shop",
+    "colourSet": "shine-light-set",
+    "parameters": [
+      {
+        "name": "columns",
+        "type": "number",
+        "label": "Columns",
+        "default": 3,
+        "targets": [
+          "tree.0.columns.0.blocks.1.props.columns"
+        ]
+      }
+    ],
+    "frameworks": [
+      "shine"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

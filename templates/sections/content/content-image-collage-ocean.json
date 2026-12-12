@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "slug": "content-image-collage-ocean",
+    "kind": "section",
+    "title": "Split story with two-photo collage — Ocean",
+    "category": "content",
+    "description": "Headline, copy, and action button on the left paired with two side-by-side portrait photos on the right. Stacks on mobile.",
+    "tags": [
+      "content",
+      "collage",
+      "split",
+      "photos",
+      "story",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "ocean",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Copy",
+          "width": 6,
+          "layout": {
+            "gap": 18,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Seasonal kitchen",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Locally sourced ingredients, prepared fresh daily",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Our menu shifts every few weeks to follow regional growers, bakers, and small-batch roasters.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 17,
+                "textColor": "{{color.muted}}",
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Explore the menu",
+                "url": "/menu",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Collage",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 2,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 2,
+                  "gridGap": 16,
+                  "gridGapMobile": 12
+                }
+              },
+              "columns": [
+                {
+                  "label": "P1",
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:food@800|Freshly plated seasonal dish",
+                        "alt": "Freshly plated seasonal dish",
+                        "ratio": "3:4",
+                        "fit": "cover",
+                        "width": 100,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": "{{radius}}",
+                        "boxShadow": "md",
+                        "reveal": "zoom"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "P2",
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:restaurant-table@800|Warm dining room table",
+                        "alt": "Warm dining room table",
+                        "ratio": "3:4",
+                        "fit": "cover",
+                        "width": 100,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": "{{radius}}",
+                        "boxShadow": "md",
+                        "reveal": "zoom",
+                        "revealDelay": 2
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

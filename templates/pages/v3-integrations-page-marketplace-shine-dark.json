@@ -1,0 +1,690 @@
+{
+  "meta": {
+    "slug": "v3-integrations-page-marketplace-shine-dark",
+    "kind": "page",
+    "title": "Integrations Marketplace with Filter Sidebar — Shine Dark",
+    "category": "integrations-page",
+    "description": "Search hero, 3-col left category filter sidebar, 9-col 3-col partner app cards grid, and API CTA.",
+    "tags": [
+      "integrations",
+      "integrations-page",
+      "marketplace",
+      "sidebar",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-dark",
+    "theme": "dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "App Marketplace"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Apps, API, Partners",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Build Integration",
+                "url": "#api",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 44,
+        "paddingBottom": 44,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 14,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 900
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Integrations & Partner Marketplace",
+                "tag": "h1",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Connect your stack in two clicks with 120+ verified apps and developer connectors.",
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {
+                "placeholder": "Search apps (e.g. Stripe, Slack, HubSpot)...",
+                "buttonLabel": "Search Apps",
+                "liveResults": true,
+                "maxResults": 5,
+                "showType": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "bgType": "color",
+          "bgColor": "{{color.surface}}",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "{{color.border}}",
+          "borderRadius": "{{radius}}",
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Categories",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "All Apps (124)",
+                    "href": "#all"
+                  },
+                  {
+                    "text": "CRM & Marketing (28)",
+                    "href": "#crm"
+                  },
+                  {
+                    "text": "Payments & Tax (19)",
+                    "href": "#pay"
+                  },
+                  {
+                    "text": "Analytics & BI (24)",
+                    "href": "#bi"
+                  },
+                  {
+                    "text": "Security & SSO (15)",
+                    "href": "#sec"
+                  }
+                ],
+                "marker": "arrow",
+                "iconColour": "{{color.primary}}",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "showLine": true,
+                "gap": 12,
+                "style": "solid",
+                "weight": 1,
+                "width": 100,
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Request an Integration",
+                "url": "#request",
+                "variant": "secondary",
+                "size": "sm",
+                "align": "left",
+                "newTab": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 9,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.bg}}",
+                "textColor": "{{color.text}}",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 0,
+                "paddingBottom": 0,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 3,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 20,
+                  "contentWidth": "boxed",
+                  "boxedWidth": 1200
+                }
+              },
+              "columns": [
+                {
+                  "bgType": "color",
+                  "bgColor": "{{color.surface}}",
+                  "borderWidth": 1,
+                  "borderStyle": "solid",
+                  "borderColor": "{{color.border}}",
+                  "borderRadius": "{{radius}}",
+                  "paddingTop": 20,
+                  "paddingBottom": 20,
+                  "paddingLeft": 20,
+                  "paddingRight": 20,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "gift",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Stripe Checkout",
+                        "titleTag": "h3",
+                        "text": "Payments · Sync orders & subscriptions.",
+                        "link": {
+                          "url": "#a1"
+                        },
+                        "linkLabel": "Install",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "bgType": "color",
+                  "bgColor": "{{color.surface}}",
+                  "borderWidth": 1,
+                  "borderStyle": "solid",
+                  "borderColor": "{{color.border}}",
+                  "borderRadius": "{{radius}}",
+                  "paddingTop": 20,
+                  "paddingBottom": 20,
+                  "paddingLeft": 20,
+                  "paddingRight": 20,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "mail",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Postmark Email",
+                        "titleTag": "h3",
+                        "text": "Messaging · Reliable transactional mail.",
+                        "link": {
+                          "url": "#a2"
+                        },
+                        "linkLabel": "Install",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "bgType": "color",
+                  "bgColor": "{{color.surface}}",
+                  "borderWidth": 1,
+                  "borderStyle": "solid",
+                  "borderColor": "{{color.border}}",
+                  "borderRadius": "{{radius}}",
+                  "paddingTop": 20,
+                  "paddingBottom": 20,
+                  "paddingLeft": 20,
+                  "paddingRight": 20,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "bolt",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Zapier & Make",
+                        "titleTag": "h3",
+                        "text": "Automation · 5,000+ trigger workflows.",
+                        "link": {
+                          "url": "#a3"
+                        },
+                        "linkLabel": "Install",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "bgType": "color",
+                  "bgColor": "{{color.surface}}",
+                  "borderWidth": 1,
+                  "borderStyle": "solid",
+                  "borderColor": "{{color.border}}",
+                  "borderRadius": "{{radius}}",
+                  "paddingTop": 20,
+                  "paddingBottom": 20,
+                  "paddingLeft": 20,
+                  "paddingRight": 20,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "shield",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Okta Workforce",
+                        "titleTag": "h3",
+                        "text": "Identity · Automated SCIM provisioning.",
+                        "link": {
+                          "url": "#a4"
+                        },
+                        "linkLabel": "Install",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "bgType": "color",
+                  "bgColor": "{{color.surface}}",
+                  "borderWidth": 1,
+                  "borderStyle": "solid",
+                  "borderColor": "{{color.border}}",
+                  "borderRadius": "{{radius}}",
+                  "paddingTop": 20,
+                  "paddingBottom": 20,
+                  "paddingLeft": 20,
+                  "paddingRight": 20,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "sparkle",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Segment CDP",
+                        "titleTag": "h3",
+                        "text": "Analytics · Real-time event warehouse.",
+                        "link": {
+                          "url": "#a5"
+                        },
+                        "linkLabel": "Install",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "bgType": "color",
+                  "bgColor": "{{color.surface}}",
+                  "borderWidth": 1,
+                  "borderStyle": "solid",
+                  "borderColor": "{{color.border}}",
+                  "borderRadius": "{{radius}}",
+                  "paddingTop": 20,
+                  "paddingBottom": 20,
+                  "paddingLeft": 20,
+                  "paddingRight": 20,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "user",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Intercom Desk",
+                        "titleTag": "h3",
+                        "text": "Support · Sync customer context cards.",
+                        "link": {
+                          "url": "#a6"
+                        },
+                        "linkLabel": "Install",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 44,
+        "paddingBottom": 44,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 128,
+                "alt": "App Marketplace"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "App Marketplace — Structured workspaces, curated catalogs, and community tools built on shared design tokens.",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/engage"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/engage"
+                  }
+                ],
+                "shape": "circle",
+                "size": 20,
+                "align": "left",
+                "mode": "follow"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Directory",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Overview",
+                    "href": "/overview"
+                  },
+                  {
+                    "text": "Catalog",
+                    "href": "/catalog"
+                  },
+                  {
+                    "text": "Pricing",
+                    "href": "/pricing"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "{{color.primary}}",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Developers",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Help Center",
+                    "href": "/help"
+                  },
+                  {
+                    "text": "Community",
+                    "href": "/community"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "{{color.primary}}",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

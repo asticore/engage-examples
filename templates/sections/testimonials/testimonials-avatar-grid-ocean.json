@@ -1,0 +1,307 @@
+{
+  "meta": {
+    "slug": "testimonials-avatar-grid-ocean",
+    "kind": "section",
+    "title": "Three-column compact review cards — Ocean",
+    "category": "testimonials",
+    "description": "Centered heading above three compact review cards with circular portraits, quotes, and author names. Stacks on mobile.",
+    "tags": [
+      "testimonials",
+      "avatars",
+      "cards",
+      "three column",
+      "reviews",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "ocean",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Heading",
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Reviews",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "What customers are saying",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Reviews",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 3,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 24,
+                  "gridGapMobile": 16
+                }
+              },
+              "columns": [
+                {
+                  "label": "R1",
+                  "width": 4,
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:portrait-w4@200|Maya Chen",
+                        "alt": "Maya Chen",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 20,
+                        "align": "left"
+                      },
+                      "design": {
+                        "borderRadius": 999
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "\"Fastest turnaround we have had on a brand refresh.\"",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Maya Chen · Studio Lead",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "fontWeight": 700,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "R2",
+                  "width": 4,
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:portrait-m4@200|Ethan Brooks",
+                        "alt": "Ethan Brooks",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 20,
+                        "align": "left"
+                      },
+                      "design": {
+                        "borderRadius": 999
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "\"Everything looks crisp on phones without extra CSS.\"",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Ethan Brooks · Product Lead",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "fontWeight": 700,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "R3",
+                  "width": 4,
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:portrait-w5@200|Nadia Patel",
+                        "alt": "Nadia Patel",
+                        "ratio": "1:1",
+                        "fit": "cover",
+                        "width": 20,
+                        "align": "left"
+                      },
+                      "design": {
+                        "borderRadius": 999
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "\"Our non-technical team edits pages confidently.\"",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Nadia Patel · Operations",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "fontWeight": 700,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

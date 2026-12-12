@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "slug": "v3-quick-view-split-sunset",
+    "kind": "popup",
+    "title": "Split Product Quick-View Modal — Sunset",
+    "category": "quick-view-popup",
+    "description": "6/6 split product quick-view modal with photo, star rating, price, specs list, and add-to-cart CTA.",
+    "tags": [
+      "popup",
+      "quick-view-popup",
+      "product",
+      "modal",
+      "sunset"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "sunset",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 28,
+        "paddingBottom": 28,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "borderRadius": "{{radius}}",
+        "layout": {
+          "display": "modal",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 720,
+          "modalLabel": "Quick View",
+          "modalWidth": 720,
+          "modalStyle": "button"
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:watch@800|Field Chronograph",
+                "alt": "Field Chronograph",
+                "ratio": "1:1",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Field Chronograph 39mm",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 4.9,
+                "scale": 5,
+                "title": "4.9 (184 reviews)",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "$195.00",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "textColor": "{{color.primary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Sapphire crystal glass"
+                  },
+                  {
+                    "text": "100m water resistance"
+                  },
+                  {
+                    "text": "2-year warranty"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Add to Cart — $195",
+                "url": "#cart",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

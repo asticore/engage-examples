@@ -100,8 +100,8 @@
         "bgColor": "#0b1020",
         "textColor": "#f8fafc",
         "fontFamily": "inter",
-        "paddingTop": 20,
-        "paddingBottom": 20,
+        "paddingTop": 16,
+        "paddingBottom": 16,
         "mobile": {
           "paddingTop": 12,
           "paddingBottom": 12
@@ -112,19 +112,15 @@
             "desktop": "row",
             "mobile": "row"
           },
-          "contentWidth": "boxed",
-          "boxedWidth": 1200,
-          "alignItems": "center",
-          "justify": "between",
           "gap": {
             "desktop": 24,
             "mobile": 12
           },
-          "wrap": false
-        },
-        "borderWidth": 1,
-        "borderColor": "#1f2937",
-        "borderStyle": "solid"
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "justify": "between",
+          "alignItems": "center"
+        }
       },
       "columns": [
         {
@@ -137,15 +133,13 @@
             "value": 0,
             "unit": "auto"
           },
-          "layout": {
-            "vAlign": "middle"
-          },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "site-logo",
               "props": {
-                "width": 132
+                "width": 136,
+                "alt": ""
               }
             }
           ]
@@ -160,31 +154,24 @@
             "value": 0,
             "unit": "auto"
           },
-          "layout": {
-            "vAlign": "middle"
-          },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "nav-menu",
               "props": {
                 "layout": "horizontal",
-                "label": "Main menu",
+                "label": "Main navigation",
                 "mobileBreakpoint": "768",
                 "mobileStyle": "offcanvas",
-                "submenuStyle": "dropdown"
-              },
-              "design": {
-                "fontWeight": 500,
-                "fontSize": 15,
-                "textAlign": "center",
-                "textColor": "#94a3b8"
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
               }
             }
           ]
         },
         {
-          "label": "Action",
+          "label": "CTA",
           "widthDesktop": {
             "value": 0,
             "unit": "auto"
@@ -193,28 +180,18 @@
             "value": 0,
             "unit": "auto"
           },
-          "layout": {
-            "vAlign": "middle"
-          },
-          "design": {
-            "hideOnMobile": true
-          },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "button",
               "props": {
-                "text": "Start building",
-                "url": "/signup",
-                "variant": "secondary",
+                "text": "Start free",
+                "url": "/contact",
+                "variant": "primary",
                 "size": "md",
                 "align": "right"
               },
-              "design": {
-                "borderFx": "glow",
-                "borderFxColor": "#818cf8",
-                "borderRadius": 12
-              }
+              "design": {}
             }
           ]
         }
@@ -2422,19 +2399,18 @@
   "requires": {},
   "meta": {
     "slug": "landing-dark-tech",
-    "title": "Dark tech landing page",
+    "title": "Tech product landing page — Shine Dark",
     "category": "landing",
     "description": "Dark landing page with a particle hero, glowing feature cards, stats band, two-plan pricing and a dark call to action.",
     "tags": [
       "landing",
       "dark",
       "tech",
-      "animated"
+      "animated",
+      "shine-dark"
     ],
     "industry": [
-      "ai",
-      "devtools",
-      "saas"
+      "general"
     ],
     "theme": "dark",
     "style": "shine-dark",
@@ -2444,7 +2420,7 @@
     ],
     "sections": [
       "announcement-bar-dark-link",
-      "header-dark-transparent",
+      "header-split-cta-dark",
       "hero-dark-particles",
       "logos-wordmark-strip",
       "features-dark-cards-glow",

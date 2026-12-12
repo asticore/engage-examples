@@ -1,0 +1,545 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "page",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#1c1917",
+        "fontFamily": "inter",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#fed7aa",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "ConnectHub"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Stacks, Webhooks, Partners",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "API Reference",
+                "url": "#api",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#1c1917",
+        "fontFamily": "inter",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "carousel",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "carouselPerView": 3,
+          "carouselArrows": true
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Global Tax & Checkout"
+                },
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Global Tax & Checkout",
+                "titleTag": "h3",
+                "text": "Automated VAT/GST calculation + Stripe",
+                "link": {
+                  "url": "#c1"
+                },
+                "linkLabel": "Configure",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Revenue Attribution"
+                },
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Revenue Attribution",
+                "titleTag": "h3",
+                "text": "Connect CRM deals to site campaigns",
+                "link": {
+                  "url": "#c2"
+                },
+                "linkLabel": "Configure",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Multi-Region CDN Sync"
+                },
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Multi-Region CDN Sync",
+                "titleTag": "h3",
+                "text": "Instant cache invalidation webhooks",
+                "link": {
+                  "url": "#c3"
+                },
+                "linkLabel": "Configure",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Audit Log Streaming"
+                },
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Audit Log Streaming",
+                "titleTag": "h3",
+                "text": "Export security events to SIEM tools",
+                "link": {
+                  "url": "#c4"
+                },
+                "linkLabel": "Configure",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#fff7ed",
+        "textColor": "#1c1917",
+        "fontFamily": "inter",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "tabs",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 18,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1080
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "label": "CRM Stacks",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Connector | Trigger Events | Auth\nHubSpot | Contact + Deal | OAuth 2.0\nPipedrive | Lead + Stage | API Token",
+                "headerRow": true,
+                "striped": true
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Finance & Tax",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Connector | Trigger Events | Auth\nStripe | Invoice + Charge | Webhook Sig\nQuickBooks | Journal Entry | OAuth 2.0",
+                "headerRow": true,
+                "striped": true
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Request App",
+          "blocks": [
+            {
+              "blockType": "form",
+              "showTitle": true,
+              "heading": "Request a New Partner Connector",
+              "intro": "Tell us which app your team relies on most."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#1c1917",
+        "fontFamily": "inter",
+        "paddingTop": 44,
+        "paddingBottom": 44,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#fed7aa",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 128,
+                "alt": "ConnectHub"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "ConnectHub — Structured workspaces, curated catalogs, and community tools built on shared design tokens.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/engage"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/engage"
+                  }
+                ],
+                "shape": "circle",
+                "size": 20,
+                "align": "left",
+                "mode": "follow"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Integrations",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "jost",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Overview",
+                    "href": "/overview"
+                  },
+                  {
+                    "text": "Catalog",
+                    "href": "/catalog"
+                  },
+                  {
+                    "text": "Pricing",
+                    "href": "/pricing"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "#e11d48",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Docs",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "jost",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Help Center",
+                    "href": "/help"
+                  },
+                  {
+                    "text": "Community",
+                    "href": "/community"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "#e11d48",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "v3-integrations-page-stacks-sunset",
+    "title": "Tabbed App Stacks, Carousel & Request Form — Sunset",
+    "category": "integrations-page",
+    "description": "Category tabs, featured connectors carousel, webhook compatibility table, and partner request form.",
+    "tags": [
+      "integrations",
+      "integrations-page",
+      "tabs",
+      "carousel",
+      "sunset"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "sunset",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "analytics",
+        "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "cyber",
+        "url": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "network",
+        "url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "payment",
+        "url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

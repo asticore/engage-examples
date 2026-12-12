@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "slug": "not-found-centered-forest",
+    "kind": "site-template",
+    "siteKind": "not-found",
+    "title": "Centered 404 error page with search — Forest",
+    "category": "not-found",
+    "description": "Centered 404 page with error code eyebrow, helpful message, inline site search box, and button back to the homepage.",
+    "tags": [
+      "404",
+      "error",
+      "not found",
+      "search",
+      "centered",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "forest",
+    "theme": "light",
+    "colourSet": "shine-light-set",
+    "frameworks": [
+      "shine"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 112,
+        "paddingBottom": 112,
+        "mobile": {
+          "paddingTop": 64,
+          "paddingBottom": 64
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 680
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "404 Error",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "We could not find that page",
+                "tag": "h1",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 44,
+                "fontWeight": 800,
+                "lineHeight": 1.1,
+                "mobile": {
+                  "fontSize": 32
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "The link may have moved or been removed. Try searching below or head back home.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 17,
+                "textColor": "{{color.muted}}",
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Back to homepage",
+                "url": "/",
+                "variant": "primary",
+                "size": "md",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

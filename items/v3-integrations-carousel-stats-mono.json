@@ -1,0 +1,287 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#e5e5e5",
+        "textColor": "#0a0a0a",
+        "fontFamily": "inter",
+        "paddingTop": 36,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "grid",
+          "gridColumns": 3,
+          "gridColumnsTablet": 2,
+          "gridColumnsMobile": 1,
+          "gridGap": 20,
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 120,
+                "decimals": 0,
+                "prefix": "",
+                "suffix": "+",
+                "title": "Native Connectors",
+                "separator": true,
+                "animate": true,
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 99,
+                "decimals": 0,
+                "prefix": "",
+                "suffix": "%",
+                "title": "Webhook Delivery",
+                "separator": true,
+                "animate": true,
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 15,
+                "decimals": 0,
+                "prefix": "",
+                "suffix": "ms",
+                "title": "Avg Edge Relay",
+                "separator": true,
+                "animate": true,
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0a0a0a",
+        "fontFamily": "inter",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "carousel",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "carouselPerView": 3,
+          "carouselArrows": true
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Warehouse Sync"
+                },
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Warehouse Sync",
+                "titleTag": "h3",
+                "text": "Stream clean event tables to BigQuery and Snowflake.",
+                "link": {
+                  "url": "#w1"
+                },
+                "linkLabel": "Explore",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Checkout Connectors"
+                },
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Checkout Connectors",
+                "titleTag": "h3",
+                "text": "One-click Stripe, Apple Pay, and local payment rails.",
+                "link": {
+                  "url": "#w2"
+                },
+                "linkLabel": "Explore",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Zero-Trust SSO"
+                },
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Zero-Trust SSO",
+                "titleTag": "h3",
+                "text": "SAML 2.0 and OIDC identity bridge.",
+                "link": {
+                  "url": "#w3"
+                },
+                "linkLabel": "Explore",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Edge Webhooks"
+                },
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Edge Webhooks",
+                "titleTag": "h3",
+                "text": "Signed retries with dead-letter inspection.",
+                "link": {
+                  "url": "#w4"
+                },
+                "linkLabel": "Explore",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "v3-integrations-carousel-stats-mono",
+    "title": "Ecosystem Counters & Integration Carousel — Mono",
+    "category": "integrations",
+    "description": "Ecosystem scale counters paired with a featured partner integrations carousel.",
+    "tags": [
+      "integrations",
+      "carousel",
+      "counters",
+      "partners",
+      "mono"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "mono",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "analytics",
+        "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "cyber",
+        "url": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "network",
+        "url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "payment",
+        "url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

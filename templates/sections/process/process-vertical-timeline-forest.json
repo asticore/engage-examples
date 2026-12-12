@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "slug": "process-vertical-timeline-forest",
+    "kind": "section",
+    "title": "Vertical timeline steps with photo — Forest",
+    "category": "process",
+    "description": "Four numbered vertical process steps on the left paired with a tall rounded photo on the right. Stacks cleanly on mobile.",
+    "tags": [
+      "process",
+      "timeline",
+      "steps",
+      "vertical",
+      "photo",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "forest",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Timeline",
+          "width": 6,
+          "layout": {
+            "gap": 20,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "How it works",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "From brief to live site in four steps",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "1. Discovery — clarify your audience, goals, and key pages."
+                  },
+                  {
+                    "text": "2. Structure — assemble sections and refine your brand palette."
+                  },
+                  {
+                    "text": "3. Content — drop in real copy, photos, and contact forms."
+                  },
+                  {
+                    "text": "4. Launch — publish with SSL, fast caching, and mobile checks."
+                  }
+                ],
+                "marker": "none",
+                "gap": 16,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 16,
+                "lineHeight": 1.6,
+                "textColor": "{{color.text}}",
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            }
+          ]
+        },
+        {
+          "label": "Photo",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:team-laptop@1200|Team reviewing project timeline",
+                "alt": "Team reviewing project timeline",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "lg",
+                "reveal": "zoom"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

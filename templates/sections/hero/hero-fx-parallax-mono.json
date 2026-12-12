@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "slug": "hero-fx-parallax-mono",
+    "kind": "section",
+    "title": "Parallax section — Mono",
+    "category": "hero",
+    "description": "Parallax section (Mono). Showcases parallax effect with mono tokens.",
+    "tags": [
+      "section",
+      "hero",
+      "parallax",
+      "mono"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "mono",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "image",
+        "bgImageUrl": "img:code@1200",
+        "bgOverlay": 55,
+        "parallax": true,
+        "parallaxStrength": 40,
+        "textColor": "#ffffff",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 110,
+        "paddingBottom": 110,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Hero",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "DevTools",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "#ffffff",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "DevTools parallax showcase",
+                "tag": "h1",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 44,
+                "fontWeight": 800,
+                "textColor": "#ffffff"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "center",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Fast developer infrastructure"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "textColor": "#e2e8f0"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Read docs",
+                "url": "/start",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

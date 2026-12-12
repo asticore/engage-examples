@@ -1,0 +1,255 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 1,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#fbfaf5",
+        "textColor": "#1a2e1f",
+        "fontFamily": "inter",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Heading",
+          "width": 12,
+          "layout": {
+            "gap": 8
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "From the journal",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#166534",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Latest stories and guides",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "playfair",
+                "fontSize": 38,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Stories",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 28,
+                    "mobile": 24
+                  },
+                  "alignItems": "stretch"
+                }
+              },
+              "columns": [
+                {
+                  "label": "Featured Story",
+                  "width": 6,
+                  "design": {
+                    "reveal": "fade-up",
+                    "revealDelay": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200&q=80&auto=format&fit=crop",
+                          "alt": "Speaker presenting on stage"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "How small teams ship faster with shared design tokens",
+                        "titleTag": "h3",
+                        "text": "A practical look at replacing one-off page tweaks with consistent colour, spacing, and typography rules.",
+                        "link": {
+                          "url": "/blog/shared-design-tokens"
+                        },
+                        "linkLabel": "Read article",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "#f3f1e7",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Side Stories",
+                  "width": 6,
+                  "layout": {
+                    "gap": 20
+                  },
+                  "design": {
+                    "reveal": "fade-up",
+                    "revealDelay": 2
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=800&q=80&auto=format&fit=crop",
+                          "alt": "Laptop showing clean interface"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Checklist for mobile-ready landing pages",
+                        "titleTag": "h4",
+                        "text": "Five quick checks at 375 px width that prevent layout shift and cramped buttons.",
+                        "link": {
+                          "url": "/blog/mobile-checklist"
+                        },
+                        "linkLabel": "Read more",
+                        "layout": "left",
+                        "align": "left",
+                        "bgColour": "#f3f1e7",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=800&q=80&auto=format&fit=crop",
+                          "alt": "Clean desk setup with notebook"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Writing clearer pricing pages that convert",
+                        "titleTag": "h4",
+                        "text": "Why two or three focused tiers outperform long feature spreadsheets.",
+                        "link": {
+                          "url": "/blog/pricing-clarity"
+                        },
+                        "linkLabel": "Read more",
+                        "layout": "left",
+                        "align": "left",
+                        "bgColour": "#f3f1e7",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "blog-featured-split-forest",
+    "title": "Featured article split with side stories — Forest",
+    "category": "blog",
+    "description": "Large featured editorial card on the left paired with two compact article cards stacked on the right. Collapses to one column on mobile.",
+    "tags": [
+      "blog",
+      "featured",
+      "editorial",
+      "split",
+      "articles",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "forest",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "conference",
+        "url": "https://images.unsplash.com/photo-1511578314322-379afb476865",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "desk",
+        "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "laptop-code",
+        "url": "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "slug": "v3-booking-express-tabs-forest",
+    "kind": "section",
+    "title": "Tabbed Booking Categories & Instant Form — Forest",
+    "category": "booking",
+    "description": "Tabbed consultation categories (Consultations / Workshops / Audits) paired with an instant booking form.",
+    "tags": [
+      "booking",
+      "tabs",
+      "scheduling",
+      "form",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "forest",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "tabs",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1040
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "label": "1:1 Consultations",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "30-minute or 60-minute 1-on-1 advisory sessions tailored to your immediate goals.",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": true,
+              "heading": "Book a Consultation",
+              "intro": "Instant calendar invite sent upon submission."
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Team Workshops",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Half-day interactive workshops for teams of up to 12 participants.",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": true,
+              "heading": "Schedule a Team Workshop",
+              "intro": "Choose virtual or on-site facilitation."
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Technical Audits",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Comprehensive written audit plus a 45-minute walkthrough call.",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": true,
+              "heading": "Request System Audit",
+              "intro": "Submit your site or workflow details."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

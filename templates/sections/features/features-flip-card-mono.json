@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "slug": "features-flip-card-mono",
+    "kind": "section",
+    "title": "Three-column flip-card features — Mono",
+    "category": "features",
+    "description": "Three-column flip-card features (Mono). Styled with Mono tokens and responsive layout.",
+    "tags": [
+      "section",
+      "features",
+      "mono",
+      "flip-card"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "mono",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "effects": [
+      "flip-card"
+    ]
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "F1",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "flip-box",
+              "props": {
+                "icon": "bolt",
+                "frontTitle": "AI Speed",
+                "frontText": "Hover or tap to flip."
+              }
+            }
+          ]
+        },
+        {
+          "label": "F2",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "flip-box",
+              "props": {
+                "icon": "shield",
+                "frontTitle": "Enterprise Trust",
+                "frontText": "Built-in compliance."
+              }
+            }
+          ]
+        },
+        {
+          "label": "F3",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "flip-box",
+              "props": {
+                "icon": "sparkle",
+                "frontTitle": "Zero Bloat",
+                "frontText": "Shine + Spark native."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "slug": "v3-community-activity-cta-luxe",
+    "kind": "section",
+    "title": "Community Activity Feed & Join CTA — Luxe",
+    "category": "community",
+    "description": "Recent community updates post feed paired with an invitation callout banner.",
+    "tags": [
+      "forum",
+      "community",
+      "feed",
+      "cta",
+      "luxe"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "luxe",
+    "theme": "dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 28,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 14,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Latest Community Activity",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "post-list",
+              "props": {
+                "count": 3,
+                "category": "",
+                "layout": "grid",
+                "headingTag": "h3",
+                "showImage": true,
+                "showExcerpt": true,
+                "showDate": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "gradient",
+        "bgGradientAngle": 135,
+        "bgGradientFrom": "{{color.primary}}",
+        "bgGradientTo": "{{color.secondary}}",
+        "textColor": "{{color.onPrimary}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 36,
+        "paddingBottom": 36,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": "{{radius}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1120
+        }
+      },
+      "columns": [
+        {
+          "width": 8,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Join 18,000+ Builders in the Forum",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "textColor": "{{color.onPrimary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Ask questions, share templates, and collaborate with practitioners worldwide.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.onPrimary}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Create Free Account",
+                "url": "#signup",
+                "variant": "secondary",
+                "size": "lg",
+                "align": "right",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

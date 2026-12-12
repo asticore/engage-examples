@@ -2,13 +2,25 @@
   "meta": {
     "slug": "cta-border-glow",
     "kind": "section",
-    "title": "Centered CTA card with glowing border",
+    "title": "Centered CTA card with glowing border — Shine Dark",
     "category": "cta",
     "description": "Centered dark call-to-action card with dot background pattern, glowing border effect, bold headline, and magnetic action button.",
-    "tags": ["cta", "dark", "glow", "card", "animated"],
-    "industry": ["ai", "saas", "devtools"],
+    "tags": [
+      "cta",
+      "dark",
+      "glow",
+      "card",
+      "animated",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "shine-dark",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,10 +33,16 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 80,
         "paddingBottom": 80,
-        "mobile": { "paddingTop": 48, "paddingBottom": 48 },
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
         "layout": {
           "display": "columns",
-          "direction": { "desktop": "column", "mobile": "column" },
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
           "contentWidth": "boxed",
           "boxedWidth": 1000
         }
@@ -33,7 +51,9 @@
         {
           "label": "Glow Card",
           "width": 12,
-          "layout": { "gap": 20 },
+          "layout": {
+            "gap": 20
+          },
           "design": {
             "bgType": "color",
             "bgColor": "{{color.surface}}",
@@ -51,14 +71,78 @@
             "borderFx": "glow",
             "borderFxColor": "{{color.primary}}",
             "textAlign": "center",
-            "mobile": { "paddingTop": 36, "paddingBottom": 36, "paddingLeft": 20, "paddingRight": 20 },
+            "mobile": {
+              "paddingTop": 36,
+              "paddingBottom": 36,
+              "paddingLeft": 20,
+              "paddingRight": 20
+            },
             "reveal": "zoom"
           },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Ready to launch?", "tag": "h6", "align": "center", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Start building your next site today", "tag": "h2", "align": "center", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 40, "fontWeight": 700, "lineHeight": 1.12, "mobile": { "fontSize": 28 } } },
-            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Free to start. No credit card required, and you can export or upgrade anytime.", "align": "center" }, "design": { "textColor": "{{color.muted}}", "fontSize": 17, "lineHeight": 1.6 } },
-            { "blockType": "element", "elementType": "button", "props": { "text": "Create free account", "url": "/signup", "variant": "primary", "size": "lg", "align": "center" }, "design": { "pointerFx": "magnetic" } }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Ready to launch?",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Start building your next site today",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Free to start. No credit card required, and you can export or upgrade anytime.",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17,
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Create free account",
+                "url": "/signup",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              },
+              "design": {
+                "pointerFx": "magnetic"
+              }
+            }
           ]
         }
       ]

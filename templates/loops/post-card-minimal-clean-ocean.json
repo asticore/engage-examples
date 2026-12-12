@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "slug": "post-card-minimal-clean-ocean",
+    "kind": "loop",
+    "title": "Borderless minimal post card — Ocean",
+    "category": "post-card",
+    "description": "Minimal borderless post card for blog archives and post loops. Adapts cleanly on mobile.",
+    "tags": [
+      "post",
+      "blog",
+      "card",
+      "loop",
+      "dark",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "ocean",
+    "theme": "light",
+    "colourSet": "shine-light-set",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "paddingTop": 16,
+        "paddingBottom": 20,
+        "paddingLeft": 18,
+        "paddingRight": 18,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          }
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "post-featured-image",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "post-title",
+              "props": {
+                "level": "h3"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "post-excerpt",
+              "props": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

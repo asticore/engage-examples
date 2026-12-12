@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "slug": "process-scroll-dots-steps-ocean",
+    "kind": "section",
+    "category": "process",
+    "version": "1.0.0",
+    "title": "Sticky steps with navigation dots — Ocean",
+    "description": "Three steps that stay pinned while the visitor scrolls; dot links beside them jump to each step. Stacks on mobile.",
+    "tags": [
+      "process",
+      "steps",
+      "dots",
+      "sticky",
+      "scroll",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "ocean",
+    "frameworks": [
+      "shine",
+      "effix"
+    ]
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "sticky-steps",
+          "stickyStepsSide": "left",
+          "stickyStepsTop": 96,
+          "stickyStepsGap": 48,
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          }
+        }
+      },
+      "columns": [
+        {
+          "label": "Step one",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "anchor",
+              "props": {
+                "id": "step-one"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Tell us what you need",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 30
+                },
+                "reveal": "fade-up",
+                "revealDelay": 1
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "A short form, no jargon. We read every word."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17,
+                "lineHeight": 1.65,
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "●",
+                "url": "#step-one",
+                "variant": "plain",
+                "align": "left",
+                "size": "sm"
+              },
+              "design": {}
+            }
+          ]
+        },
+        {
+          "label": "Step two",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "anchor",
+              "props": {
+                "id": "step-two"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "We build a plan",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 30
+                },
+                "reveal": "fade-up",
+                "revealDelay": 1
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "You get a clear scope and price within two days."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17,
+                "lineHeight": 1.65,
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            }
+          ]
+        },
+        {
+          "label": "Step three",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "anchor",
+              "props": {
+                "id": "step-three"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "You launch with confidence",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 30
+                },
+                "reveal": "fade-up",
+                "revealDelay": 1
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "We hand over, train your team and stay on call."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17,
+                "lineHeight": 1.65,
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

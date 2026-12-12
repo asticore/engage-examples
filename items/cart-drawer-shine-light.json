@@ -1,0 +1,124 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "popup",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 26,
+        "paddingBottom": 26,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#e2e8f0",
+        "layout": {
+          "display": "modal",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 420,
+          "modalLabel": "Open Cart",
+          "modalWidth": 420,
+          "modalStyle": "button"
+        }
+      },
+      "columns": [
+        {
+          "label": "Cart",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Your bag (2 items)",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "SaaS Cart Drawer",
+                "tag": "h3",
+                "align": "left"
+              },
+              "design": {
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Item | Total\nSaaS Kit | $29/mo\nShipping | Free"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Checkout now",
+                "url": "/checkout",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "cart-drawer-shine-light",
+    "title": "Cart drawer — Shine Light",
+    "category": "cart-drawer",
+    "description": "Cart drawer (Shine Light). Styled with Shine Light tokens and responsive layout.",
+    "tags": [
+      "popup",
+      "cart-drawer",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

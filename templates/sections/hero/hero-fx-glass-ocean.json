@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "slug": "hero-fx-glass-ocean",
+    "kind": "section",
+    "title": "Glassmorphism hero showcase — Ocean",
+    "category": "hero",
+    "description": "Glass section (Ocean). Showcases glass effect with ocean tokens.",
+    "tags": [
+      "section",
+      "hero",
+      "glass",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "ocean",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 84,
+        "paddingBottom": 84,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "aurora",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectIntensity": 55,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Glass",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "textAlign": "center",
+            "glass": true,
+            "glassOpacity": 18,
+            "glassBlur": 14,
+            "borderRadius": "{{radius}}",
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "paddingLeft": 28,
+            "paddingRight": 28
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Nonprofit",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Frosted glass nonprofit card",
+                "tag": "h2",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 34,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "center",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Community impact & conservation"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Donate today",
+                "url": "/start",
+                "variant": "primary",
+                "size": "md",
+                "align": "center"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

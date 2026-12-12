@@ -1,0 +1,779 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "page",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f5ede4",
+        "textColor": "#2d1b0e",
+        "fontFamily": "inter",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#78350f",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Member Directory"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Members, Mentors, Leaderboard",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Join Community",
+                "url": "#join",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ede0d1",
+        "textColor": "#2d1b0e",
+        "fontFamily": "inter",
+        "paddingTop": 40,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 14,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 920
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Community Member Directory",
+                "tag": "h1",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "playfair",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Connect with 18,000+ practitioners, instructors, and certified contributors.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {
+                "placeholder": "Search members by name, role, or skill...",
+                "buttonLabel": "Find Members",
+                "liveResults": true,
+                "maxResults": 5,
+                "showType": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#fdf8f3",
+        "textColor": "#2d1b0e",
+        "fontFamily": "inter",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "grid",
+          "gridColumns": 4,
+          "gridColumnsTablet": 2,
+          "gridColumnsMobile": 1,
+          "gridGap": 20,
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "bgType": "color",
+          "bgColor": "#f5ede4",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "#78350f",
+          "borderRadius": 6,
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Elena Vance"
+                },
+                "imageRatio": "1:1",
+                "imageFit": "cover",
+                "title": "Elena Vance",
+                "titleTag": "h3",
+                "text": "Systems Architect · 142 solutions",
+                "link": {
+                  "url": "#m1"
+                },
+                "linkLabel": "View Profile",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "bgType": "color",
+          "bgColor": "#f5ede4",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "#78350f",
+          "borderRadius": 6,
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Marcus Chen"
+                },
+                "imageRatio": "1:1",
+                "imageFit": "cover",
+                "title": "Marcus Chen",
+                "titleTag": "h3",
+                "text": "Staff Engineer · 98 solutions",
+                "link": {
+                  "url": "#m2"
+                },
+                "linkLabel": "View Profile",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "bgType": "color",
+          "bgColor": "#f5ede4",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "#78350f",
+          "borderRadius": 6,
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Priya Nair"
+                },
+                "imageRatio": "1:1",
+                "imageFit": "cover",
+                "title": "Priya Nair",
+                "titleTag": "h3",
+                "text": "Design Lead · 84 solutions",
+                "link": {
+                  "url": "#m3"
+                },
+                "linkLabel": "View Profile",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "bgType": "color",
+          "bgColor": "#f5ede4",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "#78350f",
+          "borderRadius": 6,
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=800&q=80&auto=format&fit=crop",
+                  "alt": "David Park"
+                },
+                "imageRatio": "1:1",
+                "imageFit": "cover",
+                "title": "David Park",
+                "titleTag": "h3",
+                "text": "Product Strategist · 71 solutions",
+                "link": {
+                  "url": "#m4"
+                },
+                "linkLabel": "View Profile",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "bgType": "color",
+          "bgColor": "#f5ede4",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "#78350f",
+          "borderRadius": 6,
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Sofia Patel"
+                },
+                "imageRatio": "1:1",
+                "imageFit": "cover",
+                "title": "Sofia Patel",
+                "titleTag": "h3",
+                "text": "Data Lead · 63 solutions",
+                "link": {
+                  "url": "#m5"
+                },
+                "linkLabel": "View Profile",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "bgType": "color",
+          "bgColor": "#f5ede4",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "#78350f",
+          "borderRadius": 6,
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Liam O’Connor"
+                },
+                "imageRatio": "1:1",
+                "imageFit": "cover",
+                "title": "Liam O’Connor",
+                "titleTag": "h3",
+                "text": "Cloud Engineer · 58 solutions",
+                "link": {
+                  "url": "#m6"
+                },
+                "linkLabel": "View Profile",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "bgType": "color",
+          "bgColor": "#f5ede4",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "#78350f",
+          "borderRadius": 6,
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Nadia Kim"
+                },
+                "imageRatio": "1:1",
+                "imageFit": "cover",
+                "title": "Nadia Kim",
+                "titleTag": "h3",
+                "text": "UX Researcher · 49 solutions",
+                "link": {
+                  "url": "#m7"
+                },
+                "linkLabel": "View Profile",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "bgType": "color",
+          "bgColor": "#f5ede4",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "#78350f",
+          "borderRadius": 6,
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Devon Brooks"
+                },
+                "imageRatio": "1:1",
+                "imageFit": "cover",
+                "title": "Devon Brooks",
+                "titleTag": "h3",
+                "text": "Frontend Lead · 44 solutions",
+                "link": {
+                  "url": "#m8"
+                },
+                "linkLabel": "View Profile",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f5ede4",
+        "textColor": "#2d1b0e",
+        "fontFamily": "inter",
+        "paddingTop": 44,
+        "paddingBottom": 44,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#78350f",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 128,
+                "alt": "Member Directory"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Member Directory — Structured workspaces, curated catalogs, and community tools built on shared design tokens.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/engage"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/engage"
+                  }
+                ],
+                "shape": "circle",
+                "size": 20,
+                "align": "left",
+                "mode": "follow"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Community",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "playfair",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Overview",
+                    "href": "/overview"
+                  },
+                  {
+                    "text": "Catalog",
+                    "href": "/catalog"
+                  },
+                  {
+                    "text": "Pricing",
+                    "href": "/pricing"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "#78350f",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Directory",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "playfair",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Help Center",
+                    "href": "/help"
+                  },
+                  {
+                    "text": "Community",
+                    "href": "/community"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "#78350f",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "v3-member-directory-grid-brown",
+    "title": "Searchable Member Directory 4-Col Grid — Brown (Forest)",
+    "category": "member-directory",
+    "description": "Member directory search and filter hero paired with a 4-column member profile grid and join community CTA.",
+    "tags": [
+      "forum",
+      "member-directory",
+      "profiles",
+      "grid",
+      "forest",
+      "brown"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "forest",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "portrait-m1",
+        "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "portrait-m2",
+        "url": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "portrait-m3",
+        "url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "portrait-m4",
+        "url": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "portrait-w1",
+        "url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "portrait-w2",
+        "url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "portrait-w3",
+        "url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "portrait-w4",
+        "url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

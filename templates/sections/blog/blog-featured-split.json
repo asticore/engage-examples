@@ -2,13 +2,25 @@
   "meta": {
     "slug": "blog-featured-split",
     "kind": "section",
-    "title": "Featured article split with side stories",
+    "title": "Featured article split with side stories — Shine Light",
     "category": "blog",
     "description": "Large featured editorial card on the left paired with two compact article cards stacked on the right. Collapses to one column on mobile.",
-    "tags": ["blog", "featured", "editorial", "split", "articles"],
-    "industry": ["media", "saas", "agency", "general"],
+    "tags": [
+      "blog",
+      "featured",
+      "editorial",
+      "split",
+      "articles",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "shine-light",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,11 +33,20 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 96,
         "paddingBottom": 96,
-        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
         "layout": {
           "display": "columns",
-          "direction": { "desktop": "column", "mobile": "column" },
-          "gap": { "desktop": 40, "mobile": 28 },
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
           "contentWidth": "boxed",
           "boxedWidth": 1200
         }
@@ -34,10 +55,47 @@
         {
           "label": "Heading",
           "width": 12,
-          "layout": { "gap": 8 },
+          "layout": {
+            "gap": 8
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "From the journal", "tag": "h6", "align": "left", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Latest stories and guides", "tag": "h2", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 38, "fontWeight": 700, "lineHeight": 1.12, "mobile": { "fontSize": 28 }, "reveal": "fade-up" } }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "From the journal",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Latest stories and guides",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            }
           ]
         },
         {
@@ -49,8 +107,14 @@
               "design": {
                 "layout": {
                   "display": "columns",
-                  "direction": { "desktop": "row", "mobile": "column" },
-                  "gap": { "desktop": 28, "mobile": 24 },
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 28,
+                    "mobile": 24
+                  },
                   "alignItems": "stretch"
                 }
               },
@@ -58,7 +122,10 @@
                 {
                   "label": "Featured Story",
                   "width": 6,
-                  "design": { "reveal": "fade-up", "revealDelay": 0 },
+                  "design": {
+                    "reveal": "fade-up",
+                    "revealDelay": 0
+                  },
                   "blocks": [
                     {
                       "blockType": "element",
@@ -71,7 +138,9 @@
                         "title": "How small teams ship faster with shared design tokens",
                         "titleTag": "h3",
                         "text": "A practical look at replacing one-off page tweaks with consistent colour, spacing, and typography rules.",
-                        "link": { "url": "/blog/shared-design-tokens" },
+                        "link": {
+                          "url": "/blog/shared-design-tokens"
+                        },
                         "linkLabel": "Read article",
                         "layout": "top",
                         "align": "left",
@@ -86,8 +155,13 @@
                 {
                   "label": "Side Stories",
                   "width": 6,
-                  "layout": { "gap": 20 },
-                  "design": { "reveal": "fade-up", "revealDelay": 2 },
+                  "layout": {
+                    "gap": 20
+                  },
+                  "design": {
+                    "reveal": "fade-up",
+                    "revealDelay": 2
+                  },
                   "blocks": [
                     {
                       "blockType": "element",
@@ -100,7 +174,9 @@
                         "title": "Checklist for mobile-ready landing pages",
                         "titleTag": "h4",
                         "text": "Five quick checks at 375 px width that prevent layout shift and cramped buttons.",
-                        "link": { "url": "/blog/mobile-checklist" },
+                        "link": {
+                          "url": "/blog/mobile-checklist"
+                        },
                         "linkLabel": "Read more",
                         "layout": "left",
                         "align": "left",
@@ -121,7 +197,9 @@
                         "title": "Writing clearer pricing pages that convert",
                         "titleTag": "h4",
                         "text": "Why two or three focused tiers outperform long feature spreadsheets.",
-                        "link": { "url": "/blog/pricing-clarity" },
+                        "link": {
+                          "url": "/blog/pricing-clarity"
+                        },
                         "linkLabel": "Read more",
                         "layout": "left",
                         "align": "left",

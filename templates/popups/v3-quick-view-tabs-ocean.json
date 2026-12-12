@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "slug": "v3-quick-view-tabs-ocean",
+    "kind": "popup",
+    "title": "Tabbed Specs Product Quick-View Modal — Ocean",
+    "category": "quick-view-popup",
+    "description": "Quick-view modal combining product photo with overview/specs/shipping tabs and direct purchase button.",
+    "tags": [
+      "popup",
+      "quick-view-popup",
+      "tabs",
+      "modal",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "ocean",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 24,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "borderRadius": "{{radius}}",
+        "layout": {
+          "display": "modal",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 18,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 640,
+          "modalLabel": "Inspect Product",
+          "modalWidth": 640,
+          "modalStyle": "button"
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "label": "Overview",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:camera@800|Rangefinder Kit",
+                "alt": "Rangefinder Kit",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "M-Series Rangefinder — $680",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Add to Cart",
+                "url": "#cart",
+                "variant": "primary",
+                "size": "md",
+                "align": "left",
+                "newTab": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Specs",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Metric | Value\nSensor | 24MP APS-C\nLens | 35mm f/2\nWeight | 410g",
+                "headerRow": true,
+                "striped": true
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Shipping",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Ships insured within 24 hours with a 30-day risk-free return policy.",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

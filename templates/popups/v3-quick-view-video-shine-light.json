@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "slug": "v3-quick-view-video-shine-light",
+    "kind": "popup",
+    "title": "Video Preview Quick-View Modal — Shine Light",
+    "category": "quick-view-popup",
+    "description": "6/6 quick-view modal pairing a looping product video demo with offer alert and quick-add button.",
+    "tags": [
+      "popup",
+      "quick-view-popup",
+      "video",
+      "modal",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 26,
+        "paddingBottom": 26,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "borderRadius": "{{radius}}",
+        "layout": {
+          "display": "modal",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 740,
+          "modalLabel": "Watch & Buy",
+          "modalWidth": 740,
+          "modalStyle": "button"
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "video",
+              "props": {
+                "url": "https://example.com/media/preview.mp4",
+                "poster": "img:shoe@800|Runner Knit V2 demo",
+                "title": "Runner Knit V2 in Motion"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Runner Knit V2 · $138",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "info",
+                "title": "Free Size Exchanges",
+                "text": "Instant prepaid exchange if you need a half size up or down.",
+                "placement": "inline"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Breathable knit upper with dual-density foam midsole.",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Quick Add to Bag",
+                "url": "#cart",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

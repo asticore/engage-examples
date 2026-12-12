@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "slug": "post-card-episode",
+    "kind": "loop",
+    "title": "Horizontal post card with thumbnail left — Luxe",
+    "category": "post-card",
+    "description": "Podcast episode summary card for blog archives and post loops. Adapts cleanly on mobile.",
+    "tags": [
+      "post",
+      "blog",
+      "card",
+      "loop",
+      "dark",
+      "luxe"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "luxe",
+    "theme": "dark",
+    "colourSet": "shine-dark-set",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "paddingTop": 16,
+        "paddingBottom": 20,
+        "paddingLeft": 18,
+        "paddingRight": 18,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "boxShadow": "md",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          }
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "post-featured-image",
+              "props": {}
+            }
+          ]
+        },
+        {
+          "width": 8,
+          "layout": {
+            "gap": 8
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "post-meta",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "post-title",
+              "props": {
+                "level": "h3"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "post-excerpt",
+              "props": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

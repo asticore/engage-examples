@@ -2,13 +2,24 @@
   "meta": {
     "slug": "hero-centered-video-badge",
     "kind": "section",
-    "title": "Centered hero with announcement pill and media",
+    "title": "Centered hero with announcement pill and wide photo — Shine Light",
     "category": "hero",
     "description": "Centered hero featuring a top pill badge, bold display headline, short pitch, primary CTA, and wide rounded studio photo below.",
-    "tags": ["hero", "centered", "badge", "photo", "saas"],
-    "industry": ["saas", "education", "agency", "general"],
+    "tags": [
+      "hero",
+      "centered",
+      "badge",
+      "photo",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "shine-light",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,27 +32,128 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 96,
         "paddingBottom": 72,
-        "mobile": { "paddingTop": 56, "paddingBottom": 44 },
-        "layout": { "display": "columns", "direction": { "desktop": "column", "mobile": "column" }, "gap": { "desktop": 36, "mobile": 24 }, "alignItems": "center", "contentWidth": "boxed", "boxedWidth": 1100 }
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 44
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 24
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1100
+        }
       },
       "columns": [
         {
           "label": "Copy",
           "width": 12,
-          "layout": { "gap": 18 },
-          "design": { "textAlign": "center" },
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "textAlign": "center"
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Now available · Version 3.0", "tag": "h6", "align": "center", "effect": "none" }, "design": { "bgType": "color", "bgColor": "{{color.surface2}}", "textColor": "{{color.primary}}", "fontSize": 12, "fontWeight": 700, "paddingTop": 6, "paddingBottom": 6, "paddingLeft": 14, "paddingRight": 14, "borderRadius": 999 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Organise every client project in one calm place", "tag": "h1", "align": "center", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 52, "fontWeight": 800, "lineHeight": 1.08, "mobile": { "fontSize": 34 }, "reveal": "fade-up" } },
-            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Shared timelines, clean approvals, and instant client portals without messy email threads.", "align": "center" }, "design": { "fontSize": 18, "textColor": "{{color.muted}}", "lineHeight": 1.6 } },
-            { "blockType": "element", "elementType": "button", "props": { "text": "Try it free", "url": "/signup", "variant": "primary", "size": "lg", "align": "center" }, "design": { "pointerFx": "magnetic" } }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Now available · Version 3.0",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface2}}",
+                "textColor": "{{color.primary}}",
+                "fontSize": 12,
+                "fontWeight": 700,
+                "paddingTop": 6,
+                "paddingBottom": 6,
+                "paddingLeft": 14,
+                "paddingRight": 14,
+                "borderRadius": 999
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Organise every client project in one calm place",
+                "tag": "h1",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 52,
+                "fontWeight": 800,
+                "lineHeight": 1.08,
+                "mobile": {
+                  "fontSize": 34
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Shared timelines, clean approvals, and instant client portals without messy email threads.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 18,
+                "textColor": "{{color.muted}}",
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Try it free",
+                "url": "/signup",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              },
+              "design": {
+                "pointerFx": "magnetic"
+              }
+            }
           ]
         },
         {
           "label": "Media",
           "width": 12,
           "blocks": [
-            { "blockType": "element", "elementType": "image", "props": { "image": "img:team-laptop@1600|Team reviewing workspace together", "alt": "Team reviewing workspace together", "ratio": "16:9", "fit": "cover", "width": 100, "align": "center" }, "design": { "borderRadius": "{{radius}}", "boxShadow": "lg", "reveal": "zoom" } }
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:team-laptop@1600|Team reviewing workspace together",
+                "alt": "Team reviewing workspace together",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "lg",
+                "reveal": "zoom"
+              }
+            }
           ]
         }
       ]

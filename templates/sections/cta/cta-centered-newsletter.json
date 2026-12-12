@@ -2,13 +2,25 @@
   "meta": {
     "slug": "cta-centered-newsletter",
     "kind": "section",
-    "title": "Dark centered CTA with signup form",
+    "title": "Centered call-to-action with signup form — Shine Dark",
     "category": "cta",
     "description": "Centered dark call-to-action band with eyebrow, headline, short subtext, and embedded signup form card.",
-    "tags": ["cta", "dark", "centered", "form", "newsletter"],
-    "industry": ["saas", "media", "ai", "general"],
+    "tags": [
+      "cta",
+      "dark",
+      "centered",
+      "form",
+      "newsletter",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "shine-dark",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,19 +33,87 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 96,
         "paddingBottom": 96,
-        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
-        "layout": { "display": "columns", "direction": { "desktop": "column", "mobile": "column" }, "gap": { "desktop": 28, "mobile": 20 }, "alignItems": "center", "contentWidth": "boxed", "boxedWidth": 760 }
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 760
+        }
       },
       "columns": [
         {
           "width": 12,
-          "layout": { "gap": 16 },
-          "design": { "textAlign": "center" },
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "textAlign": "center"
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Stay in the loop", "tag": "h6", "align": "center", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Get early access to new releases", "tag": "h2", "align": "center", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 40, "fontWeight": 700, "mobile": { "fontSize": 28 }, "reveal": "fade-up" } },
-            { "blockType": "element", "elementType": "text-editor", "props": { "content": "One concise update a week. No spam, unsubscribe anytime.", "align": "center" }, "design": { "fontSize": 17, "textColor": "{{color.muted}}" } },
-            { "blockType": "form", "showTitle": false }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Stay in the loop",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Get early access to new releases",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "One concise update a week. No spam, unsubscribe anytime.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 17,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": false
+            }
           ]
         }
       ]

@@ -2,13 +2,25 @@
   "meta": {
     "slug": "content-stats-split",
     "kind": "section",
-    "title": "Split story with three inline outcome numbers",
+    "title": "Split story with three inline outcome numbers — Shine Light",
     "category": "content",
     "description": "Company story headline and paragraph paired with three inline counters on the left, and a studio photo on the right. Stacks on mobile.",
-    "tags": ["content", "stats", "split", "photo", "story"],
-    "industry": ["agency", "saas", "nonprofit", "general"],
+    "tags": [
+      "content",
+      "stats",
+      "split",
+      "photo",
+      "story",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "shine-light",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,25 +33,165 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 96,
         "paddingBottom": 96,
-        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
-        "layout": { "display": "columns", "direction": { "desktop": "row", "mobile": "column" }, "gap": { "desktop": 48, "mobile": 32 }, "alignItems": "center", "contentWidth": "boxed", "boxedWidth": 1200 }
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
       },
       "columns": [
         {
           "label": "Story",
           "width": 6,
-          "layout": { "gap": 20, "vAlign": "middle" },
+          "layout": {
+            "gap": 20,
+            "vAlign": "middle"
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "About us", "tag": "h6", "align": "left", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Built by practitioners who care about craft", "tag": "h2", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 38, "fontWeight": 700, "lineHeight": 1.12, "mobile": { "fontSize": 28 }, "reveal": "fade-up" } },
-            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Since 2019 we have helped product teams and local businesses launch clean, accessible sites without agency bloat.", "align": "left" }, "design": { "fontSize": 17, "textColor": "{{color.muted}}", "lineHeight": 1.65 } },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "About us",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Built by practitioners who care about craft",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Since 2019 we have helped product teams and local businesses launch clean, accessible sites without agency bloat.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 17,
+                "textColor": "{{color.muted}}",
+                "lineHeight": 1.65
+              }
+            },
             {
               "blockType": "section",
-              "design": { "layout": { "display": "grid", "gridColumns": 3, "gridColumnsTablet": 3, "gridColumnsMobile": 3, "gridGap": 16 } },
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 3,
+                  "gridColumnsTablet": 3,
+                  "gridColumnsMobile": 3,
+                  "gridGap": 16
+                }
+              },
               "columns": [
-                { "label": "S1", "width": 4, "blocks": [ { "blockType": "element", "elementType": "counter", "props": { "number": 7, "decimals": 0, "suffix": " yrs", "title": "In business", "separator": false, "animate": true, "align": "left" }, "design": { "textColor": "{{color.primary}}", "fontWeight": 800 } } ] },
-                { "label": "S2", "width": 4, "blocks": [ { "blockType": "element", "elementType": "counter", "props": { "number": 320, "decimals": 0, "suffix": "+", "title": "Launches", "separator": false, "animate": true, "align": "left" }, "design": { "textColor": "{{color.primary}}", "fontWeight": 800 } } ] },
-                { "label": "S3", "width": 4, "blocks": [ { "blockType": "element", "elementType": "counter", "props": { "number": 18, "decimals": 0, "suffix": "", "title": "Specialists", "separator": false, "animate": true, "align": "left" }, "design": { "textColor": "{{color.primary}}", "fontWeight": 800 } } ] }
+                {
+                  "label": "S1",
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 7,
+                        "decimals": 0,
+                        "suffix": " yrs",
+                        "title": "In business",
+                        "separator": false,
+                        "animate": true,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}",
+                        "fontWeight": 800
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "S2",
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 320,
+                        "decimals": 0,
+                        "suffix": "+",
+                        "title": "Launches",
+                        "separator": false,
+                        "animate": true,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}",
+                        "fontWeight": 800
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "S3",
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 18,
+                        "decimals": 0,
+                        "suffix": "",
+                        "title": "Specialists",
+                        "separator": false,
+                        "animate": true,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}",
+                        "fontWeight": 800
+                      }
+                    }
+                  ]
+                }
               ]
             }
           ]
@@ -48,7 +200,23 @@
           "label": "Photo",
           "width": 6,
           "blocks": [
-            { "blockType": "element", "elementType": "image", "props": { "image": "img:workspace@1200|Bright collaborative studio", "alt": "Bright collaborative studio", "ratio": "4:3", "fit": "cover", "width": 100, "align": "center" }, "design": { "borderRadius": "{{radius}}", "boxShadow": "md", "reveal": "zoom" } }
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:workspace@1200|Bright collaborative studio",
+                "alt": "Bright collaborative studio",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "md",
+                "reveal": "zoom"
+              }
+            }
           ]
         }
       ]

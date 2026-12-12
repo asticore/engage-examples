@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "slug": "v3-integrations-carousel-stats-sunset",
+    "kind": "section",
+    "title": "Ecosystem Counters & Integration Carousel — Sunset",
+    "category": "integrations",
+    "description": "Ecosystem scale counters paired with a featured partner integrations carousel.",
+    "tags": [
+      "integrations",
+      "carousel",
+      "counters",
+      "partners",
+      "sunset"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "sunset",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 36,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "grid",
+          "gridColumns": 3,
+          "gridColumnsTablet": 2,
+          "gridColumnsMobile": 1,
+          "gridGap": 20,
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 120,
+                "decimals": 0,
+                "prefix": "",
+                "suffix": "+",
+                "title": "Native Connectors",
+                "separator": true,
+                "animate": true,
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 99,
+                "decimals": 0,
+                "prefix": "",
+                "suffix": "%",
+                "title": "Webhook Delivery",
+                "separator": true,
+                "animate": true,
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 15,
+                "decimals": 0,
+                "prefix": "",
+                "suffix": "ms",
+                "title": "Avg Edge Relay",
+                "separator": true,
+                "animate": true,
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "carousel",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "carouselPerView": 3,
+          "carouselArrows": true
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:analytics@800|Warehouse Sync",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Warehouse Sync",
+                "titleTag": "h3",
+                "text": "Stream clean event tables to BigQuery and Snowflake.",
+                "link": {
+                  "url": "#w1"
+                },
+                "linkLabel": "Explore",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:payment@800|Checkout Connectors",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Checkout Connectors",
+                "titleTag": "h3",
+                "text": "One-click Stripe, Apple Pay, and local payment rails.",
+                "link": {
+                  "url": "#w2"
+                },
+                "linkLabel": "Explore",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:cyber@800|Zero-Trust SSO",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Zero-Trust SSO",
+                "titleTag": "h3",
+                "text": "SAML 2.0 and OIDC identity bridge.",
+                "link": {
+                  "url": "#w3"
+                },
+                "linkLabel": "Explore",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:network@800|Edge Webhooks",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Edge Webhooks",
+                "titleTag": "h3",
+                "text": "Signed retries with dead-letter inspection.",
+                "link": {
+                  "url": "#w4"
+                },
+                "linkLabel": "Explore",
+                "layout": "top",
+                "align": "left",
+                "borderRadius": 10,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "slug": "stats-split-photo-forest",
+    "kind": "section",
+    "title": "Split stats grid with workspace photo — Forest",
+    "category": "stats",
+    "description": "Headline, summary, and a 2x2 animated counter grid on the left paired with a vertical photo on the right. Stacks cleanly on mobile.",
+    "tags": [
+      "stats",
+      "counters",
+      "split",
+      "photo",
+      "metrics",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "forest",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Metrics",
+          "width": 6,
+          "layout": {
+            "gap": 24,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "By the numbers",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Measured results across every launch",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 2,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 2,
+                  "gridGap": 20,
+                  "gridGapMobile": 16
+                }
+              },
+              "columns": [
+                {
+                  "label": "Stat 1",
+                  "width": 6,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 99,
+                        "decimals": 0,
+                        "suffix": "%",
+                        "title": "Uptime SLA",
+                        "separator": false,
+                        "animate": true,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}",
+                        "fontWeight": 800
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Stat 2",
+                  "width": 6,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 450,
+                        "decimals": 0,
+                        "suffix": "+",
+                        "title": "Active clients",
+                        "separator": true,
+                        "animate": true,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}",
+                        "fontWeight": 800
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Stat 3",
+                  "width": 6,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 12,
+                        "decimals": 0,
+                        "suffix": "M",
+                        "title": "Monthly visits",
+                        "separator": false,
+                        "animate": true,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}",
+                        "fontWeight": 800
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Stat 4",
+                  "width": 6,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 24,
+                        "decimals": 0,
+                        "suffix": "/7",
+                        "title": "Support coverage",
+                        "separator": false,
+                        "animate": true,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}",
+                        "fontWeight": 800
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Photo",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:office@1200|Modern office interior",
+                "alt": "Modern office interior",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "md",
+                "reveal": "zoom"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

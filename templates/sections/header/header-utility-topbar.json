@@ -2,13 +2,24 @@
   "meta": {
     "slug": "header-utility-topbar",
     "kind": "section",
-    "title": "Header with utility topbar and CTA",
+    "title": "Header with utility topbar and CTA — Shine Light",
     "category": "header",
     "description": "Two-row site header with a slim contact and hours topbar above a main navigation bar with logo, menu, and CTA button. Stacks cleanly on mobile.",
-    "tags": ["header", "topbar", "navbar", "contact", "cta"],
-    "industry": ["agency", "health", "legal", "general"],
+    "tags": [
+      "header",
+      "topbar",
+      "navbar",
+      "contact",
+      "cta",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "shine-light",
-    "frameworks": ["shine"],
+    "frameworks": [
+      "shine"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -24,11 +35,20 @@
         "borderWidth": 1,
         "borderStyle": "solid",
         "borderColor": "{{color.border}}",
-        "mobile": { "paddingTop": 8, "paddingBottom": 8 },
+        "mobile": {
+          "paddingTop": 8,
+          "paddingBottom": 8
+        },
         "layout": {
           "display": "columns",
-          "direction": { "desktop": "row", "mobile": "column" },
-          "gap": { "desktop": 16, "mobile": 4 },
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 4
+          },
           "justify": "between",
           "alignItems": "center",
           "contentWidth": "boxed",
@@ -39,26 +59,45 @@
         {
           "label": "Contact Info",
           "width": 6,
-          "layout": { "vAlign": "middle" },
+          "layout": {
+            "vAlign": "middle"
+          },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "text-editor",
-              "props": { "content": "Mon–Fri 8:30am – 5:30pm · (02) 5550 1400", "align": "left" },
-              "design": { "fontSize": 13, "textColor": "{{color.muted}}" }
+              "props": {
+                "content": "Mon–Fri 8:30am – 5:30pm · (02) 5550 1400",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 13,
+                "textColor": "{{color.muted}}"
+              }
             }
           ]
         },
         {
           "label": "Quick Links",
           "width": 6,
-          "layout": { "vAlign": "middle" },
+          "layout": {
+            "vAlign": "middle"
+          },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "text-editor",
-              "props": { "content": "hello@example.com · Client Portal", "align": "right" },
-              "design": { "fontSize": 13, "textColor": "{{color.muted}}", "mobile": { "textAlign": "left" } }
+              "props": {
+                "content": "hello@example.com · Client Portal",
+                "align": "right"
+              },
+              "design": {
+                "fontSize": 13,
+                "textColor": "{{color.muted}}",
+                "mobile": {
+                  "textAlign": "left"
+                }
+              }
             }
           ]
         }
@@ -73,11 +112,20 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 16,
         "paddingBottom": 16,
-        "mobile": { "paddingTop": 12, "paddingBottom": 12 },
+        "mobile": {
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
         "layout": {
           "display": "columns",
-          "direction": { "desktop": "row", "mobile": "row" },
-          "gap": { "desktop": 24, "mobile": 12 },
+          "direction": {
+            "desktop": "row",
+            "mobile": "row"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 12
+          },
           "justify": "between",
           "alignItems": "center",
           "contentWidth": "boxed",
@@ -87,22 +135,41 @@
       "columns": [
         {
           "label": "Logo",
-          "widthDesktop": { "value": 0, "unit": "auto" },
-          "widthMobile": { "value": 0, "unit": "auto" },
-          "layout": { "vAlign": "middle" },
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "widthMobile": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "layout": {
+            "vAlign": "middle"
+          },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "site-logo",
-              "props": { "width": 136, "alt": "" }
+              "props": {
+                "width": 136,
+                "alt": ""
+              }
             }
           ]
         },
         {
           "label": "Navigation",
-          "widthDesktop": { "value": 0, "unit": "fill" },
-          "widthMobile": { "value": 0, "unit": "auto" },
-          "layout": { "vAlign": "middle" },
+          "widthDesktop": {
+            "value": 0,
+            "unit": "fill"
+          },
+          "widthMobile": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "layout": {
+            "vAlign": "middle"
+          },
           "blocks": [
             {
               "blockType": "element",
@@ -121,14 +188,28 @@
         },
         {
           "label": "Action",
-          "widthDesktop": { "value": 0, "unit": "auto" },
-          "widthMobile": { "value": 0, "unit": "auto" },
-          "layout": { "vAlign": "middle" },
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "widthMobile": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "layout": {
+            "vAlign": "middle"
+          },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "button",
-              "props": { "text": "Book a call", "url": "/contact", "variant": "primary", "size": "md", "align": "right" }
+              "props": {
+                "text": "Book a call",
+                "url": "/contact",
+                "variant": "primary",
+                "size": "md",
+                "align": "right"
+              }
             }
           ]
         }

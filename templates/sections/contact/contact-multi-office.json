@@ -2,13 +2,25 @@
   "meta": {
     "slug": "contact-multi-office",
     "kind": "section",
-    "title": "Contact section with two office cards and form",
+    "title": "Contact section with two office cards and form — Shine Light",
     "category": "contact",
     "description": "Two office location cards with addresses and hours on the left, paired with an embedded contact form card on the right. Stacks on mobile.",
-    "tags": ["contact", "offices", "locations", "form", "split"],
-    "industry": ["agency", "legal", "real-estate", "general"],
+    "tags": [
+      "contact",
+      "offices",
+      "locations",
+      "form",
+      "split",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "shine-light",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,11 +33,20 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 96,
         "paddingBottom": 96,
-        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
         "layout": {
           "display": "columns",
-          "direction": { "desktop": "row", "mobile": "column" },
-          "gap": { "desktop": 48, "mobile": 32 },
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
           "alignItems": "start",
           "contentWidth": "boxed",
           "boxedWidth": 1200
@@ -35,10 +56,48 @@
         {
           "label": "Offices",
           "width": 6,
-          "layout": { "gap": 20, "vAlign": "top" },
+          "layout": {
+            "gap": 20,
+            "vAlign": "top"
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Get in touch", "tag": "h6", "align": "left", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Visit an office or send a message", "tag": "h2", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 38, "fontWeight": 700, "lineHeight": 1.12, "mobile": { "fontSize": 28 }, "reveal": "fade-up" } },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Get in touch",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Visit an office or send a message",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            },
             {
               "blockType": "element",
               "elementType": "card",
@@ -78,7 +137,10 @@
         {
           "label": "Form",
           "width": 6,
-          "layout": { "gap": 16, "vAlign": "top" },
+          "layout": {
+            "gap": 16,
+            "vAlign": "top"
+          },
           "design": {
             "bgType": "color",
             "bgColor": "{{color.bg}}",
@@ -95,8 +157,25 @@
             "revealDelay": 2
           },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Send us a note", "tag": "h4", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 22, "fontWeight": 700 } },
-            { "blockType": "form", "showTitle": false }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Send us a note",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 22,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": false
+            }
           ]
         }
       ]

@@ -2,13 +2,25 @@
   "meta": {
     "slug": "commerce-promo-split",
     "kind": "section",
-    "title": "Split ecommerce seasonal promotion",
+    "title": "Split seasonal promotion banner — Sunset",
     "category": "commerce",
     "description": "Warm tinted split promo band with seasonal offer headline, short copy, and shop button on the left, paired with a product showcase photo on the right.",
-    "tags": ["commerce", "promo", "split", "collection", "shop"],
-    "industry": ["ecommerce", "general"],
+    "tags": [
+      "commerce",
+      "promo",
+      "split",
+      "collection",
+      "shop",
+      "sunset"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "sunset",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,11 +33,20 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 80,
         "paddingBottom": 80,
-        "mobile": { "paddingTop": 48, "paddingBottom": 48 },
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
         "layout": {
           "display": "columns",
-          "direction": { "desktop": "row", "mobile": "column" },
-          "gap": { "desktop": 48, "mobile": 28 },
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 28
+          },
           "alignItems": "center",
           "contentWidth": "boxed",
           "boxedWidth": 1160
@@ -35,19 +56,104 @@
         {
           "label": "Offer",
           "width": 6,
-          "layout": { "gap": 18, "vAlign": "middle" },
+          "layout": {
+            "gap": 18,
+            "vAlign": "middle"
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Limited release", "tag": "h6", "align": "left", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Save 25% on our everyday essentials", "tag": "h2", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 40, "fontWeight": 700, "lineHeight": 1.12, "mobile": { "fontSize": 28 }, "reveal": "fade-up" } },
-            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Crafted from durable materials and backed by a two-year warranty. Free shipping on orders over $75.", "align": "left" }, "design": { "textColor": "{{color.muted}}", "fontSize": 17, "lineHeight": 1.65, "reveal": "fade-up", "revealDelay": 2 } },
-            { "blockType": "element", "elementType": "button", "props": { "text": "Shop collection", "url": "/shop/essentials", "variant": "primary", "size": "lg", "align": "left" }, "design": { "reveal": "fade-up", "revealDelay": 3, "pointerFx": "magnetic" } }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Limited release",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Save 25% on our everyday essentials",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Crafted from durable materials and backed by a two-year warranty. Free shipping on orders over $75.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17,
+                "lineHeight": 1.65,
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Shop collection",
+                "url": "/shop/essentials",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              },
+              "design": {
+                "reveal": "fade-up",
+                "revealDelay": 3,
+                "pointerFx": "magnetic"
+              }
+            }
           ]
         },
         {
           "label": "Product Photo",
           "width": 6,
           "blocks": [
-            { "blockType": "element", "elementType": "image", "props": { "image": "img:watch@1200|Minimalist wristwatch product showcase", "alt": "Minimalist wristwatch product showcase", "ratio": "4:3", "fit": "cover", "width": 100, "align": "center" }, "design": { "borderRadius": "{{radius}}", "boxShadow": "lg", "reveal": "zoom", "pointerFx": "tilt", "pointerFxStrength": 15 } }
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:watch@1200|Minimalist wristwatch product showcase",
+                "alt": "Minimalist wristwatch product showcase",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "lg",
+                "reveal": "zoom",
+                "pointerFx": "tilt",
+                "pointerFxStrength": 15
+              }
+            }
           ]
         }
       ]

@@ -1,0 +1,124 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "popup",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#111827",
+        "textColor": "#f8fafc",
+        "fontFamily": "inter",
+        "paddingTop": 26,
+        "paddingBottom": 26,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#1f2937",
+        "layout": {
+          "display": "modal",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 420,
+          "modalLabel": "Open Cart",
+          "modalWidth": 420,
+          "modalStyle": "button"
+        }
+      },
+      "columns": [
+        {
+          "label": "Cart",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Your bag (2 items)",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#818cf8",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "AI Cart Drawer",
+                "tag": "h3",
+                "align": "left"
+              },
+              "design": {
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Item | Total\nAI Kit | $49/mo\nShipping | Free"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Checkout now",
+                "url": "/checkout",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "cart-drawer-shine-dark",
+    "title": "Cart drawer — Shine Dark",
+    "category": "cart-drawer",
+    "description": "Cart drawer (Shine Dark). Styled with Shine Dark tokens and responsive layout.",
+    "tags": [
+      "popup",
+      "cart-drawer",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "dark",
+    "style": "shine-dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

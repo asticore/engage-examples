@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "slug": "v3-integration-card-verified-shine-dark",
+    "kind": "loop",
+    "title": "Verified Rated Integration Card — Shine Dark",
+    "category": "integration-card",
+    "description": "Verified partner integration card featuring star rating, key sync capabilities list, and connect CTA.",
+    "tags": [
+      "loop",
+      "integrations",
+      "integration-card",
+      "verified",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-dark",
+    "theme": "dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 20,
+        "paddingBottom": 20,
+        "paddingLeft": 20,
+        "paddingRight": 20,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "borderRadius": "{{radius}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 10,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Analytics Warehouse Sync",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 4.9,
+                "scale": 5,
+                "title": "4.9 ★ · Verified Partner",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Zero-ETL hourly snapshots"
+                  },
+                  {
+                    "text": "Incremental schema updates"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Enable Integration",
+                "url": "#enable",
+                "variant": "primary",
+                "size": "sm",
+                "align": "left",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

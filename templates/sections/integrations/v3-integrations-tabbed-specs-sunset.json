@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "slug": "v3-integrations-tabbed-specs-sunset",
+    "kind": "section",
+    "title": "Tabbed Integration Categories & Sync Specs — Sunset",
+    "category": "integrations",
+    "description": "Tabbed CRM / Payments / Analytics integration groups paired with a capability matrix table.",
+    "tags": [
+      "integrations",
+      "tabs",
+      "table",
+      "webhooks",
+      "sunset"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "sunset",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "tabs",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1080
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "label": "CRM & Sales",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "App | Sync Direction | Latency | Auth\nHubSpot | Two-Way | Real-time | OAuth 2.0\nSalesforce | Two-Way | < 60s | OAuth 2.0",
+                "headerRow": true,
+                "striped": true
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Payments",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "App | Sync Direction | Latency | Auth\nStripe | Two-Way | Webhook | API Key + Sig\nPaddle | Inbound | Webhook | Secret Key",
+                "headerRow": true,
+                "striped": true
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Analytics",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "App | Sync Direction | Latency | Auth\nSegment | Outbound | Streaming | Write Key\nPostHog | Outbound | Streaming | Project Key",
+                "headerRow": true,
+                "striped": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

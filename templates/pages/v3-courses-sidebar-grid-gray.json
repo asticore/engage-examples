@@ -1,0 +1,673 @@
+{
+  "meta": {
+    "slug": "v3-courses-sidebar-grid-gray",
+    "kind": "page",
+    "title": "Course Catalog with Filter Sidebar — Gray (Mono)",
+    "category": "courses",
+    "description": "Complete LMS course directory featuring a search hero, left filter sidebar, and 3-column course grid.",
+    "tags": [
+      "lms",
+      "courses",
+      "catalog",
+      "sidebar",
+      "mono",
+      "gray"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "mono",
+    "theme": "light",
+    "colors": [
+      "gray"
+    ],
+    "accent": "gray",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f1f5f9",
+        "textColor": "#1e293b",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#525a69",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 13
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Academy Hub"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Courses, Tracks, Mentors",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "My Learning",
+                "url": "#dashboard",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "gradient",
+        "bgGradientAngle": 135,
+        "bgGradientFrom": "#475263",
+        "bgGradientTo": "#525a69",
+        "textColor": "#f8fafc",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 52,
+        "paddingBottom": 52,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 880
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Explore All Courses & Pathways",
+                "tag": "h1",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "textColor": "#f8fafc"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Self-paced and cohort-based programs taught by practicing engineers, designers, and operators.",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "#f8fafc"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {
+                "placeholder": "Search 140+ courses by skill or topic...",
+                "buttonLabel": "Search Catalog",
+                "liveResults": true,
+                "maxResults": 5,
+                "showType": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#1e293b",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "bgType": "color",
+          "bgColor": "#f1f5f9",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "#525a69",
+          "borderRadius": "{{radius}}",
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Filter Catalog",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "All Categories (142)",
+                    "href": "#all"
+                  },
+                  {
+                    "text": "Product & Design (38)",
+                    "href": "#design"
+                  },
+                  {
+                    "text": "Software Systems (54)",
+                    "href": "#systems"
+                  },
+                  {
+                    "text": "Data & Analytics (29)",
+                    "href": "#data"
+                  },
+                  {
+                    "text": "Leadership (21)",
+                    "href": "#lead"
+                  }
+                ],
+                "marker": "arrow",
+                "iconColour": "#475263",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "showLine": true,
+                "gap": 12,
+                "style": "solid",
+                "weight": 1,
+                "width": 100,
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Skill Level",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Beginner Friendly"
+                  },
+                  {
+                    "text": "Intermediate"
+                  },
+                  {
+                    "text": "Advanced Architect"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "#475263",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Spring Enrollment Open",
+                "percent": 78,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            }
+          ]
+        },
+        {
+          "width": 9,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "#f8fafc",
+                "textColor": "#1e293b",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 0,
+                "paddingBottom": 0,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 3,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 20,
+                  "contentWidth": "boxed",
+                  "boxedWidth": 1200
+                }
+              },
+              "columns": [
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": "img:laptop-code@800|Modern Interface Architecture",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Modern Interface Architecture",
+                        "titleTag": "h3",
+                        "text": "14 lessons · 6.5 hrs · $129",
+                        "link": {
+                          "url": "#course-1"
+                        },
+                        "linkLabel": "View Course",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": "img:analytics@800|Product Analytics Mastery",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Product Analytics Mastery",
+                        "titleTag": "h3",
+                        "text": "18 lessons · 8 hrs · $149",
+                        "link": {
+                          "url": "#course-2"
+                        },
+                        "linkLabel": "View Course",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": "img:students@800|Collaborative Team Systems",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Collaborative Team Systems",
+                        "titleTag": "h3",
+                        "text": "10 lessons · 4.5 hrs · $99",
+                        "link": {
+                          "url": "#course-3"
+                        },
+                        "linkLabel": "View Course",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": "img:code@800|API Design & Reliability",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "API Design & Reliability",
+                        "titleTag": "h3",
+                        "text": "22 lessons · 11 hrs · $169",
+                        "link": {
+                          "url": "#course-4"
+                        },
+                        "linkLabel": "View Course",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": "img:workspace@800|Design Token Engineering",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Design Token Engineering",
+                        "titleTag": "h3",
+                        "text": "12 lessons · 5 hrs · $119",
+                        "link": {
+                          "url": "#course-5"
+                        },
+                        "linkLabel": "View Course",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": "img:meeting@800|Technical Leadership Lab",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Technical Leadership Lab",
+                        "titleTag": "h3",
+                        "text": "16 lessons · 7.5 hrs · $189",
+                        "link": {
+                          "url": "#course-6"
+                        },
+                        "linkLabel": "View Course",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f1f5f9",
+        "textColor": "#1e293b",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 44,
+        "paddingBottom": 44,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#525a69",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 128,
+                "alt": "Academy Hub"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Academy Hub — Structured workspaces, curated catalogs, and community tools built on shared design tokens.",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/engage"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/engage"
+                  }
+                ],
+                "shape": "circle",
+                "size": 20,
+                "align": "left",
+                "mode": "follow"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Learning",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Overview",
+                    "href": "/overview"
+                  },
+                  {
+                    "text": "Catalog",
+                    "href": "/catalog"
+                  },
+                  {
+                    "text": "Pricing",
+                    "href": "/pricing"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "#475263",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Support",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Help Center",
+                    "href": "/help"
+                  },
+                  {
+                    "text": "Community",
+                    "href": "/community"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "#475263",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

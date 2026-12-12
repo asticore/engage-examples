@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slug": "post-card-standard-shine-dark",
+    "kind": "loop",
+    "title": "Post card with image, meta, title and excerpt — Shine Dark",
+    "category": "post-card",
+    "description": "Featured image, date/author meta, post title, and short excerpt for one blog post. Works in any blog archive or post grid.",
+    "tags": [
+      "post",
+      "blog",
+      "card",
+      "loop",
+      "article",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-dark",
+    "theme": "dark",
+    "colourSet": "shine-dark-set",
+    "frameworks": [
+      "shine"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "paddingTop": 0,
+        "paddingBottom": 20,
+        "borderRadius": "{{radius}}"
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "post-featured-image",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "post-meta",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "post-title",
+              "props": {
+                "level": "h3"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "post-excerpt",
+              "props": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

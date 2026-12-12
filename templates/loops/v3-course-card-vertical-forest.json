@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "slug": "v3-course-card-vertical-forest",
+    "kind": "loop",
+    "title": "Vertical 16:9 Course Card with Rating — Forest",
+    "category": "course-card",
+    "description": "Vertical LMS course loop card with 16:9 cover image, title, star rating, summary, and price CTA.",
+    "tags": [
+      "loop",
+      "lms",
+      "course-card",
+      "vertical",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "forest",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 0,
+        "paddingBottom": 20,
+        "paddingLeft": 0,
+        "paddingRight": 0,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "borderRadius": "{{radius}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:laptop-code@800|Course cover thumbnail",
+                "alt": "Course cover thumbnail",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Modern Design Systems",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "paddingLeft": 18,
+                "paddingRight": 18
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 4.9,
+                "scale": 5,
+                "title": "4.9 (320)",
+                "align": "left"
+              },
+              "design": {
+                "paddingLeft": 18,
+                "paddingRight": 18
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "16 lessons · 7.5 hours · Certificate included",
+                "align": "left"
+              },
+              "design": {
+                "paddingLeft": 18,
+                "paddingRight": 18
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Enroll · $129",
+                "url": "#course",
+                "variant": "primary",
+                "size": "sm",
+                "align": "left",
+                "newTab": false
+              },
+              "design": {
+                "paddingLeft": 18,
+                "paddingRight": 18
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

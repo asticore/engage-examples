@@ -2,13 +2,25 @@
   "meta": {
     "slug": "popup-offer-discount",
     "kind": "popup",
-    "title": "Exit-intent discount offer popup",
+    "title": "Centered promotional discount offer popup — Sunset",
     "category": "offer-popup",
     "description": "Centered promotional modal triggered on exit intent or after 12 seconds, with discount headline, summary, and shop action button.",
-    "tags": ["popup", "offer", "discount", "exit intent", "modal"],
-    "industry": ["ecommerce", "saas", "general"],
+    "tags": [
+      "popup",
+      "offer",
+      "discount",
+      "exit intent",
+      "modal",
+      "sunset"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "sunset",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -24,7 +36,12 @@
         "paddingLeft": 32,
         "paddingRight": 32,
         "borderRadius": "{{radius}}",
-        "mobile": { "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 20, "paddingRight": 20 },
+        "mobile": {
+          "paddingTop": 24,
+          "paddingBottom": 24,
+          "paddingLeft": 20,
+          "paddingRight": 20
+        },
         "layout": {
           "display": "modal",
           "modalLabel": "Claim 20% off",
@@ -42,13 +59,70 @@
         {
           "label": "Offer",
           "width": 12,
-          "layout": { "gap": 16 },
-          "design": { "textAlign": "center" },
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "textAlign": "center"
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Limited-time offer", "tag": "h6", "align": "center", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 12 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Take 20% off before you go", "tag": "h3", "align": "center", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 30, "fontWeight": 700, "lineHeight": 1.15 } },
-            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Use code WELCOME20 at checkout on your first order. Valid for the next 24 hours.", "align": "center" }, "design": { "fontSize": 15, "textColor": "{{color.muted}}", "lineHeight": 1.6 } },
-            { "blockType": "element", "elementType": "button", "props": { "text": "Apply 20% discount", "url": "/shop?code=WELCOME20", "variant": "primary", "size": "lg", "align": "center" } }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Limited-time offer",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Take 20% off before you go",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 30,
+                "fontWeight": 700,
+                "lineHeight": 1.15
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Use code WELCOME20 at checkout on your first order. Valid for the next 24 hours.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}",
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Apply 20% discount",
+                "url": "/shop?code=WELCOME20",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              }
+            }
           ]
         }
       ]

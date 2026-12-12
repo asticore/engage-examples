@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "slug": "commerce-products-load-more-shine-dark",
+    "kind": "section",
+    "category": "commerce",
+    "version": "1.0.0",
+    "title": "Product grid with Load more button — Shine Dark",
+    "description": "Four-column product grid with price and a Load more button that adds the next batch in place.",
+    "tags": [
+      "commerce",
+      "products",
+      "load-more",
+      "grid",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-dark",
+    "frameworks": [
+      "shine"
+    ]
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          }
+        }
+      },
+      "columns": [
+        {
+          "label": "Products",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Shop the range",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 30
+                },
+                "reveal": "fade-up",
+                "revealDelay": 1
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "loop",
+              "props": {
+                "source": "products",
+                "count": 8,
+                "orderBy": "date",
+                "order": "desc",
+                "layout": "grid",
+                "columns": 4,
+                "showImage": true,
+                "showExcerpt": false,
+                "showDate": false,
+                "emptyText": "Nothing to show yet.",
+                "loadMore": true,
+                "pagination": false,
+                "showPrice": true
+              },
+              "design": {}
+            }
+          ],
+          "layout": {
+            "gap": 32
+          }
+        }
+      ]
+    }
+  ]
+}

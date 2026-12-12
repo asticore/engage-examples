@@ -1,0 +1,711 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "page",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f0f9ff",
+        "textColor": "#0c1a2b",
+        "fontFamily": "inter",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#dbeafe",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 132,
+                "alt": "Northwind Goods"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "New, Audio, Carry, Home",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {
+                "placeholder": "Search...",
+                "buttonLabel": "Go",
+                "liveResults": true,
+                "maxResults": 5,
+                "showType": true
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Cart (2)",
+                "url": "#cart",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "gradient",
+        "bgGradientAngle": 135,
+        "bgGradientFrom": "#0369a1",
+        "bgGradientTo": "#14b8a6",
+        "textColor": "#ffffff",
+        "fontFamily": "inter",
+        "paddingTop": 10,
+        "paddingBottom": 10,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 6,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "Free Express Shipping Over $75\nNew Season Studio Hardware In Stock\n30-Day Home Trial on All Gear",
+                "speed": 30,
+                "direction": "left",
+                "pauseOnHover": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0c1a2b",
+        "fontFamily": "inter",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "bgType": "color",
+          "bgColor": "#f0f9ff",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderColor": "#dbeafe",
+          "borderRadius": 8,
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 20,
+          "paddingRight": 20,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Filter Products",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "montserrat",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "All Arrivals (64)",
+                    "href": "#all"
+                  },
+                  {
+                    "text": "Audio & Studio (18)",
+                    "href": "#audio"
+                  },
+                  {
+                    "text": "Timepieces (14)",
+                    "href": "#watch"
+                  },
+                  {
+                    "text": "Cameras & Optics (16)",
+                    "href": "#camera"
+                  },
+                  {
+                    "text": "Footwear (16)",
+                    "href": "#shoes"
+                  }
+                ],
+                "marker": "arrow",
+                "iconColour": "#0369a1",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "showLine": true,
+                "gap": 12,
+                "style": "solid",
+                "weight": 1,
+                "width": 100,
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "info",
+                "title": "Seasonal Bundle",
+                "text": "Save 15% when pairing any audio and carry item.",
+                "placement": "inline"
+              }
+            }
+          ]
+        },
+        {
+          "width": 9,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "#ffffff",
+                "textColor": "#0c1a2b",
+                "fontFamily": "inter",
+                "paddingTop": 0,
+                "paddingBottom": 0,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 3,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 20,
+                  "contentWidth": "boxed",
+                  "boxedWidth": 1200
+                }
+              },
+              "columns": [
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80&auto=format&fit=crop",
+                          "alt": "Studio Reference Cans"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Studio Reference Cans",
+                        "titleTag": "h3",
+                        "text": "$249 · Wireless ANC · 40h battery",
+                        "link": {
+                          "url": "#p1"
+                        },
+                        "linkLabel": "Add to Cart",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80&auto=format&fit=crop",
+                          "alt": "Field Chronograph"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Field Chronograph",
+                        "titleTag": "h3",
+                        "text": "$195 · Sapphire crystal · 5ATM",
+                        "link": {
+                          "url": "#p2"
+                        },
+                        "linkLabel": "Add to Cart",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=80&auto=format&fit=crop",
+                          "alt": "Rangefinder Camera Kit"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Rangefinder Camera Kit",
+                        "titleTag": "h3",
+                        "text": "$680 · 24MP APS-C · 35mm f/2",
+                        "link": {
+                          "url": "#p3"
+                        },
+                        "linkLabel": "Add to Cart",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80&auto=format&fit=crop",
+                          "alt": "Runner Knit V2"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Runner Knit V2",
+                        "titleTag": "h3",
+                        "text": "$138 · Recycled mesh · Cushioned",
+                        "link": {
+                          "url": "#p4"
+                        },
+                        "linkLabel": "Add to Cart",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800&q=80&auto=format&fit=crop",
+                          "alt": "Apex Pace Watch"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Apex Pace Watch",
+                        "titleTag": "h3",
+                        "text": "$299 · Dual-band GPS · Titanium",
+                        "link": {
+                          "url": "#p5"
+                        },
+                        "linkLabel": "Add to Cart",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80&auto=format&fit=crop",
+                          "alt": "Canvas Studio Tote"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Canvas Studio Tote",
+                        "titleTag": "h3",
+                        "text": "$84 · Waxed cotton · 16\" sleeve",
+                        "link": {
+                          "url": "#p6"
+                        },
+                        "linkLabel": "Add to Cart",
+                        "layout": "top",
+                        "align": "left",
+                        "borderRadius": 10,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f0f9ff",
+        "textColor": "#0c1a2b",
+        "fontFamily": "inter",
+        "paddingTop": 44,
+        "paddingBottom": 44,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#dbeafe",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 128,
+                "alt": "Northwind Goods"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Northwind Goods — Structured workspaces, curated catalogs, and community tools built on shared design tokens.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/engage"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/engage"
+                  }
+                ],
+                "shape": "circle",
+                "size": 20,
+                "align": "left",
+                "mode": "follow"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Shop",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "montserrat",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Overview",
+                    "href": "/overview"
+                  },
+                  {
+                    "text": "Catalog",
+                    "href": "/catalog"
+                  },
+                  {
+                    "text": "Pricing",
+                    "href": "/pricing"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "#0369a1",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Customer Care",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "montserrat",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Help Center",
+                    "href": "/help"
+                  },
+                  {
+                    "text": "Community",
+                    "href": "/community"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  }
+                ],
+                "marker": "none",
+                "iconColour": "#0369a1",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "v3-shop-sidebar-grid-ocean",
+    "title": "Shop Storefront with Filter Sidebar & Grid — Ocean",
+    "category": "shop",
+    "description": "Ecommerce storefront with promo ticker, 3-col left filter sidebar, 9-col 3-col product grid, and promo banner.",
+    "tags": [
+      "shop",
+      "ecommerce",
+      "catalog",
+      "sidebar",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "ocean",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "camera",
+        "url": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "headphones",
+        "url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "shoe",
+        "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "smartwatch",
+        "url": "https://images.unsplash.com/photo-1546868871-7041f2a55e12",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "store",
+        "url": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "watch",
+        "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

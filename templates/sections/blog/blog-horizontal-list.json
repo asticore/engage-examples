@@ -2,13 +2,25 @@
   "meta": {
     "slug": "blog-horizontal-list",
     "kind": "section",
-    "title": "Horizontal article cards list",
+    "title": "Horizontal article cards list — Shine Light",
     "category": "blog",
     "description": "Two-column grid of horizontal image-left article cards with headlines, short summaries, and read links. Stacks cleanly on mobile.",
-    "tags": ["blog", "horizontal", "articles", "cards", "list"],
-    "industry": ["media", "education", "saas", "general"],
+    "tags": [
+      "blog",
+      "horizontal",
+      "articles",
+      "cards",
+      "list",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "shine-light",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,17 +33,68 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 96,
         "paddingBottom": 96,
-        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
-        "layout": { "display": "columns", "direction": { "desktop": "column", "mobile": "column" }, "gap": { "desktop": 40, "mobile": 28 }, "contentWidth": "boxed", "boxedWidth": 1200 }
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
       },
       "columns": [
         {
           "label": "Heading",
           "width": 12,
-          "layout": { "gap": 8 },
+          "layout": {
+            "gap": 8
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Guides & notes", "tag": "h6", "align": "left", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Recent reading for builders", "tag": "h2", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 38, "fontWeight": 700, "mobile": { "fontSize": 28 }, "reveal": "fade-up" } }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Guides & notes",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Recent reading for builders",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            }
           ]
         },
         {
@@ -40,12 +103,24 @@
           "blocks": [
             {
               "blockType": "section",
-              "design": { "layout": { "display": "grid", "gridColumns": 2, "gridColumnsTablet": 1, "gridColumnsMobile": 1, "gridGap": 24, "gridGapMobile": 16 } },
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 2,
+                  "gridColumnsTablet": 1,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 24,
+                  "gridGapMobile": 16
+                }
+              },
               "columns": [
                 {
                   "label": "Article 1",
                   "width": 6,
-                  "design": { "reveal": "fade-up", "revealDelay": 0 },
+                  "design": {
+                    "reveal": "fade-up",
+                    "revealDelay": 0
+                  },
                   "blocks": [
                     {
                       "blockType": "element",
@@ -58,7 +133,9 @@
                         "title": "Structuring a clear homepage hierarchy",
                         "titleTag": "h4",
                         "text": "How to order hero, proof, features, and pricing so visitors decide faster.",
-                        "link": { "url": "/blog/homepage-hierarchy" },
+                        "link": {
+                          "url": "/blog/homepage-hierarchy"
+                        },
                         "linkLabel": "Read guide",
                         "layout": "left",
                         "align": "left",
@@ -73,7 +150,10 @@
                 {
                   "label": "Article 2",
                   "width": 6,
-                  "design": { "reveal": "fade-up", "revealDelay": 1 },
+                  "design": {
+                    "reveal": "fade-up",
+                    "revealDelay": 1
+                  },
                   "blocks": [
                     {
                       "blockType": "element",
@@ -86,7 +166,9 @@
                         "title": "Keeping pages fast without sacrificing motion",
                         "titleTag": "h4",
                         "text": "Using lightweight CSS tokens and lazy-loaded scroll effects on mobile.",
-                        "link": { "url": "/blog/fast-motion" },
+                        "link": {
+                          "url": "/blog/fast-motion"
+                        },
                         "linkLabel": "Read guide",
                         "layout": "left",
                         "align": "left",
@@ -101,7 +183,10 @@
                 {
                   "label": "Article 3",
                   "width": 6,
-                  "design": { "reveal": "fade-up", "revealDelay": 2 },
+                  "design": {
+                    "reveal": "fade-up",
+                    "revealDelay": 2
+                  },
                   "blocks": [
                     {
                       "blockType": "element",
@@ -114,7 +199,9 @@
                         "title": "Running quick client handovers",
                         "titleTag": "h4",
                         "text": "Why reusable section libraries cut post-launch support requests in half.",
-                        "link": { "url": "/blog/client-handovers" },
+                        "link": {
+                          "url": "/blog/client-handovers"
+                        },
                         "linkLabel": "Read guide",
                         "layout": "left",
                         "align": "left",
@@ -129,7 +216,10 @@
                 {
                   "label": "Article 4",
                   "width": 6,
-                  "design": { "reveal": "fade-up", "revealDelay": 3 },
+                  "design": {
+                    "reveal": "fade-up",
+                    "revealDelay": 3
+                  },
                   "blocks": [
                     {
                       "blockType": "element",
@@ -142,7 +232,9 @@
                         "title": "Local business SEO basics for new sites",
                         "titleTag": "h4",
                         "text": "Clear headings, opening hours, and fast pages that rank locally.",
-                        "link": { "url": "/blog/local-seo" },
+                        "link": {
+                          "url": "/blog/local-seo"
+                        },
                         "linkLabel": "Read guide",
                         "layout": "left",
                         "align": "left",

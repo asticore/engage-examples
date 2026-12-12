@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "slug": "stats-fx-charts-forest",
+    "kind": "section",
+    "title": "Data charts and metrics section — Forest",
+    "category": "stats",
+    "description": "Charts section (Forest). Showcases charts effect with forest tokens.",
+    "tags": [
+      "section",
+      "stats",
+      "charts",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "forest",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 64,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "C1",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 98,
+                "suffix": "%",
+                "title": "Customer retention"
+              }
+            }
+          ]
+        },
+        {
+          "label": "C2",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Agency growth",
+                "percent": 86
+              }
+            }
+          ]
+        },
+        {
+          "label": "C3",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Automation score",
+                "percent": 92
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

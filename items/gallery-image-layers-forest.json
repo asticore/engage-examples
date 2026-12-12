@@ -1,0 +1,265 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 1,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#fbfaf5",
+        "textColor": "#1a2e1f",
+        "fontFamily": "inter",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center"
+        }
+      },
+      "columns": [
+        {
+          "label": "Text",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Our space",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#166534",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13,
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Every corner has a story",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "playfair",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 30
+                },
+                "reveal": "fade-up",
+                "revealDelay": 1
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Come and see where the work happens.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "textColor": "#57534e",
+                "fontSize": 17,
+                "lineHeight": 1.65,
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Visit us",
+                "url": "/contact",
+                "variant": "primary",
+                "align": "left",
+                "size": "lg"
+              },
+              "design": {}
+            }
+          ],
+          "layout": {
+            "gap": 18
+          }
+        },
+        {
+          "label": "Layers",
+          "width": 8,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1000&q=80&auto=format&fit=crop",
+                  "alt": "Open plan office"
+                },
+                "alt": "Open plan office",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 70,
+                "align": "left"
+              },
+              "design": {
+                "borderRadius": 6,
+                "boxShadow": "lg",
+                "tfRotate": -4,
+                "tfhRotate": 0,
+                "zIndex": 1
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1000&q=80&auto=format&fit=crop",
+                  "alt": "Bright workspace"
+                },
+                "alt": "Bright workspace",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 60,
+                "align": "right"
+              },
+              "design": {
+                "borderRadius": 6,
+                "boxShadow": "lg",
+                "tfRotate": 3,
+                "tfTranslateY": -80,
+                "zIndex": 2,
+                "tfhRotate": 0
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Tidy desk"
+                },
+                "alt": "Tidy desk",
+                "ratio": "1:1",
+                "fit": "cover",
+                "width": 40,
+                "align": "left"
+              },
+              "design": {
+                "borderRadius": 6,
+                "boxShadow": "lg",
+                "tfRotate": -2,
+                "tfTranslateY": -140,
+                "tfTranslateX": 40,
+                "zIndex": 3,
+                "tfhRotate": 0
+              }
+            }
+          ],
+          "layout": {
+            "gap": 0
+          }
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "gallery-image-layers-forest",
+    "title": "Stacked photo layers with text — Forest",
+    "category": "gallery",
+    "description": "Three overlapping tilted photos beside a headline and button. Photos lift on hover; they stack under the text on mobile.",
+    "tags": [
+      "gallery",
+      "layers",
+      "overlap",
+      "photos",
+      "split",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "forest",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "desk",
+        "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "office",
+        "url": "https://images.unsplash.com/photo-1497366216548-37526070297c",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "workspace",
+        "url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

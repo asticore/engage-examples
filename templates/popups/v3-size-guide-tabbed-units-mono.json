@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "slug": "v3-size-guide-tabbed-units-mono",
+    "kind": "popup",
+    "title": "Tabbed Inches & cm Size Guide Modal — Mono",
+    "category": "size-guide-popup",
+    "description": "Size guide modal with Inches and Centimeters tabs, measurement tables, and fit guidance alert.",
+    "tags": [
+      "popup",
+      "size-guide-popup",
+      "tabs",
+      "table",
+      "mono"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "mono",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 24,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "borderRadius": "{{radius}}",
+        "layout": {
+          "display": "modal",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 18,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 660,
+          "modalLabel": "Size Guide",
+          "modalWidth": 660,
+          "modalStyle": "button"
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "label": "Inches (US)",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Size | Chest (in) | Waist (in) | Sleeve (in)\nS | 35–37 | 29–31 | 32.5\nM | 38–40 | 32–34 | 33.5\nL | 41–43 | 35–37 | 34.5\nXL | 44–46 | 38–40 | 35.5",
+                "headerRow": true,
+                "striped": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "info",
+                "title": "Tailored Fit Note",
+                "text": "If you are between sizes or prefer layering, size up one step.",
+                "placement": "inline"
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "label": "Centimeters (EU)",
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Size | Chest (cm) | Waist (cm) | Sleeve (cm)\nS | 89–94 | 74–79 | 82.5\nM | 96–102 | 81–86 | 85.0\nL | 104–109 | 89–94 | 87.5\nXL | 112–117 | 96–102 | 90.0",
+                "headerRow": true,
+                "striped": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "info",
+                "title": "Metric Conversion",
+                "text": "Measurements reflect body dimensions, not garment flat-lay.",
+                "placement": "inline"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

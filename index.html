@@ -13,6 +13,22 @@
       background: var(--sh-surface-2, #eef2ff);
       border-bottom: 1px solid var(--sh-border, #e2e8f0);
       padding: 6px;
+      position: relative;
+    }
+    .tpl-card-live {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1200px;
+      height: 750px;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+      background: #fff;
+      z-index: 1;
+    }
+    .tpl-card-live[hidden] {
+      display: none;
     }
     .tpl-preview-wrap img {
       width: 100%;
@@ -115,6 +131,44 @@
       box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .85), 0 0 0 1px rgba(15, 23, 42, .2);
     }
     .swatch-btn.dark-shade {
+      box-shadow: inset 0 0 0 2px #0f172a, 0 0 0 1px rgba(15, 23, 42, .35);
+    }
+    .modal-color-switcher {
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      padding: .65rem .8rem;
+      border-radius: var(--sh-radius, 8px);
+      background: var(--sh-surface-2, #f8fafc);
+      border: 1px solid var(--sh-border, #e2e8f0);
+    }
+    .modal-color-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .4rem;
+    }
+    .palette-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .22);
+      transition: transform .12s ease;
+    }
+    .palette-dot:hover {
+      transform: scale(1.15);
+    }
+    .palette-dot.active {
+      border-color: var(--sh-primary, #4f46e5);
+      transform: scale(1.18);
+    }
+    .palette-dot.dark-shade {
       box-shadow: inset 0 0 0 2px #0f172a, 0 0 0 1px rgba(15, 23, 42, .35);
     }
     dialog:modal { overscroll-behavior: contain; }
@@ -270,6 +324,7 @@
         <img id="modal-img" class="tpl-modal-img" src="" alt="">
         <iframe id="modal-live-frame" class="tpl-modal-live" sandbox="allow-scripts" hidden title="Interactive template preview"></iframe>
       </div>
+      <div id="modal-color-switcher" class="modal-color-switcher" hidden></div>
       <p id="modal-desc" class="text-sm"></p>
       <div id="modal-tags" class="cluster" style="gap:.4rem"></div>
       <div class="flex flex-wrap items-center gap-2">
@@ -308,8 +363,22 @@
       activeItemData: null,
       activeItemRawJson: '',
       liveMode: false,
+      modalPaletteOverride: null,
+      modalLoadGen: 0,
+      renderGen: 0,
       styles: null
     };
+
+    const itemJsonCache = new Map();
+    let gridObserver = null;
+
+    const TRY_PALETTES = [
+      'shine-light', 'shine-dark', 'ocean', 'sunset', 'forest', 'mono', 'luxe', 'candy',
+      'yellow', 'cyan', 'navy', 'brown', 'gray', 'teal', 'green', 'orange', 'red', 'pink', 'purple', 'gold'
+    ];
+    const BASE_STYLE_SET = new Set(['shine-light', 'shine-dark', 'ocean', 'sunset', 'forest', 'mono', 'luxe', 'candy']);
+    const DARK_PALETTES = new Set(['shine-dark', 'luxe', 'navy', 'gold']);
+    const CUSTOM_COLOR_SLUG_RE = /-(yellow|cyan|navy|brown|gray|teal|green|orange|red|pink|purple|gold)(?:-|$)/;
 
     const COLOR_HEX = {
       purple: '#8b5cf6', blue: '#3b82f6', indigo: '#4f46e5', teal: '#14b8a6',
@@ -348,6 +417,7 @@
       modalMeta: document.getElementById('modal-meta'),
       modalImg: document.getElementById('modal-img'),
       modalLiveFrame: document.getElementById('modal-live-frame'),
+      modalColorSwitcher: document.getElementById('modal-color-switcher'),
       modalDesc: document.getElementById('modal-desc'),
       modalTags: document.getElementById('modal-tags'),
       modalJson: document.getElementById('modal-json'),
@@ -483,12 +553,37 @@
       return { title: item.title || '', description: item.description || '' };
     }
 
+    async function fetchItemJson(file) {
+      if (itemJsonCache.has(file)) return itemJsonCache.get(file);
+      const promise = fetch(file).then(async (res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const raw = await res.text();
+        return { raw, data: JSON.parse(raw) };
+      }).catch((err) => {
+        itemJsonCache.delete(file);
+        throw err;
+      });
+      itemJsonCache.set(file, promise);
+      return promise;
+    }
+
     function getAdaptedItemData() {
       if (!state.activeItemData) return null;
+      let data = state.activeItemData;
       if (state.contentIndustry !== 'default' && typeof window.adaptTemplateForIndustry === 'function') {
-        return window.adaptTemplateForIndustry(state.activeItemData, state.contentIndustry);
+        data = window.adaptTemplateForIndustry(data, state.contentIndustry);
       }
-      return state.activeItemData;
+      if (state.modalPaletteOverride && typeof window.applyPaletteOverride === 'function') {
+        data = window.applyPaletteOverride(data, state.modalPaletteOverride, state.styles || []);
+      }
+      return data;
+    }
+
+    function getExportItemData(adaptedData) {
+      if (!adaptedData) return null;
+      if (!adaptedData.meta || !adaptedData.meta._overridePalette) return adaptedData;
+      const { _overridePalette, ...restMeta } = adaptedData.meta;
+      return { ...adaptedData, meta: restMeta };
     }
 
     function isLightHex(hex) {
@@ -513,10 +608,54 @@
       for (const sw of card.querySelectorAll('.swatch-btn')) {
         sw.classList.toggle('active', sw.dataset.slug === activeItem.slug);
       }
+      if (state.contentIndustry !== 'default') {
+        renderCardLivePreview(card, state.renderGen);
+      }
+    }
+
+    function scaleCardLiveFrame(wrap, iframe) {
+      const w = wrap.clientWidth || 360;
+      const h = wrap.clientHeight || 225;
+      const scale = w / 1200;
+      iframe.style.transform = `scale(${scale})`;
+      iframe.style.height = `${Math.max(750, Math.round(h / scale))}px`;
+    }
+
+    async function renderCardLivePreview(card, gen) {
+      if (gen !== state.renderGen || state.contentIndustry === 'default' || !card.isConnected) return;
+      const item = card._active;
+      const wrap = card.querySelector('.tpl-preview-wrap');
+      if (!item || !wrap) return;
+      try {
+        const [{ data }, styles] = await Promise.all([fetchItemJson(item.file), ensureStyles()]);
+        if (gen !== state.renderGen || state.contentIndustry === 'default' || !card.isConnected || card._active !== item) return;
+        const adaptedData = typeof window.adaptTemplateForIndustry === 'function'
+          ? window.adaptTemplateForIndustry(data, state.contentIndustry)
+          : data;
+        if (typeof window.renderLiveTemplate !== 'function') return;
+        let iframe = wrap.querySelector('.tpl-card-live');
+        if (!iframe) {
+          iframe = document.createElement('iframe');
+          iframe.className = 'tpl-card-live';
+          iframe.setAttribute('sandbox', 'allow-scripts');
+          iframe.tabIndex = -1;
+          iframe.title = item.title || 'Live preview';
+          wrap.appendChild(iframe);
+        }
+        scaleCardLiveFrame(wrap, iframe);
+        iframe.srcdoc = window.renderLiveTemplate(adaptedData, styles);
+      } catch {
+        // Keep screenshot fallback on error
+      }
     }
 
     function render() {
       updateFilterBadge();
+      if (gridObserver) {
+        gridObserver.disconnect();
+        gridObserver = null;
+      }
+      const gen = ++state.renderGen;
       const list = getFiltered();
       els.grid.innerHTML = '';
 
@@ -632,10 +771,148 @@
         frag.appendChild(card);
       }
       els.grid.appendChild(frag);
+
+      if (state.contentIndustry !== 'default' && typeof IntersectionObserver === 'function') {
+        gridObserver = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const card = entry.target;
+            gridObserver.unobserve(card);
+            renderCardLivePreview(card, gen);
+          }
+        }, { rootMargin: '200px 0px' });
+        for (const card of els.grid.querySelectorAll(':scope > .card')) {
+          gridObserver.observe(card);
+        }
+      }
+    }
+
+    function getSiblings(item) {
+      if (!item) return [];
+      const dk = item.designKey || item.slug;
+      return state.items.filter((v) => (v.designKey || v.slug) === dk);
+    }
+
+    function getSiblingSwatchHex(v) {
+      const neutral = new Set(['white', 'black', 'silver', 'indigo', 'blue', 'purple', 'gold']);
+      const customCol = (v.colors || []).find((c) => !neutral.has(c));
+      if (customCol && COLOR_HEX[customCol]) return COLOR_HEX[customCol];
+      return STYLE_SWATCH[v.style] || '#4f46e5';
+    }
+
+    function findSiblingForPalette(siblings, key) {
+      if (!siblings.length) return null;
+      if (BASE_STYLE_SET.has(key)) {
+        return siblings.find((v) => v.style === key && !CUSTOM_COLOR_SLUG_RE.test(v.slug))
+          || siblings.find((v) => v.style === key)
+          || null;
+      }
+      return siblings.find((v) => v.slug.includes('-' + key + '-') || v.slug.endsWith('-' + key) || (v.tags || []).includes(key)) || null;
+    }
+
+    function renderModalColorSwitcher() {
+      const box = els.modalColorSwitcher;
+      if (!box || !state.activeItem) return;
+      const item = state.activeItem;
+      const siblings = getSiblings(item);
+      box.innerHTML = '';
+      box.hidden = false;
+
+      if (siblings.length > 1) {
+        const row = document.createElement('div');
+        row.className = 'modal-color-row';
+        const lbl = document.createElement('span');
+        lbl.className = 'text-xs font-semibold text-muted';
+        lbl.textContent = "This design's colors:";
+        row.appendChild(lbl);
+
+        const sortedSibs = [...siblings].sort((a, b) => {
+          const as = a.style || '';
+          const bs = b.style || '';
+          const ash = (a.shade || a.theme) === 'dark' ? 1 : 0;
+          const bsh = (b.shade || b.theme) === 'dark' ? 1 : 0;
+          return as.localeCompare(bs) || (ash - bsh) || a.slug.localeCompare(b.slug);
+        });
+
+        for (const sib of sortedSibs) {
+          const shade = sib.shade || sib.theme || 'light';
+          const isDark = shade === 'dark';
+          const hex = getSiblingSwatchHex(sib);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `swatch-btn ${isDark ? 'dark-shade' : 'light-shade'}${!state.modalPaletteOverride && sib.slug === item.slug ? ' active' : ''}`;
+          btn.style.background = hex;
+          btn.title = `${sib.style || ''} · ${shade}${sib.accent ? ` · accent: ${sib.accent}` : ''} (${sib.slug})`;
+          btn.addEventListener('click', () => {
+            if (sib.slug === state.activeItem?.slug && !state.modalPaletteOverride) return;
+            switchModalToItem(sib);
+          });
+          row.appendChild(btn);
+        }
+        box.appendChild(row);
+      }
+
+      const palRow = document.createElement('div');
+      palRow.className = 'modal-color-row';
+      const palLbl = document.createElement('span');
+      palLbl.className = 'text-xs font-semibold text-muted';
+      palLbl.textContent = 'Try Any Palette:';
+      palRow.appendChild(palLbl);
+
+      for (const key of TRY_PALETTES) {
+        const hex = STYLE_SWATCH[key] || COLOR_HEX[key] || '#4f46e5';
+        const isDark = DARK_PALETTES.has(key);
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        const matchingSib = findSiblingForPalette(siblings, key);
+        const isActive = state.modalPaletteOverride
+          ? state.modalPaletteOverride === key
+          : (matchingSib && matchingSib.slug === item.slug);
+        dot.className = `palette-dot${isDark ? ' dark-shade' : ''}${isActive ? ' active' : ''}`;
+        dot.style.background = hex;
+        dot.title = matchingSib ? `${key} (switch to ${matchingSib.slug})` : `${key} (live recolor)`;
+        dot.addEventListener('click', async () => {
+          const sib = findSiblingForPalette(getSiblings(state.activeItem), key);
+          if (sib) {
+            if (sib.slug === state.activeItem?.slug && state.modalPaletteOverride) {
+              state.modalPaletteOverride = null;
+              if (state.contentIndustry === 'default') state.liveMode = false;
+              await syncModalContent();
+              renderModalColorSwitcher();
+            } else if (sib.slug !== state.activeItem?.slug) {
+              switchModalToItem(sib);
+            }
+            return;
+          }
+          await ensureStyles();
+          state.modalPaletteOverride = key;
+          await syncModalContent();
+          renderModalColorSwitcher();
+        });
+        palRow.appendChild(dot);
+      }
+
+      if (state.modalPaletteOverride) {
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'btn btn-xs btn-link';
+        resetBtn.textContent = 'Reset color';
+        resetBtn.addEventListener('click', async () => {
+          state.modalPaletteOverride = null;
+          if (state.contentIndustry === 'default') state.liveMode = false;
+          await syncModalContent();
+          renderModalColorSwitcher();
+        });
+        palRow.appendChild(resetBtn);
+      }
+      box.appendChild(palRow);
     }
 
     function updateModalMeta(item) {
       const parts = [item.kind, item.category, item.style || '', item.shade || item.theme || ''].filter(Boolean);
+      if (state.modalPaletteOverride) {
+        parts.push(`Color: ${state.modalPaletteOverride}`);
+      }
       if (state.contentIndustry !== 'default') {
         parts.push(`Previewing as: ${getIndustryLabel(state.contentIndustry)}`);
       }
@@ -650,30 +927,42 @@
       els.modalDesc.textContent = adapted.description;
       updateModalMeta(state.activeItem);
 
-      if (state.activeItemData) {
-        const adaptedData = getAdaptedItemData();
-        els.modalJson.textContent = state.contentIndustry === 'default'
-          ? state.activeItemRawJson
-          : JSON.stringify(adaptedData, null, 2);
+      if (state.contentIndustry !== 'default' || state.modalPaletteOverride) {
+        state.liveMode = true;
+      }
 
-        if (state.liveMode) {
-          const styles = await ensureStyles();
-          if (typeof window.renderLiveTemplate === 'function') {
-            els.modalLiveFrame.srcdoc = window.renderLiveTemplate(adaptedData, styles);
-          }
+      els.modalImg.hidden = state.liveMode;
+      els.modalLiveFrame.hidden = !state.liveMode;
+      els.toggleLiveBtn.textContent = state.liveMode ? 'Show Original Screenshot' : 'Interact Live';
+
+      if (state.activeItemData) {
+        const styles = await ensureStyles();
+        const adaptedData = getAdaptedItemData();
+        const exportData = getExportItemData(adaptedData);
+        els.modalJson.textContent = (state.contentIndustry === 'default' && !state.modalPaletteOverride)
+          ? state.activeItemRawJson
+          : JSON.stringify(exportData, null, 2);
+
+        if (state.liveMode && typeof window.renderLiveTemplate === 'function') {
+          els.modalLiveFrame.srcdoc = window.renderLiveTemplate(adaptedData, styles);
+        } else if (!state.liveMode) {
+          els.modalLiveFrame.srcdoc = '';
         }
       }
     }
 
-    async function openModal(item) {
+    async function switchModalToItem(item) {
+      const gen = ++state.modalLoadGen;
       state.activeItem = item;
+      state.modalPaletteOverride = null;
       state.activeItemData = null;
       state.activeItemRawJson = '';
-      state.liveMode = false;
-      els.modalImg.hidden = false;
-      els.modalLiveFrame.hidden = true;
+      const autoLive = state.contentIndustry !== 'default';
+      state.liveMode = autoLive;
+      els.modalImg.hidden = autoLive;
+      els.modalLiveFrame.hidden = !autoLive;
       els.modalLiveFrame.srcdoc = '';
-      els.toggleLiveBtn.textContent = 'Interact Live';
+      els.toggleLiveBtn.textContent = autoLive ? 'Show Original Screenshot' : 'Interact Live';
       els.toggleLiveBtn.disabled = true;
       els.copyHtmlBtn.disabled = true;
       els.copyHtmlBtn.textContent = 'Copy HTML';
@@ -687,22 +976,25 @@
       els.openItemLink.href = item.file;
       els.modalJson.textContent = 'Loading JSON…';
       els.copyJsonBtn.textContent = 'Copy item JSON';
-      els.modal.showModal();
+      renderModalColorSwitcher();
 
       try {
-        const res = await fetch(item.file);
-        const text = await res.text();
-        state.activeItemRawJson = text;
-        state.activeItemData = JSON.parse(text);
-        const adaptedData = getAdaptedItemData();
-        els.modalJson.textContent = state.contentIndustry === 'default'
-          ? text
-          : JSON.stringify(adaptedData, null, 2);
+        const { raw, data } = await fetchItemJson(item.file);
+        if (gen !== state.modalLoadGen || state.activeItem !== item) return;
+        state.activeItemRawJson = raw;
+        state.activeItemData = data;
         els.toggleLiveBtn.disabled = false;
         els.copyHtmlBtn.disabled = false;
+        await syncModalContent();
       } catch (err) {
+        if (gen !== state.modalLoadGen) return;
         els.modalJson.textContent = 'Could not load item JSON.';
       }
+    }
+
+    async function openModal(item) {
+      els.modal.showModal();
+      await switchModalToItem(item);
     }
 
     async function ensureStyles() {
@@ -729,7 +1021,7 @@
         }
         els.modalImg.hidden = true;
         els.modalLiveFrame.hidden = false;
-        els.toggleLiveBtn.textContent = 'Show Screenshot';
+        els.toggleLiveBtn.textContent = 'Show Original Screenshot';
       } else {
         els.modalLiveFrame.hidden = true;
         els.modalLiveFrame.srcdoc = '';
@@ -848,6 +1140,13 @@
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
       els.themeToggle.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
+    });
+
+    window.addEventListener('resize', () => {
+      for (const iframe of els.grid.querySelectorAll('.tpl-card-live')) {
+        const wrap = iframe.parentElement;
+        if (wrap) scaleCardLiveFrame(wrap, iframe);
+      }
     });
 
     fetch('./catalog.json', { cache: 'no-cache' })

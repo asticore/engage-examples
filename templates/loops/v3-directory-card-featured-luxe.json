@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "slug": "v3-directory-card-featured-luxe",
+    "kind": "loop",
+    "title": "Featured Directory Listing Loop Card — Luxe",
+    "category": "directory-card",
+    "description": "4:3 image directory card with title, star rating, location summary, and view listing CTA.",
+    "tags": [
+      "loop",
+      "directory",
+      "directory-card",
+      "featured",
+      "luxe"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "luxe",
+    "theme": "dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 0,
+        "paddingBottom": 18,
+        "paddingLeft": 0,
+        "paddingRight": 0,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "borderRadius": "{{radius}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 10,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:office@800|Workspace listing thumbnail",
+                "alt": "Workspace listing thumbnail",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Market St. Creative Loft",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "paddingLeft": 18,
+                "paddingRight": 18
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 4.9,
+                "scale": 5,
+                "title": "4.9 ★ (142)",
+                "align": "left"
+              },
+              "design": {
+                "paddingLeft": 18,
+                "paddingRight": 18
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "San Francisco, CA · Up to 120 guests · Open Now",
+                "align": "left"
+              },
+              "design": {
+                "paddingLeft": 18,
+                "paddingRight": 18
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "View Listing",
+                "url": "#listing",
+                "variant": "primary",
+                "size": "sm",
+                "align": "left",
+                "newTab": false
+              },
+              "design": {
+                "paddingLeft": 18,
+                "paddingRight": 18
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,13 +2,25 @@
   "meta": {
     "slug": "testimonials-wall-grid",
     "kind": "section",
-    "title": "Six-card wall of love testimonials",
+    "title": "Six-card wall of love testimonials — Shine Light",
     "category": "testimonials",
     "description": "Centered heading above a three-column, two-row grid of customer quote cards with author names and roles. Collapses to one column on mobile.",
-    "tags": ["testimonials", "wall of love", "grid", "reviews", "quotes"],
-    "industry": ["saas", "agency", "ecommerce", "general"],
+    "tags": [
+      "testimonials",
+      "wall of love",
+      "grid",
+      "reviews",
+      "quotes",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "shine-light",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,11 +33,20 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 96,
         "paddingBottom": 96,
-        "mobile": { "paddingTop": 56, "paddingBottom": 56 },
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
         "layout": {
           "display": "columns",
-          "direction": { "desktop": "column", "mobile": "column" },
-          "gap": { "desktop": 48, "mobile": 32 },
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
           "contentWidth": "boxed",
           "boxedWidth": 1200
         }
@@ -34,20 +55,49 @@
         {
           "label": "Heading",
           "width": 12,
-          "layout": { "gap": 12 },
-          "design": { "textAlign": "center" },
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "textAlign": "center"
+          },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "heading",
-              "props": { "text": "Customer stories", "tag": "h6", "align": "center", "effect": "none" },
-              "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 }
+              "props": {
+                "text": "Customer stories",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
             },
             {
               "blockType": "element",
               "elementType": "heading",
-              "props": { "text": "Trusted by teams who ship every week", "tag": "h2", "align": "center", "effect": "none" },
-              "design": { "fontFamily": "{{font.heading}}", "fontSize": 40, "fontWeight": 700, "lineHeight": 1.12, "mobile": { "fontSize": 28 }, "reveal": "fade-up" }
+              "props": {
+                "text": "Trusted by teams who ship every week",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
             }
           ]
         },
@@ -71,67 +121,367 @@
                 {
                   "label": "Quote 1",
                   "width": 4,
-                  "layout": { "gap": 12 },
-                  "design": { "bgType": "color", "bgColor": "{{color.bg}}", "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 24, "paddingRight": 24, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}", "reveal": "fade-up", "revealDelay": 0 },
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "reveal": "fade-up",
+                    "revealDelay": 0
+                  },
                   "blocks": [
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "\"We rebuilt our whole marketing site in two afternoons without touching a stylesheet.\"", "align": "left" }, "design": { "fontSize": 16, "lineHeight": 1.6 } },
-                    { "blockType": "element", "elementType": "heading", "props": { "text": "Claire Bennett", "tag": "h5", "align": "left", "effect": "none" }, "design": { "fontSize": 15, "fontWeight": 700 } },
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "Head of Growth, Northline", "align": "left" }, "design": { "fontSize": 13, "textColor": "{{color.muted}}" } }
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "\"We rebuilt our whole marketing site in two afternoons without touching a stylesheet.\"",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Claire Bennett",
+                        "tag": "h5",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Head of Growth, Northline",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
                   ]
                 },
                 {
                   "label": "Quote 2",
                   "width": 4,
-                  "layout": { "gap": 12 },
-                  "design": { "bgType": "color", "bgColor": "{{color.bg}}", "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 24, "paddingRight": 24, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}", "reveal": "fade-up", "revealDelay": 1 },
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "reveal": "fade-up",
+                    "revealDelay": 1
+                  },
                   "blocks": [
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "\"Switching themes takes seconds and every mobile layout just works out of the box.\"", "align": "left" }, "design": { "fontSize": 16, "lineHeight": 1.6 } },
-                    { "blockType": "element", "elementType": "heading", "props": { "text": "David Morales", "tag": "h5", "align": "left", "effect": "none" }, "design": { "fontSize": 15, "fontWeight": 700 } },
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "Founder, Harbor Studio", "align": "left" }, "design": { "fontSize": 13, "textColor": "{{color.muted}}" } }
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "\"Switching themes takes seconds and every mobile layout just works out of the box.\"",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "David Morales",
+                        "tag": "h5",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Founder, Harbor Studio",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
                   ]
                 },
                 {
                   "label": "Quote 3",
                   "width": 4,
-                  "layout": { "gap": 12 },
-                  "design": { "bgType": "color", "bgColor": "{{color.bg}}", "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 24, "paddingRight": 24, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}", "reveal": "fade-up", "revealDelay": 2 },
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "reveal": "fade-up",
+                    "revealDelay": 2
+                  },
                   "blocks": [
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "\"Our clients love how fast they can edit copy and swap photos after handover.\"", "align": "left" }, "design": { "fontSize": 16, "lineHeight": 1.6 } },
-                    { "blockType": "element", "elementType": "heading", "props": { "text": "Hannah Kim", "tag": "h5", "align": "left", "effect": "none" }, "design": { "fontSize": 15, "fontWeight": 700 } },
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "Design Lead, Fieldwork", "align": "left" }, "design": { "fontSize": 13, "textColor": "{{color.muted}}" } }
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "\"Our clients love how fast they can edit copy and swap photos after handover.\"",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Hannah Kim",
+                        "tag": "h5",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Design Lead, Fieldwork",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
                   ]
                 },
                 {
                   "label": "Quote 4",
                   "width": 4,
-                  "layout": { "gap": 12 },
-                  "design": { "bgType": "color", "bgColor": "{{color.bg}}", "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 24, "paddingRight": 24, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}", "reveal": "fade-up", "revealDelay": 3 },
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "reveal": "fade-up",
+                    "revealDelay": 3
+                  },
                   "blocks": [
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "\"Clean typography and balanced spacing right away—no fiddling with margins.\"", "align": "left" }, "design": { "fontSize": 16, "lineHeight": 1.6 } },
-                    { "blockType": "element", "elementType": "heading", "props": { "text": "Liam Patel", "tag": "h5", "align": "left", "effect": "none" }, "design": { "fontSize": 15, "fontWeight": 700 } },
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "Product Manager, Brightpath", "align": "left" }, "design": { "fontSize": 13, "textColor": "{{color.muted}}" } }
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "\"Clean typography and balanced spacing right away—no fiddling with margins.\"",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Liam Patel",
+                        "tag": "h5",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Product Manager, Brightpath",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
                   ]
                 },
                 {
                   "label": "Quote 5",
                   "width": 4,
-                  "layout": { "gap": 12 },
-                  "design": { "bgType": "color", "bgColor": "{{color.bg}}", "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 24, "paddingRight": 24, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}", "reveal": "fade-up", "revealDelay": 4 },
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "reveal": "fade-up",
+                    "revealDelay": 4
+                  },
                   "blocks": [
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "\"Conversions on our pricing page jumped 24% the week we switched to the new layout.\"", "align": "left" }, "design": { "fontSize": 16, "lineHeight": 1.6 } },
-                    { "blockType": "element", "elementType": "heading", "props": { "text": "Sofia Alvarez", "tag": "h5", "align": "left", "effect": "none" }, "design": { "fontSize": 15, "fontWeight": 700 } },
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "Marketing Director, Verve", "align": "left" }, "design": { "fontSize": 13, "textColor": "{{color.muted}}" } }
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "\"Conversions on our pricing page jumped 24% the week we switched to the new layout.\"",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Sofia Alvarez",
+                        "tag": "h5",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Marketing Director, Verve",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
                   ]
                 },
                 {
                   "label": "Quote 6",
                   "width": 4,
-                  "layout": { "gap": 12 },
-                  "design": { "bgType": "color", "bgColor": "{{color.bg}}", "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 24, "paddingRight": 24, "borderRadius": "{{radius}}", "borderWidth": 1, "borderStyle": "solid", "borderColor": "{{color.border}}", "reveal": "fade-up", "revealDelay": 5 },
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "reveal": "fade-up",
+                    "revealDelay": 5
+                  },
                   "blocks": [
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "\"Best starter library we have used. Everything feels cohesive from header to footer.\"", "align": "left" }, "design": { "fontSize": 16, "lineHeight": 1.6 } },
-                    { "blockType": "element", "elementType": "heading", "props": { "text": "Noah Brooks", "tag": "h5", "align": "left", "effect": "none" }, "design": { "fontSize": 15, "fontWeight": 700 } },
-                    { "blockType": "element", "elementType": "text-editor", "props": { "content": "Owner, Oakridge Co.", "align": "left" }, "design": { "fontSize": 13, "textColor": "{{color.muted}}" } }
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "\"Best starter library we have used. Everything feels cohesive from header to footer.\"",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Noah Brooks",
+                        "tag": "h5",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Owner, Oakridge Co.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
                   ]
                 }
               ]

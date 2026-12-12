@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "slug": "archive-category-grid-ocean",
+    "kind": "site-template",
+    "siteKind": "archive-category",
+    "title": "Category archive with three-column post loop — Ocean",
+    "category": "archive-category",
+    "description": "Category heading and filter bar above a three-column grid of post cards with pagination. Collapses to one column on mobile.",
+    "tags": [
+      "archive",
+      "category",
+      "grid",
+      "loop",
+      "posts",
+      "ocean"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "ocean",
+    "theme": "light",
+    "colourSet": "shine-light-set",
+    "frameworks": [
+      "shine"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 64,
+        "mobile": {
+          "paddingTop": 40,
+          "paddingBottom": 40
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Category archive",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 800,
+                "mobile": {
+                  "fontSize": 28
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "loop-grid",
+              "props": {
+                "source": "",
+                "columns": 3,
+                "orderBy": "newest",
+                "pagination": true
+              },
+              "loop": {
+                "$loop": "post-card-standard"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "slug": "v3-size-guide-diagram-split-shine-light",
+    "kind": "popup",
+    "title": "Split Fit Diagram & Measurement Modal — Shine Light",
+    "category": "size-guide-popup",
+    "description": "6/6 split size guide modal with garment fit reference photo, how-to-measure checklist, and sizing table.",
+    "tags": [
+      "popup",
+      "size-guide-popup",
+      "diagram",
+      "modal",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 26,
+        "paddingBottom": 26,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "borderRadius": "{{radius}}",
+        "layout": {
+          "display": "modal",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 740,
+          "modalLabel": "Fit & Sizing",
+          "modalWidth": 740,
+          "modalStyle": "button"
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:fashion@800|Garment fit guide reference",
+                "alt": "Garment fit guide reference",
+                "ratio": "3:4",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Chest: measure around fullest part"
+                  },
+                  {
+                    "text": "Waist: measure at natural narrowest point"
+                  },
+                  {
+                    "text": "Length: top of shoulder seam to hem"
+                  }
+                ],
+                "marker": "numbers",
+                "iconColour": "{{color.primary}}",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Footwear & Apparel Sizing",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "US | EU | UK | Foot (cm)\n8 | 41 | 7 | 26.0\n9 | 42 | 8 | 27.0\n10 | 43 | 9 | 28.0\n11 | 44 | 10 | 29.0",
+                "headerRow": true,
+                "striped": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Close & Pick Size",
+                "url": "#select-size",
+                "variant": "primary",
+                "size": "md",
+                "align": "left",
+                "newTab": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

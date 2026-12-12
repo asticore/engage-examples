@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "slug": "content-long-form-guide-shine-dark",
+    "kind": "section",
+    "title": "Centered long-form editorial guide — Shine Dark",
+    "category": "content",
+    "description": "Narrow readable column for long-form articles, policies, or documentation with eyebrow, headline, wide lead photo, and structured paragraphs.",
+    "tags": [
+      "content",
+      "editorial",
+      "long form",
+      "article",
+      "shine-dark"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-dark",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 780
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Editorial",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Designing websites that age gracefully",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 28
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:desk@1200|Minimalist desk and notebook",
+                "alt": "Minimalist desk and notebook",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Great sites rely on clear hierarchy, generous whitespace, and restrained colour choices rather than passing visual trends.\n\nBy anchoring every page to a consistent typographic scale and semantic colour tokens, teams can ship new sections in minutes without breaking visual cohesion.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 17,
+                "lineHeight": 1.75,
+                "textColor": "{{color.text}}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

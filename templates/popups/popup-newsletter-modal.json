@@ -2,13 +2,25 @@
   "meta": {
     "slug": "popup-newsletter-modal",
     "kind": "popup",
-    "title": "Newsletter signup modal popup",
+    "title": "Newsletter signup modal popup — Shine Light",
     "category": "newsletter-popup",
     "description": "Timed newsletter modal popup with offer heading, short pitch, and embedded signup form. Shows once per session after 8 seconds.",
-    "tags": ["popup", "modal", "newsletter", "signup", "timed"],
-    "industry": ["ecommerce", "media", "saas", "general"],
+    "tags": [
+      "popup",
+      "modal",
+      "newsletter",
+      "signup",
+      "timed",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "shine-light",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -24,7 +36,12 @@
         "paddingLeft": 32,
         "paddingRight": 32,
         "borderRadius": "{{radius}}",
-        "mobile": { "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 20, "paddingRight": 20 },
+        "mobile": {
+          "paddingTop": 24,
+          "paddingBottom": 24,
+          "paddingLeft": 20,
+          "paddingRight": 20
+        },
         "layout": {
           "display": "modal",
           "modalLabel": "Join newsletter",
@@ -40,12 +57,46 @@
         {
           "label": "Modal Content",
           "width": 12,
-          "layout": { "gap": 16 },
-          "design": { "textAlign": "center" },
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "textAlign": "center"
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Get 15% off your first order", "tag": "h3", "align": "center", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 28, "fontWeight": 700, "lineHeight": 1.15 } },
-            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Join our mailing list for early access to new releases and seasonal offers.", "align": "center" }, "design": { "fontSize": 15, "textColor": "{{color.muted}}", "lineHeight": 1.6 } },
-            { "blockType": "form", "showTitle": false }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Get 15% off your first order",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 28,
+                "fontWeight": 700,
+                "lineHeight": 1.15
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Join our mailing list for early access to new releases and seasonal offers.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}",
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": false
+            }
           ]
         }
       ]

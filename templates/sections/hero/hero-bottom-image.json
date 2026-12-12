@@ -2,13 +2,24 @@
   "meta": {
     "slug": "hero-bottom-image",
     "kind": "section",
-    "title": "Centered hero with wide bottom photo",
+    "title": "Centered hero with announcement pill and wide photo — Forest",
     "category": "hero",
     "description": "Centered editorial headline, supporting text, and CTA above a wide 21:9 studio photo.",
-    "tags": ["hero", "centered", "wide photo", "editorial"],
-    "industry": ["agency", "real-estate", "travel", "general"],
+    "tags": [
+      "hero",
+      "centered",
+      "wide photo",
+      "editorial",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "forest",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,27 +32,127 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 96,
         "paddingBottom": 72,
-        "mobile": { "paddingTop": 56, "paddingBottom": 44 },
-        "layout": { "display": "columns", "direction": { "desktop": "column", "mobile": "column" }, "gap": { "desktop": 40, "mobile": 28 }, "alignItems": "center", "contentWidth": "boxed", "boxedWidth": 1200 }
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 44
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
       },
       "columns": [
         {
           "label": "Intro",
           "width": 12,
-          "layout": { "gap": 18 },
-          "design": { "textAlign": "center" },
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "textAlign": "center"
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Spaces & craft", "tag": "h6", "align": "center", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Thoughtful spaces built to last", "tag": "h1", "align": "center", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 56, "fontWeight": 700, "lineHeight": 1.08, "mobile": { "fontSize": 36 }, "reveal": "fade-up" } },
-            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Architecture, interiors, and landscape design shaped around natural light and local materials.", "align": "center" }, "design": { "fontSize": 18, "textColor": "{{color.muted}}", "lineHeight": 1.6, "reveal": "fade-up", "revealDelay": 2 } },
-            { "blockType": "element", "elementType": "button", "props": { "text": "Explore our work", "url": "/portfolio", "variant": "primary", "size": "lg", "align": "center" }, "design": { "reveal": "fade-up", "revealDelay": 3 } }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Spaces & craft",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Thoughtful spaces built to last",
+                "tag": "h1",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 56,
+                "fontWeight": 700,
+                "lineHeight": 1.08,
+                "mobile": {
+                  "fontSize": 36
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Architecture, interiors, and landscape design shaped around natural light and local materials.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 18,
+                "textColor": "{{color.muted}}",
+                "lineHeight": 1.6,
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Explore our work",
+                "url": "/portfolio",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              },
+              "design": {
+                "reveal": "fade-up",
+                "revealDelay": 3
+              }
+            }
           ]
         },
         {
           "label": "Wide Photo",
           "width": 12,
           "blocks": [
-            { "blockType": "element", "elementType": "image", "props": { "image": "img:modern-house@1600|Contemporary timber and glass residence", "alt": "Contemporary timber and glass residence", "ratio": "21:9", "fit": "cover", "width": 100, "align": "center" }, "design": { "borderRadius": "{{radius}}", "boxShadow": "lg", "reveal": "zoom", "revealDelay": 4 } }
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:modern-house@1600|Contemporary timber and glass residence",
+                "alt": "Contemporary timber and glass residence",
+                "ratio": "21:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "lg",
+                "reveal": "zoom",
+                "revealDelay": 4
+              }
+            }
           ]
         }
       ]

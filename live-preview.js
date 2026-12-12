@@ -22,6 +22,93 @@
     return f ? `'${f[0]}',${f[1].replace(/"/g, "'")}` : null;
   };
 
+  // Verified royalty-free Unsplash base URLs from taxonomy/images.json
+  const VERIFIED_IMAGES = {
+    office: 'https://images.unsplash.com/photo-1497366216548-37526070297c',
+    team: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c',
+    'team-laptop': 'https://images.unsplash.com/photo-1551434678-e076c223a692',
+    analytics: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f',
+    workspace: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d',
+    meeting: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7',
+    restaurant: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4',
+    'restaurant-table': 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0',
+    food: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836',
+    'food-bowl': 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe',
+    landscape: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb',
+    nature: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e',
+    mountains: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee',
+    'portrait-w1': 'https://images.unsplash.com/photo-1494790108377-be9c29b29330',
+    'portrait-m1': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d',
+    'portrait-w2': 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80',
+    'portrait-m2': 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e',
+    'portrait-m3': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e',
+    'portrait-w3': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb',
+    'portrait-w4': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2',
+    'portrait-m4': 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7',
+    'portrait-w5': 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2',
+    store: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8',
+    watch: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30',
+    headphones: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e',
+    shoe: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff',
+    camera: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f',
+    fashion: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f',
+    fitness: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b',
+    gym: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48',
+    yoga: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b',
+    medical: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d',
+    hospital: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d',
+    house: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750',
+    house2: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6',
+    'modern-house': 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9',
+    skyscraper: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab',
+    chip: 'https://images.unsplash.com/photo-1518770660439-4636190af475',
+    cyber: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b',
+    network: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa',
+    'laptop-code': 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b',
+    code: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6',
+    'laptop-code2': 'https://images.unsplash.com/photo-1498050108023-c5249f4df085',
+    'woman-laptop': 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2',
+    students: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644',
+    education: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b',
+    conference: 'https://images.unsplash.com/photo-1511578314322-379afb476865',
+    conference2: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87',
+    party: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30',
+    wedding: 'https://images.unsplash.com/photo-1519741497674-611481863552',
+    'coffee-shop': 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb',
+    coffee: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085',
+    payment: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d',
+    charts: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40',
+    meeting2: 'https://images.unsplash.com/photo-1557804506-669a67965ba0',
+    laptop: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1',
+    gradient1: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809',
+    gradient2: 'https://images.unsplash.com/photo-1557683316-973673baf926',
+    abstract3d: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe',
+    gradient3: 'https://images.unsplash.com/photo-1550684376-efcbd6e3f031',
+    desk: 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5',
+    plant: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411',
+    city: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df',
+    beach: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e',
+    travel: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828',
+    hotel: 'https://images.unsplash.com/photo-1566073771259-6a8506099945',
+    architecture: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625',
+    interior: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7',
+    salon: 'https://images.unsplash.com/photo-1560066984-138dadb4c035',
+    dental: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99',
+    lawyer: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f',
+    construction: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd',
+    car: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70',
+    bakery: 'https://images.unsplash.com/photo-1509440159596-0249088772ff',
+    pizza: 'https://images.unsplash.com/photo-1513104890138-7c749659a591',
+    music: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d',
+    podcast: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618',
+    'phone-app': 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c',
+    smartwatch: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12',
+  };
+
+  const PORTRAIT_IMAGE_IDS = ['portrait-w1', 'portrait-m1', 'portrait-w2', 'portrait-m2'];
+  const PORTRAIT_IMAGES = PORTRAIT_IMAGE_IDS.map((id) => VERIFIED_IMAGES[id]);
+  const unsplashUrl = (baseUrl, width = 1200) => `${baseUrl}?w=${width}&q=80&auto=format&fit=crop`;
+
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const num = (v, d = 0) => (typeof v === 'number' && isFinite(v) ? v : d);
   const len = (v, u) => `${v}${u || 'px'}`;
@@ -31,6 +118,7 @@
       if (m.startsWith('img:')) {
         const spec = m.split('|')[0].slice(4);
         const [q, w] = spec.split('@');
+        if (VERIFIED_IMAGES[q]) return unsplashUrl(VERIFIED_IMAGES[q], Number(w) || 800);
         return `https://picsum.photos/seed/${encodeURIComponent(q)}/${w || 800}/${Math.round((Number(w) || 800) * 0.65)}`;
       }
       return m;
@@ -57,7 +145,33 @@
       ],
       ctas: { primary: 'Start free trial', secondary: 'Book a demo' },
       price: '$29/mo',
-      images: ['saas-dashboard', 'cloud-workspace', 'software-team'],
+      imageIds: ['analytics', 'workspace', 'team-laptop', 'laptop'],
+      images: [VERIFIED_IMAGES.analytics, VERIFIED_IMAGES.workspace, VERIFIED_IMAGES['team-laptop'], VERIFIED_IMAGES.laptop],
+      navLinks: ['Product', 'Solutions', 'Pricing', 'Docs'],
+      bullets: [
+        'Two-way sync with CRM and billing in 60 seconds',
+        'SOC 2 Type II encryption and role-based permissions',
+        'Automated Slack and email alerts for key milestones',
+        'Unlimited seats on every annual workspace plan',
+      ],
+      stats: [
+        { num: 99.9, suffix: '%', label: 'Platform uptime SLA' },
+        { num: 3.4, suffix: 'x', label: 'Faster team onboarding' },
+        { num: 14, suffix: 'k+', label: 'Active SaaS workspaces' },
+      ],
+      faq: [
+        { heading: 'How long does workspace setup take?', content: 'Most teams connect their data sources and invite teammates in under ten minutes with zero engineering lift.' },
+        { heading: 'Can we switch plans anytime?', content: 'Yes, you can upgrade, downgrade, or add seats mid-cycle with automatic prorated billing.' },
+        { heading: 'Do you support SSO and audit logs?', content: 'SAML SSO, SCIM provisioning, and 365-day immutable audit logs are included on Growth and Enterprise.' },
+      ],
+      tabs: [
+        { title: 'Workflows', content: 'Trigger automated handoffs across sales, onboarding, and renewal stages from live product events.' },
+        { title: 'Analytics', content: 'Track activation funnels, seat utilization, and net retention in real time without SQL.' },
+        { title: 'Security', content: 'Enforce granular workspace roles, IP allowlists, and SOC 2 compliant data residency.' },
+      ],
+      quote: { text: 'PulseCloud cut our customer onboarding time from two weeks to a single afternoon.', cite: 'Elena Rostova', role: 'VP of Operations, Northbeam' },
+      tableRows: 'Plan | Seats | Automation\nStarter | Up to 5 | 1,000 runs/mo\nGrowth | Up to 25 | Unlimited workflows\nEnterprise | Unlimited | Custom SLA & SSO',
+      formCta: 'Start free trial',
     },
     ai: {
       label: 'AI & Automation',
@@ -76,7 +190,33 @@
       ],
       ctas: { primary: 'Launch playground', secondary: 'Read model docs' },
       price: '$49/mo',
-      images: ['ai-neural', 'data-automation', 'future-workspace'],
+      imageIds: ['abstract3d', 'chip', 'cyber', 'network'],
+      images: [VERIFIED_IMAGES.abstract3d, VERIFIED_IMAGES.chip, VERIFIED_IMAGES.cyber, VERIFIED_IMAGES.network],
+      navLinks: ['Agents', 'Benchmarks', 'Pricing', 'Docs'],
+      bullets: [
+        'Sub-300ms grounded retrieval across PDFs and wikis',
+        'Zero-data-retention endpoints with PII redaction',
+        'Side-by-side prompt evals before production rollout',
+        'Automatic fallback across frontier foundation models',
+      ],
+      stats: [
+        { num: 98, suffix: '%', label: 'Citation accuracy score' },
+        { num: 240, suffix: 'ms', label: 'Median inference latency' },
+        { num: 50, suffix: 'M+', label: 'Daily agent runs' },
+      ],
+      faq: [
+        { heading: 'Are our documents used to train models?', content: 'Never. All workspaces run on zero-retention enterprise endpoints isolated to your tenant.' },
+        { heading: 'Which models can we route between?', content: 'Switch seamlessly across leading reasoning and fast-tier models with one unified schema.' },
+        { heading: 'How do human approvals work?', content: 'Set confidence thresholds so high-impact tool calls pause for a one-click reviewer sign-off.' },
+      ],
+      tabs: [
+        { title: 'Retrieval', content: 'Hybrid vector and keyword indexing keeps answers anchored to your latest verified source docs.' },
+        { title: 'Guardrails', content: 'Block prompt injection, redact sensitive fields, and enforce structured JSON outputs.' },
+        { title: 'Evals', content: 'Run regression suites on every prompt change before pushing new agent behaviors live.' },
+      ],
+      quote: { text: 'SynthFlow resolved 68% of tier-one support tickets with verified citations in week one.', cite: 'Marcus Vance', role: 'Head of AI, Kova Systems' },
+      tableRows: 'Tier | Latency | Guardrails\nSandbox | Standard | Built-in PII filter\nProduction | < 250ms | Custom policy engine\nDedicated | Private VPC | Full audit & evals',
+      formCta: 'Request API access',
     },
     agency: {
       label: 'Creative Agency',
@@ -95,7 +235,33 @@
       ],
       ctas: { primary: 'Start a project', secondary: 'View case studies' },
       price: '$4,500',
-      images: ['design-studio', 'creative-atelier', 'brand-editorial'],
+      imageIds: ['team', 'meeting2', 'desk', 'architecture'],
+      images: [VERIFIED_IMAGES.team, VERIFIED_IMAGES.meeting2, VERIFIED_IMAGES.desk, VERIFIED_IMAGES.architecture],
+      navLinks: ['Work', 'Studio', 'Services', 'Contact'],
+      bullets: [
+        'Senior creative directors embedded with your team',
+        'Complete brand identity, typography, and motion system',
+        'Conversion-tested marketing sites shipped in 4 weeks',
+        'Clean Figma-to-production component handoff',
+      ],
+      stats: [
+        { num: 120, suffix: '+', label: 'Brands launched' },
+        { num: 4.2, suffix: 'x', label: 'Average conversion lift' },
+        { num: 18, suffix: '', label: 'Design industry awards' },
+      ],
+      faq: [
+        { heading: 'What does a typical sprint look like?', content: 'We run focused two-week discovery, identity, and web build sprints with live async previews every Friday.' },
+        { heading: 'Do you handle development as well?', content: 'Yes, our creative technologists build responsive sites and reusable design systems end to end.' },
+        { heading: 'How far in advance should we book?', content: 'We take on three new flagship partners per quarter; reach out two weeks before your target kickoff.' },
+      ],
+      tabs: [
+        { title: 'Brand Identity', content: 'Positioning, visual language, art direction, and comprehensive brand guidelines.' },
+        { title: 'Web Flagships', content: 'Editorial storytelling, interactive product demos, and fast responsive builds.' },
+        { title: 'Design Systems', content: 'Tokenized component libraries engineered for clarity across marketing and product.' },
+      ],
+      quote: { text: 'Atelier North gave our Series B launch an identity our customers still talk about.', cite: 'Clara Lindqvist', role: 'Co-founder, Forma Studio' },
+      tableRows: 'Engagement | Timeline | Deliverable\nBrand Sprint | 3 weeks | Identity & guidelines\nFlagship Site | 5 weeks | Design & production build\nRetainer | Monthly | Embedded creative team',
+      formCta: 'Start a project',
     },
     ecommerce: {
       label: 'Ecommerce & Retail',
@@ -114,7 +280,33 @@
       ],
       ctas: { primary: 'Shop collection', secondary: 'Explore lookbook' },
       price: '$85',
-      images: ['minimal-ceramics', 'retail-lifestyle', 'artisan-goods'],
+      imageIds: ['store', 'watch', 'fashion', 'shoe', 'headphones'],
+      images: [VERIFIED_IMAGES.store, VERIFIED_IMAGES.watch, VERIFIED_IMAGES.fashion, VERIFIED_IMAGES.shoe, VERIFIED_IMAGES.headphones],
+      navLinks: ['Shop All', 'New Arrivals', 'Bestsellers', 'Journal'],
+      bullets: [
+        'Free express shipping on every order over $75',
+        'Small-batch craft with traceable natural materials',
+        'Hassle-free 30-day returns and instant exchanges',
+        'Backed by our lifetime hardware repair promise',
+      ],
+      stats: [
+        { num: 4.9, suffix: '★', label: 'Verified customer rating' },
+        { num: 30, suffix: ' days', label: 'Free returns window' },
+        { num: 48, suffix: 'k+', label: 'Happy homes worldwide' },
+      ],
+      faq: [
+        { heading: 'How fast does my order ship?', content: 'Orders placed before 2 PM local time ship the same business day with tracked express delivery.' },
+        { heading: 'What is your return policy?', content: 'Try any piece at home for 30 days. Prepaid return labels are included in every box.' },
+        { heading: 'Are materials ethically sourced?', content: 'Yes, every workshop partner is audited annually for fair wages and low-impact dyeing.' },
+      ],
+      tabs: [
+        { title: 'Materials', content: 'Full-grain vegetable-tanned leather, Belgian flax linen, and solid machined brass.' },
+        { title: 'Care Guide', content: 'Simple conditioning and gentle wash instructions keep your pieces looking richer with age.' },
+        { title: 'Shipping', content: 'Carbon-neutral courier delivery across North America, Europe, and Australia.' },
+      ],
+      quote: { text: 'The craftsmanship and weight of every piece feels worlds apart from fast retail.', cite: 'Hannah Park', role: 'Verified Buyer, Portland' },
+      tableRows: 'Collection | Material | Dispatch\nEveryday Carry | Waxed canvas | Same-day\nTimepieces | Sapphire & steel | Same-day\nHome Ceramics | Stoneware clay | 24 hours',
+      formCta: 'Claim 15% off',
     },
     fintech: {
       label: 'Fintech & Banking',
@@ -133,7 +325,33 @@
       ],
       ctas: { primary: 'Open an account', secondary: 'Compare plans' },
       price: '$0/mo',
-      images: ['fintech-cards', 'modern-finance', 'executive-desk'],
+      imageIds: ['payment', 'charts', 'skyscraper', 'analytics'],
+      images: [VERIFIED_IMAGES.payment, VERIFIED_IMAGES.charts, VERIFIED_IMAGES.skyscraper, VERIFIED_IMAGES.analytics],
+      navLinks: ['Checking', 'Treasury', 'Cards', 'Pricing'],
+      bullets: [
+        'Zero monthly minimums or domestic wire fees',
+        'Issue single-vendor virtual cards in one click',
+        'Real-time QuickBooks, Xero, and NetSuite sync',
+        'Up to $5M FDIC sweep coverage via partner banks',
+      ],
+      stats: [
+        { num: 4.85, suffix: '%', label: 'Treasury yield APY' },
+        { num: 5, suffix: 'M', label: 'FDIC sweep protection' },
+        { num: 12, suffix: ' hrs', label: 'Saved per monthly close' },
+      ],
+      faq: [
+        { heading: 'How is my cash protected?', content: 'Funds are swept across FDIC-insured partner institutions with multi-factor hardware key controls.' },
+        { heading: 'Are international wires supported?', content: 'Send USD or local currency wires to 140+ countries at transparent interbank FX rates.' },
+        { heading: 'How fast can we issue team cards?', content: 'Approve a team member and generate virtual cards with custom monthly caps in seconds.' },
+      ],
+      tabs: [
+        { title: 'Operating Cash', content: 'Manage incoming wires, ACH payouts, and automated vendor bill pay from one dashboard.' },
+        { title: 'Corporate Cards', content: 'Set merchant locks, receipt prompts, and per-project budgets for every cardholder.' },
+        { title: 'Accounting', content: 'Auto-match receipts and push clean GL rules straight to your accounting software.' },
+      ],
+      quote: { text: 'LedgerPeak paid for our entire finance stack through treasury yield alone.', cite: 'David Okafor', role: 'CFO, Beacon Logistics' },
+      tableRows: 'Account | Yield | Wires\nBusiness Checking | 0.50% APY | Free domestic ACH\nTreasury Vault | 4.85% APY | Same-day liquidity\nEnterprise | Custom tier | Dedicated FX desk',
+      formCta: 'Open free account',
     },
     devtools: {
       label: 'Developer Tools',
@@ -152,7 +370,33 @@
       ],
       ctas: { primary: 'Get API key', secondary: 'Read the docs' },
       price: '$19/mo',
-      images: ['developer-code', 'server-rack', 'terminal-setup'],
+      imageIds: ['code', 'laptop-code', 'laptop-code2', 'cyber'],
+      images: [VERIFIED_IMAGES.code, VERIFIED_IMAGES['laptop-code'], VERIFIED_IMAGES['laptop-code2'], VERIFIED_IMAGES.cyber],
+      navLinks: ['Docs', 'Changelog', 'SDKs', 'Pricing'],
+      bullets: [
+        'Ephemeral preview URLs spun up on every PR',
+        'Full OpenTelemetry traces and structured live logs',
+        'One-command instant rollback to any immutable build',
+        'Local CLI emulator with zero cloud roundtrips',
+      ],
+      stats: [
+        { num: 18, suffix: 'ms', label: 'Global edge cold start' },
+        { num: 99.99, suffix: '%', label: 'API availability' },
+        { num: 14, suffix: 's', label: 'Average PR deploy time' },
+      ],
+      faq: [
+        { heading: 'Which runtimes are supported?', content: 'First-class support for Node, Bun, Go, Python, and standard OCI Docker containers.' },
+        { heading: 'Can we self-host or bring our cloud?', content: 'Deploy to StackForge Cloud or connect your AWS/GCP account via our Terraform provider.' },
+        { heading: 'Is there a generous free tier?', content: 'Yes, hobby projects and open-source maintainers get unlimited preview branches free.' },
+      ],
+      tabs: [
+        { title: 'CLI & SDK', content: 'End-to-end typed clients with autocomplete, local state seeding, and hot reload.' },
+        { title: 'Observability', content: 'Inspect distributed traces, tail production logs, and set latency alerts per route.' },
+        { title: 'Edge Network', content: 'Deploy stateless functions to 38 global PoPs with automatic TLS and DDoS protection.' },
+      ],
+      quote: { text: 'Replacing our brittle CI scripts with StackForge cut deploy times by 80%.', cite: 'Priya Nair', role: 'Staff Engineer, RelayGrid' },
+      tableRows: 'Plan | Regions | Previews\nHobby | 5 edge PoPs | Unlimited public\nPro | 38 global PoPs | Unlimited private\nScale | Dedicated VPC | SOC 2 & HIPAA BAA',
+      formCta: 'Generate API key',
     },
     media: {
       label: 'Media & Podcast',
@@ -171,7 +415,33 @@
       ],
       ctas: { primary: 'Listen to latest', secondary: 'Subscribe free' },
       price: '$8/mo',
-      images: ['podcast-mic', 'editorial-desk', 'audio-studio'],
+      imageIds: ['podcast', 'camera', 'music', 'woman-laptop'],
+      images: [VERIFIED_IMAGES.podcast, VERIFIED_IMAGES.camera, VERIFIED_IMAGES.music, VERIFIED_IMAGES['woman-laptop']],
+      navLinks: ['Episodes', 'Essays', 'Newsletter', 'Members'],
+      bullets: [
+        'Ad-free private RSS feed for Apple & Spotify',
+        'Full searchable transcripts and annotated show notes',
+        'Two investigative deep-dives published every week',
+        'Live monthly Q&A salons with featured guests',
+      ],
+      stats: [
+        { num: 85, suffix: 'k+', label: 'Weekly newsletter readers' },
+        { num: 240, suffix: '', label: 'Published audio episodes' },
+        { num: 4.9, suffix: '★', label: 'Apple Podcasts rating' },
+      ],
+      faq: [
+        { heading: 'How do I add the private feed?', content: 'After subscribing, tap one link to open your personalized ad-free feed in any podcast player.' },
+        { heading: 'Are transcripts included free?', content: 'Summary notes are free for all; full interactive transcripts and archives unlock for members.' },
+        { heading: 'Can teams buy group subscriptions?', content: 'Yes, team passes include bulk billing and shared Slack digest delivery.' },
+      ],
+      tabs: [
+        { title: 'Podcast', content: 'Weekly unhurried interviews recorded in studio with founders, researchers, and authors.' },
+        { title: 'Essays', content: 'Reported long-form analysis with primary charts, diagrams, and zero clickbait.' },
+        { title: 'Archive', content: 'Browse four years of tagged episodes, book notes, and guest reading lists.' },
+      ],
+      quote: { text: 'The only tech & culture publication I read and listen to cover-to-cover every week.', cite: 'Jonas Meyer', role: 'Managing Editor, Folio' },
+      tableRows: 'Membership | Audio Feed | Archive\nFree Reader | Weekly preview | Last 3 issues\nSupporter | Ad-free private RSS | Full 4-year archive\nTeam Pass | 10 member seats | Shared Slack digest',
+      formCta: 'Subscribe free',
     },
     education: {
       label: 'Education & Courses',
@@ -190,7 +460,33 @@
       ],
       ctas: { primary: 'Enroll in cohort', secondary: 'Download syllabus' },
       price: '$240',
-      images: ['online-learning', 'library-study', 'workshop-class'],
+      imageIds: ['students', 'education', 'woman-laptop'],
+      images: [VERIFIED_IMAGES.students, VERIFIED_IMAGES.education, VERIFIED_IMAGES['woman-laptop']],
+      navLinks: ['Courses', 'Cohorts', 'Mentors', 'FAQ'],
+      bullets: [
+        'Live weekly workshops capped at 25 learners',
+        'Line-by-line feedback on every capstone project',
+        'Lifetime access to recordings, templates, and updates',
+        'Employer reimbursement invoice generated automatically',
+      ],
+      stats: [
+        { num: 94, suffix: '%', label: 'Cohort completion rate' },
+        { num: 6, suffix: ' wks', label: 'Structured sprint format' },
+        { num: 3200, suffix: '+', label: 'Alumni across 40 countries' },
+      ],
+      faq: [
+        { heading: 'What if I miss a live workshop?', content: 'Every session is recorded in HD and posted within two hours alongside async Q&A threads.' },
+        { heading: 'Do companies reimburse tuition?', content: 'Over 70% of students expense their seat using our ready-made L&D approval letter.' },
+        { heading: 'How much time is needed weekly?', content: 'Plan for 3 to 4 hours per week including live office hours and hands-on assignments.' },
+      ],
+      tabs: [
+        { title: 'Curriculum', content: 'Six weekly modules moving from core frameworks to a shipped real-world capstone.' },
+        { title: 'Mentorship', content: 'Direct code and portfolio critiques from senior practitioners in small breakout pods.' },
+        { title: 'Outcomes', content: 'Leave with a verified certificate, case study asset, and lifetime alumni Slack.' },
+      ],
+      quote: { text: 'My Brightleaf capstone directly led to my promotion to Lead Product Manager.', cite: 'Sofia Alvarez', role: 'Product Lead, Camino' },
+      tableRows: 'Track | Format | Support\nSelf-Paced | On-demand video | Community forum\nLive Cohort | 6 weekly workshops | 1:1 mentor reviews\nTeam Bootcamp | Private workshop | Custom company case',
+      formCta: 'Download syllabus',
     },
     health: {
       label: 'Health & Dental',
@@ -209,7 +505,33 @@
       ],
       ctas: { primary: 'Book an appointment', secondary: 'Meet the doctors' },
       price: '$95',
-      images: ['dental-clinic', 'wellness-care', 'medical-studio'],
+      imageIds: ['dental', 'medical', 'hospital', 'yoga'],
+      images: [VERIFIED_IMAGES.dental, VERIFIED_IMAGES.medical, VERIFIED_IMAGES.hospital, VERIFIED_IMAGES.yoga],
+      navLinks: ['Services', 'Doctors', 'Insurance', 'Book Visit'],
+      bullets: [
+        'Low-radiation 3D digital scans included at checkups',
+        'Same-day emergency slots reserved every morning',
+        'Direct billing to all major PPO & health plans',
+        'Warm blankets, noise-canceling audio, zero rush',
+      ],
+      stats: [
+        { num: 4.95, suffix: '★', label: 'Patient comfort rating' },
+        { num: 15, suffix: ' yrs', label: 'Serving local families' },
+        { num: 100, suffix: '%', label: 'Upfront transparent quotes' },
+      ],
+      faq: [
+        { heading: 'Do you accept my insurance?', content: 'We file claims directly with all major PPO insurers and offer a simple annual membership for uninsured patients.' },
+        { heading: 'Are evening or weekend visits open?', content: 'Yes, our clinic stays open until 7 PM Tuesday–Thursday and 9 AM–2 PM every Saturday.' },
+        { heading: 'What happens at a first visit?', content: 'Expect a 60-minute unhurried exam, digital imaging, gentle cleaning, and a clear care roadmap.' },
+      ],
+      tabs: [
+        { title: 'Preventive', content: 'Gentle ultrasonic cleanings, oral cancer screenings, and digital cavity detection.' },
+        { title: 'Cosmetic', content: 'Natural-shade whitening, custom porcelain veneers, and clear aligner orthodontics.' },
+        { title: 'Restorative', content: 'Same-day ceramic crowns, painless root therapy, and guided implant care.' },
+      ],
+      quote: { text: 'The calmest, most transparent dental visit I have ever had—zero surprise bills.', cite: 'Dr. Hannah Cho', role: 'Patient since 2021' },
+      tableRows: 'Visit Type | Duration | Coverage\nNew Patient Exam | 60 mins | 100% most PPO plans\nRoutine Cleaning | 45 mins | Covered twice yearly\nEmergency Care | Same day | Immediate relief slot',
+      formCta: 'Request appointment',
     },
     fitness: {
       label: 'Fitness & Gym',
@@ -228,7 +550,33 @@
       ],
       ctas: { primary: 'Claim 7-day pass', secondary: 'View schedule' },
       price: '$119/mo',
-      images: ['gym-training', 'fitness-studio', 'athletic-run'],
+      imageIds: ['fitness', 'gym', 'yoga'],
+      images: [VERIFIED_IMAGES.fitness, VERIFIED_IMAGES.gym, VERIFIED_IMAGES.yoga],
+      navLinks: ['Classes', 'Coaching', 'Recovery', 'Pricing'],
+      bullets: [
+        'Small-group sessions capped at 12 athletes max',
+        'Olympic lifting racks, turf sleds, and Wattbikes',
+        'Infrared sauna and cold plunge recovery suite',
+        'Quarterly body-composition and mobility check-ins',
+      ],
+      stats: [
+        { num: 45, suffix: '+', label: 'Weekly coached classes' },
+        { num: 12, suffix: ' max', label: 'Athletes per group' },
+        { num: 7, suffix: ' days', label: 'Free trial pass' },
+      ],
+      faq: [
+        { heading: 'Do I need lifting experience to join?', content: 'Not at all—every new member starts with a 1-on-1 foundations session to dial in form and weights.' },
+        { heading: 'Are sauna and cold plunge included?', content: 'Full unlimited access to our contrast recovery lounge is included with every membership.' },
+        { heading: 'Can I pause my membership when traveling?', content: 'Yes, freeze your billing for up to 60 days per year directly from your member app.' },
+      ],
+      tabs: [
+        { title: 'Strength', content: 'Progressive barbell and kettlebell blocks designed to build lasting power safely.' },
+        { title: 'Conditioning', content: 'Interval erg, sled, and metabolic circuits tailored to your heart-rate zones.' },
+        { title: 'Recovery', content: 'Guided mobility flows, infrared sauna sessions, and contrast plunge therapy.' },
+      ],
+      quote: { text: 'Best coaching culture in the city—I hit a deadlift PR and fixed my shoulder pain.', cite: 'Devon Brooks', role: 'Member for 2 years' },
+      tableRows: 'Membership | Classes | Recovery Suite\nOpen Gym | Off-peak access | Sauna included\nAll-Access | Unlimited classes | Full sauna & plunge\n1:1 Coaching | Custom program | Weekly coach check-in',
+      formCta: 'Claim 7-day pass',
     },
     restaurant: {
       label: 'Restaurant & Cafe',
@@ -247,7 +595,33 @@
       ],
       ctas: { primary: 'Reserve a table', secondary: 'Explore the menu' },
       price: '$34',
-      images: ['restaurant-dining', 'woodfired-food', 'artisan-coffee'],
+      imageIds: ['restaurant', 'restaurant-table', 'food', 'food-bowl', 'coffee-shop'],
+      images: [VERIFIED_IMAGES.restaurant, VERIFIED_IMAGES['restaurant-table'], VERIFIED_IMAGES.food, VERIFIED_IMAGES['food-bowl'], VERIFIED_IMAGES['coffee-shop']],
+      navLinks: ['Menu', 'Reservations', 'Private Dining', 'Contact'],
+      bullets: [
+        'Live-fire white oak hearth in an open kitchen',
+        'Daily handmade pasta and sourdough baked at dawn',
+        'Curated cellar of 180+ low-intervention wines',
+        'Private dining room available for up to 24 guests',
+      ],
+      stats: [
+        { num: 5, suffix: ' courses', label: 'Nightly chef tasting' },
+        { num: 180, suffix: '+', label: 'Natural cellar bottles' },
+        { num: 4.9, suffix: '★', label: 'Guest dining rating' },
+      ],
+      faq: [
+        { heading: 'Can you accommodate dietary needs?', content: 'Yes, please note allergies when booking—gluten-free pasta and plant-forward tasting menus are always available.' },
+        { heading: 'Do you hold tables for walk-ins?', content: 'We save our entire 14-seat hearth bar and patio tables exclusively for walk-in guests nightly.' },
+        { heading: 'How do I book private dining?', content: 'Submit your preferred date below and our events host will send seasonal family-style menus within 24 hours.' },
+      ],
+      tabs: [
+        { title: 'Dinner Menu', content: 'Hearth-charred sourdough, line-caught sea bass, dry-aged ribeye, and seasonal sides.' },
+        { title: 'Wine & Cocktails', content: 'Small-grower European bottles, orchard aperitifs, and zero-proof botanical infusions.' },
+        { title: 'Weekend Brunch', content: 'Wood-oven shakshuka, ricotta pancakes, and single-origin espresso Saturday & Sunday.' },
+      ],
+      quote: { text: 'Every plate tasted smoky, bright, and effortless—our favorite neighborhood table.', cite: 'Camille Laurent', role: 'Food Critic, City Table' },
+      tableRows: 'Service | Hours | Booking\nDinner | Tue–Sun 5–10 PM | Reservations & bar walk-ins\nBrunch | Sat–Sun 10 AM–2 PM | Walk-ins & patio\nPrivate Room | Nightly | Groups of 10–24',
+      formCta: 'Reserve a table',
     },
     'real-estate': {
       label: 'Real Estate',
@@ -266,7 +640,33 @@
       ],
       ctas: { primary: 'Browse listings', secondary: 'Schedule a tour' },
       price: '$890,000',
-      images: ['modern-architecture', 'living-room', 'luxury-home'],
+      imageIds: ['modern-house', 'house', 'house2', 'interior', 'architecture'],
+      images: [VERIFIED_IMAGES['modern-house'], VERIFIED_IMAGES.house, VERIFIED_IMAGES.house2, VERIFIED_IMAGES.interior, VERIFIED_IMAGES.architecture],
+      navLinks: ['Listings', 'Neighborhoods', 'Sell With Us', 'Advisors'],
+      bullets: [
+        'Private off-market access before public MLS launch',
+        'Architectural photography and editorial staging included',
+        'Hyper-local comps and renovation ROI modeling',
+        'Dedicated closing coordinator from offer to keys',
+      ],
+      stats: [
+        { num: 420, suffix: 'M+', label: 'Closed residential volume' },
+        { num: 19, suffix: ' days', label: 'Median days on market' },
+        { num: 102, suffix: '%', label: 'Average list-to-sale ratio' },
+      ],
+      faq: [
+        { heading: 'How do private off-market tours work?', content: 'Register your criteria to receive pocket listings and schedule discreet walkthroughs 48 hours early.' },
+        { heading: 'What is included when listing my home?', content: 'Complimentary staging consultation, architectural photo & drone film, and targeted buyer outreach.' },
+        { heading: 'Can you connect us with local lenders?', content: 'Yes, we introduce buyers to vetted portfolio lenders who close reliably in 21 days.' },
+      ],
+      tabs: [
+        { title: 'Buyers', content: 'Neighborhood scouting, private tour routing, and data-backed offer strategy.' },
+        { title: 'Sellers', content: 'Pre-market refresh guidance, editorial marketing, and transparent weekly analytics.' },
+        { title: 'New Dev', content: 'Sales gallery launch strategy and inventory positioning for boutique developments.' },
+      ],
+      quote: { text: 'Meridian found our home off-market and negotiated $45k below appraisal.', cite: 'Nathan & Claire Reed', role: 'Homeowners, Laurelhurst' },
+      tableRows: 'Neighborhood | Median Price | Avg Days\nWestwood Hills | $1.15M | 14 days\nHarbor District | $890K | 19 days\nOakridge Park | $740K | 22 days',
+      formCta: 'Schedule private tour',
     },
     legal: {
       label: 'Legal & Law Firm',
@@ -285,7 +685,33 @@
       ],
       ctas: { primary: 'Request consultation', secondary: 'Practice areas' },
       price: '$350/hr',
-      images: ['law-office', 'boardroom-meeting', 'architecture-columns'],
+      imageIds: ['lawyer', 'office', 'skyscraper', 'meeting'],
+      images: [VERIFIED_IMAGES.lawyer, VERIFIED_IMAGES.office, VERIFIED_IMAGES.skyscraper, VERIFIED_IMAGES.meeting],
+      navLinks: ['Practice Areas', 'Attorneys', 'Case Results', 'Contact'],
+      bullets: [
+        'Direct partner attention on every active matter',
+        'Transparent flat-fee or capped monthly retainers',
+        'Rapid 48-hour commercial contract turnaround',
+        'Proven courtroom and arbitration track record',
+      ],
+      stats: [
+        { num: 28, suffix: ' yrs', label: 'Combined partner practice' },
+        { num: 96, suffix: '%', label: 'Favorable dispute resolutions' },
+        { num: 48, suffix: ' hrs', label: 'Contract review SLA' },
+      ],
+      faq: [
+        { heading: 'Is my initial consultation confidential?', content: 'Yes, all inquiry details are protected and conflict-checked before your 30-minute strategy call.' },
+        { heading: 'Do you offer flat-fee outside counsel?', content: 'Growing companies can choose predictable monthly retainers covering contracts, employment, and IP.' },
+        { heading: 'Which jurisdictions do you serve?', content: 'Our partners are admitted across federal courts and major commercial hubs nationwide.' },
+      ],
+      tabs: [
+        { title: 'Corporate & M&A', content: 'Entity structuring, venture financings, founder agreements, and exit diligence.' },
+        { title: 'IP & Licensing', content: 'Trademark prosecution, SaaS licensing, and trade-secret protection.' },
+        { title: 'Litigation', content: 'Commercial disputes, partnership resolutions, and responsive injunctive relief.' },
+      ],
+      quote: { text: 'Apex gave us crisp, commercial answers without billing us for textbook memos.', cite: 'Arthur Chen', role: 'General Counsel, Veloce' },
+      tableRows: 'Practice | Billing Model | Turnaround\nFractional GC | Monthly retainer | Same-day slack & 48h redlines\nIP & Trademarks | Fixed package | 5 business days\nCommercial Litigation | Phased scope | Immediate assessment',
+      formCta: 'Request consultation',
     },
     events: {
       label: 'Events & Conferences',
@@ -304,7 +730,33 @@
       ],
       ctas: { primary: 'Get your pass', secondary: 'See lineup' },
       price: '$399',
-      images: ['conference-stage', 'event-audience', 'workshop-networking'],
+      imageIds: ['conference', 'conference2', 'party', 'music'],
+      images: [VERIFIED_IMAGES.conference, VERIFIED_IMAGES.conference2, VERIFIED_IMAGES.party, VERIFIED_IMAGES.music],
+      navLinks: ['Lineup', 'Schedule', 'Workshops', 'Tickets'],
+      bullets: [
+        '40+ practitioners sharing real post-mortems on stage',
+        '12 hands-on deep-dive workshops with limited seating',
+        'Curated neighborhood dinners and opening reception',
+        'On-demand 4K replays unlocked immediately after',
+      ],
+      stats: [
+        { num: 1500, suffix: '', label: 'Curated attendees' },
+        { num: 42, suffix: '', label: 'Keynote & track speakers' },
+        { num: 3, suffix: ' days', label: 'Talks, labs & dinners' },
+      ],
+      faq: [
+        { heading: 'Are group discounts available?', content: 'Teams of three or more automatically save 20% at checkout with transferable badges.' },
+        { heading: 'Are meals and workshops included?', content: 'Barista coffee, seasonal lunches, evening socials, and general workshops are all covered.' },
+        { heading: 'What if my plans change?', content: 'Transfer your pass to a colleague anytime or request a full refund up to 30 days prior.' },
+      ],
+      tabs: [
+        { title: 'Day 1 · Craft', content: 'Opening keynotes, design leadership panels, and waterfront welcome reception.' },
+        { title: 'Day 2 · Systems', content: 'Hands-on technical labs, lightning demos, and hosted speaker dinners.' },
+        { title: 'Day 3 · Scale', content: 'Founder fireside chats, AMA roundtables, and closing rooftop celebration.' },
+      ],
+      quote: { text: 'The highest signal conference of the year—every hallway chat turned into a real partnership.', cite: 'Nadia Patel', role: 'VP Design, Waypoint' },
+      tableRows: 'Pass Tier | Access | Price\nEarly Bird | All 3 days + replays | $399\nWorkshop Pro | Main stage + 2 labs | $599\nTeam Pack (4x) | Full access + reserved seating | $1,299',
+      formCta: 'Reserve your pass',
     },
     travel: {
       label: 'Travel & Hospitality',
@@ -323,7 +775,33 @@
       ],
       ctas: { primary: 'Check availability', secondary: 'Explore suites' },
       price: '$280/night',
-      images: ['coastal-cabin', 'boutique-hotel', 'mountain-retreat'],
+      imageIds: ['travel', 'hotel', 'beach', 'mountains'],
+      images: [VERIFIED_IMAGES.travel, VERIFIED_IMAGES.hotel, VERIFIED_IMAGES.beach, VERIFIED_IMAGES.mountains],
+      navLinks: ['Suites', 'Experiences', 'Dining', 'Book Stay'],
+      bullets: [
+        'Private cedar soaking tubs overlooking the pine ridge',
+        'Daily sourdough & farm breakfast basket delivered',
+        'Complimentary e-bikes, tide charts, and trail packs',
+        'Direct-booking perk: flexible changes up to 48 hours',
+      ],
+      stats: [
+        { num: 12, suffix: '', label: 'Private architectural cabins' },
+        { num: 4.97, suffix: '★', label: 'Guest stay rating' },
+        { num: 5, suffix: ' mins', label: 'Walk to hidden cove' },
+      ],
+      faq: [
+        { heading: 'Are pets welcome at the cabins?', content: 'Yes, four of our ridge cabins are dog-friendly with fenced decks and wash stations.' },
+        { heading: 'What is included in a direct booking?', content: 'Morning breakfast basket, firewood, e-bike loans, and complimentary 2 PM late checkout.' },
+        { heading: 'How far are you from the city?', content: 'Just under two hours up the coastal highway, with EV chargers at every cabin.' },
+      ],
+      tabs: [
+        { title: 'Ocean Cabins', content: 'Floor-to-ceiling glass, outdoor rain showers, and private sunset firepits.' },
+        { title: 'Forest Suites', content: 'Nestled under old-growth redwoods with deep soaking tubs and vinyl libraries.' },
+        { title: 'Experiences', content: 'Guided tide-pool foraging, sauna-by-the-sea, and fireside winemaker tastings.' },
+      ],
+      quote: { text: 'Waking up to fog drifting through the pines felt like stepping into another world.', cite: 'Liam & Zoe Carter', role: 'Stayed in Cabin 04' },
+      tableRows: 'Suite | Capacity | Nightly Rate\nPine Studio | 2 guests | $280/night\nRidge Glass Cabin | 2–4 guests | $390/night\nCoastal Pavilion | 6 guests | $620/night',
+      formCta: 'Check availability',
     },
     nonprofit: {
       label: 'Nonprofit & Charity',
@@ -342,7 +820,33 @@
       ],
       ctas: { primary: 'Donate today', secondary: 'Impact report' },
       price: '$35/mo',
-      images: ['community-garden', 'clean-water', 'solar-village'],
+      imageIds: ['nature', 'landscape', 'plant', 'team'],
+      images: [VERIFIED_IMAGES.nature, VERIFIED_IMAGES.landscape, VERIFIED_IMAGES.plant, VERIFIED_IMAGES.team],
+      navLinks: ['Our Mission', 'Projects', 'Impact', 'Donate'],
+      bullets: [
+        '100% of public donations go directly to field hardware',
+        'Local technicians trained and salaried in every village',
+        'Live GPS and flow-sensor telemetry on every well',
+        'Independent annual audit with Platinum transparency',
+      ],
+      stats: [
+        { num: 100, suffix: '%', label: 'Direct project funding' },
+        { num: 148, suffix: '', label: 'Clinics powered by solar' },
+        { num: 24, suffix: 'k', label: 'Families with clean water' },
+      ],
+      faq: [
+        { heading: 'How is overhead funded?', content: 'A dedicated group of private foundation trustees covers 100% of operating and staff expenses.' },
+        { heading: 'Are donations tax-deductible?', content: 'Yes, Canopy Relief is a registered 501(c)(3) organization and instant receipts are emailed.' },
+        { heading: 'Can we follow the project we fund?', content: 'Every monthly donor receives quarterly GPS photos, maintenance logs, and clinic stories.' },
+      ],
+      tabs: [
+        { title: 'Clean Water', content: 'Solar-pumped boreholes and gravity filtration stations serving rural schools.' },
+        { title: 'Clinic Solar', content: 'Reliable battery microgrids keeping vaccine refrigeration and maternity wards lit.' },
+        { title: 'Local Training', content: 'Paid apprenticeships ensuring local technicians own long-term upkeep.' },
+      ],
+      quote: { text: 'Having 24/7 solar power transformed how safely our clinic delivers care at night.', cite: 'Dr. Grace Mensah', role: 'Clinic Director, Northern Region' },
+      tableRows: 'Monthly Gift | Impact | Reporting\n$20/mo | Clean water for 4 families | Quarterly field updates\n$50/mo | Clinic battery maintenance | GPS project dashboard\n$250/mo | Sponsor a school filter | Dedicated annual report',
+      formCta: 'Donate today',
     },
     personal: {
       label: 'Creator & Portfolio',
@@ -361,7 +865,33 @@
       ],
       ctas: { primary: 'View selected work', secondary: 'Get in touch' },
       price: '$150',
-      images: ['creator-portrait', 'minimal-desk', 'design-notebook'],
+      imageIds: ['desk', 'portrait-w1', 'portrait-m1', 'laptop'],
+      images: [VERIFIED_IMAGES.desk, VERIFIED_IMAGES['portrait-w1'], VERIFIED_IMAGES['portrait-m1'], VERIFIED_IMAGES.laptop],
+      navLinks: ['Work', 'Writing', 'About', 'Contact'],
+      bullets: [
+        'Zero-to-one product architecture and prototypes',
+        'Design system tokens and accessible UI libraries',
+        'Weekly hands-on crits with founding engineers',
+        'Author of The Quiet Interface newsletter (18k readers)',
+      ],
+      stats: [
+        { num: 10, suffix: ' yrs', label: 'Product design craft' },
+        { num: 22, suffix: '', label: 'Products shipped 0 → 1' },
+        { num: 18, suffix: 'k', label: 'Newsletter subscribers' },
+      ],
+      faq: [
+        { heading: 'What kind of engagements do you take?', content: 'I partner on 4-to-8 week product sprints or ongoing fractional design leadership for Seed–Series B teams.' },
+        { heading: 'Do you write production code?', content: 'Yes, I regularly prototype and ship polish PRs in React, TypeScript, and CSS.' },
+        { heading: 'How can I book a quick intro?', content: 'Share a note about what you are building below and I will reply within two days.' },
+      ],
+      tabs: [
+        { title: 'Case Studies', content: 'Deep dives into onboarding redesigns, editor canvases, and mobile banking flows.' },
+        { title: 'Essays', content: 'Field notes on visual hierarchy, latency perception, and humane defaults.' },
+        { title: 'Advisory', content: 'Async Loom critiques and weekly founder sessions for fast-moving teams.' },
+      ],
+      quote: { text: 'Maya untangled six months of product complexity in our very first design sprint.', cite: 'Samir Rao', role: 'Founder, Looma Labs' },
+      tableRows: 'Format | Scope | Availability\nDesign Sprint | 4 weeks · 0→1 prototype | 1 slot open\nAdvisory | Weekly founder office hours | 2 slots open\nSystem Audit | Full UI & accessibility review | Booking Q3',
+      formCta: 'Send a note',
     },
     general: {
       label: 'General Business',
@@ -380,7 +910,33 @@
       ],
       ctas: { primary: 'Get started', secondary: 'Learn more' },
       price: '$149',
-      images: ['modern-office', 'team-collaboration', 'business-meeting'],
+      imageIds: ['office', 'team', 'meeting', 'workspace'],
+      images: [VERIFIED_IMAGES.office, VERIFIED_IMAGES.team, VERIFIED_IMAGES.meeting, VERIFIED_IMAGES.workspace],
+      navLinks: ['Services', 'About', 'Case Studies', 'Contact'],
+      bullets: [
+        'Dedicated account lead with weekly progress briefs',
+        'Fixed-scope milestones with zero surprise overages',
+        'Proven playbooks tailored to your team size',
+        'Same-day response guarantee on active projects',
+      ],
+      stats: [
+        { num: 98, suffix: '%', label: 'Client retention rate' },
+        { num: 350, suffix: '+', label: 'Projects delivered' },
+        { num: 24, suffix: ' hrs', label: 'Proposal turnaround' },
+      ],
+      faq: [
+        { heading: 'How quickly can we get started?', content: 'After a 20-minute scoping call, we deliver a clear milestone plan and can kick off within five business days.' },
+        { heading: 'How is pricing structured?', content: 'Choose fixed-price project phases or a flexible monthly partnership with transparent deliverables.' },
+        { heading: 'Do you work with distributed teams?', content: 'Yes, we collaborate seamlessly across North American and European time zones.' },
+      ],
+      tabs: [
+        { title: 'Strategy', content: 'Clear roadmaps, operational audits, and measurable KPIs aligned to your goals.' },
+        { title: 'Delivery', content: 'Senior specialists executing on predictable weekly sprints with full visibility.' },
+        { title: 'Support', content: 'Ongoing optimization, training, and responsive help whenever priorities shift.' },
+      ],
+      quote: { text: 'Northstar delivered on time, under budget, and immediately elevated how our team operates.', cite: 'Rachel Kim', role: 'COO, Harborline Group' },
+      tableRows: 'Package | Cadence | Ideal For\nStarter Audit | 2-week sprint | Fast clarity & roadmap\nCore Partner | Monthly milestone | Growing operations\nEnterprise | Dedicated pod | Multi-team initiatives',
+      formCta: 'Request proposal',
     },
   };
 
@@ -448,18 +1004,55 @@
     let bIdx = 0;
     let cIdx = 0;
     let imgIdx = 0;
+    let portraitIdx = 0;
+    let statIdx = 0;
 
-    const nextImg = (cur) => {
-      const seed = preset.images[(imgIdx++) % preset.images.length];
-      if (typeof cur === 'string' && cur.startsWith('img:')) {
-        const pipeIdx = cur.indexOf('|');
-        const spec = pipeIdx >= 0 ? cur.slice(4, pipeIdx) : cur.slice(4);
-        const rest = pipeIdx >= 0 ? cur.slice(pipeIdx) : '';
-        const atIdx = spec.indexOf('@');
-        const w = atIdx >= 0 ? spec.slice(atIdx) : '';
-        return `img:${seed}${w}${rest}`;
+    const extractWidth = (str, fallback = 1200) => {
+      if (typeof str !== 'string') return fallback;
+      const qm = str.match(/[?&]w=(\d+)/);
+      if (qm) return Number(qm[1]) || fallback;
+      const am = str.match(/@(\d+)/);
+      if (am) return Number(am[1]) || fallback;
+      return fallback;
+    };
+
+    const nextVerifiedUrl = (existingWidth = 1200, isPortrait = false) => {
+      const pool = isPortrait ? PORTRAIT_IMAGES : preset.images;
+      const idx = isPortrait ? (portraitIdx++) : (imgIdx++);
+      const base = pool[idx % pool.length];
+      return unsplashUrl(base, existingWidth || 1200);
+    };
+
+    const replaceMediaValue = (val, altText, isPortrait = false) => {
+      if (!val) return val;
+      if (Array.isArray(val)) {
+        return val.map((item) => replaceMediaValue(item, altText, isPortrait));
       }
-      return `img:${seed}@800`;
+      if (typeof val === 'object') {
+        const w = extractWidth(val.url, isPortrait ? 400 : 1200);
+        return {
+          ...val,
+          url: nextVerifiedUrl(w, isPortrait),
+          alt: altText || val.alt || preset.brand,
+        };
+      }
+      if (typeof val === 'string') {
+        if (val.startsWith('http://') || val.startsWith('https://') || val.startsWith('img:')) {
+          const w = extractWidth(val, isPortrait ? 400 : 1200);
+          return nextVerifiedUrl(w, isPortrait);
+        }
+      }
+      return val;
+    };
+
+    const adaptDesignMedia = (d, altText) => {
+      if (!d || typeof d !== 'object') return;
+      if (d.bgImageUrl) d.bgImageUrl = replaceMediaValue(d.bgImageUrl, altText);
+      if (Array.isArray(d.bgSlides)) d.bgSlides = replaceMediaValue(d.bgSlides, altText);
+      if (d.bgVideoPoster) d.bgVideoPoster = replaceMediaValue(d.bgVideoPoster, altText);
+      if (d.layout && d.layout.display === 'modal' && d.layout.modalLabel) {
+        d.layout.modalLabel = preset.formCta || preset.ctas.primary;
+      }
     };
 
     const adaptRichContainer = (rNode, isHeading) => {
@@ -495,9 +1088,14 @@
         for (const item of n) walk(item);
         return;
       }
-      if (n.design && typeof n.design.bgImageUrl === 'string' && n.design.bgImageUrl.startsWith('img:')) {
-        n.design.bgImageUrl = nextImg(n.design.bgImageUrl);
+      adaptDesignMedia(n.design, preset.brand);
+
+      if (n.blockType === 'form') {
+        if (n.heading !== undefined) n.heading = preset.eyebrow;
+        if (n.intro !== undefined) n.intro = preset.paragraphs[0];
+        n.submitLabel = preset.formCta || preset.ctas.primary;
       }
+
       if (n.blockType === 'element' || n.elementType) {
         const p = n.props || (n.props = {});
         const d = n.design || {};
@@ -532,6 +1130,19 @@
               }
             }
             break;
+          case 'gradient-text':
+          case 'highlight-text':
+          case 'outline-text':
+          case 'split-text':
+          case 'animated-headline':
+            if (p.text && !isPreservedText(p.text)) {
+              p.text = preset.headlines[(hIdx++) % preset.headlines.length];
+            } else if (p.words || p.before || p.after) {
+              p.before = '';
+              p.words = preset.headlines[(hIdx++) % preset.headlines.length];
+              p.after = '';
+            }
+            break;
           case 'text-editor':
             if (typeof p.content === 'string') {
               if (!isPreservedText(p.content)) {
@@ -564,16 +1175,157 @@
             if (p.text && !isPreservedText(p.text)) {
               p.text = preset.paragraphs[(pIdx++) % preset.paragraphs.length];
             }
-            if (typeof p.image === 'string' && p.image.startsWith('img:')) {
-              p.image = nextImg(p.image);
+            if (p.image) {
+              p.image = replaceMediaValue(p.image, p.title || preset.brand);
             }
             break;
-          case 'image':
-            if (typeof p.image === 'string' && p.image.startsWith('img:')) {
-              p.image = nextImg(p.image);
-            } else if (!p.image && typeof p.url === 'string' && p.url.startsWith('img:')) {
-              p.url = nextImg(p.url);
+          case 'image': {
+            const alt = p.alt || (p.image && typeof p.image === 'object' ? p.image.alt : '') || preset.brand;
+            if (p.image) p.image = replaceMediaValue(p.image, alt);
+            if (p.url) p.url = replaceMediaValue(p.url, alt);
+            if (p.alt) p.alt = `${preset.brand} — ${preset.eyebrow}`;
+            break;
+          }
+          case 'image-box': {
+            if (p.title && !isPreservedText(p.title)) p.title = preset.headlines[(cIdx++) % preset.headlines.length];
+            if (p.text && !isPreservedText(p.text)) p.text = preset.paragraphs[(pIdx++) % preset.paragraphs.length];
+            const alt = p.title || preset.brand;
+            if (p.image) p.image = replaceMediaValue(p.image, alt);
+            if (p.url) p.url = replaceMediaValue(p.url, alt);
+            break;
+          }
+          case 'image-gallery':
+          case 'gallery':
+          case 'image-carousel':
+            if (Array.isArray(p.images)) {
+              p.images = replaceMediaValue(p.images, preset.brand);
             }
+            break;
+          case 'list':
+          case 'icon-list':
+            if (Array.isArray(p.items) && preset.bullets?.length) {
+              p.items = p.items.map((it, i) => ({
+                ...(typeof it === 'object' ? it : {}),
+                text: preset.bullets[i % preset.bullets.length],
+              }));
+            }
+            break;
+          case 'icon-box':
+            if (p.title && !isPreservedText(p.title)) p.title = preset.headlines[(cIdx++) % preset.headlines.length];
+            if (p.text && !isPreservedText(p.text)) p.text = preset.paragraphs[(pIdx++) % preset.paragraphs.length];
+            break;
+          case 'table':
+            if (preset.tableRows) p.rows = preset.tableRows;
+            if (p.caption) p.caption = preset.eyebrow;
+            break;
+          case 'accordion':
+            if (Array.isArray(p.items) && preset.faq?.length) {
+              p.items = p.items.map((it, i) => ({
+                ...(typeof it === 'object' ? it : {}),
+                heading: preset.faq[i % preset.faq.length].heading,
+                content: preset.faq[i % preset.faq.length].content,
+              }));
+            }
+            break;
+          case 'toggle':
+            if (preset.faq?.length) {
+              if (typeof p.items === 'string') {
+                p.items = preset.faq.map((f) => `${f.heading} | ${f.content}`).join('\n');
+              } else if (Array.isArray(p.items)) {
+                p.items = p.items.map((it, i) => ({
+                  ...(typeof it === 'object' ? it : {}),
+                  heading: preset.faq[i % preset.faq.length].heading,
+                  content: preset.faq[i % preset.faq.length].content,
+                }));
+              }
+            }
+            break;
+          case 'tabs':
+            if (Array.isArray(p.items) && preset.tabs?.length) {
+              p.items = p.items.map((it, i) => ({
+                ...(typeof it === 'object' ? it : {}),
+                title: preset.tabs[i % preset.tabs.length].title,
+                content: preset.tabs[i % preset.tabs.length].content,
+              }));
+            }
+            break;
+          case 'counter':
+            if (preset.stats?.length) {
+              const st = preset.stats[(statIdx++) % preset.stats.length];
+              p.title = st.label;
+            }
+            break;
+          case 'count-up':
+            if (preset.stats?.length) {
+              const st = preset.stats[(statIdx++) % preset.stats.length];
+              p.label = st.label;
+            }
+            break;
+          case 'progress-bar':
+            if (preset.stats?.length) {
+              const st = preset.stats[(statIdx++) % preset.stats.length];
+              p.title = st.label;
+            }
+            break;
+          case 'quote':
+            if (preset.quote) {
+              p.text = preset.quote.text;
+              p.cite = preset.quote.role ? `${preset.quote.cite}, ${preset.quote.role}` : preset.quote.cite;
+            }
+            break;
+          case 'pricing-table':
+            p.title = preset.eyebrow;
+            if (Array.isArray(p.features) && preset.bullets?.length) {
+              p.features = p.features.map((f, i) => ({
+                ...(typeof f === 'object' ? f : {}),
+                text: preset.bullets[i % preset.bullets.length],
+              }));
+            }
+            p.buttonText = preset.ctas.primary;
+            break;
+          case 'testimonial':
+            if (preset.quote) {
+              p.quote = preset.quote.text;
+              p.name = preset.quote.cite;
+              p.role = preset.quote.role;
+            }
+            if (p.photo) {
+              p.photo = replaceMediaValue(p.photo, p.name || preset.brand, true);
+            }
+            break;
+          case 'team-member':
+            p.role = preset.eyebrow;
+            p.bio = preset.paragraphs[(pIdx++) % preset.paragraphs.length];
+            if (p.photo) {
+              p.photo = replaceMediaValue(p.photo, p.name || preset.brand, true);
+            }
+            break;
+          case 'nav-menu':
+            if (Array.isArray(preset.navLinks)) {
+              p.links = [...preset.navLinks];
+            }
+            break;
+          case 'flip-box':
+            p.frontTitle = preset.headlines[(cIdx++) % preset.headlines.length];
+            p.frontText = preset.paragraphs[(pIdx++) % preset.paragraphs.length];
+            if (p.image) p.image = replaceMediaValue(p.image, p.frontTitle);
+            break;
+          case 'alert':
+            p.title = `${preset.eyebrow}:`;
+            p.text = preset.paragraphs[0];
+            break;
+          case 'text-ticker':
+            if (Array.isArray(p.items)) {
+              p.items = [...preset.headlines];
+            } else {
+              p.items = [preset.brand, ...preset.headlines].join('\n');
+            }
+            break;
+          case 'call-to-action':
+            p.title = preset.headlines[(hIdx++) % preset.headlines.length];
+            p.text = preset.paragraphs[(pIdx++) % preset.paragraphs.length];
+            p.buttonText = preset.ctas.primary;
+            if (p.secondText) p.secondText = preset.ctas.secondary;
             break;
           default:
             break;
@@ -581,13 +1333,325 @@
       }
       if (Array.isArray(n.columns)) {
         for (const col of n.columns) {
-          if (col && Array.isArray(col.blocks)) walk(col.blocks);
+          if (!col) continue;
+          adaptDesignMedia(col.design, preset.brand);
+          if (Array.isArray(col.blocks)) walk(col.blocks);
         }
       }
       if (Array.isArray(n.blocks)) walk(n.blocks);
     };
 
     walk(clone.tree);
+    if (Array.isArray(clone.meta.images) && clone.meta.images.length) {
+      clone.meta.images = clone.meta.images.map((im, idx) => ({
+        ...(typeof im === 'object' ? im : {}),
+        id: preset.imageIds[idx % preset.imageIds.length],
+        url: preset.images[idx % preset.images.length],
+        source: 'unsplash',
+        license: 'Unsplash License',
+      }));
+    }
+    return clone;
+  }
+
+  const PALETTE_PRESETS = {
+    'shine-light': {
+      id: 'shine-light', label: 'Shine Light', theme: 'light',
+      colors: { primary: '#4f46e5', onPrimary: '#ffffff', secondary: '#0ea5e9', accent: '#f59e0b', bg: '#ffffff', surface: '#f8fafc', surface2: '#eef2ff', text: '#0f172a', muted: '#64748b', border: '#e2e8f0', dark: '#0b1020' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 12,
+    },
+    'shine-dark': {
+      id: 'shine-dark', label: 'Shine Dark', theme: 'dark',
+      colors: { primary: '#818cf8', onPrimary: '#0b1020', secondary: '#22d3ee', accent: '#f472b6', bg: '#0b1020', surface: '#111827', surface2: '#1e1b4b', text: '#f8fafc', muted: '#94a3b8', border: '#1f2937', dark: '#0b1020' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 12,
+    },
+    ocean: {
+      id: 'ocean', label: 'Ocean', theme: 'light',
+      colors: { primary: '#0369a1', onPrimary: '#ffffff', secondary: '#14b8a6', accent: '#f97316', bg: '#ffffff', surface: '#f0f9ff', surface2: '#e0f2fe', text: '#0c1a2b', muted: '#475569', border: '#dbeafe', dark: '#0c1a2b' },
+      fonts: { heading: 'montserrat', body: 'inter' }, radius: 8,
+    },
+    sunset: {
+      id: 'sunset', label: 'Sunset', theme: 'mixed',
+      colors: { primary: '#e11d48', onPrimary: '#ffffff', secondary: '#f97316', accent: '#facc15', bg: '#fff7ed', surface: '#ffffff', surface2: '#ffe4e6', text: '#1c1917', muted: '#78716c', border: '#fed7aa', dark: '#1c1917' },
+      fonts: { heading: 'jost', body: 'inter' }, radius: 16,
+    },
+    forest: {
+      id: 'forest', label: 'Forest', theme: 'light',
+      colors: { primary: '#166534', onPrimary: '#ffffff', secondary: '#65a30d', accent: '#ca8a04', bg: '#fbfaf5', surface: '#f3f1e7', surface2: '#dcfce7', text: '#1a2e1f', muted: '#57534e', border: '#e7e5d8', dark: '#1a2e1f' },
+      fonts: { heading: 'playfair', body: 'inter' }, radius: 6,
+    },
+    mono: {
+      id: 'mono', label: 'Mono', theme: 'light',
+      colors: { primary: '#111111', onPrimary: '#ffffff', secondary: '#525252', accent: '#ef4444', bg: '#ffffff', surface: '#f5f5f5', surface2: '#e5e5e5', text: '#0a0a0a', muted: '#737373', border: '#e5e5e5', dark: '#111111' },
+      fonts: { heading: 'jost', body: 'inter' }, radius: 0,
+    },
+    luxe: {
+      id: 'luxe', label: 'Luxe', theme: 'dark',
+      colors: { primary: '#c8a45d', onPrimary: '#111111', secondary: '#e7d5ae', accent: '#8b5e34', bg: '#0e0d0b', surface: '#1a1815', surface2: '#26221c', text: '#f5efe3', muted: '#a8a29e', border: '#2e2a23', dark: '#0e0d0b' },
+      fonts: { heading: 'cormorant', body: 'jost' }, radius: 2,
+    },
+    candy: {
+      id: 'candy', label: 'Candy', theme: 'light',
+      colors: { primary: '#9333ea', onPrimary: '#ffffff', secondary: '#ec4899', accent: '#06b6d4', bg: '#ffffff', surface: '#faf5ff', surface2: '#fce7f3', text: '#1e1033', muted: '#6b5b7b', border: '#f3e8ff', dark: '#1e1033' },
+      fonts: { heading: 'montserrat', body: 'inter' }, radius: 20,
+    },
+    yellow: {
+      id: 'yellow', label: 'Yellow', theme: 'light',
+      colors: { primary: '#eab308', onPrimary: '#1c1917', secondary: '#ca8a04', accent: '#f97316', bg: '#fefce8', surface: '#ffffff', surface2: '#fef9c3', text: '#1c1917', muted: '#713f12', border: '#fde047', dark: '#1c1917' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 12,
+    },
+    cyan: {
+      id: 'cyan', label: 'Cyan', theme: 'light',
+      colors: { primary: '#0891b2', onPrimary: '#ffffff', secondary: '#06b6d4', accent: '#6366f1', bg: '#ecfeff', surface: '#ffffff', surface2: '#cffafe', text: '#083344', muted: '#155e75', border: '#a5f3fc', dark: '#083344' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 12,
+    },
+    navy: {
+      id: 'navy', label: 'Navy', theme: 'dark',
+      colors: { primary: '#3b82f6', onPrimary: '#ffffff', secondary: '#38bdf8', accent: '#f59e0b', bg: '#0a1628', surface: '#112240', surface2: '#1d3557', text: '#f8fafc', muted: '#94a3b8', border: '#1e3a8a', dark: '#0a1628' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 10,
+    },
+    brown: {
+      id: 'brown', label: 'Brown', theme: 'light',
+      colors: { primary: '#92400e', onPrimary: '#ffffff', secondary: '#b45309', accent: '#d97706', bg: '#fdf8f3', surface: '#ffffff', surface2: '#f5ebe0', text: '#2d1b0e', muted: '#785a40', border: '#e6d5c3', dark: '#2d1b0e' },
+      fonts: { heading: 'playfair', body: 'inter' }, radius: 8,
+    },
+    gray: {
+      id: 'gray', label: 'Gray', theme: 'light',
+      colors: { primary: '#475569', onPrimary: '#ffffff', secondary: '#64748b', accent: '#0f172a', bg: '#f8fafc', surface: '#ffffff', surface2: '#e2e8f0', text: '#0f172a', muted: '#64748b', border: '#cbd5e1', dark: '#0f172a' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 8,
+    },
+    purple: {
+      id: 'purple', label: 'Purple', theme: 'light',
+      colors: { primary: '#7c3aed', onPrimary: '#ffffff', secondary: '#a855f7', accent: '#ec4899', bg: '#faf5ff', surface: '#ffffff', surface2: '#f3e8ff', text: '#2e1065', muted: '#6b21a8', border: '#e9d5ff', dark: '#1e1033' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 14,
+    },
+    blue: {
+      id: 'blue', label: 'Blue', theme: 'light',
+      colors: { primary: '#2563eb', onPrimary: '#ffffff', secondary: '#0ea5e9', accent: '#f59e0b', bg: '#ffffff', surface: '#eff6ff', surface2: '#dbeafe', text: '#0f172a', muted: '#475569', border: '#bfdbfe', dark: '#0f172a' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 12,
+    },
+    indigo: {
+      id: 'indigo', label: 'Indigo', theme: 'light',
+      colors: { primary: '#4f46e5', onPrimary: '#ffffff', secondary: '#6366f1', accent: '#06b6d4', bg: '#ffffff', surface: '#eef2ff', surface2: '#e0e7ff', text: '#1e1b4b', muted: '#4338ca', border: '#c7d2fe', dark: '#1e1b4b' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 12,
+    },
+    teal: {
+      id: 'teal', label: 'Teal', theme: 'light',
+      colors: { primary: '#0d9488', onPrimary: '#ffffff', secondary: '#14b8a6', accent: '#f59e0b', bg: '#f0fdfa', surface: '#ffffff', surface2: '#ccfbf1', text: '#134e4a', muted: '#115e59', border: '#99f6e4', dark: '#042f2e' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 12,
+    },
+    green: {
+      id: 'green', label: 'Green', theme: 'light',
+      colors: { primary: '#16a34a', onPrimary: '#ffffff', secondary: '#22c55e', accent: '#eab308', bg: '#f0fdf4', surface: '#ffffff', surface2: '#dcfce7', text: '#14532d', muted: '#166534', border: '#bbf7d0', dark: '#052e16' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 12,
+    },
+    gold: {
+      id: 'gold', label: 'Gold', theme: 'dark',
+      colors: { primary: '#d4af37', onPrimary: '#111111', secondary: '#facc15', accent: '#fde047', bg: '#12100b', surface: '#1c1912', surface2: '#292418', text: '#fefce8', muted: '#ca8a04', border: '#3f3621', dark: '#12100b' },
+      fonts: { heading: 'cormorant', body: 'jost' }, radius: 6,
+    },
+    orange: {
+      id: 'orange', label: 'Orange', theme: 'light',
+      colors: { primary: '#ea580c', onPrimary: '#ffffff', secondary: '#f97316', accent: '#eab308', bg: '#fff7ed', surface: '#ffffff', surface2: '#ffedd5', text: '#431407', muted: '#9a3412', border: '#fed7aa', dark: '#431407' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 12,
+    },
+    red: {
+      id: 'red', label: 'Red', theme: 'light',
+      colors: { primary: '#dc2626', onPrimary: '#ffffff', secondary: '#ef4444', accent: '#f97316', bg: '#fef2f2', surface: '#ffffff', surface2: '#fee2e2', text: '#450a0a', muted: '#991b1b', border: '#fecaca', dark: '#450a0a' },
+      fonts: { heading: 'inter', body: 'inter' }, radius: 10,
+    },
+    pink: {
+      id: 'pink', label: 'Pink', theme: 'light',
+      colors: { primary: '#db2777', onPrimary: '#ffffff', secondary: '#ec4899', accent: '#8b5cf6', bg: '#fdf2f8', surface: '#ffffff', surface2: '#fce7f3', text: '#500724', muted: '#9d174d', border: '#fbcfe8', dark: '#500724' },
+      fonts: { heading: 'montserrat', body: 'inter' }, radius: 16,
+    },
+  };
+
+  function normalizeHex(c) {
+    if (typeof c !== 'string') return '';
+    const s = c.trim().toLowerCase();
+    const m3 = s.match(/^#([0-9a-f]{3})$/);
+    if (m3) return '#' + m3[1][0] + m3[1][0] + m3[1][1] + m3[1][1] + m3[1][2] + m3[1][2];
+    const m6 = s.match(/^#([0-9a-f]{6})$/);
+    return m6 ? s : '';
+  }
+
+  function hexHslLum(hex) {
+    const h = normalizeHex(hex);
+    if (!h) return null;
+    const r = parseInt(h.slice(1, 3), 16) / 255;
+    const g = parseInt(h.slice(3, 5), 16) / 255;
+    const b = parseInt(h.slice(5, 7), 16) / 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    const d = max - min;
+    const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    return { s, l, lum };
+  }
+
+  function applyPaletteOverride(itemData, override, stylesList) {
+    if (!itemData || !override) return itemData;
+    const findStyle = (id) => (stylesList || []).find((s) => s.id === id) || PALETTE_PRESETS[id];
+    let targetPalette = null;
+    if (typeof override === 'string') {
+      targetPalette = findStyle(override);
+    } else if (override && typeof override === 'object' && override.colors) {
+      targetPalette = override;
+    }
+    if (!targetPalette) return itemData;
+
+    const tc = {
+      ...PALETTE_PRESETS['shine-light'].colors,
+      ...(targetPalette.colors || {}),
+    };
+    if (!tc.dark) tc.dark = targetPalette.theme === 'dark' ? tc.bg : tc.text;
+    const resolvedTarget = {
+      ...PALETTE_PRESETS['shine-light'],
+      ...targetPalette,
+      colors: tc,
+    };
+
+    const sourceStyleId = itemData.meta?.style;
+    const srcStyle = findStyle(sourceStyleId) || findStyle('shine-light');
+    const sc = {
+      ...PALETTE_PRESETS['shine-light'].colors,
+      ...(srcStyle?.colors || {}),
+    };
+    if (!sc.dark) sc.dark = srcStyle?.theme === 'dark' ? sc.bg : '#0f172a';
+
+    const tokenOrder = ['bg', 'surface', 'surface2', 'text', 'muted', 'border', 'primary', 'secondary', 'accent', 'dark'];
+    const hexMap = new Map();
+    for (const tok of tokenOrder) {
+      const sh = normalizeHex(sc[tok]);
+      const th = normalizeHex(tc[tok]);
+      if (sh && th && !hexMap.has(sh)) hexMap.set(sh, th);
+    }
+    // Common neutral fallbacks across templates
+    const extraNeutrals = [
+      ['#0f172a', srcStyle?.theme === 'dark' ? tc.bg : tc.text],
+      ['#111827', srcStyle?.theme === 'dark' ? tc.surface : tc.dark],
+      ['#0b1020', srcStyle?.theme === 'dark' ? tc.bg : tc.dark],
+      ['#475569', tc.muted],
+      ['#64748b', tc.muted],
+      ['#94a3b8', tc.muted],
+      ['#e2e8f0', tc.border],
+      ['#e5e7eb', tc.border],
+      ['#f8fafc', srcStyle?.theme === 'dark' ? tc.text : tc.surface],
+      ['#f1f5f9', tc.surface2],
+      ['#eef2ff', tc.surface2],
+    ];
+    for (const [k, v] of extraNeutrals) {
+      if (!hexMap.has(k) && v) hexMap.set(k, v);
+    }
+
+    const srcOnPrimary = normalizeHex(sc.onPrimary);
+    const srcBg = normalizeHex(sc.bg);
+    const srcPrimary = normalizeHex(sc.primary);
+    const srcSecondary = normalizeHex(sc.secondary);
+
+    const mapHex = (rawVal, key, parentBgHex) => {
+      const h = normalizeHex(rawVal);
+      if (!h) return rawVal;
+
+      // Contextual check: white/onPrimary text over primary/secondary/dark background
+      const pBg = normalizeHex(parentBgHex);
+      if (key === 'textColor' && pBg && (pBg === srcPrimary || pBg === srcSecondary || (hexHslLum(pBg)?.lum ?? 1) < 0.28)) {
+        if (h === srcOnPrimary || (h === '#ffffff' && srcBg === '#ffffff')) {
+          return tc.onPrimary || '#ffffff';
+        }
+      }
+
+      if (hexMap.has(h)) return hexMap.get(h);
+
+      const info = hexHslLum(h);
+      if (!info) return rawVal;
+      const { s, lum } = info;
+      const isSecondaryRole = key === 'bgEffectColor2' || key === 'overlayColor2' || key === 'bgGradientTo' || key === 'textFxColor2';
+
+      if (s < 0.16) {
+        if (key === 'bgColor' || key === 'bgColour' || key === 'bgGradientFrom' || key === 'bgGradientTo' || key === 'dividerTopColor' || key === 'dividerBottomColor') {
+          if (lum > 0.92) return key === 'bgColour' ? tc.surface : tc.bg;
+          if (lum > 0.78) return tc.surface2;
+          if (lum > 0.5) return tc.border;
+          return srcStyle?.theme === 'dark' ? tc.bg : (tc.dark || tc.primary);
+        }
+        if (key === 'borderColor') return tc.border;
+        if (lum > 0.85) return srcStyle?.theme === 'dark' ? tc.text : tc.onPrimary;
+        if (lum > 0.35) return tc.muted;
+        return tc.text;
+      }
+
+      // Chromatic fallback
+      if (lum > 0.85) return tc.surface2;
+      if (lum < 0.22) {
+        if (key === 'textColor') return tc.text;
+        if (key === 'borderColor') return tc.border;
+        return srcStyle?.theme === 'dark' ? tc.bg : (tc.dark || tc.primary);
+      }
+      if (isSecondaryRole) return tc.secondary || tc.accent || tc.primary;
+      if (key === 'borderColor') return tc.border;
+      return tc.primary;
+    };
+
+    const DESIGN_COLOR_KEYS = [
+      'bgColor', 'textColor', 'borderColor', 'bgGradientFrom', 'bgGradientTo',
+      'overlayColor', 'overlayColor2', 'bgEffectColor', 'bgEffectColor2',
+      'borderFxColor', 'dividerTopColor', 'dividerBottomColor',
+      'spotlightColor', 'textFxColor', 'textFxColor2',
+    ];
+    const PROP_COLOR_KEYS = ['bgColour', 'color', 'iconColour', 'markerColour'];
+
+    const recolorDesign = (d, inheritedBg) => {
+      if (!d || typeof d !== 'object') return inheritedBg;
+      const origBg = d.bgColor || inheritedBg;
+      for (const k of DESIGN_COLOR_KEYS) {
+        if (typeof d[k] === 'string' && d[k].trim()) {
+          d[k] = mapHex(d[k], k, origBg);
+        }
+      }
+      if (typeof d.customCss === 'string' && d.customCss.includes('#')) {
+        d.customCss = d.customCss.replace(/#[0-9a-fA-F]{6}\b/g, (m) => mapHex(m, 'customCss', origBg));
+      }
+      if (d.mobile && typeof d.mobile === 'object') recolorDesign(d.mobile, origBg);
+      return origBg;
+    };
+
+    const clone = JSON.parse(JSON.stringify(itemData));
+
+    const walk = (n, inheritedBg) => {
+      if (!n) return;
+      if (Array.isArray(n)) {
+        for (const item of n) walk(item, inheritedBg);
+        return;
+      }
+      const nextBg = recolorDesign(n.design, inheritedBg);
+      if (n.props && typeof n.props === 'object') {
+        const propBg = n.props.bgColour || nextBg;
+        for (const k of PROP_COLOR_KEYS) {
+          if (typeof n.props[k] === 'string' && n.props[k].trim()) {
+            n.props[k] = mapHex(n.props[k], k, propBg);
+          }
+        }
+      }
+      if (Array.isArray(n.columns)) {
+        for (const col of n.columns) {
+          if (!col) continue;
+          const colBg = recolorDesign(col.design, nextBg);
+          if (Array.isArray(col.blocks)) walk(col.blocks, colBg);
+        }
+      }
+      if (Array.isArray(n.blocks)) walk(n.blocks, nextBg);
+    };
+
+    walk(clone.tree, sc.bg);
+    clone.meta = {
+      ...(clone.meta || {}),
+      style: resolvedTarget.id,
+      theme: resolvedTarget.theme === 'dark' ? 'dark' : 'light',
+      _overridePalette: resolvedTarget,
+    };
     return clone;
   }
 
@@ -759,11 +1823,43 @@
     tabs: (p) => `<div class="live-tabs"><div class="tabbar">${(p.items || []).map((it, i) => `<button type="button" class="tab-btn${i ? '' : ' on'}" data-tab="${i}">${esc(it.title)}</button>`).join('')}</div>${(p.items || []).map((it, i) => `<div class="tab-panel" data-panel="${i}" style="${i ? 'display:none' : ''}"><p class="muted" style="margin:0">${esc(it.content)}</p></div>`).join('')}</div>`,
     toggle: (p) => E.accordion({ openFirst: p.openFirst, items: lines(p.items).map((l) => ({ heading: l.split('|')[0], content: l.split('|')[1] })) }),
     'social-icons': (p) => `<div style="${flexAl(p.align)};gap:10px">${(p.items || []).map((it) => `<a href="#" class="demo-link" style="width:${num(p.size, 20) + 20}px;height:${num(p.size, 20) + 20}px;border-radius:${p.shape === 'square' ? 6 : 50}%;background:${p.shape === 'plain' ? 'transparent' : CTX.primary};color:${p.shape === 'plain' ? CTX.primary : CTX.c.onPrimary || '#fff'};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${num(p.size, 20) * 0.7}px;text-decoration:none">${esc((it.network || '?')[0].toUpperCase())}</a>`).join('')}</div>`,
-    'nav-menu': (p) => `<nav style="display:flex;gap:${p.layout === 'vertical' ? 10 : 28}px;flex-direction:${p.layout === 'vertical' ? 'column' : 'row'};font-weight:500">${['Home', 'Features', 'Pricing', 'Contact'].map((t) => `<a href="#" class="demo-link" style="color:inherit;text-decoration:none">${t}</a>`).join('')}</nav>`,
+    'nav-menu': (p) => {
+      const navItems = Array.isArray(p.links) && p.links.length ? p.links : (CTX.preset?.navLinks || ['Home', 'Features', 'Pricing', 'Contact']);
+      return `<nav style="display:flex;gap:${p.layout === 'vertical' ? 10 : 28}px;flex-direction:${p.layout === 'vertical' ? 'column' : 'row'};font-weight:500">${navItems.map((t) => `<a href="#" class="demo-link" style="color:inherit;text-decoration:none">${esc(t)}</a>`).join('')}</nav>`;
+    },
     'site-logo': (p) => `<div class="logo"><span style="background:${CTX.primary};width:28px;height:28px;border-radius:8px;display:inline-block"></span>${esc(p.text || p.brand || CTX.brand || 'Brand')}</div>`,
     'site-title': (p) => `<div class="logo">${esc(p.text || p.brand || CTX.brand || 'Brand')}</div>`,
     map: () => `<div class="imgph" style="min-height:240px;display:flex;align-items:center;justify-content:center;border-radius:${CTX.radius}px;color:#64748b">${icon('pin', 44, CTX.primary)}</div>`,
-    'post-list': () => `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">${faux(3, (i) => cardBox(`${imgBox('', '16:10')}<div style="padding:16px"><h4 class="h" style="font-size:18px">Post title ${i + 1}</h4><p class="muted" style="margin:6px 0 0;font-size:14px">A short excerpt of the post appears here.</p></div>`))}</div>`,
+    'post-featured-image': (p, d) => {
+      const idx = (CTX.postImgIdx = (CTX.postImgIdx || 0) + 1) - 1;
+      const pool = CTX.preset?.images || [VERIFIED_IMAGES.office, VERIFIED_IMAGES.workspace, VERIFIED_IMAGES.team];
+      const src = unsplashUrl(pool[idx % pool.length], 800);
+      return imgBox(src, p.ratio || '16:10', p.fit || 'cover', `border-radius:${num(d.borderRadius, Math.max(4, CTX.radius - 4))}px`);
+    },
+    'post-meta': () => `<div class="muted" style="font-size:13px;font-weight:600;letter-spacing:.02em">${esc(CTX.preset ? `${CTX.preset.eyebrow} · 4 min read` : 'Editorial · 4 min read')}</div>`,
+    'post-title': (p, d) => {
+      const idx = (CTX.postTitleIdx = (CTX.postTitleIdx || 0) + 1) - 1;
+      const title = CTX.preset
+        ? CTX.preset.headlines[idx % CTX.preset.headlines.length]
+        : ['Designing calm, resilient interfaces', 'Inside our spring product architecture', 'Notes on accessible typography'][idx % 3];
+      return heading(title, p.level || p.tag || 'h3', d, 'font-size:20px;');
+    },
+    'post-excerpt': () => {
+      const idx = (CTX.postExcerptIdx = (CTX.postExcerptIdx || 0) + 1) - 1;
+      const text = CTX.preset
+        ? CTX.preset.paragraphs[idx % CTX.preset.paragraphs.length]
+        : 'Practical notes on layout rhythm, accessible contrast, and shipping cohesive component systems.';
+      return `<p class="muted" style="margin:0;font-size:14px;line-height:1.55">${esc(text)}</p>`;
+    },
+    'post-list': () => {
+      const imgs = CTX.preset?.images || [VERIFIED_IMAGES.office, VERIFIED_IMAGES.workspace, VERIFIED_IMAGES.team];
+      const heads = CTX.preset?.headlines || ['Designing calm interfaces', 'Building resilient workflows', 'Shipping faster with clarity'];
+      const paras = CTX.preset?.paragraphs || [
+        'Practical notes on layout rhythm, accessible contrast, and shipping cohesive component systems.',
+        'How small teams streamline customer onboarding and eliminate manual handoffs.',
+      ];
+      return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">${faux(3, (i) => cardBox(`${imgBox(unsplashUrl(imgs[i % imgs.length], 800), '16:10')}<div style="padding:16px"><div class="muted" style="font-size:12px;font-weight:600;margin-bottom:6px">${esc(CTX.preset?.eyebrow || 'Featured')}</div><h4 class="h" style="font-size:18px">${esc(heads[i % heads.length])}</h4><p class="muted" style="margin:6px 0 0;font-size:14px">${esc(paras[i % paras.length])}</p></div>`))}</div>`;
+    },
     'price-list': (p) => `<div>${(p.items || []).map((it) => `<div style="display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed ${CTX.c.border || '#ddd'}"><div style="flex:1"><b>${esc(it.name)}</b><div class="muted" style="font-size:14px">${esc(it.description)}</div></div><b>${esc(it.price)}</b></div>`).join('')}</div>`,
     'logo-strip': (p) => `<div style="display:flex;gap:32px;align-items:center;justify-content:center;flex-wrap:wrap;opacity:.75">${(p.items || []).map((it, i) => (urlOf(it.image) || it.url ? `<img src="${esc(urlOf(it.image) || it.url)}" style="height:${num(p.height, 40)}px;${p.grayscale === false ? '' : 'filter:grayscale(1)'}">` : `<b style="font-size:18px;letter-spacing:1px">${esc(it.alt || 'LOGO ' + (i + 1))}</b>`)).join('')}</div>`,
     'image-gallery': (p) => {
@@ -876,7 +1972,8 @@
   }
 
   function formStub(n) {
-    return `<form class="el demo-form" style="display:flex;flex-direction:column;gap:12px;${css(n.design)}">${n.heading ? heading(n.heading, 'h3') : ''}${n.intro ? `<p class="muted" style="margin:0">${esc(n.intro)}</p>` : ''}<div style="display:flex;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:160px"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">Name</label><input class="field" type="text" placeholder="Your name"></div><div style="flex:1;min-width:160px"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">Email</label><input class="field" type="email" placeholder="you@example.com"></div></div><div><button type="submit" class="btn" style="padding:11px 22px;background:${CTX.primary};color:${CTX.c.onPrimary || '#fff'};border:2px solid ${CTX.primary}">Submit</button></div></form>`;
+    const submitLabel = n.submitLabel || CTX.preset?.formCta || 'Submit';
+    return `<form class="el demo-form" style="display:flex;flex-direction:column;gap:12px;${css(n.design)}">${n.heading ? heading(n.heading, 'h3') : ''}${n.intro ? `<p class="muted" style="margin:0">${esc(n.intro)}</p>` : ''}<div style="display:flex;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:160px"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">Name</label><input class="field" type="text" placeholder="Your name"></div><div style="flex:1;min-width:160px"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">Email</label><input class="field" type="email" placeholder="you@example.com"></div></div><div><button type="submit" class="btn" style="padding:11px 22px;background:${CTX.primary};color:${CTX.c.onPrimary || '#fff'};border:2px solid ${CTX.primary}">${esc(submitLabel)}</button></div></form>`;
   }
 
   function node(n) {
@@ -888,15 +1985,14 @@
   }
 
   global.renderLiveTemplate = function (item, stylesList) {
-    const st = (stylesList || []).find((s) => s.id === item.meta?.style) || (stylesList && stylesList[0]) || {
-      colors: { bg: '#ffffff', surface: '#f8fafc', surface2: '#eef2ff', text: '#0f172a', muted: '#475569', border: '#e2e8f0', primary: '#4f46e5', secondary: '#0ea5e9', accent: '#f59e0b', onPrimary: '#ffffff', dark: '#0b1020' },
-      fonts: { body: 'inter', heading: 'inter' },
-      radius: 12,
-    };
+    const st = item.meta?._overridePalette || (stylesList || []).find((s) => s.id === item.meta?.style) || PALETTE_PRESETS[item.meta?.style] || (stylesList && stylesList[0]) || PALETTE_PRESETS['shine-light'];
     const brand = item.meta?.brand || item.brand || 'Brand';
-    CTX = { c: st.colors, primary: st.colors.primary, radius: st.radius ?? 12, brand };
+    const preset = item.meta?.previewIndustry ? INDUSTRY_PRESETS[item.meta.previewIndustry] : null;
+    CTX = { c: st.colors, primary: st.colors.primary, radius: st.radius ?? 12, brand, preset, postImgIdx: 0, postTitleIdx: 0, postExcerptIdx: 0 };
     const body = (item.tree || []).map((s) => section(s)).join('');
     const bodyFont = fontStack(st.fonts?.body) || fontStack('inter');
+    const fieldBg = st.theme === 'dark' ? (st.colors.surface || '#111827') : '#fff';
+    const fieldCol = st.theme === 'dark' ? (st.colors.text || '#f8fafc') : '#0f172a';
     return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${fontsUrl}"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@main/dist/shine.min.css"><script src="https://cdn.jsdelivr.net/gh/asticore/spark@main/dist/spark.auto.min.js" defer></script><style>
 *{box-sizing:border-box}html,body{margin:0}body{width:100%;font-family:${bodyFont};background:${st.colors.bg};color:${st.colors.text};line-height:1.55;font-size:16px}
 .blk{position:relative;overflow:hidden}.blk>div:first-child,.col>*{position:relative;z-index:1}
@@ -912,7 +2008,7 @@
 .big{font-size:40px;font-weight:800;line-height:1.1}.lbl{font-size:15px;line-height:1.4;font-weight:400;letter-spacing:0;text-transform:none;margin-top:6px}.logo{font-weight:800;font-size:22px;display:flex;gap:8px;align-items:center}
 .ph{border:2px dashed #94a3b8;color:#64748b;padding:18px;text-align:center;font:600 13px monospace;border-radius:8px;background:rgba(148,163,184,.1)}
 .imgph{background:linear-gradient(135deg,#e2e8f0,#cbd5e1);width:100%}
-.field{width:100%;border:1px solid ${st.colors.border};background:#fff;color:#0f172a;border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit}
+.field{width:100%;border:1px solid ${st.colors.border};background:${fieldBg};color:${fieldCol};border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit}
 .card{overflow:hidden}.tbl{border-collapse:collapse;width:100%}.tbl td,.tbl th{border-bottom:1px solid ${st.colors.border};padding:8px 10px;text-align:left}
 .acc,.accitem{width:100%}.accitem{border-bottom:1px solid ${st.colors.border}}
 .acch{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-weight:600;cursor:pointer;list-style:none}
@@ -981,6 +2077,9 @@ document.addEventListener('submit', (e) => {
   };
 
   global.INDUSTRY_PRESETS = INDUSTRY_PRESETS;
+  global.PALETTE_PRESETS = PALETTE_PRESETS;
+  global.VERIFIED_IMAGES = VERIFIED_IMAGES;
   global.adaptTemplateForIndustry = adaptTemplateForIndustry;
   global.adaptCardTitleForIndustry = adaptCardTitleForIndustry;
+  global.applyPaletteOverride = applyPaletteOverride;
 })(window);

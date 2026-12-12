@@ -2,13 +2,25 @@
   "meta": {
     "slug": "content-alternating-editorial",
     "kind": "section",
-    "title": "Two-row alternating editorial story",
+    "title": "Two-row alternating editorial story — Forest",
     "category": "content",
     "description": "Two alternating image-and-copy editorial rows with eyebrow labels, headings, and paragraphs. Stacks cleanly with photo first on mobile.",
-    "tags": ["content", "editorial", "alternating", "split", "story"],
-    "industry": ["agency", "nonprofit", "media", "general"],
+    "tags": [
+      "content",
+      "editorial",
+      "alternating",
+      "split",
+      "story",
+      "forest"
+    ],
+    "industry": [
+      "general"
+    ],
     "style": "forest",
-    "frameworks": ["shine", "effix"],
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
     "version": "1.0.0"
   },
   "tree": [
@@ -21,11 +33,20 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 96,
         "paddingBottom": 48,
-        "mobile": { "paddingTop": 56, "paddingBottom": 32 },
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 32
+        },
         "layout": {
           "display": "columns",
-          "direction": { "desktop": "row", "mobile": "column" },
-          "gap": { "desktop": 48, "mobile": 28 },
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 28
+          },
           "alignItems": "center",
           "contentWidth": "boxed",
           "boxedWidth": 1160
@@ -35,18 +56,86 @@
         {
           "label": "Story 1 Copy",
           "width": 6,
-          "layout": { "gap": 16, "vAlign": "middle" },
+          "layout": {
+            "gap": 16,
+            "vAlign": "middle"
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Our craft", "tag": "h6", "align": "left", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Built with care from the first sketch", "tag": "h2", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 36, "fontWeight": 700, "lineHeight": 1.15, "mobile": { "fontSize": 26 }, "reveal": "fade-up" } },
-            { "blockType": "element", "elementType": "text-editor", "props": { "content": "We focus on durable materials, honest details, and clear communication at every step of the project.", "align": "left" }, "design": { "textColor": "{{color.muted}}", "fontSize": 17, "lineHeight": 1.65, "reveal": "fade-up", "revealDelay": 2 } }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Our craft",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Built with care from the first sketch",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 36,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 26
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "We focus on durable materials, honest details, and clear communication at every step of the project.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17,
+                "lineHeight": 1.65,
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            }
           ]
         },
         {
           "label": "Story 1 Photo",
           "width": 6,
           "blocks": [
-            { "blockType": "element", "elementType": "image", "props": { "image": "img:architecture@1200|Architectural studio detail", "alt": "Architectural studio detail", "ratio": "4:3", "fit": "cover", "width": 100, "align": "center" }, "design": { "borderRadius": "{{radius}}", "boxShadow": "md", "reveal": "zoom" } }
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:architecture@1200|Architectural studio detail",
+                "alt": "Architectural studio detail",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "md",
+                "reveal": "zoom"
+              }
+            }
           ]
         }
       ]
@@ -60,11 +149,20 @@
         "fontFamily": "{{font.body}}",
         "paddingTop": 48,
         "paddingBottom": 96,
-        "mobile": { "paddingTop": 32, "paddingBottom": 56 },
+        "mobile": {
+          "paddingTop": 32,
+          "paddingBottom": 56
+        },
         "layout": {
           "display": "columns",
-          "direction": { "desktop": "row", "mobile": "column" },
-          "gap": { "desktop": 48, "mobile": 28 },
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 28
+          },
           "alignItems": "center",
           "contentWidth": "boxed",
           "boxedWidth": 1160
@@ -75,17 +173,85 @@
           "label": "Story 2 Photo",
           "width": 6,
           "blocks": [
-            { "blockType": "element", "elementType": "image", "props": { "image": "img:meeting@1200|Team collaborating at studio table", "alt": "Team collaborating at studio table", "ratio": "4:3", "fit": "cover", "width": 100, "align": "center" }, "design": { "borderRadius": "{{radius}}", "boxShadow": "md", "reveal": "zoom" } }
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:meeting@1200|Team collaborating at studio table",
+                "alt": "Team collaborating at studio table",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "md",
+                "reveal": "zoom"
+              }
+            }
           ]
         },
         {
           "label": "Story 2 Copy",
           "width": 6,
-          "layout": { "gap": 16, "vAlign": "middle" },
+          "layout": {
+            "gap": 16,
+            "vAlign": "middle"
+          },
           "blocks": [
-            { "blockType": "element", "elementType": "heading", "props": { "text": "Our team", "tag": "h6", "align": "left", "effect": "none" }, "design": { "textColor": "{{color.primary}}", "textTransform": "uppercase", "letterSpacing": 2, "fontWeight": 700, "fontSize": 13 } },
-            { "blockType": "element", "elementType": "heading", "props": { "text": "People who stay with you past launch", "tag": "h2", "align": "left", "effect": "none" }, "design": { "fontFamily": "{{font.heading}}", "fontSize": 36, "fontWeight": 700, "lineHeight": 1.15, "mobile": { "fontSize": 26 }, "reveal": "fade-up" } },
-            { "blockType": "element", "elementType": "text-editor", "props": { "content": "From initial discovery to post-launch support, you work directly with the specialists building your product.", "align": "left" }, "design": { "textColor": "{{color.muted}}", "fontSize": 17, "lineHeight": 1.65, "reveal": "fade-up", "revealDelay": 2 } }
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Our team",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "People who stay with you past launch",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 36,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 26
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "From initial discovery to post-launch support, you work directly with the specialists building your product.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17,
+                "lineHeight": 1.65,
+                "reveal": "fade-up",
+                "revealDelay": 2
+              }
+            }
           ]
         }
       ]
