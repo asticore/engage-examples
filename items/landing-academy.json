@@ -1,6 +1,6 @@
 {
   "format": "engage-template",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "kind": "page",
   "tree": [
     {
@@ -8,7 +8,7 @@
       "design": {
         "bgType": "color",
         "bgColor": "#ffffff",
-        "textColor": "#0c1a2b",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 16,
         "paddingBottom": 16,
@@ -40,10 +40,10 @@
               "blockType": "section",
               "design": {
                 "bgType": "color",
-                "bgColor": "#f0f9ff",
+                "bgColor": "#f8fafc",
                 "borderWidth": 1,
                 "borderStyle": "solid",
-                "borderColor": "#dbeafe",
+                "borderColor": "#e2e8f0",
                 "borderRadius": 999,
                 "paddingTop": 8,
                 "paddingBottom": 8,
@@ -88,7 +88,7 @@
                       },
                       "design": {
                         "bgType": "color",
-                        "bgColor": "#0369a1",
+                        "bgColor": "#4f46e5",
                         "textColor": "#ffffff",
                         "fontSize": 11,
                         "fontWeight": 700,
@@ -150,7 +150,7 @@
                       },
                       "design": {
                         "fontSize": 14,
-                        "textColor": "#0c1a2b",
+                        "textColor": "#0f172a",
                         "mobile": {
                           "fontSize": 13
                         }
@@ -179,7 +179,7 @@
                         "align": "center"
                       },
                       "design": {
-                        "textColor": "#0369a1",
+                        "textColor": "#4f46e5",
                         "fontWeight": 700
                       }
                     }
@@ -196,7 +196,7 @@
       "design": {
         "bgType": "color",
         "bgColor": "#ffffff",
-        "textColor": "#0c1a2b",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 16,
         "paddingBottom": 16,
@@ -207,111 +207,116 @@
         "layout": {
           "display": "columns",
           "direction": {
-            "desktop": "row",
-            "mobile": "row"
+            "desktop": "column",
+            "mobile": "column"
           },
           "contentWidth": "boxed",
-          "boxedWidth": 1200,
-          "alignItems": "center",
-          "justify": "between",
-          "gap": {
-            "desktop": 24,
-            "mobile": 12
-          },
-          "wrap": false
-        },
-        "borderWidth": 1,
-        "borderColor": "#dbeafe",
-        "borderStyle": "solid",
-        "boxShadow": "sm"
+          "boxedWidth": 1160
+        }
       },
       "columns": [
         {
-          "label": "Logo",
-          "widthDesktop": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "widthMobile": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "layout": {
-            "vAlign": "middle"
-          },
+          "label": "Pill Bar",
+          "width": 12,
           "blocks": [
             {
-              "blockType": "element",
-              "elementType": "site-logo",
-              "props": {
-                "width": 140
-              }
-            }
-          ]
-        },
-        {
-          "label": "Menu",
-          "widthDesktop": {
-            "value": 0,
-            "unit": "fill"
-          },
-          "widthMobile": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "layout": {
-            "vAlign": "middle"
-          },
-          "blocks": [
-            {
-              "blockType": "element",
-              "elementType": "nav-menu",
-              "props": {
-                "layout": "horizontal",
-                "label": "Main menu",
-                "mobileBreakpoint": "768",
-                "mobileStyle": "offcanvas",
-                "submenuStyle": "dropdown",
-                "sticky": true
-              },
+              "blockType": "section",
               "design": {
-                "fontWeight": 500,
-                "fontSize": 15,
-                "textAlign": "center"
-              }
-            }
-          ]
-        },
-        {
-          "label": "Action",
-          "widthDesktop": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "widthMobile": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "layout": {
-            "vAlign": "middle"
-          },
-          "design": {
-            "hideOnMobile": true
-          },
-          "blocks": [
-            {
-              "blockType": "element",
-              "elementType": "button",
-              "props": {
-                "text": "Get a quote",
-                "url": "/contact",
-                "variant": "primary",
-                "size": "md",
-                "align": "right"
+                "bgType": "color",
+                "bgColor": "#f8fafc",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "#e2e8f0",
+                "borderRadius": 999,
+                "boxShadow": "sm",
+                "paddingTop": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 20,
+                "paddingRight": 14,
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 20,
+                    "mobile": 10
+                  },
+                  "justify": "between",
+                  "alignItems": "center"
+                }
               },
-              "design": {
-                "pointerFx": "magnetic"
-              }
+              "columns": [
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "site-logo",
+                      "props": {
+                        "width": 120,
+                        "alt": ""
+                      }
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "fill"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "nav-menu",
+                      "props": {
+                        "layout": "horizontal",
+                        "label": "Floating menu",
+                        "mobileBreakpoint": "768",
+                        "mobileStyle": "offcanvas",
+                        "submenuStyle": "dropdown",
+                        "sticky": false,
+                        "onePage": false
+                      }
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Get started",
+                        "url": "/signup",
+                        "variant": "primary",
+                        "size": "sm",
+                        "align": "right"
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -322,7 +327,7 @@
       "design": {
         "bgType": "color",
         "bgColor": "#ffffff",
-        "textColor": "#0c1a2b",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 80,
@@ -366,7 +371,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#0369a1",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -383,7 +388,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "montserrat",
+                "fontFamily": "inter",
                 "fontSize": 54,
                 "fontWeight": 800,
                 "lineHeight": 1.06,
@@ -430,7 +435,7 @@
                 "align": "center"
               },
               "design": {
-                "textColor": "#475569",
+                "textColor": "#64748b",
                 "fontSize": 19,
                 "lineHeight": 1.6,
                 "reveal": "fade-up",
@@ -529,11 +534,11 @@
                 "align": "center"
               },
               "design": {
-                "borderRadius": 8,
+                "borderRadius": 12,
                 "boxShadow": "lg",
                 "borderWidth": 1,
                 "borderStyle": "solid",
-                "borderColor": "#dbeafe",
+                "borderColor": "#e2e8f0",
                 "reveal": "zoom",
                 "revealDelay": 4
               }
@@ -546,8 +551,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f0f9ff",
-        "textColor": "#0c1a2b",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
@@ -590,7 +595,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#0369a1",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -607,7 +612,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "montserrat",
+                "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -740,7 +745,7 @@
       "design": {
         "bgType": "color",
         "bgColor": "#ffffff",
-        "textColor": "#0c1a2b",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
@@ -782,7 +787,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#0369a1",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -799,7 +804,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "montserrat",
+                "fontFamily": "inter",
                 "fontSize": 38,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -834,7 +839,7 @@
               "design": {
                 "fontSize": 16,
                 "lineHeight": 1.6,
-                "textColor": "#0c1a2b",
+                "textColor": "#0f172a",
                 "reveal": "fade-up",
                 "revealDelay": 2
               }
@@ -860,7 +865,7 @@
                 "align": "center"
               },
               "design": {
-                "borderRadius": 8,
+                "borderRadius": 12,
                 "boxShadow": "lg",
                 "reveal": "zoom"
               }
@@ -874,7 +879,7 @@
       "design": {
         "bgType": "color",
         "bgColor": "#ffffff",
-        "textColor": "#0c1a2b",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
@@ -917,7 +922,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#0369a1",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -934,7 +939,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "montserrat",
+                "fontFamily": "inter",
                 "fontSize": 42,
                 "fontWeight": 700,
                 "lineHeight": 1.1,
@@ -980,7 +985,7 @@
                 "align": "center"
               },
               "design": {
-                "textColor": "#475569",
+                "textColor": "#64748b",
                 "fontSize": 17,
                 "lineHeight": 1.6,
                 "reveal": "fade-up",
@@ -1014,15 +1019,15 @@
                   },
                   "design": {
                     "bgType": "color",
-                    "bgColor": "#f0f9ff",
+                    "bgColor": "#f8fafc",
                     "paddingTop": 32,
                     "paddingBottom": 32,
                     "paddingLeft": 32,
                     "paddingRight": 32,
-                    "borderRadius": 8,
+                    "borderRadius": 12,
                     "borderWidth": 1,
                     "borderStyle": "solid",
-                    "borderColor": "#dbeafe",
+                    "borderColor": "#e2e8f0",
                     "reveal": "fade-up",
                     "revealDelay": 1
                   },
@@ -1037,7 +1042,7 @@
                         "effect": "none"
                       },
                       "design": {
-                        "fontFamily": "montserrat",
+                        "fontFamily": "inter",
                         "fontSize": 22,
                         "fontWeight": 700
                       }
@@ -1078,7 +1083,7 @@
                         "align": "left"
                       },
                       "design": {
-                        "textColor": "#475569",
+                        "textColor": "#64748b",
                         "fontSize": 15
                       }
                     },
@@ -1092,7 +1097,7 @@
                         "effect": "none"
                       },
                       "design": {
-                        "fontFamily": "montserrat",
+                        "fontFamily": "inter",
                         "fontSize": 36,
                         "fontWeight": 800
                       }
@@ -1116,13 +1121,13 @@
                           }
                         ],
                         "marker": "check",
-                        "iconColour": "#0369a1",
+                        "iconColour": "#4f46e5",
                         "gap": 10,
                         "align": "left"
                       },
                       "design": {
                         "fontSize": 15,
-                        "textColor": "#0c1a2b"
+                        "textColor": "#0f172a"
                       }
                     },
                     {
@@ -1151,10 +1156,10 @@
                     "paddingBottom": 32,
                     "paddingLeft": 32,
                     "paddingRight": 32,
-                    "borderRadius": 8,
+                    "borderRadius": 12,
                     "borderWidth": 2,
                     "borderStyle": "solid",
-                    "borderColor": "#0369a1",
+                    "borderColor": "#4f46e5",
                     "boxShadow": "md",
                     "reveal": "fade-up",
                     "revealDelay": 3
@@ -1170,10 +1175,10 @@
                         "effect": "none"
                       },
                       "design": {
-                        "fontFamily": "montserrat",
+                        "fontFamily": "inter",
                         "fontSize": 22,
                         "fontWeight": 700,
-                        "textColor": "#0369a1"
+                        "textColor": "#4f46e5"
                       }
                     },
                     {
@@ -1212,7 +1217,7 @@
                         "align": "left"
                       },
                       "design": {
-                        "textColor": "#475569",
+                        "textColor": "#64748b",
                         "fontSize": 15
                       }
                     },
@@ -1226,7 +1231,7 @@
                         "effect": "none"
                       },
                       "design": {
-                        "fontFamily": "montserrat",
+                        "fontFamily": "inter",
                         "fontSize": 36,
                         "fontWeight": 800
                       }
@@ -1250,13 +1255,13 @@
                           }
                         ],
                         "marker": "check",
-                        "iconColour": "#0369a1",
+                        "iconColour": "#4f46e5",
                         "gap": 10,
                         "align": "left"
                       },
                       "design": {
                         "fontSize": 15,
-                        "textColor": "#0c1a2b"
+                        "textColor": "#0f172a"
                       }
                     },
                     {
@@ -1286,7 +1291,7 @@
       "design": {
         "bgType": "color",
         "bgColor": "#ffffff",
-        "textColor": "#0c1a2b",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
@@ -1328,7 +1333,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#0369a1",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -1345,7 +1350,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "montserrat",
+                "fontFamily": "inter",
                 "fontSize": 38,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -1391,7 +1396,7 @@
                 "align": "left"
               },
               "design": {
-                "textColor": "#475569",
+                "textColor": "#64748b",
                 "fontSize": 16,
                 "lineHeight": 1.65,
                 "reveal": "fade-up",
@@ -1426,7 +1431,7 @@
                 "revealDelay": 2,
                 "layout": {
                   "display": "accordion",
-                  "tabsColor": "#0369a1"
+                  "tabsColor": "#4f46e5"
                 }
               },
               "columns": [
@@ -1470,7 +1475,7 @@
                         "align": "left"
                       },
                       "design": {
-                        "textColor": "#475569",
+                        "textColor": "#64748b",
                         "fontSize": 16,
                         "lineHeight": 1.65
                       }
@@ -1517,7 +1522,7 @@
                         "align": "left"
                       },
                       "design": {
-                        "textColor": "#475569",
+                        "textColor": "#64748b",
                         "fontSize": 16,
                         "lineHeight": 1.65
                       }
@@ -1564,7 +1569,7 @@
                         "align": "left"
                       },
                       "design": {
-                        "textColor": "#475569",
+                        "textColor": "#64748b",
                         "fontSize": 16,
                         "lineHeight": 1.65
                       }
@@ -1611,7 +1616,7 @@
                         "align": "left"
                       },
                       "design": {
-                        "textColor": "#475569",
+                        "textColor": "#64748b",
                         "fontSize": 16,
                         "lineHeight": 1.65
                       }
@@ -1658,7 +1663,7 @@
                         "align": "left"
                       },
                       "design": {
-                        "textColor": "#475569",
+                        "textColor": "#64748b",
                         "fontSize": 16,
                         "lineHeight": 1.65
                       }
@@ -1675,8 +1680,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f0f9ff",
-        "textColor": "#0c1a2b",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 72,
         "paddingBottom": 40,
@@ -1686,7 +1691,7 @@
         },
         "borderWidth": 1,
         "borderStyle": "solid",
-        "borderColor": "#dbeafe",
+        "borderColor": "#e2e8f0",
         "layout": {
           "display": "columns",
           "direction": {
@@ -1756,7 +1761,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#475569",
+                "textColor": "#64748b",
                 "lineHeight": 1.6
               }
             },
@@ -1818,7 +1823,7 @@
               },
               "design": {
                 "fontSize": 15,
-                "textColor": "#475569"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1875,7 +1880,7 @@
               },
               "design": {
                 "fontSize": 15,
-                "textColor": "#475569"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1935,7 +1940,7 @@
               },
               "design": {
                 "fontSize": 15,
-                "textColor": "#475569"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1946,8 +1951,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f0f9ff",
-        "textColor": "#475569",
+        "bgColor": "#f8fafc",
+        "textColor": "#64748b",
         "fontFamily": "inter",
         "paddingTop": 16,
         "paddingBottom": 32,
@@ -2013,7 +2018,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#475569"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -2055,7 +2060,7 @@
   "requires": {},
   "meta": {
     "slug": "landing-academy",
-    "title": "Online academy and course landing page — Ocean",
+    "title": "Online academy and course landing page",
     "category": "landing",
     "description": "Course and academy landing page: floating pill announcement, navbar, video showcase hero, three-column feature cards, timeline steps, comparison pricing, FAQ, and newsletter footer.",
     "tags": [
@@ -2063,20 +2068,20 @@
       "academy",
       "landing",
       "learning",
-      "ocean"
+      "shine-light"
     ],
     "industry": [
       "general"
     ],
     "theme": "light",
-    "style": "ocean",
+    "style": "shine-light",
     "frameworks": [
       "shine",
       "effix"
     ],
     "sections": [
       "announcement-floating-pill",
-      "header-logo-links-cta",
+      "header-floating-pill",
       "hero-video-showcase",
       "features-three-col-cards",
       "process-vertical-timeline",

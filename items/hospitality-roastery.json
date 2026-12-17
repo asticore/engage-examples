@@ -1,116 +1,124 @@
 {
   "format": "engage-template",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "kind": "page",
   "tree": [
     {
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#166534",
+        "bgColor": "#4f46e5",
         "textColor": "#ffffff",
         "fontFamily": "inter",
-        "paddingTop": 10,
-        "paddingBottom": 10,
+        "paddingTop": 12,
+        "paddingBottom": 12,
         "mobile": {
-          "paddingTop": 12,
-          "paddingBottom": 12
+          "paddingTop": 10,
+          "paddingBottom": 10
         },
         "layout": {
           "display": "columns",
           "direction": {
             "desktop": "row",
-            "mobile": "column"
-          },
-          "gap": {
-            "desktop": 16,
-            "mobile": 6
+            "mobile": "row"
           },
           "contentWidth": "boxed",
           "boxedWidth": 1200,
           "justify": "center",
           "alignItems": "center",
-          "wrap": true
+          "wrap": true,
+          "gap": {
+            "desktop": 16,
+            "mobile": 8
+          }
         }
       },
       "columns": [
         {
-          "widthDesktop": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "widthMobile": {
-            "value": 0,
-            "unit": "auto"
+          "label": "Offer",
+          "width": 12,
+          "layout": {
+            "vAlign": "middle"
           },
           "blocks": [
             {
-              "blockType": "element",
-              "elementType": "text-editor",
-              "props": {
-                "content": {
-                  "root": {
-                    "type": "root",
-                    "version": 1,
-                    "direction": "ltr",
-                    "format": "",
-                    "indent": 0,
-                    "children": [
-                      {
-                        "type": "paragraph",
-                        "version": 1,
-                        "direction": "ltr",
-                        "format": "",
-                        "indent": 0,
-                        "children": [
-                          {
-                            "type": "text",
-                            "version": 1,
-                            "text": "Free express shipping on all orders over $75",
-                            "format": 0,
-                            "style": "",
-                            "mode": "normal",
-                            "detail": 0
-                          }
-                        ]
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 16,
+                    "mobile": 4
+                  },
+                  "justify": "center",
+                  "alignItems": "center",
+                  "wrap": true
+                }
+              },
+              "columns": [
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Spring sale: 20% off every plan until Sunday",
+                        "tag": "h6",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "fontWeight": 600,
+                        "textColor": "#ffffff",
+                        "mobile": {
+                          "fontSize": 13
+                        }
                       }
-                    ]
-                  }
+                    }
+                  ]
                 },
-                "align": "center"
-              },
-              "design": {
-                "fontSize": 14,
-                "textColor": "#ffffff"
-              }
-            }
-          ]
-        },
-        {
-          "widthDesktop": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "widthMobile": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "blocks": [
-            {
-              "blockType": "element",
-              "elementType": "button",
-              "props": {
-                "text": "Shop now",
-                "url": "/shop",
-                "variant": "plain",
-                "size": "sm",
-                "align": "center"
-              },
-              "design": {
-                "textColor": "#ffffff",
-                "fontWeight": 700,
-                "textDecoration": "underline"
-              }
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Shop the offer",
+                        "url": "/offers",
+                        "variant": "plain",
+                        "size": "sm",
+                        "align": "center"
+                      },
+                      "design": {
+                        "textColor": "#ffffff",
+                        "fontWeight": 700,
+                        "textDecoration": "underline"
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -120,8 +128,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#fbfaf5",
-        "textColor": "#1a2e1f",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 16,
         "paddingBottom": 16,
@@ -132,89 +140,116 @@
         "layout": {
           "display": "columns",
           "direction": {
-            "desktop": "row",
-            "mobile": "row"
-          },
-          "gap": {
-            "desktop": 24,
-            "mobile": 12
+            "desktop": "column",
+            "mobile": "column"
           },
           "contentWidth": "boxed",
-          "boxedWidth": 1200,
-          "justify": "between",
-          "alignItems": "center"
+          "boxedWidth": 1160
         }
       },
       "columns": [
         {
-          "label": "Logo",
-          "widthDesktop": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "widthMobile": {
-            "value": 0,
-            "unit": "auto"
-          },
+          "label": "Pill Bar",
+          "width": 12,
           "blocks": [
             {
-              "blockType": "element",
-              "elementType": "site-logo",
-              "props": {
-                "width": 136,
-                "alt": ""
-              }
-            }
-          ]
-        },
-        {
-          "label": "Menu",
-          "widthDesktop": {
-            "value": 0,
-            "unit": "fill"
-          },
-          "widthMobile": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "blocks": [
-            {
-              "blockType": "element",
-              "elementType": "nav-menu",
-              "props": {
-                "layout": "horizontal",
-                "label": "Main navigation",
-                "mobileBreakpoint": "768",
-                "mobileStyle": "offcanvas",
-                "submenuStyle": "dropdown",
-                "sticky": false,
-                "onePage": false
-              }
-            }
-          ]
-        },
-        {
-          "label": "CTA",
-          "widthDesktop": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "widthMobile": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "blocks": [
-            {
-              "blockType": "element",
-              "elementType": "button",
-              "props": {
-                "text": "Shop all",
-                "url": "/contact",
-                "variant": "primary",
-                "size": "md",
-                "align": "right"
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "#f8fafc",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "#e2e8f0",
+                "borderRadius": 999,
+                "boxShadow": "sm",
+                "paddingTop": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 20,
+                "paddingRight": 14,
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 20,
+                    "mobile": 10
+                  },
+                  "justify": "between",
+                  "alignItems": "center"
+                }
               },
-              "design": {}
+              "columns": [
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "site-logo",
+                      "props": {
+                        "width": 120,
+                        "alt": ""
+                      }
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "fill"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "nav-menu",
+                      "props": {
+                        "layout": "horizontal",
+                        "label": "Floating menu",
+                        "mobileBreakpoint": "768",
+                        "mobileStyle": "offcanvas",
+                        "submenuStyle": "dropdown",
+                        "sticky": false,
+                        "onePage": false
+                      }
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Get started",
+                        "url": "/signup",
+                        "variant": "primary",
+                        "size": "sm",
+                        "align": "right"
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -224,8 +259,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#fbfaf5",
-        "textColor": "#1a2e1f",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 72,
@@ -269,7 +304,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#166534",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -286,7 +321,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "playfair",
+                "fontFamily": "inter",
                 "fontSize": 56,
                 "fontWeight": 700,
                 "lineHeight": 1.08,
@@ -333,7 +368,7 @@
               },
               "design": {
                 "fontSize": 18,
-                "textColor": "#57534e",
+                "textColor": "#64748b",
                 "lineHeight": 1.6,
                 "reveal": "fade-up",
                 "revealDelay": 2
@@ -375,7 +410,7 @@
                 "align": "center"
               },
               "design": {
-                "borderRadius": 6,
+                "borderRadius": 12,
                 "boxShadow": "lg",
                 "reveal": "zoom",
                 "revealDelay": 4
@@ -389,8 +424,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f3f1e7",
-        "textColor": "#1a2e1f",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 88,
         "paddingBottom": 88,
@@ -427,7 +462,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#166534",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -444,7 +479,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "playfair",
+                "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -492,7 +527,7 @@
                         "linkLabel": "View item",
                         "layout": "top",
                         "align": "left",
-                        "bgColour": "#fbfaf5",
+                        "bgColour": "#ffffff",
                         "borderRadius": 12,
                         "shadow": "sm",
                         "hoverEffect": "lift"
@@ -520,7 +555,7 @@
                         "linkLabel": "View item",
                         "layout": "top",
                         "align": "left",
-                        "bgColour": "#fbfaf5",
+                        "bgColour": "#ffffff",
                         "borderRadius": 12,
                         "shadow": "sm",
                         "hoverEffect": "lift"
@@ -538,8 +573,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#fbfaf5",
-        "textColor": "#1a2e1f",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
@@ -581,7 +616,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#166534",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -598,7 +633,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "playfair",
+                "fontFamily": "inter",
                 "fontSize": 38,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -645,7 +680,7 @@
               },
               "design": {
                 "fontSize": 17,
-                "textColor": "#57534e",
+                "textColor": "#64748b",
                 "lineHeight": 1.65
               }
             },
@@ -698,7 +733,7 @@
                         "align": "center"
                       },
                       "design": {
-                        "borderRadius": 6,
+                        "borderRadius": 12,
                         "boxShadow": "md",
                         "reveal": "zoom"
                       }
@@ -724,7 +759,7 @@
                         "align": "center"
                       },
                       "design": {
-                        "borderRadius": 6,
+                        "borderRadius": 12,
                         "boxShadow": "md",
                         "reveal": "zoom",
                         "revealDelay": 2
@@ -742,8 +777,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f3f1e7",
-        "textColor": "#1a2e1f",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 80,
         "paddingBottom": 80,
@@ -786,7 +821,7 @@
                 "align": "center"
               },
               "design": {
-                "borderRadius": 6,
+                "borderRadius": 12,
                 "boxShadow": "md"
               }
             }
@@ -809,7 +844,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#166534",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -826,7 +861,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "playfair",
+                "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -873,7 +908,7 @@
               },
               "design": {
                 "fontSize": 16,
-                "textColor": "#57534e"
+                "textColor": "#64748b"
               }
             },
             {
@@ -888,8 +923,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f3f1e7",
-        "textColor": "#1a2e1f",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 64,
         "paddingBottom": 40,
@@ -965,7 +1000,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#57534e"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1016,7 +1051,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#57534e"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1067,7 +1102,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#57534e"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1079,32 +1114,32 @@
   "requires": {},
   "meta": {
     "slug": "hospitality-roastery",
-    "title": "Specialty roastery storefront page — Forest",
+    "title": "Specialty roastery storefront page",
     "category": "hospitality",
     "description": "Warm coffee roastery page: shipping announcement, storefront header, story hero, gift bundle cards, collage story, newsletter split, and compact footer.",
     "tags": [
       "roastery",
       "shop",
       "hospitality",
-      "forest"
+      "shine-light"
     ],
     "industry": [
       "general"
     ],
     "theme": "light",
-    "style": "forest",
+    "style": "shine-light",
     "frameworks": [
       "shine",
       "effix"
     ],
     "sections": [
-      "announcement-shipping-bar",
-      "header-bar",
+      "announcement-bar-offer",
+      "header-floating-pill",
       "hero-bottom-image",
       "commerce-bundle-split",
       "content-image-collage",
       "newsletter-split-photo-left",
-      "footer-compact-two-col"
+      "footer-ocean-four-col"
     ],
     "images": [
       {

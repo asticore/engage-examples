@@ -1467,6 +1467,86 @@
     },
   };
 
+  const COLOR_SWATCH_HEX = {
+    purple: '#8b5cf6',
+    blue: '#3b82f6',
+    indigo: '#4f46e5',
+    teal: '#14b8a6',
+    cyan: '#06b6d4',
+    green: '#22c55e',
+    yellow: '#facc15',
+    gold: '#eab308',
+    orange: '#f97316',
+    red: '#ef4444',
+    pink: '#ec4899',
+    brown: '#92400e',
+    navy: '#1e3a8a',
+    gray: '#64748b',
+    silver: '#cbd5e1',
+    white: '#ffffff',
+    black: '#0f172a',
+  };
+
+  const LIGHT_COLOR_MAP = {
+    purple: '#7c3aed',
+    blue: '#2563eb',
+    indigo: '#4f46e5',
+    teal: '#0d9488',
+    cyan: '#0891b2',
+    green: '#16a34a',
+    yellow: '#eab308',
+    gold: '#ca8a04',
+    orange: '#ea580c',
+    red: '#dc2626',
+    pink: '#db2777',
+    brown: '#92400e',
+    navy: '#1e3a8a',
+    gray: '#475569',
+    silver: '#64748b',
+    white: '#0f172a',
+    black: '#0f172a',
+  };
+
+  const DARK_COLOR_MAP = {
+    purple: '#a78bfa',
+    blue: '#60a5fa',
+    indigo: '#818cf8',
+    teal: '#2dd4bf',
+    cyan: '#22d3ee',
+    green: '#4ade80',
+    yellow: '#fde047',
+    gold: '#facc15',
+    orange: '#fb923c',
+    red: '#f87171',
+    pink: '#f472b6',
+    brown: '#d97706',
+    navy: '#60a5fa',
+    gray: '#94a3b8',
+    silver: '#cbd5e1',
+    white: '#f8fafc',
+    black: '#f8fafc',
+  };
+
+  const HARMONIOUS_ACCENT = {
+    purple: 'cyan',
+    blue: 'gold',
+    indigo: 'cyan',
+    teal: 'gold',
+    cyan: 'indigo',
+    green: 'teal',
+    yellow: 'orange',
+    gold: 'indigo',
+    orange: 'gold',
+    red: 'orange',
+    pink: 'purple',
+    brown: 'gold',
+    navy: 'cyan',
+    gray: 'blue',
+    silver: 'indigo',
+    white: 'indigo',
+    black: 'indigo',
+  };
+
   function normalizeHex(c) {
     if (typeof c !== 'string') return '';
     const s = c.trim().toLowerCase();
@@ -1474,6 +1554,96 @@
     if (m3) return '#' + m3[1][0] + m3[1][0] + m3[1][1] + m3[1][1] + m3[1][2] + m3[1][2];
     const m6 = s.match(/^#([0-9a-f]{6})$/);
     return m6 ? s : '';
+  }
+
+  function wcagLuminance(hex) {
+    const h = normalizeHex(hex);
+    if (!h) return 0;
+    const toLin = (v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+    const r = toLin(parseInt(h.slice(1, 3), 16) / 255);
+    const g = toLin(parseInt(h.slice(3, 5), 16) / 255);
+    const b = toLin(parseInt(h.slice(5, 7), 16) / 255);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrastTextFor(hex) {
+    return wcagLuminance(hex) > 0.28 ? '#0f172a' : '#ffffff';
+  }
+
+  function mixHex(hexA, hexB, t) {
+    const a = normalizeHex(hexA) || '#ffffff';
+    const b = normalizeHex(hexB) || '#4f46e5';
+    const mixCh = (i) => {
+      const ca = parseInt(a.slice(i, i + 2), 16);
+      const cb = parseInt(b.slice(i, i + 2), 16);
+      return Math.round(ca + (cb - ca) * t).toString(16).padStart(2, '0');
+    };
+    return '#' + mixCh(1) + mixCh(3) + mixCh(5);
+  }
+
+  function buildOrderedPalette(selectedColors = [], shade = 'light') {
+    const isDark = shade === 'dark';
+    const list = Array.isArray(selectedColors)
+      ? selectedColors.map((c) => String(c || '').toLowerCase()).filter((c) => COLOR_SWATCH_HEX[c])
+      : [];
+    const map = isDark ? DARK_COLOR_MAP : LIGHT_COLOR_MAP;
+
+    const resolveAccentColor = (name) => {
+      if (!isDark && name === 'white') return '#94a3b8';
+      if (isDark && name === 'black') return '#64748b';
+      return map[name] || COLOR_SWATCH_HEX[name] || (isDark ? '#22d3ee' : '#0ea5e9');
+    };
+
+    let primary;
+    let accent;
+    let secondary;
+
+    if (list.length === 0) {
+      primary = isDark ? '#818cf8' : '#4f46e5';
+      secondary = isDark ? '#22d3ee' : '#0ea5e9';
+      accent = isDark ? '#f472b6' : '#f59e0b';
+    } else {
+      const c0 = list[0];
+      primary = map[c0] || COLOR_SWATCH_HEX[c0];
+      if (list.length >= 2) {
+        accent = resolveAccentColor(list[1]);
+      } else {
+        const harm = HARMONIOUS_ACCENT[c0] || 'cyan';
+        accent = resolveAccentColor(harm);
+      }
+      if (list.length >= 3) {
+        secondary = resolveAccentColor(list[2]);
+      } else if (list.length === 2) {
+        secondary = accent;
+      } else {
+        secondary = mixHex(primary, accent, 0.38);
+      }
+    }
+
+    const onPrimary = contrastTextFor(primary);
+    const bg = isDark ? '#0b1020' : '#ffffff';
+    const surface = isDark ? '#111827' : '#f8fafc';
+    const tintTarget = list.length >= 3 ? secondary : primary;
+    const surface2 = list.length === 0
+      ? (isDark ? '#1e1b4b' : '#eef2ff')
+      : (isDark ? mixHex('#0b1020', tintTarget, 0.16) : mixHex('#ffffff', tintTarget, 0.09));
+    const text = isDark ? '#f8fafc' : '#0f172a';
+    const muted = isDark ? '#94a3b8' : '#475569';
+    const border = isDark ? '#1e293b' : '#e2e8f0';
+    const dark = isDark ? '#030712' : '#0f172a';
+    const theme = isDark ? 'dark' : 'light';
+
+    const colors = { primary, onPrimary, secondary, accent, bg, surface, surface2, text, muted, border, dark };
+    const id = 'ordered-' + theme + (list.length ? '-' + list.join('-') : '');
+    return {
+      id,
+      label: list.length ? list.join(' + ') : (isDark ? 'Shine Dark' : 'Shine Light'),
+      theme,
+      ...colors,
+      colors,
+      fonts: { heading: 'inter', body: 'inter' },
+      radius: 12,
+    };
   }
 
   function hexHslLum(hex) {
@@ -1491,24 +1661,41 @@
     return { s, l, lum };
   }
 
-  function applyPaletteOverride(itemData, override, stylesList) {
-    if (!itemData || !override) return itemData;
+  function applyPaletteOverride(itemData, paletteOrOverride, stylesList) {
+    if (!itemData || !paletteOrOverride) return itemData;
     const findStyle = (id) => (stylesList || []).find((s) => s.id === id) || PALETTE_PRESETS[id];
     let targetPalette = null;
-    if (typeof override === 'string') {
-      targetPalette = findStyle(override);
-    } else if (override && typeof override === 'object' && override.colors) {
-      targetPalette = override;
+    if (typeof paletteOrOverride === 'string') {
+      targetPalette = findStyle(paletteOrOverride);
+    } else if (paletteOrOverride && typeof paletteOrOverride === 'object') {
+      if (paletteOrOverride.colors) {
+        targetPalette = paletteOrOverride;
+      } else if (paletteOrOverride.primary || paletteOrOverride.bg) {
+        const theme = paletteOrOverride.theme === 'dark' ? 'dark' : 'light';
+        const base = theme === 'dark' ? PALETTE_PRESETS['shine-dark'].colors : PALETTE_PRESETS['shine-light'].colors;
+        const merged = { ...base, ...paletteOrOverride };
+        if (!merged.onPrimary) merged.onPrimary = contrastTextFor(merged.primary);
+        targetPalette = {
+          id: paletteOrOverride.id || ('custom-' + theme),
+          label: paletteOrOverride.label || 'Custom',
+          theme,
+          colors: merged,
+          fonts: paletteOrOverride.fonts || { heading: 'inter', body: 'inter' },
+          radius: paletteOrOverride.radius ?? 12,
+        };
+      }
     }
     if (!targetPalette) return itemData;
 
+    const basePreset = targetPalette.theme === 'dark' ? PALETTE_PRESETS['shine-dark'] : PALETTE_PRESETS['shine-light'];
     const tc = {
-      ...PALETTE_PRESETS['shine-light'].colors,
+      ...basePreset.colors,
       ...(targetPalette.colors || {}),
     };
-    if (!tc.dark) tc.dark = targetPalette.theme === 'dark' ? tc.bg : tc.text;
+    if (!tc.dark) tc.dark = targetPalette.theme === 'dark' ? '#030712' : '#0f172a';
+    if (!tc.onPrimary) tc.onPrimary = contrastTextFor(tc.primary);
     const resolvedTarget = {
-      ...PALETTE_PRESETS['shine-light'],
+      ...basePreset,
       ...targetPalette,
       colors: tc,
     };
@@ -1528,8 +1715,16 @@
       const th = normalizeHex(tc[tok]);
       if (sh && th && !hexMap.has(sh)) hexMap.set(sh, th);
     }
-    // Common neutral fallbacks across templates
-    const extraNeutrals = [
+    // Baked shine-light & common neutral fallbacks across templates
+    const extraMappings = [
+      ['#4f46e5', tc.primary],
+      ['#6366f1', tc.primary],
+      ['#0ea5e9', tc.secondary],
+      ['#f59e0b', tc.accent],
+      ['#ffffff', tc.bg],
+      ['#f8fafc', srcStyle?.theme === 'dark' ? tc.text : tc.surface],
+      ['#eef2ff', tc.surface2],
+      ['#f1f5f9', tc.surface2],
       ['#0f172a', srcStyle?.theme === 'dark' ? tc.bg : tc.text],
       ['#111827', srcStyle?.theme === 'dark' ? tc.surface : tc.dark],
       ['#0b1020', srcStyle?.theme === 'dark' ? tc.bg : tc.dark],
@@ -1537,12 +1732,10 @@
       ['#64748b', tc.muted],
       ['#94a3b8', tc.muted],
       ['#e2e8f0', tc.border],
+      ['#cbd5e1', tc.border],
       ['#e5e7eb', tc.border],
-      ['#f8fafc', srcStyle?.theme === 'dark' ? tc.text : tc.surface],
-      ['#f1f5f9', tc.surface2],
-      ['#eef2ff', tc.surface2],
     ];
-    for (const [k, v] of extraNeutrals) {
+    for (const [k, v] of extraMappings) {
       if (!hexMap.has(k) && v) hexMap.set(k, v);
     }
 
@@ -1550,17 +1743,43 @@
     const srcBg = normalizeHex(sc.bg);
     const srcPrimary = normalizeHex(sc.primary);
     const srcSecondary = normalizeHex(sc.secondary);
+    const srcAccent = normalizeHex(sc.accent);
+    const BG_KEYS = new Set(['bgColor', 'bgColour', 'bgGradientFrom', 'bgGradientTo', 'overlayColor', 'overlayColor2', 'dividerTopColor', 'dividerBottomColor']);
+    const TEXT_KEYS = new Set(['textColor', 'color', 'iconColour', 'markerColour']);
 
-    const mapHex = (rawVal, key, parentBgHex) => {
+    const mapHex = (rawVal, key, parentBgHex, parentDesign) => {
       const h = normalizeHex(rawVal);
       if (!h) return rawVal;
 
-      // Contextual check: white/onPrimary text over primary/secondary/dark background
+      const isSecondaryRole = key === 'bgEffectColor2' || key === 'overlayColor2' || key === 'bgGradientTo' || key === 'textFxColor2';
       const pBg = normalizeHex(parentBgHex);
-      if (key === 'textColor' && pBg && (pBg === srcPrimary || pBg === srcSecondary || (hexHslLum(pBg)?.lum ?? 1) < 0.28)) {
-        if (h === srcOnPrimary || (h === '#ffffff' && srcBg === '#ffffff')) {
-          return tc.onPrimary || '#ffffff';
+      const isMediaBg = parentDesign && (parentDesign.bgType === 'image' || parentDesign.bgType === 'slideshow' || parentDesign.bgType === 'video');
+
+      // Keep gradient second stop distinct when source uses indigo-500 (#6366f1)
+      if (isSecondaryRole && (h === '#6366f1' || h === srcPrimary)) {
+        return tc.secondary || tc.accent || tc.primary;
+      }
+
+      // Contextual check for text over media, primary/accent, or dark neutral backgrounds
+      if (TEXT_KEYS.has(key)) {
+        if (isMediaBg && (h === '#ffffff' || h === '#f8fafc')) {
+          return '#ffffff';
         }
+        if (pBg) {
+          const pIsBrand = pBg === srcPrimary || pBg === srcSecondary || pBg === srcAccent || pBg === '#4f46e5' || pBg === '#6366f1';
+          if (pIsBrand && (h === srcOnPrimary || h === '#ffffff' || h === '#f8fafc')) {
+            return tc.onPrimary || '#ffffff';
+          }
+          const pLum = hexHslLum(pBg)?.lum ?? 1;
+          if (!pIsBrand && pLum < 0.28 && (h === '#ffffff' || h === '#f8fafc' || h === srcOnPrimary)) {
+            return '#ffffff';
+          }
+        }
+      }
+
+      // In light templates, dark neutral bgColor (#0f172a / #111827) stays dark (tc.dark) rather than flipping to tc.text
+      if (BG_KEYS.has(key) && srcStyle?.theme !== 'dark' && (h === '#0f172a' || h === '#111827' || h === '#0b1020')) {
+        return tc.dark || '#0f172a';
       }
 
       if (hexMap.has(h)) return hexMap.get(h);
@@ -1568,10 +1787,9 @@
       const info = hexHslLum(h);
       if (!info) return rawVal;
       const { s, lum } = info;
-      const isSecondaryRole = key === 'bgEffectColor2' || key === 'overlayColor2' || key === 'bgGradientTo' || key === 'textFxColor2';
 
       if (s < 0.16) {
-        if (key === 'bgColor' || key === 'bgColour' || key === 'bgGradientFrom' || key === 'bgGradientTo' || key === 'dividerTopColor' || key === 'dividerBottomColor') {
+        if (BG_KEYS.has(key)) {
           if (lum > 0.92) return key === 'bgColour' ? tc.surface : tc.bg;
           if (lum > 0.78) return tc.surface2;
           if (lum > 0.5) return tc.border;
@@ -1586,7 +1804,7 @@
       // Chromatic fallback
       if (lum > 0.85) return tc.surface2;
       if (lum < 0.22) {
-        if (key === 'textColor') return tc.text;
+        if (TEXT_KEYS.has(key)) return tc.text;
         if (key === 'borderColor') return tc.border;
         return srcStyle?.theme === 'dark' ? tc.bg : (tc.dark || tc.primary);
       }
@@ -1603,49 +1821,52 @@
     ];
     const PROP_COLOR_KEYS = ['bgColour', 'color', 'iconColour', 'markerColour'];
 
-    const recolorDesign = (d, inheritedBg) => {
-      if (!d || typeof d !== 'object') return inheritedBg;
+    const recolorDesign = (d, inheritedBg, inheritedDesign) => {
+      if (!d || typeof d !== 'object') return { bg: inheritedBg, design: inheritedDesign };
       const origBg = d.bgColor || inheritedBg;
+      const ctxDesign = d.bgType ? d : inheritedDesign;
       for (const k of DESIGN_COLOR_KEYS) {
         if (typeof d[k] === 'string' && d[k].trim()) {
-          d[k] = mapHex(d[k], k, origBg);
+          d[k] = mapHex(d[k], k, origBg, ctxDesign);
         }
       }
       if (typeof d.customCss === 'string' && d.customCss.includes('#')) {
-        d.customCss = d.customCss.replace(/#[0-9a-fA-F]{6}\b/g, (m) => mapHex(m, 'customCss', origBg));
+        d.customCss = d.customCss.replace(/#[0-9a-fA-F]{6}\b/g, (m) => mapHex(m, 'customCss', origBg, ctxDesign));
       }
-      if (d.mobile && typeof d.mobile === 'object') recolorDesign(d.mobile, origBg);
-      return origBg;
+      if (d.mobile && typeof d.mobile === 'object') recolorDesign(d.mobile, origBg, ctxDesign);
+      return { bg: origBg, design: ctxDesign };
     };
 
     const clone = JSON.parse(JSON.stringify(itemData));
 
-    const walk = (n, inheritedBg) => {
+    const walk = (n, inheritedBg, inheritedDesign) => {
       if (!n) return;
       if (Array.isArray(n)) {
-        for (const item of n) walk(item, inheritedBg);
+        for (const item of n) walk(item, inheritedBg, inheritedDesign);
         return;
       }
-      const nextBg = recolorDesign(n.design, inheritedBg);
+      const res = recolorDesign(n.design, inheritedBg, inheritedDesign);
+      const nextBg = res.bg;
+      const nextDesign = res.design;
       if (n.props && typeof n.props === 'object') {
         const propBg = n.props.bgColour || nextBg;
         for (const k of PROP_COLOR_KEYS) {
           if (typeof n.props[k] === 'string' && n.props[k].trim()) {
-            n.props[k] = mapHex(n.props[k], k, propBg);
+            n.props[k] = mapHex(n.props[k], k, propBg, nextDesign);
           }
         }
       }
       if (Array.isArray(n.columns)) {
         for (const col of n.columns) {
           if (!col) continue;
-          const colBg = recolorDesign(col.design, nextBg);
-          if (Array.isArray(col.blocks)) walk(col.blocks, colBg);
+          const colRes = recolorDesign(col.design, nextBg, nextDesign);
+          if (Array.isArray(col.blocks)) walk(col.blocks, colRes.bg, colRes.design);
         }
       }
-      if (Array.isArray(n.blocks)) walk(n.blocks, nextBg);
+      if (Array.isArray(n.blocks)) walk(n.blocks, nextBg, nextDesign);
     };
 
-    walk(clone.tree, sc.bg);
+    walk(clone.tree, sc.bg, null);
     clone.meta = {
       ...(clone.meta || {}),
       style: resolvedTarget.id,
@@ -1985,7 +2206,14 @@
   }
 
   global.renderLiveTemplate = function (item, stylesList) {
-    const st = item.meta?._overridePalette || (stylesList || []).find((s) => s.id === item.meta?.style) || PALETTE_PRESETS[item.meta?.style] || (stylesList && stylesList[0]) || PALETTE_PRESETS['shine-light'];
+    const rawSt = item.meta?._overridePalette || (stylesList || []).find((s) => s.id === item.meta?.style) || PALETTE_PRESETS[item.meta?.style] || (stylesList && stylesList[0]) || PALETTE_PRESETS['shine-light'];
+    const st = rawSt && rawSt.colors ? rawSt : {
+      id: rawSt?.id || 'custom',
+      theme: rawSt?.theme || 'light',
+      colors: { ...PALETTE_PRESETS['shine-light'].colors, ...(rawSt || {}) },
+      fonts: rawSt?.fonts || { heading: 'inter', body: 'inter' },
+      radius: rawSt?.radius ?? 12,
+    };
     const brand = item.meta?.brand || item.brand || 'Brand';
     const preset = item.meta?.previewIndustry ? INDUSTRY_PRESETS[item.meta.previewIndustry] : null;
     CTX = { c: st.colors, primary: st.colors.primary, radius: st.radius ?? 12, brand, preset, postImgIdx: 0, postTitleIdx: 0, postExcerptIdx: 0 };
@@ -2078,7 +2306,9 @@ document.addEventListener('submit', (e) => {
 
   global.INDUSTRY_PRESETS = INDUSTRY_PRESETS;
   global.PALETTE_PRESETS = PALETTE_PRESETS;
+  global.COLOR_SWATCH_HEX = COLOR_SWATCH_HEX;
   global.VERIFIED_IMAGES = VERIFIED_IMAGES;
+  global.buildOrderedPalette = buildOrderedPalette;
   global.adaptTemplateForIndustry = adaptTemplateForIndustry;
   global.adaptCardTitleForIndustry = adaptCardTitleForIndustry;
   global.applyPaletteOverride = applyPaletteOverride;

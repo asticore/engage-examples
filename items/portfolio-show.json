@@ -1,14 +1,14 @@
 {
   "format": "engage-template",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "kind": "page",
   "tree": [
     {
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#0b1020",
-        "textColor": "#f8fafc",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 16,
         "paddingBottom": 16,
@@ -19,89 +19,116 @@
         "layout": {
           "display": "columns",
           "direction": {
-            "desktop": "row",
-            "mobile": "row"
-          },
-          "gap": {
-            "desktop": 24,
-            "mobile": 12
+            "desktop": "column",
+            "mobile": "column"
           },
           "contentWidth": "boxed",
-          "boxedWidth": 1200,
-          "justify": "between",
-          "alignItems": "center"
+          "boxedWidth": 1160
         }
       },
       "columns": [
         {
-          "label": "Logo",
-          "widthDesktop": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "widthMobile": {
-            "value": 0,
-            "unit": "auto"
-          },
+          "label": "Pill Bar",
+          "width": 12,
           "blocks": [
             {
-              "blockType": "element",
-              "elementType": "site-logo",
-              "props": {
-                "width": 136,
-                "alt": ""
-              }
-            }
-          ]
-        },
-        {
-          "label": "Menu",
-          "widthDesktop": {
-            "value": 0,
-            "unit": "fill"
-          },
-          "widthMobile": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "blocks": [
-            {
-              "blockType": "element",
-              "elementType": "nav-menu",
-              "props": {
-                "layout": "horizontal",
-                "label": "Main navigation",
-                "mobileBreakpoint": "768",
-                "mobileStyle": "offcanvas",
-                "submenuStyle": "dropdown",
-                "sticky": false,
-                "onePage": false
-              }
-            }
-          ]
-        },
-        {
-          "label": "CTA",
-          "widthDesktop": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "widthMobile": {
-            "value": 0,
-            "unit": "auto"
-          },
-          "blocks": [
-            {
-              "blockType": "element",
-              "elementType": "button",
-              "props": {
-                "text": "Start free",
-                "url": "/contact",
-                "variant": "primary",
-                "size": "md",
-                "align": "right"
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "#f8fafc",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "#e2e8f0",
+                "borderRadius": 999,
+                "boxShadow": "sm",
+                "paddingTop": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 20,
+                "paddingRight": 14,
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 20,
+                    "mobile": 10
+                  },
+                  "justify": "between",
+                  "alignItems": "center"
+                }
               },
-              "design": {}
+              "columns": [
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "site-logo",
+                      "props": {
+                        "width": 120,
+                        "alt": ""
+                      }
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "fill"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "nav-menu",
+                      "props": {
+                        "layout": "horizontal",
+                        "label": "Floating menu",
+                        "mobileBreakpoint": "768",
+                        "mobileStyle": "offcanvas",
+                        "submenuStyle": "dropdown",
+                        "sticky": false,
+                        "onePage": false
+                      }
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "widthMobile": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Get started",
+                        "url": "/signup",
+                        "variant": "primary",
+                        "size": "sm",
+                        "align": "right"
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -110,11 +137,9 @@
     {
       "blockType": "section",
       "design": {
-        "bgType": "gradient",
-        "bgGradientFrom": "#0b1020",
-        "bgGradientTo": "#1e1b4b",
-        "bgGradientAngle": 135,
-        "textColor": "#f8fafc",
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
@@ -147,11 +172,11 @@
               "elementType": "image",
               "props": {
                 "image": {
-                  "url": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80&auto=format&fit=crop",
-                  "alt": "Dark hardware and circuit macro"
+                  "url": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80&auto=format&fit=crop",
+                  "alt": "Bright modern studio interior"
                 },
-                "alt": "Dark hardware and circuit macro",
-                "ratio": "4:3",
+                "alt": "Bright modern studio interior",
+                "ratio": "1:1",
                 "fit": "cover",
                 "width": 100,
                 "align": "center"
@@ -176,13 +201,13 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Infrastructure",
+                "text": "Creative direction",
                 "tag": "h6",
                 "align": "left",
                 "effect": "none"
               },
               "design": {
-                "textColor": "#22d3ee",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -193,18 +218,18 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Scale workloads without managing servers",
+                "text": "Websites that feel unmistakably yours",
                 "tag": "h1",
                 "align": "left",
                 "effect": "none"
               },
               "design": {
                 "fontFamily": "inter",
-                "fontSize": 50,
+                "fontSize": 52,
                 "fontWeight": 800,
-                "lineHeight": 1.08,
+                "lineHeight": 1.06,
                 "mobile": {
-                  "fontSize": 34
+                  "fontSize": 36
                 },
                 "reveal": "fade-up"
               }
@@ -231,7 +256,7 @@
                           {
                             "type": "text",
                             "version": 1,
-                            "text": "Low-latency routing, automated failover, and predictable pricing from prototype to production.",
+                            "text": "Bold colour, expressive typography, and effortless mobile layouts tailored for your brand.",
                             "format": 0,
                             "style": "",
                             "mode": "normal",
@@ -246,7 +271,7 @@
               },
               "design": {
                 "fontSize": 18,
-                "textColor": "#94a3b8",
+                "textColor": "#64748b",
                 "lineHeight": 1.6,
                 "reveal": "fade-up",
                 "revealDelay": 2
@@ -286,8 +311,8 @@
                       "blockType": "element",
                       "elementType": "button",
                       "props": {
-                        "text": "Deploy now",
-                        "url": "/signup",
+                        "text": "Book a consult",
+                        "url": "/contact",
                         "variant": "primary",
                         "size": "lg",
                         "align": "left"
@@ -312,8 +337,8 @@
                       "blockType": "element",
                       "elementType": "button",
                       "props": {
-                        "text": "Read docs",
-                        "url": "/docs",
+                        "text": "View portfolio",
+                        "url": "/portfolio",
                         "variant": "secondary",
                         "size": "lg",
                         "align": "left"
@@ -331,8 +356,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#0b1020",
-        "textColor": "#f8fafc",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 88,
         "paddingBottom": 88,
@@ -369,7 +394,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#818cf8",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -434,7 +459,7 @@
                         "linkLabel": "Read more",
                         "layout": "top",
                         "align": "left",
-                        "bgColour": "#111827",
+                        "bgColour": "#f8fafc",
                         "borderRadius": 12,
                         "shadow": "sm",
                         "hoverEffect": "lift"
@@ -462,7 +487,7 @@
                         "linkLabel": "Read more",
                         "layout": "top",
                         "align": "left",
-                        "bgColour": "#111827",
+                        "bgColour": "#f8fafc",
                         "borderRadius": 12,
                         "shadow": "sm",
                         "hoverEffect": "lift"
@@ -490,7 +515,7 @@
                         "linkLabel": "Read more",
                         "layout": "top",
                         "align": "left",
-                        "bgColour": "#111827",
+                        "bgColour": "#f8fafc",
                         "borderRadius": 12,
                         "shadow": "sm",
                         "hoverEffect": "lift"
@@ -508,8 +533,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#0b1020",
-        "textColor": "#f8fafc",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
@@ -552,7 +577,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#818cf8",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -605,7 +630,7 @@
                   },
                   "design": {
                     "bgType": "color",
-                    "bgColor": "#111827",
+                    "bgColor": "#f8fafc",
                     "paddingTop": 32,
                     "paddingBottom": 32,
                     "paddingLeft": 28,
@@ -613,7 +638,7 @@
                     "borderRadius": 12,
                     "borderWidth": 1,
                     "borderStyle": "solid",
-                    "borderColor": "#1f2937",
+                    "borderColor": "#e2e8f0",
                     "reveal": "fade-up",
                     "revealDelay": 0
                   },
@@ -670,7 +695,7 @@
                       "design": {
                         "fontSize": 14,
                         "fontWeight": 700,
-                        "textColor": "#818cf8"
+                        "textColor": "#4f46e5"
                       }
                     }
                   ]
@@ -683,7 +708,7 @@
                   },
                   "design": {
                     "bgType": "color",
-                    "bgColor": "#111827",
+                    "bgColor": "#f8fafc",
                     "paddingTop": 32,
                     "paddingBottom": 32,
                     "paddingLeft": 28,
@@ -691,7 +716,7 @@
                     "borderRadius": 12,
                     "borderWidth": 1,
                     "borderStyle": "solid",
-                    "borderColor": "#1f2937",
+                    "borderColor": "#e2e8f0",
                     "reveal": "fade-up",
                     "revealDelay": 2
                   },
@@ -748,7 +773,7 @@
                       "design": {
                         "fontSize": 14,
                         "fontWeight": 700,
-                        "textColor": "#818cf8"
+                        "textColor": "#4f46e5"
                       }
                     }
                   ]
@@ -763,8 +788,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#111827",
-        "textColor": "#f8fafc",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 72,
         "paddingBottom": 72,
@@ -854,7 +879,7 @@
               },
               "design": {
                 "fontSize": 16,
-                "textColor": "#94a3b8"
+                "textColor": "#64748b"
               }
             },
             {
@@ -869,8 +894,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#111827",
-        "textColor": "#f8fafc",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 64,
         "paddingBottom": 40,
@@ -946,7 +971,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#94a3b8"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -997,7 +1022,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#94a3b8"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1048,7 +1073,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#94a3b8"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1060,38 +1085,32 @@
   "requires": {},
   "meta": {
     "slug": "portfolio-show",
-    "title": "Show and episode portfolio page — Shine Dark",
+    "title": "Show and episode portfolio page",
     "category": "portfolio",
     "description": "Dark-mode podcast page: dark header, podcast hero, featured episodes blog grid, newsletter signup, and dark footer.",
     "tags": [
       "audio",
       "dark",
-      "shine-dark"
+      "shine-light"
     ],
     "industry": [
       "general"
     ],
-    "theme": "dark",
-    "style": "shine-dark",
+    "theme": "light",
+    "style": "shine-light",
     "frameworks": [
       "shine",
       "effix"
     ],
     "sections": [
-      "header-split-cta-dark",
-      "hero-split-dark-gradient",
+      "header-floating-pill",
+      "hero-diagonal-split",
       "blog-dark-three-cards",
-      "testimonials-two-col-dark",
+      "testimonials-two-col",
       "newsletter-dark-centered",
-      "footer-dark-newsletter"
+      "footer-ocean-four-col"
     ],
     "images": [
-      {
-        "id": "chip",
-        "url": "https://images.unsplash.com/photo-1518770660439-4636190af475",
-        "source": "unsplash",
-        "license": "Unsplash License"
-      },
       {
         "id": "code",
         "url": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
@@ -1107,6 +1126,12 @@
       {
         "id": "office",
         "url": "https://images.unsplash.com/photo-1497366216548-37526070297c",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "salon",
+        "url": "https://images.unsplash.com/photo-1560066984-138dadb4c035",
         "source": "unsplash",
         "license": "Unsplash License"
       }

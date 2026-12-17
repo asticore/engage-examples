@@ -1,20 +1,20 @@
 {
   "format": "engage-template",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "kind": "page",
   "tree": [
     {
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f0f9ff",
-        "textColor": "#475569",
+        "bgColor": "#f8fafc",
+        "textColor": "#64748b",
         "fontFamily": "inter",
         "paddingTop": 8,
         "paddingBottom": 8,
         "borderWidth": 1,
         "borderStyle": "solid",
-        "borderColor": "#dbeafe",
+        "borderColor": "#e2e8f0",
         "mobile": {
           "paddingTop": 8,
           "paddingBottom": 8
@@ -80,7 +80,7 @@
               },
               "design": {
                 "fontSize": 13,
-                "textColor": "#475569"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -129,7 +129,7 @@
               },
               "design": {
                 "fontSize": 13,
-                "textColor": "#475569",
+                "textColor": "#64748b",
                 "mobile": {
                   "textAlign": "left"
                 }
@@ -144,7 +144,7 @@
       "design": {
         "bgType": "color",
         "bgColor": "#ffffff",
-        "textColor": "#0c1a2b",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 16,
         "paddingBottom": 16,
@@ -255,14 +255,14 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f0f9ff",
-        "textColor": "#0c1a2b",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
         "mobile": {
-          "paddingTop": 58,
-          "paddingBottom": 58
+          "paddingTop": 56,
+          "paddingBottom": 56
         },
         "layout": {
           "display": "columns",
@@ -271,12 +271,12 @@
             "mobile": "column"
           },
           "gap": {
-            "desktop": 40,
-            "mobile": 28
+            "desktop": 48,
+            "mobile": 32
           },
+          "alignItems": "center",
           "contentWidth": "boxed",
-          "boxedWidth": 1200,
-          "alignItems": "center"
+          "boxedWidth": 1200
         }
       },
       "columns": [
@@ -284,7 +284,7 @@
           "label": "Copy",
           "width": 6,
           "layout": {
-            "gap": 18,
+            "gap": 20,
             "vAlign": "middle"
           },
           "blocks": [
@@ -292,13 +292,13 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Gentle care",
+                "text": "New in 2026",
                 "tag": "h6",
                 "align": "left",
                 "effect": "none"
               },
               "design": {
-                "textColor": "#0369a1",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -309,18 +309,19 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Modern dentistry designed around your comfort",
+                "text": "Build pages your customers remember",
                 "tag": "h1",
                 "align": "left",
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "montserrat",
-                "fontSize": 48,
+                "fontFamily": "inter",
+                "fontSize": 56,
                 "fontWeight": 800,
-                "lineHeight": 1.08,
+                "lineHeight": 1.05,
+                "letterSpacing": -1,
                 "mobile": {
-                  "fontSize": 34
+                  "fontSize": 38
                 },
                 "reveal": "fade-up"
               }
@@ -329,6 +330,7 @@
               "blockType": "element",
               "elementType": "text-editor",
               "props": {
+                "align": "left",
                 "content": {
                   "root": {
                     "type": "root",
@@ -347,7 +349,7 @@
                           {
                             "type": "text",
                             "version": 1,
-                            "text": "Preventive checkups, cosmetic care, and same-day emergency appointments.",
+                            "text": "Launch faster with sections that already look right. Swap the words, keep the polish.",
                             "format": 0,
                             "style": "",
                             "mode": "normal",
@@ -357,13 +359,14 @@
                       }
                     ]
                   }
-                },
-                "align": "left"
+                }
               },
               "design": {
-                "fontSize": 17,
-                "textColor": "#475569",
-                "lineHeight": 1.6
+                "textColor": "#64748b",
+                "fontSize": 19,
+                "lineHeight": 1.6,
+                "reveal": "fade-up",
+                "revealDelay": 2
               }
             },
             {
@@ -376,12 +379,13 @@
                     "mobile": "row"
                   },
                   "gap": {
-                    "desktop": 12,
-                    "mobile": 10
+                    "desktop": 12
                   },
                   "justify": "start",
                   "wrap": true
-                }
+                },
+                "reveal": "fade-up",
+                "revealDelay": 4
               },
               "columns": [
                 {
@@ -398,7 +402,7 @@
                       "blockType": "element",
                       "elementType": "button",
                       "props": {
-                        "text": "Book appointment",
+                        "text": "Start free",
                         "url": "/signup",
                         "variant": "primary",
                         "size": "lg",
@@ -424,13 +428,12 @@
                       "blockType": "element",
                       "elementType": "button",
                       "props": {
-                        "text": "Meet our dentists",
-                        "url": "#details",
+                        "text": "See how it works",
+                        "url": "#how",
                         "variant": "secondary",
                         "size": "lg",
                         "align": "left"
-                      },
-                      "design": {}
+                      }
                     }
                   ]
                 }
@@ -447,19 +450,21 @@
               "elementType": "image",
               "props": {
                 "image": {
-                  "url": "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1200&q=80&auto=format&fit=crop",
-                  "alt": "Bright modern dental clinic|Friendly dental clinic split hero"
+                  "url": "https://images.unsplash.com/photo-1551434678-e076c223a692?w=1400&q=80&auto=format&fit=crop",
+                  "alt": "Team working together on laptops"
                 },
-                "alt": "Friendly dental clinic split hero",
+                "alt": "Team working together on laptops",
                 "ratio": "4:3",
                 "fit": "cover",
                 "width": 100,
                 "align": "center"
               },
               "design": {
-                "borderRadius": 8,
+                "borderRadius": 12,
                 "boxShadow": "lg",
-                "reveal": "zoom"
+                "reveal": "zoom",
+                "pointerFx": "tilt",
+                "pointerFxStrength": 20
               }
             }
           ]
@@ -471,7 +476,7 @@
       "design": {
         "bgType": "color",
         "bgColor": "#ffffff",
-        "textColor": "#0c1a2b",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
@@ -514,7 +519,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#0369a1",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -531,7 +536,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "montserrat",
+                "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
                 "mobile": {
@@ -579,7 +584,7 @@
                         "align": "left"
                       },
                       "design": {
-                        "textColor": "#0369a1"
+                        "textColor": "#4f46e5"
                       }
                     },
                     {
@@ -592,7 +597,7 @@
                         "effect": "none"
                       },
                       "design": {
-                        "fontFamily": "montserrat",
+                        "fontFamily": "inter",
                         "fontSize": 18,
                         "fontWeight": 700
                       }
@@ -634,7 +639,7 @@
                       },
                       "design": {
                         "fontSize": 15,
-                        "textColor": "#475569",
+                        "textColor": "#64748b",
                         "lineHeight": 1.55
                       }
                     }
@@ -660,7 +665,7 @@
                         "align": "left"
                       },
                       "design": {
-                        "textColor": "#0369a1"
+                        "textColor": "#4f46e5"
                       }
                     },
                     {
@@ -673,7 +678,7 @@
                         "effect": "none"
                       },
                       "design": {
-                        "fontFamily": "montserrat",
+                        "fontFamily": "inter",
                         "fontSize": 18,
                         "fontWeight": 700
                       }
@@ -715,7 +720,7 @@
                       },
                       "design": {
                         "fontSize": 15,
-                        "textColor": "#475569",
+                        "textColor": "#64748b",
                         "lineHeight": 1.55
                       }
                     }
@@ -741,7 +746,7 @@
                         "align": "left"
                       },
                       "design": {
-                        "textColor": "#0369a1"
+                        "textColor": "#4f46e5"
                       }
                     },
                     {
@@ -754,7 +759,7 @@
                         "effect": "none"
                       },
                       "design": {
-                        "fontFamily": "montserrat",
+                        "fontFamily": "inter",
                         "fontSize": 18,
                         "fontWeight": 700
                       }
@@ -796,7 +801,7 @@
                       },
                       "design": {
                         "fontSize": 15,
-                        "textColor": "#475569",
+                        "textColor": "#64748b",
                         "lineHeight": 1.55
                       }
                     }
@@ -822,7 +827,7 @@
                         "align": "left"
                       },
                       "design": {
-                        "textColor": "#0369a1"
+                        "textColor": "#4f46e5"
                       }
                     },
                     {
@@ -835,7 +840,7 @@
                         "effect": "none"
                       },
                       "design": {
-                        "fontFamily": "montserrat",
+                        "fontFamily": "inter",
                         "fontSize": 18,
                         "fontWeight": 700
                       }
@@ -877,7 +882,7 @@
                       },
                       "design": {
                         "fontSize": 15,
-                        "textColor": "#475569",
+                        "textColor": "#64748b",
                         "lineHeight": 1.55
                       }
                     }
@@ -894,7 +899,7 @@
       "design": {
         "bgType": "color",
         "bgColor": "#ffffff",
-        "textColor": "#0c1a2b",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
@@ -934,7 +939,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#0369a1",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -951,7 +956,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "montserrat",
+                "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -1000,7 +1005,7 @@
                         "align": "center"
                       },
                       "design": {
-                        "borderRadius": 8
+                        "borderRadius": 12
                       }
                     },
                     {
@@ -1054,7 +1059,7 @@
                       },
                       "design": {
                         "fontSize": 14,
-                        "textColor": "#475569"
+                        "textColor": "#64748b"
                       }
                     }
                   ]
@@ -1080,7 +1085,7 @@
                         "align": "center"
                       },
                       "design": {
-                        "borderRadius": 8
+                        "borderRadius": 12
                       }
                     },
                     {
@@ -1134,7 +1139,7 @@
                       },
                       "design": {
                         "fontSize": 14,
-                        "textColor": "#475569"
+                        "textColor": "#64748b"
                       }
                     }
                   ]
@@ -1160,7 +1165,7 @@
                         "align": "center"
                       },
                       "design": {
-                        "borderRadius": 8
+                        "borderRadius": 12
                       }
                     },
                     {
@@ -1214,7 +1219,7 @@
                       },
                       "design": {
                         "fontSize": 14,
-                        "textColor": "#475569"
+                        "textColor": "#64748b"
                       }
                     }
                   ]
@@ -1230,7 +1235,7 @@
       "design": {
         "bgType": "color",
         "bgColor": "#ffffff",
-        "textColor": "#0c1a2b",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
@@ -1271,7 +1276,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#0369a1",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -1288,7 +1293,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "montserrat",
+                "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -1303,7 +1308,7 @@
               "design": {
                 "layout": {
                   "display": "accordion",
-                  "tabsColor": "#0369a1"
+                  "tabsColor": "#4f46e5"
                 }
               },
               "columns": [
@@ -1348,7 +1353,7 @@
                       },
                       "design": {
                         "fontSize": 15,
-                        "textColor": "#475569"
+                        "textColor": "#64748b"
                       }
                     }
                   ]
@@ -1394,7 +1399,7 @@
                       },
                       "design": {
                         "fontSize": 15,
-                        "textColor": "#475569"
+                        "textColor": "#64748b"
                       }
                     }
                   ]
@@ -1440,7 +1445,7 @@
                       },
                       "design": {
                         "fontSize": 15,
-                        "textColor": "#475569"
+                        "textColor": "#64748b"
                       }
                     }
                   ]
@@ -1468,7 +1473,7 @@
                 "align": "center"
               },
               "design": {
-                "borderRadius": 8,
+                "borderRadius": 12,
                 "boxShadow": "md"
               }
             }
@@ -1480,8 +1485,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f0f9ff",
-        "textColor": "#0c1a2b",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
@@ -1522,7 +1527,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#0369a1",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -1539,7 +1544,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "montserrat",
+                "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -1586,7 +1591,7 @@
               },
               "design": {
                 "fontSize": 17,
-                "textColor": "#475569",
+                "textColor": "#64748b",
                 "lineHeight": 1.65
               }
             },
@@ -1606,13 +1611,13 @@
                   }
                 ],
                 "marker": "check",
-                "iconColour": "#0369a1",
+                "iconColour": "#4f46e5",
                 "gap": 10,
                 "align": "left"
               },
               "design": {
                 "fontSize": 15,
-                "textColor": "#0c1a2b"
+                "textColor": "#0f172a"
               }
             }
           ]
@@ -1622,15 +1627,15 @@
           "width": 6,
           "design": {
             "bgType": "color",
-            "bgColor": "#f0f9ff",
+            "bgColor": "#f8fafc",
             "paddingTop": 28,
             "paddingBottom": 28,
             "paddingLeft": 28,
             "paddingRight": 28,
-            "borderRadius": 8,
+            "borderRadius": 12,
             "borderWidth": 1,
             "borderStyle": "solid",
-            "borderColor": "#dbeafe"
+            "borderColor": "#e2e8f0"
           },
           "blocks": [
             {
@@ -1645,8 +1650,8 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f0f9ff",
-        "textColor": "#0c1a2b",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 64,
         "paddingBottom": 40,
@@ -1722,7 +1727,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#475569"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1773,7 +1778,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#475569"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1824,7 +1829,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#475569"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1836,25 +1841,25 @@
   "requires": {},
   "meta": {
     "slug": "health-care",
-    "title": "Clinic and family care page — Ocean",
+    "title": "Clinic and family care page",
     "category": "health",
     "description": "Complete dental clinic page: utility header, clinic hero, four-column care features, medical team, split FAQ, clinic booking, and footer.",
     "tags": [
       "booking",
-      "ocean"
+      "shine-light"
     ],
     "industry": [
       "general"
     ],
     "theme": "light",
-    "style": "ocean",
+    "style": "shine-light",
     "frameworks": [
       "shine",
       "effix"
     ],
     "sections": [
       "header-utility-topbar",
-      "hero-split-care",
+      "hero-split-photo",
       "features-four-col-icons",
       "team-medical-specialists",
       "faq-split-photo-right",
@@ -1862,12 +1867,6 @@
       "footer-ocean-four-col"
     ],
     "images": [
-      {
-        "id": "dental",
-        "url": "https://images.unsplash.com/photo-1606811971618-4486d14f3f99",
-        "source": "unsplash",
-        "license": "Unsplash License"
-      },
       {
         "id": "meeting",
         "url": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7",
@@ -1889,6 +1888,12 @@
       {
         "id": "portrait-w5",
         "url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "team-laptop",
+        "url": "https://images.unsplash.com/photo-1551434678-e076c223a692",
         "source": "unsplash",
         "license": "Unsplash License"
       }

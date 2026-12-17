@@ -373,6 +373,7 @@ const catalog = {
     ...(meta.colourSet ? { colourSet: meta.colourSet } : {}),
     ...(meta.sections ? { sections: meta.sections } : {}),
     preview: libraryEntry.preview,
+    previewDark: `previews/${meta.slug}--dark.png`,
     file: libraryEntry.file,
   })),
 }

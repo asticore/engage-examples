@@ -1,15 +1,15 @@
 {
   "format": "engage-template",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "kind": "page",
   "tree": [
     {
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#0e0d0b",
-        "textColor": "#f5efe3",
-        "fontFamily": "jost",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
         "paddingTop": 16,
         "paddingBottom": 16,
         "mobile": {
@@ -85,14 +85,14 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#0e0d0b",
-        "textColor": "#f5efe3",
-        "fontFamily": "jost",
-        "paddingTop": 112,
-        "paddingBottom": 96,
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 96,
+        "paddingBottom": 80,
         "mobile": {
-          "paddingTop": 64,
-          "paddingBottom": 56
+          "paddingTop": 56,
+          "paddingBottom": 48
         },
         "layout": {
           "display": "columns",
@@ -100,71 +100,68 @@
             "desktop": "column",
             "mobile": "column"
           },
-          "contentWidth": "boxed",
-          "boxedWidth": 1100,
-          "alignItems": "center",
           "gap": {
             "desktop": 48,
             "mobile": 32
-          }
-        },
-        "textAlign": "center"
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1100
+        }
       },
       "columns": [
         {
           "label": "Copy",
           "width": 12,
           "layout": {
-            "gap": 24,
-            "vAlign": "middle"
+            "gap": 20
+          },
+          "design": {
+            "textAlign": "center"
           },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Harbourside residences",
+                "text": "Built for modern teams",
                 "tag": "h6",
                 "align": "center",
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "jost",
-                "textColor": "#c8a45d",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
-                "letterSpacing": 4,
+                "letterSpacing": 2,
                 "fontWeight": 700,
-                "fontSize": 13,
-                "reveal": "fade"
+                "fontSize": 13
               }
             },
             {
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "A quieter way to live by the sea",
+                "text": "See every project milestone in one clear view",
                 "tag": "h1",
                 "align": "center",
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "cormorant",
-                "fontSize": 72,
-                "fontWeight": 500,
-                "lineHeight": 1.02,
+                "fontFamily": "inter",
+                "fontSize": 54,
+                "fontWeight": 800,
+                "lineHeight": 1.06,
                 "letterSpacing": -1,
                 "mobile": {
-                  "fontSize": 42
+                  "fontSize": 36
                 },
-                "reveal": "fade-up",
-                "revealDelay": 1
+                "reveal": "fade-up"
               }
             },
             {
               "blockType": "element",
               "elementType": "text-editor",
               "props": {
-                "align": "center",
                 "content": {
                   "root": {
                     "type": "root",
@@ -183,7 +180,7 @@
                           {
                             "type": "text",
                             "version": 1,
-                            "text": "Twelve private suites, a rooftop garden and a concierge who knows your name before you arrive.",
+                            "text": "Track progress, share live updates, and keep stakeholders aligned without endless status meetings.",
                             "format": 0,
                             "style": "",
                             "mode": "normal",
@@ -193,12 +190,13 @@
                       }
                     ]
                   }
-                }
+                },
+                "align": "center"
               },
               "design": {
-                "textColor": "#a8a29e",
+                "textColor": "#64748b",
                 "fontSize": 19,
-                "lineHeight": 1.7,
+                "lineHeight": 1.6,
                 "reveal": "fade-up",
                 "revealDelay": 2
               }
@@ -206,6 +204,8 @@
             {
               "blockType": "section",
               "design": {
+                "reveal": "fade-up",
+                "revealDelay": 3,
                 "layout": {
                   "display": "columns",
                   "direction": {
@@ -213,13 +213,12 @@
                     "mobile": "row"
                   },
                   "gap": {
-                    "desktop": 12
+                    "desktop": 12,
+                    "mobile": 10
                   },
                   "justify": "center",
                   "wrap": true
-                },
-                "reveal": "fade-up",
-                "revealDelay": 3
+                }
               },
               "columns": [
                 {
@@ -236,11 +235,14 @@
                       "blockType": "element",
                       "elementType": "button",
                       "props": {
-                        "text": "Request a viewing",
-                        "url": "/viewings",
+                        "text": "Start free trial",
+                        "url": "/signup",
                         "variant": "primary",
                         "size": "lg",
                         "align": "center"
+                      },
+                      "design": {
+                        "pointerFx": "magnetic"
                       }
                     }
                   ]
@@ -259,8 +261,8 @@
                       "blockType": "element",
                       "elementType": "button",
                       "props": {
-                        "text": "View floor plans",
-                        "url": "#plans",
+                        "text": "Watch walkthrough",
+                        "url": "#demo",
                         "variant": "secondary",
                         "size": "lg",
                         "align": "center"
@@ -273,7 +275,7 @@
           ]
         },
         {
-          "label": "Photo",
+          "label": "Showcase",
           "width": 12,
           "blocks": [
             {
@@ -281,19 +283,23 @@
               "elementType": "image",
               "props": {
                 "image": {
-                  "url": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=2000&q=80&auto=format&fit=crop",
-                  "alt": "Sunlit hotel lobby with marble and warm lighting"
+                  "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80&auto=format&fit=crop",
+                  "alt": "Analytics dashboard preview on laptop screen"
                 },
-                "alt": "Sunlit hotel lobby with marble and warm lighting",
-                "ratio": "21:9",
+                "alt": "Analytics dashboard preview on laptop screen",
+                "ratio": "16:9",
                 "fit": "cover",
                 "width": 100,
                 "align": "center"
               },
               "design": {
-                "borderRadius": 2,
+                "borderRadius": 12,
                 "boxShadow": "lg",
-                "reveal": "zoom"
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "#e2e8f0",
+                "reveal": "zoom",
+                "revealDelay": 4
               }
             }
           ]
@@ -304,9 +310,9 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#0e0d0b",
-        "textColor": "#f5efe3",
-        "fontFamily": "jost",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
         "mobile": {
@@ -348,7 +354,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#c8a45d",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -365,7 +371,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "cormorant",
+                "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -412,7 +418,7 @@
                         "text": "Refined typography and generous breathing room.",
                         "layout": "top",
                         "align": "left",
-                        "bgColour": "#1a1815",
+                        "bgColour": "#f8fafc",
                         "borderRadius": 12,
                         "shadow": "sm",
                         "hoverEffect": "lift"
@@ -438,7 +444,7 @@
                         "text": "Dedicated specialist guidance from day one.",
                         "layout": "top",
                         "align": "left",
-                        "bgColour": "#1a1815",
+                        "bgColour": "#f8fafc",
                         "borderRadius": 12,
                         "shadow": "sm",
                         "hoverEffect": "lift"
@@ -464,7 +470,7 @@
                         "text": "Warm contrast designed for editorial elegance.",
                         "layout": "top",
                         "align": "left",
-                        "bgColour": "#1a1815",
+                        "bgColour": "#f8fafc",
                         "borderRadius": 12,
                         "shadow": "sm",
                         "hoverEffect": "lift"
@@ -482,9 +488,9 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#0e0d0b",
-        "textColor": "#f5efe3",
-        "fontFamily": "jost",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
         "mobile": {
@@ -526,7 +532,7 @@
                 "align": "center"
               },
               "design": {
-                "borderRadius": 2,
+                "borderRadius": 12,
                 "boxShadow": "md",
                 "reveal": "zoom"
               }
@@ -551,7 +557,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#c8a45d",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -568,7 +574,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "cormorant",
+                "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -615,7 +621,7 @@
               },
               "design": {
                 "fontSize": 17,
-                "textColor": "#a8a29e",
+                "textColor": "#64748b",
                 "lineHeight": 1.65
               }
             },
@@ -639,9 +645,9 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#0e0d0b",
-        "textColor": "#f5efe3",
-        "fontFamily": "jost",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
         "paddingTop": 88,
         "paddingBottom": 88,
         "mobile": {
@@ -680,7 +686,7 @@
                 "effect": "none"
               },
               "design": {
-                "textColor": "#c8a45d",
+                "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
@@ -697,7 +703,7 @@
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "cormorant",
+                "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -729,15 +735,15 @@
                   "label": "Q1",
                   "design": {
                     "bgType": "color",
-                    "bgColor": "#1a1815",
+                    "bgColor": "#f8fafc",
                     "paddingTop": 28,
                     "paddingBottom": 28,
                     "paddingLeft": 24,
                     "paddingRight": 24,
-                    "borderRadius": 2,
+                    "borderRadius": 12,
                     "borderWidth": 1,
                     "borderStyle": "solid",
-                    "borderColor": "#2e2a23"
+                    "borderColor": "#e2e8f0"
                   },
                   "layout": {
                     "gap": 12
@@ -795,7 +801,7 @@
                       "design": {
                         "fontSize": 13,
                         "fontWeight": 700,
-                        "textColor": "#c8a45d"
+                        "textColor": "#4f46e5"
                       }
                     }
                   ]
@@ -810,9 +816,9 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#1a1815",
-        "textColor": "#f5efe3",
-        "fontFamily": "jost",
+        "bgColor": "#eef2ff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
         "paddingTop": 80,
         "paddingBottom": 80,
         "mobile": {
@@ -848,13 +854,13 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Arrange a private consultation",
+                "text": "Ready to make something memorable?",
                 "tag": "h2",
                 "align": "center",
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "cormorant",
+                "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
@@ -886,7 +892,7 @@
                           {
                             "type": "text",
                             "version": 1,
-                            "text": "Speak directly with our senior team about your goals.",
+                            "text": "Pick a template, customise colours, and publish today.",
                             "format": 0,
                             "style": "",
                             "mode": "normal",
@@ -901,14 +907,14 @@
               },
               "design": {
                 "fontSize": 17,
-                "textColor": "#a8a29e"
+                "textColor": "#64748b"
               }
             },
             {
               "blockType": "element",
               "elementType": "button",
               "props": {
-                "text": "Book consultation",
+                "text": "Create free account",
                 "url": "/signup",
                 "variant": "primary",
                 "size": "lg",
@@ -926,9 +932,9 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#0e0d0b",
-        "textColor": "#f5efe3",
-        "fontFamily": "jost",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
         "paddingTop": 64,
         "paddingBottom": 40,
         "mobile": {
@@ -1003,7 +1009,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#a8a29e"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1054,7 +1060,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#a8a29e"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1105,7 +1111,7 @@
               },
               "design": {
                 "fontSize": 14,
-                "textColor": "#a8a29e"
+                "textColor": "#64748b"
               }
             }
           ]
@@ -1117,43 +1123,43 @@
   "requires": {},
   "meta": {
     "slug": "wedding-planner",
-    "title": "Luxury wedding and events studio page — Luxe",
+    "title": "Luxury wedding and events studio page",
     "category": "events",
     "description": "Refined Luxe events page: minimal header, luxe serif hero, luxe feature cards, gallery, luxe quote, consultation CTA, and luxe footer.",
     "tags": [
       "wedding",
       "luxury",
       "planner",
-      "luxe"
+      "shine-light"
     ],
     "industry": [
       "general"
     ],
-    "theme": "dark",
-    "style": "luxe",
+    "theme": "light",
+    "style": "shine-light",
     "frameworks": [
       "shine",
       "effix"
     ],
     "sections": [
       "header-minimal-brand",
-      "hero-luxe-serif",
+      "hero-video-showcase",
       "features-luxe-cards",
       "content-dark-architecture",
       "testimonials-luxe-quote",
-      "cta-luxe-consultation",
-      "footer-luxe-centered"
+      "cta-candy-signup",
+      "footer-ocean-four-col"
     ],
     "images": [
       {
-        "id": "architecture",
-        "url": "https://images.unsplash.com/photo-1487958449943-2429e8be8625",
+        "id": "analytics",
+        "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
         "source": "unsplash",
         "license": "Unsplash License"
       },
       {
-        "id": "hotel",
-        "url": "https://images.unsplash.com/photo-1566073771259-6a8506099945",
+        "id": "architecture",
+        "url": "https://images.unsplash.com/photo-1487958449943-2429e8be8625",
         "source": "unsplash",
         "license": "Unsplash License"
       }
