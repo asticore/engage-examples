@@ -1,0 +1,3775 @@
+{
+  "meta": {
+    "slug": "site-blog-podcast",
+    "kind": "site-template",
+    "siteKind": "blog-media-site",
+    "title": "Waveform Audio & Culture Network",
+    "category": "blog-media-site",
+    "description": "Modern 5-page podcast and media network website with split studio hero, episodes table, show lineup cards, host bios, and sponsorship page.",
+    "tags": [
+      "blog",
+      "podcast",
+      "audio",
+      "media",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface}}",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}",
+                "borderRadius": 999,
+                "boxShadow": "sm",
+                "paddingTop": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 20,
+                "paddingRight": 16,
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 16,
+                    "mobile": 12
+                  },
+                  "alignItems": "center",
+                  "justify": "between"
+                }
+              },
+              "columns": [
+                {
+                  "width": 3,
+                  "layout": {
+                    "gap": 0,
+                    "vAlign": "middle"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "site-logo",
+                      "props": {
+                        "width": 132,
+                        "alt": "Waveform Media"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 0,
+                    "vAlign": "middle"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "nav-menu",
+                      "props": {
+                        "layout": "horizontal",
+                        "label": "Main menu",
+                        "mobileBreakpoint": "768",
+                        "mobileStyle": "offcanvas",
+                        "submenuStyle": "dropdown",
+                        "sticky": false,
+                        "onePage": false
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 3,
+                  "layout": {
+                    "gap": 0,
+                    "vAlign": "middle"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Subscribe",
+                        "url": "/subscribe",
+                        "variant": "primary",
+                        "align": "right",
+                        "size": "sm"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 80,
+        "paddingBottom": 80,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "layout": {
+            "gap": 18,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "New Episode Every Tuesday",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Unfiltered conversations with the people shaping culture",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 48,
+                "fontWeight": 800,
+                "lineHeight": 1.1,
+                "mobile": {
+                  "fontSize": 32
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Listen to flagship interview shows, sound design breakdowns, and live acoustic sessions—available wherever you get podcasts.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 18,
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 5,
+                "scale": 5,
+                "title": "4.9 / 5 across 4,100 Apple & Spotify ratings",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 14,
+                    "mobile": 10
+                  },
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Browse episodes",
+                        "url": "/episodes",
+                        "variant": "primary",
+                        "align": "left",
+                        "size": "lg"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Explore shows",
+                        "url": "/shows",
+                        "variant": "secondary",
+                        "align": "left",
+                        "size": "lg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 0,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:podcast@800|Waveform podcast recording studio",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "left"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 47,
+          "paddingBottom": 47
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 24
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1120
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Latest Drops",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Recent episodes",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 34,
+                "fontWeight": 700,
+                "lineHeight": 1.2,
+                "mobile": {
+                  "fontSize": 26
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Episode | Show | Guest | Length\n#184: Designing Sounds for Electric Vehicles | Signal & Tone | Maya Sato | 48 min\n#092: Independent Record Labels in 2026 | Deep Cut | Julian Cole | 62 min\n#215: Why Calm Software Wins | Craft Weekly | Leo Anders | 41 min",
+                "headerRow": true,
+                "striped": true,
+                "caption": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 47,
+          "paddingBottom": 47
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 24
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Network Lineup",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Our three flagship shows",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 36,
+                "fontWeight": 700,
+                "lineHeight": 1.2,
+                "mobile": {
+                  "fontSize": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 24,
+                    "mobile": 20
+                  },
+                  "alignItems": "stretch"
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": "img:podcast@800|Signal & Tone",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Signal & Tone",
+                        "titleTag": "h3",
+                        "text": "Weekly conversations on sound design, acoustics, and media craft.",
+                        "link": "/episodes",
+                        "linkLabel": "Listen now",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": "img:music@800|Deep Cut Sessions",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Deep Cut Sessions",
+                        "titleTag": "h3",
+                        "text": "Live studio recordings and artist interviews.",
+                        "link": "/episodes",
+                        "linkLabel": "Listen now",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": "img:laptop@800|Craft Weekly",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Craft Weekly",
+                        "titleTag": "h3",
+                        "text": "Product builders unpacking how memorable tools are made.",
+                        "link": "/episodes",
+                        "linkLabel": "Listen now",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 24
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "layout": {
+            "gap": 14,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Waveform Media"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Original podcasts, live video sessions, and essays on music and design.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.65
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "layout": {
+            "gap": 12,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Navigation",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Home",
+                    "href": "/"
+                  },
+                  {
+                    "text": "Episodes",
+                    "href": "/episodes"
+                  },
+                  {
+                    "text": "Shows",
+                    "href": "/shows"
+                  },
+                  {
+                    "text": "Hosts",
+                    "href": "/hosts"
+                  },
+                  {
+                    "text": "Subscribe & Sponsor",
+                    "href": "/subscribe"
+                  }
+                ],
+                "marker": "none",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "layout": {
+            "gap": 12,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Connect",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "© 2026 Waveform Media. All rights reserved.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "path": "/",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "Waveform Media"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Subscribe",
+                            "url": "/subscribe",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 80,
+            "paddingBottom": 80,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 52,
+              "paddingBottom": 52
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 18,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "New Episode Every Tuesday",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Unfiltered conversations with the people shaping culture",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 48,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Listen to flagship interview shows, sound design breakdowns, and live acoustic sessions—available wherever you get podcasts.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 18,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "star-rating",
+                  "props": {
+                    "rating": 5,
+                    "scale": 5,
+                    "title": "4.9 / 5 across 4,100 Apple & Spotify ratings",
+                    "align": "left"
+                  }
+                },
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 14,
+                        "mobile": 10
+                      },
+                      "alignItems": "center"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Browse episodes",
+                            "url": "/episodes",
+                            "variant": "primary",
+                            "align": "left",
+                            "size": "lg"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Explore shows",
+                            "url": "/shows",
+                            "variant": "secondary",
+                            "align": "left",
+                            "size": "lg"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "image",
+                  "props": {
+                    "image": "img:podcast@800|Waveform podcast recording studio",
+                    "ratio": "4:3",
+                    "fit": "cover",
+                    "width": 100,
+                    "align": "left"
+                  },
+                  "design": {
+                    "borderRadius": "{{radius}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1120
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Latest Drops",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Recent episodes",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "rows": "Episode | Show | Guest | Length\n#184: Designing Sounds for Electric Vehicles | Signal & Tone | Maya Sato | 48 min\n#092: Independent Record Labels in 2026 | Deep Cut | Julian Cole | 62 min\n#215: Why Calm Software Wins | Craft Weekly | Leo Anders | 41 min",
+                    "headerRow": true,
+                    "striped": true,
+                    "caption": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 10
+              },
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Network Lineup",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Our three flagship shows",
+                    "tag": "h2",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 36,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 24,
+                        "mobile": 20
+                      },
+                      "alignItems": "stretch"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "img:podcast@800|Signal & Tone",
+                            "imageRatio": "16:9",
+                            "imageFit": "cover",
+                            "title": "Signal & Tone",
+                            "titleTag": "h3",
+                            "text": "Weekly conversations on sound design, acoustics, and media craft.",
+                            "link": "/episodes",
+                            "linkLabel": "Listen now",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "img:music@800|Deep Cut Sessions",
+                            "imageRatio": "16:9",
+                            "imageFit": "cover",
+                            "title": "Deep Cut Sessions",
+                            "titleTag": "h3",
+                            "text": "Live studio recordings and artist interviews.",
+                            "link": "/episodes",
+                            "linkLabel": "Listen now",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "img:laptop@800|Craft Weekly",
+                            "imageRatio": "16:9",
+                            "imageFit": "cover",
+                            "title": "Craft Weekly",
+                            "titleTag": "h3",
+                            "text": "Product builders unpacking how memorable tools are made.",
+                            "link": "/episodes",
+                            "linkLabel": "Listen now",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "Waveform Media"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Original podcasts, live video sessions, and essays on music and design.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Episodes",
+                        "href": "/episodes"
+                      },
+                      {
+                        "text": "Shows",
+                        "href": "/shows"
+                      },
+                      {
+                        "text": "Hosts",
+                        "href": "/hosts"
+                      },
+                      {
+                        "text": "Subscribe & Sponsor",
+                        "href": "/subscribe"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Waveform Media. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "episodes",
+      "title": "Episodes",
+      "path": "/episodes",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "Waveform Media"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Subscribe",
+                            "url": "/subscribe",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Episodes",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Full Episode Archive",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Stream video episodes or read full transcripts.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1080
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 14
+              },
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Featured Video Episode",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Ep. #184 — Designing Acoustic Signatures",
+                    "tag": "h2",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Watch the full 48-minute studio conversation in 4K.",
+                    "align": "center"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 16,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "video",
+                  "props": {
+                    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+                    "title": "Ep. #184 — Designing Acoustic Signatures"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "Waveform Media"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Original podcasts, live video sessions, and essays on music and design.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Episodes",
+                        "href": "/episodes"
+                      },
+                      {
+                        "text": "Shows",
+                        "href": "/shows"
+                      },
+                      {
+                        "text": "Hosts",
+                        "href": "/hosts"
+                      },
+                      {
+                        "text": "Subscribe & Sponsor",
+                        "href": "/subscribe"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Waveform Media. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shows",
+      "title": "Shows",
+      "path": "/shows",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "Waveform Media"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Subscribe",
+                            "url": "/subscribe",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Shows",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Podcast & Video Shows",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Original series produced in our Brooklyn and Berlin studios.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface2}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 4
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 380,
+                    "decimals": 0,
+                    "suffix": "K",
+                    "prefix": "",
+                    "title": "Monthly listeners",
+                    "separator": true,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 40,
+                    "fontWeight": 800,
+                    "textColor": "{{color.primary}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 4
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 410,
+                    "decimals": 0,
+                    "suffix": "+",
+                    "prefix": "",
+                    "title": "Published episodes",
+                    "separator": true,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 40,
+                    "fontWeight": 800,
+                    "textColor": "{{color.primary}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 4
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 3,
+                    "decimals": 0,
+                    "suffix": "",
+                    "prefix": "",
+                    "title": "Original series",
+                    "separator": true,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 40,
+                    "fontWeight": 800,
+                    "textColor": "{{color.primary}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 4
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 92,
+                    "decimals": 0,
+                    "suffix": "%",
+                    "prefix": "",
+                    "title": "Episode completion",
+                    "separator": true,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 40,
+                    "fontWeight": 800,
+                    "textColor": "{{color.primary}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "Waveform Media"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Original podcasts, live video sessions, and essays on music and design.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Episodes",
+                        "href": "/episodes"
+                      },
+                      {
+                        "text": "Shows",
+                        "href": "/shows"
+                      },
+                      {
+                        "text": "Hosts",
+                        "href": "/hosts"
+                      },
+                      {
+                        "text": "Subscribe & Sponsor",
+                        "href": "/subscribe"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Waveform Media. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hosts",
+      "title": "Hosts",
+      "path": "/hosts",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "Waveform Media"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Subscribe",
+                            "url": "/subscribe",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Hosts",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Hosts & Producers",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "The voices and audio engineers behind Waveform.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 8
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Team",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Meet the studio team",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 20,
+                        "mobile": 16
+                      },
+                      "alignItems": "stretch"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "img:portrait-w3@800|Nora Lind",
+                            "imageRatio": "1:1",
+                            "imageFit": "cover",
+                            "title": "Nora Lind",
+                            "titleTag": "h3",
+                            "text": "Host of Signal & Tone.",
+                            "link": "/subscribe",
+                            "linkLabel": "Follow",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "img:portrait-m3@800|Andre Vance",
+                            "imageRatio": "1:1",
+                            "imageFit": "cover",
+                            "title": "Andre Vance",
+                            "titleTag": "h3",
+                            "text": "Host of Deep Cut Sessions.",
+                            "link": "/subscribe",
+                            "linkLabel": "Follow",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "img:portrait-w4@800|Kira Patel",
+                            "imageRatio": "1:1",
+                            "imageFit": "cover",
+                            "title": "Kira Patel",
+                            "titleTag": "h3",
+                            "text": "Host of Craft Weekly.",
+                            "link": "/subscribe",
+                            "linkLabel": "Follow",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "img:portrait-m1@800|Theo Becker",
+                            "imageRatio": "1:1",
+                            "imageFit": "cover",
+                            "title": "Theo Becker",
+                            "titleTag": "h3",
+                            "text": "Executive Audio Producer.",
+                            "link": "/subscribe",
+                            "linkLabel": "Follow",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "Waveform Media"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Original podcasts, live video sessions, and essays on music and design.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Episodes",
+                        "href": "/episodes"
+                      },
+                      {
+                        "text": "Shows",
+                        "href": "/shows"
+                      },
+                      {
+                        "text": "Hosts",
+                        "href": "/hosts"
+                      },
+                      {
+                        "text": "Subscribe & Sponsor",
+                        "href": "/subscribe"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Waveform Media. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "subscribe",
+      "title": "Subscribe & Sponsor",
+      "path": "/subscribe",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "Waveform Media"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Subscribe",
+                            "url": "/subscribe",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Subscribe",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Newsletter & Sponsorships",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Get bonus unedited cuts or partner with our network.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 16
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Get in touch",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Subscribe or inquire about sponsorships",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 32,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "We reply within one business day.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 16,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "map",
+                  "props": {
+                    "address": "55 Water St, Brooklyn, NY",
+                    "zoom": 14,
+                    "height": 240,
+                    "title": "55 Water St, Brooklyn, NY"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 14
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface}}",
+                "paddingTop": 28,
+                "paddingBottom": 28,
+                "paddingLeft": 28,
+                "paddingRight": 28,
+                "borderRadius": "{{radius}}",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}",
+                "boxShadow": "sm"
+              },
+              "blocks": [
+                {
+                  "blockType": "form",
+                  "heading": "Direct inquiry",
+                  "intro": "Complete the fields below and our team will follow up.",
+                  "showTitle": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "Waveform Media"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Original podcasts, live video sessions, and essays on music and design.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Episodes",
+                        "href": "/episodes"
+                      },
+                      {
+                        "text": "Shows",
+                        "href": "/shows"
+                      },
+                      {
+                        "text": "Hosts",
+                        "href": "/hosts"
+                      },
+                      {
+                        "text": "Subscribe & Sponsor",
+                        "href": "/subscribe"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Waveform Media. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

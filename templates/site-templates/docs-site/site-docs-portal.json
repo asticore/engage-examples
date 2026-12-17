@@ -1,0 +1,3688 @@
+{
+  "meta": {
+    "slug": "site-docs-portal",
+    "kind": "site-template",
+    "siteKind": "docs-site",
+    "title": "Atlas Cloud Developer Documentation",
+    "category": "docs-site",
+    "description": "Clean 5-page developer documentation portal with search header, sidebar navigation layout, SDK cards, API reference table, guides, and release changelog.",
+    "tags": [
+      "docs",
+      "documentation",
+      "api",
+      "developer",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "gap": 0,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 140,
+                "alt": "Atlas Docs"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 0,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Main menu",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "gap": 0,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {
+                "placeholder": "Search Atlas Docs...",
+                "buttonLabel": "Go",
+                "liveResults": true,
+                "maxResults": 5,
+                "showType": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 48,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 31,
+          "paddingBottom": 31
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "paddingTop": 20,
+            "paddingBottom": 20,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Documentation",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700,
+                "textColor": "{{color.primary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "1. Quickstart Guide",
+                    "href": "/quickstart"
+                  },
+                  {
+                    "text": "2. Authentication & Keys",
+                    "href": "/api"
+                  },
+                  {
+                    "text": "3. Webhooks & Retries",
+                    "href": "/guides"
+                  },
+                  {
+                    "text": "4. REST Endpoints",
+                    "href": "/api"
+                  },
+                  {
+                    "text": "5. Release Changelog",
+                    "href": "/changelog"
+                  }
+                ],
+                "marker": "arrow",
+                "gap": 10,
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 9,
+          "layout": {
+            "gap": 18
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "breadcrumbs",
+              "props": {
+                "items": [
+                  {
+                    "label": "Docs",
+                    "url": "/"
+                  },
+                  {
+                    "label": "Overview",
+                    "url": ""
+                  }
+                ],
+                "separator": "/"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Atlas Cloud Developer Portal",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 800,
+                "lineHeight": 1.1,
+                "mobile": {
+                  "fontSize": 32
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Everything you need to authenticate, stream events, and deploy production integrations on Atlas Cloud v4.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17,
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "info",
+                "title": "API v4.2 Current:",
+                "text": "All official TypeScript, Python, and Go SDKs now support idempotent batch writes.",
+                "placement": "inline"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 16,
+                    "mobile": 14
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "bolt",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "title": "5-Min Quickstart",
+                        "titleTag": "h3",
+                        "text": "Install the SDK and send your first authenticated request.",
+                        "link": "/quickstart",
+                        "linkLabel": "Read guide",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "shield",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "title": "API Reference",
+                        "titleTag": "h3",
+                        "text": "Typed endpoints, error codes, and rate-limit headers.",
+                        "link": "/api",
+                        "linkLabel": "Explore API",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "check",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "title": "Production Guides",
+                        "titleTag": "h3",
+                        "text": "Webhook verification, retries, and CI testing.",
+                        "link": "/guides",
+                        "linkLabel": "View guides",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 32,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 24
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "gap": 14,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 140,
+                "alt": "Atlas Docs"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "SDK guides, REST & GraphQL references, and production deployment checklists.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.65
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "gap": 14,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Explore",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Docs Home",
+                    "href": "/"
+                  },
+                  {
+                    "text": "Quickstart",
+                    "href": "/quickstart"
+                  },
+                  {
+                    "text": "API Reference",
+                    "href": "/api"
+                  }
+                ],
+                "marker": "none",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "gap": 14,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Resources",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Guides",
+                    "href": "/guides"
+                  },
+                  {
+                    "text": "Changelog",
+                    "href": "/changelog"
+                  }
+                ],
+                "marker": "none",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "gap": 14,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Legal & Support",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Privacy Policy",
+                    "href": "/privacy"
+                  },
+                  {
+                    "text": "Terms of Service",
+                    "href": "/terms"
+                  },
+                  {
+                    "text": "Help & Contact",
+                    "href": "/contact"
+                  }
+                ],
+                "marker": "none",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.muted}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 32,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column-reverse"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "justify": "between",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "© 2026 Atlas Docs. Built with Engage.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.65
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Docs Home",
+      "path": "/",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Atlas Docs"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {
+                    "placeholder": "Search Atlas Docs...",
+                    "buttonLabel": "Go",
+                    "liveResults": true,
+                    "maxResults": 5,
+                    "showType": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface}}",
+                "paddingTop": 20,
+                "paddingBottom": 20,
+                "paddingLeft": 20,
+                "paddingRight": 20,
+                "borderRadius": "{{radius}}",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Documentation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700,
+                    "textColor": "{{color.primary}}"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "1. Quickstart Guide",
+                        "href": "/quickstart"
+                      },
+                      {
+                        "text": "2. Authentication & Keys",
+                        "href": "/api"
+                      },
+                      {
+                        "text": "3. Webhooks & Retries",
+                        "href": "/guides"
+                      },
+                      {
+                        "text": "4. REST Endpoints",
+                        "href": "/api"
+                      },
+                      {
+                        "text": "5. Release Changelog",
+                        "href": "/changelog"
+                      }
+                    ],
+                    "marker": "arrow",
+                    "gap": 10,
+                    "align": "left"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 9,
+              "layout": {
+                "gap": 18
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Docs",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Overview",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Atlas Cloud Developer Portal",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 40,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Everything you need to authenticate, stream events, and deploy production integrations on Atlas Cloud v4.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "alert",
+                  "props": {
+                    "kind": "info",
+                    "title": "API v4.2 Current:",
+                    "text": "All official TypeScript, Python, and Go SDKs now support idempotent batch writes.",
+                    "placement": "inline"
+                  }
+                },
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 14
+                      }
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "bolt",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "5-Min Quickstart",
+                            "titleTag": "h3",
+                            "text": "Install the SDK and send your first authenticated request.",
+                            "link": "/quickstart",
+                            "linkLabel": "Read guide",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "shield",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "API Reference",
+                            "titleTag": "h3",
+                            "text": "Typed endpoints, error codes, and rate-limit headers.",
+                            "link": "/api",
+                            "linkLabel": "Explore API",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "check",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Production Guides",
+                            "titleTag": "h3",
+                            "text": "Webhook verification, retries, and CI testing.",
+                            "link": "/guides",
+                            "linkLabel": "View guides",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 64,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Atlas Docs"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "SDK guides, REST & GraphQL references, and production deployment checklists.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Explore",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Docs Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Quickstart",
+                        "href": "/quickstart"
+                      },
+                      {
+                        "text": "API Reference",
+                        "href": "/api"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Resources",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Guides",
+                        "href": "/guides"
+                      },
+                      {
+                        "text": "Changelog",
+                        "href": "/changelog"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Legal & Support",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy Policy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms of Service",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Help & Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Atlas Docs. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "quickstart",
+      "title": "Quickstart",
+      "path": "/quickstart",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Atlas Docs"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {
+                    "placeholder": "Search Atlas Docs...",
+                    "buttonLabel": "Go",
+                    "liveResults": true,
+                    "maxResults": 5,
+                    "showType": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Docs",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Quickstart",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Quickstart in 5 Minutes",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Install the Atlas CLI, generate a scoped API token, and verify your first event.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1120
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "SDK Packages",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Official client libraries",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "rows": "Language | Package | Min Version | Status\nTypeScript / Node | @atlas/sdk | Node 20+ | Stable v4.2\nPython | atlas-cloud | Python 3.10+ | Stable v4.2\nGo | github.com/atlas/go-sdk | Go 1.22+ | Stable v4.1",
+                    "headerRow": true,
+                    "striped": true,
+                    "caption": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 64,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Atlas Docs"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "SDK guides, REST & GraphQL references, and production deployment checklists.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Explore",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Docs Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Quickstart",
+                        "href": "/quickstart"
+                      },
+                      {
+                        "text": "API Reference",
+                        "href": "/api"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Resources",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Guides",
+                        "href": "/guides"
+                      },
+                      {
+                        "text": "Changelog",
+                        "href": "/changelog"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Legal & Support",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy Policy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms of Service",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Help & Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Atlas Docs. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "api",
+      "title": "API Reference",
+      "path": "/api",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Atlas Docs"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {
+                    "placeholder": "Search Atlas Docs...",
+                    "buttonLabel": "Go",
+                    "liveResults": true,
+                    "maxResults": 5,
+                    "showType": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Docs",
+                        "url": "/"
+                      },
+                      {
+                        "label": "API Reference",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Core REST Endpoints",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Base URL: https://api.atlascloud.dev/v4 — Bearer token authentication required.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1120
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Endpoints",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Resources & rate limits",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "rows": "Method & Path | Description | Rate Limit\nPOST /v4/events | Ingest single or batch event payload | 5,000 req/min\nGET /v4/projects/:id | Fetch project configuration and status | 1,200 req/min\nPOST /v4/webhooks | Register signed HTTPS webhook endpoint | 300 req/min",
+                    "headerRow": true,
+                    "striped": true,
+                    "caption": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 64,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Atlas Docs"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "SDK guides, REST & GraphQL references, and production deployment checklists.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Explore",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Docs Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Quickstart",
+                        "href": "/quickstart"
+                      },
+                      {
+                        "text": "API Reference",
+                        "href": "/api"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Resources",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Guides",
+                        "href": "/guides"
+                      },
+                      {
+                        "text": "Changelog",
+                        "href": "/changelog"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Legal & Support",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy Policy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms of Service",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Help & Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Atlas Docs. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "guides",
+      "title": "Guides",
+      "path": "/guides",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Atlas Docs"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {
+                    "placeholder": "Search Atlas Docs...",
+                    "buttonLabel": "Go",
+                    "liveResults": true,
+                    "maxResults": 5,
+                    "showType": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Docs",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Guides",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Production Architecture Guides",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Recommended patterns for reliability, security, and observability.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 16,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Security",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Verifying webhook HMAC signatures",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Always validate the X-Atlas-Signature header against the raw request body using constant-time comparison before processing events.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 16,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Rotate webhook secrets with zero downtime using dual-key support"
+                      },
+                      {
+                        "text": "Acknowledge receipts with HTTP 200 within 3 seconds"
+                      },
+                      {
+                        "text": "Offload heavy downstream work to a background queue"
+                      }
+                    ],
+                    "marker": "check",
+                    "gap": 10,
+                    "align": "left"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "View API reference",
+                    "url": "/api",
+                    "variant": "primary",
+                    "align": "left",
+                    "size": "md"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "image",
+                  "props": {
+                    "image": "img:cyber@800|Security verification diagram",
+                    "ratio": "4:3",
+                    "fit": "cover",
+                    "width": 100,
+                    "align": "left"
+                  },
+                  "design": {
+                    "borderRadius": "{{radius}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 64,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Atlas Docs"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "SDK guides, REST & GraphQL references, and production deployment checklists.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Explore",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Docs Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Quickstart",
+                        "href": "/quickstart"
+                      },
+                      {
+                        "text": "API Reference",
+                        "href": "/api"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Resources",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Guides",
+                        "href": "/guides"
+                      },
+                      {
+                        "text": "Changelog",
+                        "href": "/changelog"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Legal & Support",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy Policy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms of Service",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Help & Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Atlas Docs. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "changelog",
+      "title": "Changelog",
+      "path": "/changelog",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Atlas Docs"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {
+                    "placeholder": "Search Atlas Docs...",
+                    "buttonLabel": "Go",
+                    "liveResults": true,
+                    "maxResults": 5,
+                    "showType": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Docs",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Changelog",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "API & SDK Changelog",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Backward-compatible improvements and deprecation notices.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1120
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "History",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Recent updates",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "rows": "Date | Release | Summary\nDec 10, 2026 | API v4.2 | Added idempotency-key support on batch events\nNov 18, 2026 | Node SDK 4.2 | Native Web Streams support for Edge runtimes\nOct 29, 2026 | CLI v2.8 | Local webhook tunnel with live payload inspector",
+                    "headerRow": true,
+                    "striped": true,
+                    "caption": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 64,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Atlas Docs"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "SDK guides, REST & GraphQL references, and production deployment checklists.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Explore",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Docs Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Quickstart",
+                        "href": "/quickstart"
+                      },
+                      {
+                        "text": "API Reference",
+                        "href": "/api"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Resources",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Guides",
+                        "href": "/guides"
+                      },
+                      {
+                        "text": "Changelog",
+                        "href": "/changelog"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Legal & Support",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy Policy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms of Service",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Help & Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Atlas Docs. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

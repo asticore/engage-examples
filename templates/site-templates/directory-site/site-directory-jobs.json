@@ -1,0 +1,3437 @@
+{
+  "meta": {
+    "slug": "site-directory-jobs",
+    "kind": "site-template",
+    "siteKind": "directory-site",
+    "title": "RemoteCraft Curated Job Board",
+    "category": "directory-site",
+    "description": "High-signal 5-page job board directory with hiring alert, developer hero, live open roles table, featured hiring companies, salary benchmarks, and post-a-job page.",
+    "tags": [
+      "directory",
+      "jobs",
+      "careers",
+      "remote",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface}}",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}",
+                "borderRadius": 999,
+                "boxShadow": "sm",
+                "paddingTop": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 20,
+                "paddingRight": 16,
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 16,
+                    "mobile": 12
+                  },
+                  "alignItems": "center",
+                  "justify": "between"
+                }
+              },
+              "columns": [
+                {
+                  "width": 3,
+                  "layout": {
+                    "gap": 0,
+                    "vAlign": "middle"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "site-logo",
+                      "props": {
+                        "width": 132,
+                        "alt": "RemoteCraft"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 0,
+                    "vAlign": "middle"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "nav-menu",
+                      "props": {
+                        "layout": "horizontal",
+                        "label": "Main menu",
+                        "mobileBreakpoint": "768",
+                        "mobileStyle": "offcanvas",
+                        "submenuStyle": "dropdown",
+                        "sticky": false,
+                        "onePage": false
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 3,
+                  "layout": {
+                    "gap": 0,
+                    "vAlign": "middle"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Post a job",
+                        "url": "/post-job",
+                        "variant": "primary",
+                        "align": "right",
+                        "size": "sm"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 24,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 16,
+          "paddingBottom": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 0,
+            "mobile": 24
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "success",
+                "title": "100% Salary Transparency:",
+                "text": "Every role on RemoteCraft lists verified compensation ranges and timezone overlap.",
+                "placement": "inline",
+                "buttonText": "Browse roles",
+                "buttonUrl": "/roles"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 80,
+        "paddingBottom": 80,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "layout": {
+            "gap": 18,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "420+ Open Remote Roles",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Find high-craft remote roles at product-led teams",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 48,
+                "fontWeight": 800,
+                "lineHeight": 1.1,
+                "mobile": {
+                  "fontSize": 32
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "No recruiter spam or ghost listings. Direct applications to engineering managers and founders hiring worldwide.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 18,
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 14,
+                    "mobile": 10
+                  },
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Browse open roles",
+                        "url": "/roles",
+                        "variant": "primary",
+                        "align": "left",
+                        "size": "lg"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Post a role — $249",
+                        "url": "/post-job",
+                        "variant": "secondary",
+                        "align": "left",
+                        "size": "lg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 0,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:laptop-code2@800|Remote engineer working from desk",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "left"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 47,
+          "paddingBottom": 47
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 24
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1120
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Latest Roles",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Featured openings",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 34,
+                "fontWeight": 700,
+                "lineHeight": 1.2,
+                "mobile": {
+                  "fontSize": 26
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Role | Company | Timezone | Compensation\nStaff Frontend Engineer | Northbeam | US / EU Overlap | $185k – $215k\nSenior Product Designer | Canopy Labs | Americas | $160k – $185k\nFounding Rust Systems Eng | ForgeAPI | Anywhere (Async) | $190k – $230k + Equity\nDeveloper Advocate | PulseFlow | North America | $145k – $170k",
+                "headerRow": true,
+                "striped": true,
+                "caption": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 24
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "layout": {
+            "gap": 14,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "RemoteCraft"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Curated remote engineering, product, and design roles with transparent salaries.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.65
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "layout": {
+            "gap": 12,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Navigation",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Home",
+                    "href": "/"
+                  },
+                  {
+                    "text": "Open Roles",
+                    "href": "/roles"
+                  },
+                  {
+                    "text": "Companies",
+                    "href": "/companies"
+                  },
+                  {
+                    "text": "Salary Guide",
+                    "href": "/salaries"
+                  },
+                  {
+                    "text": "Post a Job",
+                    "href": "/post-job"
+                  }
+                ],
+                "marker": "none",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "layout": {
+            "gap": 12,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Connect",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "© 2026 RemoteCraft. All rights reserved.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "path": "/",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "RemoteCraft"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Post a job",
+                            "url": "/post-job",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 16,
+              "paddingBottom": 16
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 0,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "alert",
+                  "props": {
+                    "kind": "success",
+                    "title": "100% Salary Transparency:",
+                    "text": "Every role on RemoteCraft lists verified compensation ranges and timezone overlap.",
+                    "placement": "inline",
+                    "buttonText": "Browse roles",
+                    "buttonUrl": "/roles"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 80,
+            "paddingBottom": 80,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 52,
+              "paddingBottom": 52
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 18,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "420+ Open Remote Roles",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Find high-craft remote roles at product-led teams",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 48,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "No recruiter spam or ghost listings. Direct applications to engineering managers and founders hiring worldwide.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 18,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 14,
+                        "mobile": 10
+                      },
+                      "alignItems": "center"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Browse open roles",
+                            "url": "/roles",
+                            "variant": "primary",
+                            "align": "left",
+                            "size": "lg"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Post a role — $249",
+                            "url": "/post-job",
+                            "variant": "secondary",
+                            "align": "left",
+                            "size": "lg"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "image",
+                  "props": {
+                    "image": "img:laptop-code2@800|Remote engineer working from desk",
+                    "ratio": "4:3",
+                    "fit": "cover",
+                    "width": 100,
+                    "align": "left"
+                  },
+                  "design": {
+                    "borderRadius": "{{radius}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1120
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Latest Roles",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Featured openings",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "rows": "Role | Company | Timezone | Compensation\nStaff Frontend Engineer | Northbeam | US / EU Overlap | $185k – $215k\nSenior Product Designer | Canopy Labs | Americas | $160k – $185k\nFounding Rust Systems Eng | ForgeAPI | Anywhere (Async) | $190k – $230k + Equity\nDeveloper Advocate | PulseFlow | North America | $145k – $170k",
+                    "headerRow": true,
+                    "striped": true,
+                    "caption": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "RemoteCraft"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Curated remote engineering, product, and design roles with transparent salaries.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Open Roles",
+                        "href": "/roles"
+                      },
+                      {
+                        "text": "Companies",
+                        "href": "/companies"
+                      },
+                      {
+                        "text": "Salary Guide",
+                        "href": "/salaries"
+                      },
+                      {
+                        "text": "Post a Job",
+                        "href": "/post-job"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 RemoteCraft. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "roles",
+      "title": "Open Roles",
+      "path": "/roles",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "RemoteCraft"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Post a job",
+                            "url": "/post-job",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Open Roles",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "All Open Remote Positions",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Updated daily; expired listings are automatically archived after 30 days.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1120
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Engineering & Design",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Full job directory",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "rows": "Title | Team | Level | Salary Range\nStaff Frontend Engineer | Northbeam | Staff | $185k – $215k\nSenior Product Designer | Canopy Labs | Senior | $160k – $185k\nProduct Manager, Billing | Veridian | Mid–Senior | $155k – $180k\nSite Reliability Engineer | Harbor Cloud | Senior | $170k – $200k",
+                    "headerRow": true,
+                    "striped": true,
+                    "caption": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "RemoteCraft"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Curated remote engineering, product, and design roles with transparent salaries.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Open Roles",
+                        "href": "/roles"
+                      },
+                      {
+                        "text": "Companies",
+                        "href": "/companies"
+                      },
+                      {
+                        "text": "Salary Guide",
+                        "href": "/salaries"
+                      },
+                      {
+                        "text": "Post a Job",
+                        "href": "/post-job"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 RemoteCraft. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "companies",
+      "title": "Companies",
+      "path": "/companies",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "RemoteCraft"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Post a job",
+                            "url": "/post-job",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Companies",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Featured Remote Employers",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Teams vetted for async culture, fair pay, and strong engineering practices.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 10
+              },
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Hiring Now",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Top remote-first companies",
+                    "tag": "h2",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 36,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 24,
+                        "mobile": 20
+                      },
+                      "alignItems": "stretch"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "bolt",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Northbeam (4 Roles)",
+                            "titleTag": "h3",
+                            "text": "Marketing attribution platform • 85 employees • 4-day summer Fridays.",
+                            "link": "/roles",
+                            "linkLabel": "See 4 roles",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "sparkle",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Canopy Labs (3 Roles)",
+                            "titleTag": "h3",
+                            "text": "Climate data visualization • Seed-to-Series B • Async-first.",
+                            "link": "/roles",
+                            "linkLabel": "See 3 roles",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "shield",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "ForgeAPI (5 Roles)",
+                            "titleTag": "h3",
+                            "text": "Edge developer infrastructure • Distributed across 14 countries.",
+                            "link": "/roles",
+                            "linkLabel": "See 5 roles",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "RemoteCraft"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Curated remote engineering, product, and design roles with transparent salaries.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Open Roles",
+                        "href": "/roles"
+                      },
+                      {
+                        "text": "Companies",
+                        "href": "/companies"
+                      },
+                      {
+                        "text": "Salary Guide",
+                        "href": "/salaries"
+                      },
+                      {
+                        "text": "Post a Job",
+                        "href": "/post-job"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 RemoteCraft. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "salaries",
+      "title": "Salary Guide",
+      "path": "/salaries",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "RemoteCraft"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Post a job",
+                            "url": "/post-job",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Salary Guide",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "2026 Remote Compensation Benchmarks",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Aggregated from 3,200+ verified job listings published this year.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 16,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Market Data",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Pay bands by seniority & discipline",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Benchmark offers across North America and EMEA remote-first software companies.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 16,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "progress-bar",
+                  "props": {
+                    "title": "Listings offering full location-agnostic pay",
+                    "percent": 72,
+                    "showPercent": true,
+                    "shape": "bar"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "progress-bar",
+                  "props": {
+                    "title": "Roles including equity / profit sharing",
+                    "percent": 88,
+                    "showPercent": true,
+                    "shape": "bar"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Explore open roles",
+                    "url": "/roles",
+                    "variant": "primary",
+                    "align": "left",
+                    "size": "md"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "image",
+                  "props": {
+                    "image": "img:charts@800|Compensation benchmark charts",
+                    "ratio": "4:3",
+                    "fit": "cover",
+                    "width": 100,
+                    "align": "left"
+                  },
+                  "design": {
+                    "borderRadius": "{{radius}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "RemoteCraft"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Curated remote engineering, product, and design roles with transparent salaries.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Open Roles",
+                        "href": "/roles"
+                      },
+                      {
+                        "text": "Companies",
+                        "href": "/companies"
+                      },
+                      {
+                        "text": "Salary Guide",
+                        "href": "/salaries"
+                      },
+                      {
+                        "text": "Post a Job",
+                        "href": "/post-job"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 RemoteCraft. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "post-job",
+      "title": "Post a Job",
+      "path": "/post-job",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "RemoteCraft"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Post a job",
+                            "url": "/post-job",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Post a Job",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Reach 45,000+ Senior Builders",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Flat $249 for 30 days including weekly newsletter spotlight.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 16
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Get in touch",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Submit a new job listing",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 32,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "We reply within one business day.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 16,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "map",
+                  "props": {
+                    "address": "Distributed Worldwide",
+                    "zoom": 14,
+                    "height": 240,
+                    "title": "Distributed Worldwide"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 14
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface}}",
+                "paddingTop": 28,
+                "paddingBottom": 28,
+                "paddingLeft": 28,
+                "paddingRight": 28,
+                "borderRadius": "{{radius}}",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}",
+                "boxShadow": "sm"
+              },
+              "blocks": [
+                {
+                  "blockType": "form",
+                  "heading": "Direct inquiry",
+                  "intro": "Complete the fields below and our team will follow up.",
+                  "showTitle": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "RemoteCraft"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Curated remote engineering, product, and design roles with transparent salaries.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Open Roles",
+                        "href": "/roles"
+                      },
+                      {
+                        "text": "Companies",
+                        "href": "/companies"
+                      },
+                      {
+                        "text": "Salary Guide",
+                        "href": "/salaries"
+                      },
+                      {
+                        "text": "Post a Job",
+                        "href": "/post-job"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 RemoteCraft. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

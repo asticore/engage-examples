@@ -1,0 +1,3703 @@
+{
+  "meta": {
+    "slug": "site-saas-devtools",
+    "kind": "site-template",
+    "siteKind": "saas-site",
+    "title": "ForgeAPI Developer Platform",
+    "category": "saas-site",
+    "description": "Developer-focused 5-page SaaS website with release alert, centered architecture hero, latency benchmarks, docs preview, pricing, and changelog.",
+    "tags": [
+      "saas",
+      "devtools",
+      "api",
+      "cloud",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "gap": 0,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 140,
+                "alt": "ForgeAPI"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 0,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Main menu",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "gap": 0,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Deploy free",
+                "url": "/pricing",
+                "variant": "primary",
+                "align": "right",
+                "size": "sm"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 24,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 16,
+          "paddingBottom": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 0,
+            "mobile": 24
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "info",
+                "title": "v3.4 Released:",
+                "text": "Zero-cold-start edge workers and OpenTelemetry tracing are now generally available.",
+                "placement": "inline",
+                "buttonText": "Read changelog",
+                "buttonUrl": "/changelog"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 80,
+        "paddingBottom": 80,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 24
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1120
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Developer Infrastructure",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Ship resilient APIs in 38 global regions",
+                "tag": "h1",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 52,
+                "fontWeight": 800,
+                "lineHeight": 1.1,
+                "mobile": {
+                  "fontSize": 32
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Rate limiting, schema validation, and signed webhooks in one unified control plane—deployed with a single CLI command.",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 18,
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 14,
+                    "mobile": 10
+                  },
+                  "justify": "center",
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Get API keys",
+                        "url": "/pricing",
+                        "variant": "primary",
+                        "align": "right",
+                        "size": "lg"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Read quickstart",
+                        "url": "/docs",
+                        "variant": "secondary",
+                        "align": "left",
+                        "size": "lg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:laptop-code@800|Developer coding on ForgeAPI",
+                "ratio": "21:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 47,
+          "paddingBottom": 47
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "layout": {
+            "gap": 16,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Benchmarks",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Sub-12ms routing overhead worldwide",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 34,
+                "fontWeight": 700,
+                "lineHeight": 1.2,
+                "mobile": {
+                  "fontSize": 26
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Engineered in Rust on an anycast edge network so your security policies never slow down customer requests.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 16,
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "P99 global latency under 15ms",
+                "percent": 97,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Webhook delivery success rate",
+                "percent": 99,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Inspect architecture",
+                "url": "/platform",
+                "variant": "primary",
+                "align": "left",
+                "size": "md"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 0,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:network@800|Global edge network topology",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "left"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 47,
+          "paddingBottom": 47
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 24
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Primitives",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Everything an API team needs",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 36,
+                "fontWeight": 700,
+                "lineHeight": 1.2,
+                "mobile": {
+                  "fontSize": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 24,
+                    "mobile": 20
+                  },
+                  "alignItems": "stretch"
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "bolt",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "title": "Smart Rate Limits",
+                        "titleTag": "h3",
+                        "text": "Sliding-window quotas per tenant, IP, or API key with custom headers.",
+                        "link": "/platform",
+                        "linkLabel": "Learn more",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "shield",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "title": "Edge Auth & JWT",
+                        "titleTag": "h3",
+                        "text": "Verify OAuth tokens and rotate signing keys without hitting origin.",
+                        "link": "/platform",
+                        "linkLabel": "Learn more",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "check",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "title": "Webhook Replay",
+                        "titleTag": "h3",
+                        "text": "Automatic exponential backoff, dead-letter queues, and one-click replay.",
+                        "link": "/platform",
+                        "linkLabel": "Learn more",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 24
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "layout": {
+            "gap": 14,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "ForgeAPI"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Edge API gateway, instant webhooks, and observability for modern engineering teams.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.65
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "layout": {
+            "gap": 12,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Navigation",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Home",
+                    "href": "/"
+                  },
+                  {
+                    "text": "Platform",
+                    "href": "/platform"
+                  },
+                  {
+                    "text": "Pricing",
+                    "href": "/pricing"
+                  },
+                  {
+                    "text": "Docs",
+                    "href": "/docs"
+                  },
+                  {
+                    "text": "Changelog",
+                    "href": "/changelog"
+                  }
+                ],
+                "marker": "none",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "layout": {
+            "gap": 12,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Connect",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "© 2026 ForgeAPI. All rights reserved.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "path": "/",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "ForgeAPI"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Deploy free",
+                    "url": "/pricing",
+                    "variant": "primary",
+                    "align": "right",
+                    "size": "sm"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 16,
+              "paddingBottom": 16
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 0,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "alert",
+                  "props": {
+                    "kind": "info",
+                    "title": "v3.4 Released:",
+                    "text": "Zero-cold-start edge workers and OpenTelemetry tracing are now generally available.",
+                    "placement": "inline",
+                    "buttonText": "Read changelog",
+                    "buttonUrl": "/changelog"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 80,
+            "paddingBottom": 80,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 52,
+              "paddingBottom": 52
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1120
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 18
+              },
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Developer Infrastructure",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Ship resilient APIs in 38 global regions",
+                    "tag": "h1",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 52,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Rate limiting, schema validation, and signed webhooks in one unified control plane—deployed with a single CLI command.",
+                    "align": "center"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 18,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 14,
+                        "mobile": 10
+                      },
+                      "justify": "center",
+                      "alignItems": "center"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Get API keys",
+                            "url": "/pricing",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "lg"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Read quickstart",
+                            "url": "/docs",
+                            "variant": "secondary",
+                            "align": "left",
+                            "size": "lg"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "image",
+                  "props": {
+                    "image": "img:laptop-code@800|Developer coding on ForgeAPI",
+                    "ratio": "21:9",
+                    "fit": "cover",
+                    "width": 100,
+                    "align": "center"
+                  },
+                  "design": {
+                    "borderRadius": "{{radius}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 16,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Benchmarks",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Sub-12ms routing overhead worldwide",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Engineered in Rust on an anycast edge network so your security policies never slow down customer requests.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 16,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "progress-bar",
+                  "props": {
+                    "title": "P99 global latency under 15ms",
+                    "percent": 97,
+                    "showPercent": true,
+                    "shape": "bar"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "progress-bar",
+                  "props": {
+                    "title": "Webhook delivery success rate",
+                    "percent": 99,
+                    "showPercent": true,
+                    "shape": "bar"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Inspect architecture",
+                    "url": "/platform",
+                    "variant": "primary",
+                    "align": "left",
+                    "size": "md"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "image",
+                  "props": {
+                    "image": "img:network@800|Global edge network topology",
+                    "ratio": "4:3",
+                    "fit": "cover",
+                    "width": 100,
+                    "align": "left"
+                  },
+                  "design": {
+                    "borderRadius": "{{radius}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 10
+              },
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Primitives",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Everything an API team needs",
+                    "tag": "h2",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 36,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 24,
+                        "mobile": 20
+                      },
+                      "alignItems": "stretch"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "bolt",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Smart Rate Limits",
+                            "titleTag": "h3",
+                            "text": "Sliding-window quotas per tenant, IP, or API key with custom headers.",
+                            "link": "/platform",
+                            "linkLabel": "Learn more",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "shield",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Edge Auth & JWT",
+                            "titleTag": "h3",
+                            "text": "Verify OAuth tokens and rotate signing keys without hitting origin.",
+                            "link": "/platform",
+                            "linkLabel": "Learn more",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "check",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Webhook Replay",
+                            "titleTag": "h3",
+                            "text": "Automatic exponential backoff, dead-letter queues, and one-click replay.",
+                            "link": "/platform",
+                            "linkLabel": "Learn more",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "ForgeAPI"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Edge API gateway, instant webhooks, and observability for modern engineering teams.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Platform",
+                        "href": "/platform"
+                      },
+                      {
+                        "text": "Pricing",
+                        "href": "/pricing"
+                      },
+                      {
+                        "text": "Docs",
+                        "href": "/docs"
+                      },
+                      {
+                        "text": "Changelog",
+                        "href": "/changelog"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 ForgeAPI. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "platform",
+      "title": "Platform",
+      "path": "/platform",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "ForgeAPI"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Deploy free",
+                    "url": "/pricing",
+                    "variant": "primary",
+                    "align": "right",
+                    "size": "sm"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Platform",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Platform Architecture",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Built for high-throughput workloads and strict compliance.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1120
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Capabilities",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Gateway & Observability Specs",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "rows": "Component | Spec | SLA\nEdge POPs | 38 Regions | 99.99%\nRequest Throughput | 500k req/sec | Auto-scaling\nLog Retention | 90 Days Hot / 1 Yr Cold | Encrypted AES-256",
+                    "headerRow": true,
+                    "striped": true,
+                    "caption": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "ForgeAPI"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Edge API gateway, instant webhooks, and observability for modern engineering teams.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Platform",
+                        "href": "/platform"
+                      },
+                      {
+                        "text": "Pricing",
+                        "href": "/pricing"
+                      },
+                      {
+                        "text": "Docs",
+                        "href": "/docs"
+                      },
+                      {
+                        "text": "Changelog",
+                        "href": "/changelog"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 ForgeAPI. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pricing",
+      "title": "Pricing",
+      "path": "/pricing",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "ForgeAPI"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Deploy free",
+                    "url": "/pricing",
+                    "variant": "primary",
+                    "align": "right",
+                    "size": "sm"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Pricing",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Usage-Based Pricing",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Generous free tier for side projects; predictable volume pricing at scale.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 10
+              },
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Tiers",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Pick your workspace tier",
+                    "tag": "h2",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 36,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 24,
+                        "mobile": 20
+                      },
+                      "alignItems": "stretch"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "star",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Hobby — $0/mo",
+                            "titleTag": "h3",
+                            "text": "1M edge requests/mo, 3 environments, community support.",
+                            "link": "/docs",
+                            "linkLabel": "Start free",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "bolt",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Pro — $79/mo",
+                            "titleTag": "h3",
+                            "text": "25M requests/mo, custom domains, 30-day trace retention.",
+                            "link": "/docs",
+                            "linkLabel": "Upgrade to Pro",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "shield",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Scale — Custom",
+                            "titleTag": "h3",
+                            "text": "Dedicated POPs, HIPAA BAA, 24/7 engineering Slack channel.",
+                            "link": "/docs",
+                            "linkLabel": "Contact team",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "ForgeAPI"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Edge API gateway, instant webhooks, and observability for modern engineering teams.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Platform",
+                        "href": "/platform"
+                      },
+                      {
+                        "text": "Pricing",
+                        "href": "/pricing"
+                      },
+                      {
+                        "text": "Docs",
+                        "href": "/docs"
+                      },
+                      {
+                        "text": "Changelog",
+                        "href": "/changelog"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 ForgeAPI. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "docs",
+      "title": "Docs",
+      "path": "/docs",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "ForgeAPI"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Deploy free",
+                    "url": "/pricing",
+                    "variant": "primary",
+                    "align": "right",
+                    "size": "sm"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Docs",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Quickstart Documentation",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Install the CLI and protect your first endpoint in 3 minutes.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 16,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Step 1",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Initialize your gateway config",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Define routes, rate limits, and JWT rules declaratively in forge.toml and preview changes locally before deploying.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 16,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "TypeScript, Go, Python & Rust SDKs"
+                      },
+                      {
+                        "text": "Terraform provider for IaC teams"
+                      },
+                      {
+                        "text": "Local emulator for CI/CD tests"
+                      }
+                    ],
+                    "marker": "check",
+                    "gap": 10,
+                    "align": "left"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "View changelog",
+                    "url": "/changelog",
+                    "variant": "primary",
+                    "align": "left",
+                    "size": "md"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "image",
+                  "props": {
+                    "image": "img:code@800|API configuration code",
+                    "ratio": "4:3",
+                    "fit": "cover",
+                    "width": 100,
+                    "align": "left"
+                  },
+                  "design": {
+                    "borderRadius": "{{radius}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "ForgeAPI"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Edge API gateway, instant webhooks, and observability for modern engineering teams.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Platform",
+                        "href": "/platform"
+                      },
+                      {
+                        "text": "Pricing",
+                        "href": "/pricing"
+                      },
+                      {
+                        "text": "Docs",
+                        "href": "/docs"
+                      },
+                      {
+                        "text": "Changelog",
+                        "href": "/changelog"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 ForgeAPI. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "changelog",
+      "title": "Changelog",
+      "path": "/changelog",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "ForgeAPI"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Deploy free",
+                    "url": "/pricing",
+                    "variant": "primary",
+                    "align": "right",
+                    "size": "sm"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Changelog",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Release Notes",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Weekly platform updates, SDK releases, and performance wins.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1120
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Recent releases",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "2026 Releases",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "rows": "Version | Date | Highlights\nv3.4.0 | Dec 2026 | Edge workers & OpenTelemetry native export\nv3.3.0 | Nov 2026 | Per-tenant sliding rate limit dashboards\nv3.2.0 | Oct 2026 | Terraform provider 2.0 and webhook batch replay",
+                    "headerRow": true,
+                    "striped": true,
+                    "caption": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "ForgeAPI"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Edge API gateway, instant webhooks, and observability for modern engineering teams.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Platform",
+                        "href": "/platform"
+                      },
+                      {
+                        "text": "Pricing",
+                        "href": "/pricing"
+                      },
+                      {
+                        "text": "Docs",
+                        "href": "/docs"
+                      },
+                      {
+                        "text": "Changelog",
+                        "href": "/changelog"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 ForgeAPI. All rights reserved.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

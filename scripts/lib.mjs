@@ -26,8 +26,8 @@ export const FRAMEWORKS = ['shine', 'effix']
 export const KINDS = ['section', 'page', 'site-template', 'loop', 'popup']
 /** Kinds that are new in schema version 2. */
 export const V2_KINDS = ['site-template', 'loop', 'popup']
-// Exactly the kinds in Engage src/features/siteTemplates/kinds.ts.
-export const SITE_KINDS = ['header', 'footer', 'single-post', 'single-product', 'single-event', 'archive-blog', 'archive-shop', 'not-found', 'search-results', 'archive-category', 'archive-tag', 'archive-author', 'sidebar-left', 'sidebar-right', 'full-site-kit', 'membership-portal', 'docs-portal', 'lms-portal', 'archive-courses', 'single-course', 'forum-archive', 'single-topic']
+// Exactly the Full Website categories in taxonomy/categories.json siteTemplates.
+export const SITE_KINDS = ['agency-site', 'ecommerce-site', 'saas-site', 'single-page-site', 'lms-site', 'membership-site', 'forum-site', 'business-site', 'hospitality-site', 'portfolio-site', 'blog-media-site', 'events-site', 'health-site', 'directory-site', 'docs-site']
 export const THEMES = ['light', 'dark', 'both']
 export const PARAMETER_TYPES = ['text', 'link', 'image', 'colour', 'number', 'choice']
 export const ASSET_LIMITS = { count: 20, bytes: 5 * 1024 * 1024 }

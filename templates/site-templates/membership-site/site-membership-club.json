@@ -1,0 +1,4603 @@
+{
+  "meta": {
+    "slug": "site-membership-club",
+    "kind": "site-template",
+    "siteKind": "membership-site",
+    "title": "Founders Circle Private Club",
+    "category": "membership-site",
+    "description": "Full 5-page private membership website with benefits, events calendar, member directory, and join application.",
+    "tags": [
+      "membership",
+      "club",
+      "community",
+      "founders",
+      "shine-light"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface}}",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}",
+                "borderRadius": 999,
+                "boxShadow": "sm",
+                "paddingTop": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 20,
+                "paddingRight": 16,
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 16,
+                    "mobile": 12
+                  },
+                  "alignItems": "center",
+                  "justify": "between"
+                }
+              },
+              "columns": [
+                {
+                  "width": 3,
+                  "layout": {
+                    "gap": 0,
+                    "vAlign": "middle"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "site-logo",
+                      "props": {
+                        "width": 132,
+                        "alt": "Founders Circle"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 0,
+                    "vAlign": "middle"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "nav-menu",
+                      "props": {
+                        "layout": "horizontal",
+                        "label": "Main menu",
+                        "mobileBreakpoint": "768",
+                        "mobileStyle": "offcanvas",
+                        "submenuStyle": "dropdown",
+                        "sticky": false,
+                        "onePage": false
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 3,
+                  "layout": {
+                    "gap": 0,
+                    "vAlign": "middle"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Apply to join",
+                        "url": "/join",
+                        "variant": "primary",
+                        "align": "right",
+                        "size": "sm"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 80,
+        "paddingBottom": 80,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "layout": {
+            "gap": 18,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Private Member Network",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Candid peer counsel when the stakes are highest",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 48,
+                "fontWeight": 800,
+                "lineHeight": 1.1,
+                "mobile": {
+                  "fontSize": 32
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Founders Circle brings together 600+ operators for confidential roundtables, tactical playbooks, and lifelong friendships.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 18,
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 5,
+                "scale": 5,
+                "title": "94% annual member renewal rate",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 14,
+                    "mobile": 10
+                  },
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Apply for membership",
+                        "url": "/join",
+                        "variant": "primary",
+                        "align": "left",
+                        "size": "lg"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Explore perks",
+                        "url": "/benefits",
+                        "variant": "secondary",
+                        "align": "left",
+                        "size": "lg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 0,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:meeting@800|Founders Circle roundtable session",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "left"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 48,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 31,
+          "paddingBottom": 31
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "gap": 4
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 620,
+                "decimals": 0,
+                "suffix": "+",
+                "prefix": "",
+                "title": "Vetted members",
+                "separator": true,
+                "align": "center"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 800,
+                "textColor": "{{color.primary}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "gap": 4
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 48,
+                "decimals": 0,
+                "suffix": "",
+                "prefix": "",
+                "title": "Annual roundtables",
+                "separator": true,
+                "align": "center"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 800,
+                "textColor": "{{color.primary}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "gap": 4
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 18,
+                "decimals": 0,
+                "suffix": "",
+                "prefix": "",
+                "title": "City chapters",
+                "separator": true,
+                "align": "center"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 800,
+                "textColor": "{{color.primary}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "gap": 4
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 94,
+                "decimals": 0,
+                "suffix": "%",
+                "prefix": "",
+                "title": "Renewal rate",
+                "separator": true,
+                "align": "center"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 800,
+                "textColor": "{{color.primary}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 47,
+          "paddingBottom": 47
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 24
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Membership Pillars",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Designed for real operator depth",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 36,
+                "fontWeight": 700,
+                "lineHeight": 1.2,
+                "mobile": {
+                  "fontSize": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "width": 12,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 24,
+                    "mobile": 20
+                  },
+                  "alignItems": "stretch"
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "user",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "title": "Curated Peer Forums",
+                        "titleTag": "h3",
+                        "text": "Monthly 8-founder groups matched by revenue stage and zero overlap.",
+                        "link": "/benefits",
+                        "linkLabel": "See forum format",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "gift",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "title": "Partner Software Perks",
+                        "titleTag": "h3",
+                        "text": "$45,000+ in cloud, legal, banking, and tooling credits included.",
+                        "link": "/benefits",
+                        "linkLabel": "Browse perks",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "pin",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "title": "Global City Dinners",
+                        "titleTag": "h3",
+                        "text": "Intimate off-the-record dinners in SF, NYC, London, and Singapore.",
+                        "link": "/events",
+                        "linkLabel": "View calendar",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 64,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 42,
+          "paddingBottom": 42
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 24
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 900
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 5,
+                "scale": 5,
+                "title": "Member since 2023",
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "My monthly forum group helped me navigate an acquisition offer with clarity and zero ego.",
+                "cite": "Rachel Kim — CEO, Harbor Metrics",
+                "style": "large",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 32,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 24
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "gap": 14,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 140,
+                "alt": "Founders Circle"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "A vetted peer network of bootstrapped and venture-backed founders.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.65
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "gap": 14,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Explore",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Home",
+                    "href": "/"
+                  },
+                  {
+                    "text": "Benefits",
+                    "href": "/benefits"
+                  },
+                  {
+                    "text": "Events",
+                    "href": "/events"
+                  }
+                ],
+                "marker": "none",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "gap": 14,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Resources",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Directory",
+                    "href": "/directory"
+                  },
+                  {
+                    "text": "Apply",
+                    "href": "/join"
+                  }
+                ],
+                "marker": "none",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "gap": 14,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Legal & Support",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Privacy Policy",
+                    "href": "/privacy"
+                  },
+                  {
+                    "text": "Terms of Service",
+                    "href": "/terms"
+                  },
+                  {
+                    "text": "Help & Contact",
+                    "href": "/contact"
+                  }
+                ],
+                "marker": "none",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.muted}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 32,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column-reverse"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "justify": "between",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "© 2026 Founders Circle. Built with Engage.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.65
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "path": "/",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "Founders Circle"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Apply to join",
+                            "url": "/join",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 80,
+            "paddingBottom": 80,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 52,
+              "paddingBottom": 52
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 18,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Private Member Network",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Candid peer counsel when the stakes are highest",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 48,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Founders Circle brings together 600+ operators for confidential roundtables, tactical playbooks, and lifelong friendships.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 18,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "star-rating",
+                  "props": {
+                    "rating": 5,
+                    "scale": 5,
+                    "title": "94% annual member renewal rate",
+                    "align": "left"
+                  }
+                },
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 14,
+                        "mobile": 10
+                      },
+                      "alignItems": "center"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Apply for membership",
+                            "url": "/join",
+                            "variant": "primary",
+                            "align": "left",
+                            "size": "lg"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Explore perks",
+                            "url": "/benefits",
+                            "variant": "secondary",
+                            "align": "left",
+                            "size": "lg"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "image",
+                  "props": {
+                    "image": "img:meeting@800|Founders Circle roundtable session",
+                    "ratio": "4:3",
+                    "fit": "cover",
+                    "width": 100,
+                    "align": "left"
+                  },
+                  "design": {
+                    "borderRadius": "{{radius}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface2}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 4
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 620,
+                    "decimals": 0,
+                    "suffix": "+",
+                    "prefix": "",
+                    "title": "Vetted members",
+                    "separator": true,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 40,
+                    "fontWeight": 800,
+                    "textColor": "{{color.primary}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 4
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 48,
+                    "decimals": 0,
+                    "suffix": "",
+                    "prefix": "",
+                    "title": "Annual roundtables",
+                    "separator": true,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 40,
+                    "fontWeight": 800,
+                    "textColor": "{{color.primary}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 4
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 18,
+                    "decimals": 0,
+                    "suffix": "",
+                    "prefix": "",
+                    "title": "City chapters",
+                    "separator": true,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 40,
+                    "fontWeight": 800,
+                    "textColor": "{{color.primary}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 4
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 94,
+                    "decimals": 0,
+                    "suffix": "%",
+                    "prefix": "",
+                    "title": "Renewal rate",
+                    "separator": true,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 40,
+                    "fontWeight": 800,
+                    "textColor": "{{color.primary}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 10
+              },
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Membership Pillars",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Designed for real operator depth",
+                    "tag": "h2",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 36,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 24,
+                        "mobile": 20
+                      },
+                      "alignItems": "stretch"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "user",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Curated Peer Forums",
+                            "titleTag": "h3",
+                            "text": "Monthly 8-founder groups matched by revenue stage and zero overlap.",
+                            "link": "/benefits",
+                            "linkLabel": "See forum format",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "gift",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Partner Software Perks",
+                            "titleTag": "h3",
+                            "text": "$45,000+ in cloud, legal, banking, and tooling credits included.",
+                            "link": "/benefits",
+                            "linkLabel": "Browse perks",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 4,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "icon",
+                            "icon": "pin",
+                            "iconSize": 36,
+                            "iconColour": "{{color.primary}}",
+                            "title": "Global City Dinners",
+                            "titleTag": "h3",
+                            "text": "Intimate off-the-record dinners in SF, NYC, London, and Singapore.",
+                            "link": "/events",
+                            "linkLabel": "View calendar",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 64,
+            "paddingBottom": 64,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 42,
+              "paddingBottom": 42
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 900
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 16
+              },
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "star-rating",
+                  "props": {
+                    "rating": 5,
+                    "scale": 5,
+                    "title": "Member since 2023",
+                    "align": "center"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "quote",
+                  "props": {
+                    "text": "My monthly forum group helped me navigate an acquisition offer with clarity and zero ego.",
+                    "cite": "Rachel Kim — CEO, Harbor Metrics",
+                    "style": "large",
+                    "align": "center"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 64,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Founders Circle"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "A vetted peer network of bootstrapped and venture-backed founders.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Explore",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Benefits",
+                        "href": "/benefits"
+                      },
+                      {
+                        "text": "Events",
+                        "href": "/events"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Resources",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Directory",
+                        "href": "/directory"
+                      },
+                      {
+                        "text": "Apply",
+                        "href": "/join"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Legal & Support",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy Policy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms of Service",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Help & Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Founders Circle. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "benefits",
+      "title": "Benefits",
+      "path": "/benefits",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "Founders Circle"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Apply to join",
+                            "url": "/join",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Benefits",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Member Benefits & Tiers",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Everything included in annual membership.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1120
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Compare tiers",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Membership options",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "rows": "Benefit | Core ($1,200/yr) | Executive ($2,800/yr)\nPrivate Slack & Directory | Included | Included\nMonthly Peer Forum | Included | Included (Dedicated Chair)\nCity Dinners & Summits | Member rate | 2 Annual Passes Included\n1:1 Advisor Office Hours | 2 / year | Unlimited",
+                    "headerRow": true,
+                    "striped": true,
+                    "caption": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 64,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Founders Circle"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "A vetted peer network of bootstrapped and venture-backed founders.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Explore",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Benefits",
+                        "href": "/benefits"
+                      },
+                      {
+                        "text": "Events",
+                        "href": "/events"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Resources",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Directory",
+                        "href": "/directory"
+                      },
+                      {
+                        "text": "Apply",
+                        "href": "/join"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Legal & Support",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy Policy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms of Service",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Help & Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Founders Circle. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "events",
+      "title": "Events",
+      "path": "/events",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "Founders Circle"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Apply to join",
+                            "url": "/join",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Events",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Upcoming Member Events",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Roundtables, AMAs, and in-person chapter salons.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1120
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Calendar",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Q1 Member Gatherings",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "rows": "Date | Event | Format\nJan 14 | Pricing Architecture Clinic | Virtual AMA\nJan 28 | NYC Winter Founder Dinner | In-Person (SoHo)\nFeb 11 | Enterprise Sales Compensation Workshop | Virtual Lab\nFeb 25 | London Chapter Breakfast | In-Person (Shoreditch)",
+                    "headerRow": true,
+                    "striped": true,
+                    "caption": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 64,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Founders Circle"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "A vetted peer network of bootstrapped and venture-backed founders.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Explore",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Benefits",
+                        "href": "/benefits"
+                      },
+                      {
+                        "text": "Events",
+                        "href": "/events"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Resources",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Directory",
+                        "href": "/directory"
+                      },
+                      {
+                        "text": "Apply",
+                        "href": "/join"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Legal & Support",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy Policy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms of Service",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Help & Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Founders Circle. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "directory",
+      "title": "Directory",
+      "path": "/directory",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "Founders Circle"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Apply to join",
+                            "url": "/join",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Directory",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Member Directory Preview",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Search 600+ founders by domain, stack, and chapter.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 8
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Featured Members",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Recent cohort introductions",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 34,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 20,
+                        "mobile": 16
+                      },
+                      "alignItems": "stretch"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "img:portrait-w5@800|Elena Rostova",
+                            "imageRatio": "1:1",
+                            "imageFit": "cover",
+                            "title": "Elena Rostova",
+                            "titleTag": "h3",
+                            "text": "Founder @ CloudLedger — B2B Fintech, NYC.",
+                            "link": "/join",
+                            "linkLabel": "Connect",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "img:portrait-m1@800|Jonas Lind",
+                            "imageRatio": "1:1",
+                            "imageFit": "cover",
+                            "title": "Jonas Lind",
+                            "titleTag": "h3",
+                            "text": "Co-Founder @ NordicFlow — Climate SaaS, Stockholm.",
+                            "link": "/join",
+                            "linkLabel": "Connect",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "img:portrait-w2@800|Amara Okafor",
+                            "imageRatio": "1:1",
+                            "imageFit": "cover",
+                            "title": "Amara Okafor",
+                            "titleTag": "h3",
+                            "text": "CEO @ CareBridge — Digital Health, London.",
+                            "link": "/join",
+                            "linkLabel": "Connect",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "img:portrait-m2@800|Benny Ortiz",
+                            "imageRatio": "1:1",
+                            "imageFit": "cover",
+                            "title": "Benny Ortiz",
+                            "titleTag": "h3",
+                            "text": "Founder @ CrateSupply — Supply Chain, Austin.",
+                            "link": "/join",
+                            "linkLabel": "Connect",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "{{color.surface}}",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 64,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Founders Circle"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "A vetted peer network of bootstrapped and venture-backed founders.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Explore",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Benefits",
+                        "href": "/benefits"
+                      },
+                      {
+                        "text": "Events",
+                        "href": "/events"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Resources",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Directory",
+                        "href": "/directory"
+                      },
+                      {
+                        "text": "Apply",
+                        "href": "/join"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Legal & Support",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy Policy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms of Service",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Help & Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Founders Circle. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "join",
+      "title": "Apply",
+      "path": "/join",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "Founders Circle"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Apply to join",
+                            "url": "/join",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 31,
+              "paddingBottom": 31
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 14,
+                "mobile": 24
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "breadcrumbs",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Home",
+                        "url": "/"
+                      },
+                      {
+                        "label": "Apply",
+                        "url": ""
+                      }
+                    ],
+                    "separator": "/"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Apply for Membership",
+                    "tag": "h1",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 42,
+                    "fontWeight": 800,
+                    "lineHeight": 1.1,
+                    "mobile": {
+                      "fontSize": 32
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "New cohorts onboard on the 1st of every month.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 17,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 47,
+              "paddingBottom": 47
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 20
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 16
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Get in touch",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "{{color.primary}}",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Membership application",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "{{font.heading}}",
+                    "fontSize": 32,
+                    "fontWeight": 700,
+                    "lineHeight": 1.2,
+                    "mobile": {
+                      "fontSize": 26
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "Share your company stage and what you hope to give and learn.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 16,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "map",
+                  "props": {
+                    "address": "180 Varick St, New York, NY",
+                    "zoom": 14,
+                    "height": 240,
+                    "title": "180 Varick St, New York, NY"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 14
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface}}",
+                "paddingTop": 28,
+                "paddingBottom": 28,
+                "paddingLeft": 28,
+                "paddingRight": 28,
+                "borderRadius": "{{radius}}",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}",
+                "boxShadow": "sm"
+              },
+              "blocks": [
+                {
+                  "blockType": "form",
+                  "heading": "Direct inquiry",
+                  "intro": "Complete the fields below and our team will follow up.",
+                  "showTitle": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 64,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 36,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Founders Circle"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "A vetted peer network of bootstrapped and venture-backed founders.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Explore",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Benefits",
+                        "href": "/benefits"
+                      },
+                      {
+                        "text": "Events",
+                        "href": "/events"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Resources",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Directory",
+                        "href": "/directory"
+                      },
+                      {
+                        "text": "Apply",
+                        "href": "/join"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Legal & Support",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy Policy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms of Service",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Help & Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "{{color.muted}}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 Founders Circle. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

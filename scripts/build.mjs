@@ -131,14 +131,17 @@ function sectionSignature(rawSec) {
   return `{${display}|${dir}|${cols.length}|${cols.join(';')}|${fx}}`
 }
 
-export function structuralKey(kind, category, tree) {
+export function structuralKey(kind, category, tree, pages) {
   const list = tree || []
-  const sig = `${list.length}:${list.map(sectionSignature).join('+')}`
+  let sig = `${list.length}:${list.map(sectionSignature).join('+')}`
+  if (Array.isArray(pages) && pages.length) {
+    sig += `|pages:${pages.length}:${pages.map((p) => `${p.slug}:${(p.tree || []).length}`).join(',')}`
+  }
   const shortHash = createHash('sha1').update(sig).digest('hex').slice(0, 8)
   return `${kind}|${category}|${shortHash}`
 }
 
-function extractColorsAndEffects(tree, style, theme, meta) {
+function extractColorsAndEffects(tree, style, theme, meta, pages) {
   const styleId = style.id
   const colors = new Set(STYLE_BASE_COLORS[styleId] || [])
   colors.add(theme === 'dark' ? 'black' : 'white')
@@ -188,7 +191,7 @@ function extractColorsAndEffects(tree, style, theme, meta) {
     colors: [...colors].sort(),
     shade: theme === 'dark' ? 'dark' : 'light',
     accent,
-    designKey: structuralKey(meta.kind, meta.category, tree),
+    designKey: structuralKey(meta.kind, meta.category, tree, pages),
     effects: [...effects].sort(),
   }
 }
@@ -211,8 +214,26 @@ for (const [slug, { file, data }] of sources) {
   const style = styleById(meta.style)
   const ctx = { slug, style, sources, images: new Set(), sections: [], stack: [slug], loops: new Set(), assetRefs: new Set() }
   let tree
+  let compiledPages
   try {
     tree = compileTree(data.tree, ctx)
+    if (meta.kind === 'site-template' && Array.isArray(data.pages)) {
+      compiledPages = data.pages.map((pg) => {
+        const compiledPageTree = compileTree(pg.tree, ctx)
+        const pgResult = validateItem(
+          { format: 'engage-template', schemaVersion: 2, kind: 'page', tree: compiledPageTree },
+          { slug: `${slug}/${pg.slug}`, kind: 'page' }
+        )
+        errors.push(...pgResult.errors)
+        warnings.push(...pgResult.warnings)
+        return {
+          slug: pg.slug,
+          title: pg.title,
+          path: pg.path,
+          tree: compiledPageTree,
+        }
+      })
+    }
   } catch (e) {
     errors.push(e.message)
     continue
@@ -242,6 +263,7 @@ for (const [slug, { file, data }] of sources) {
     schemaVersion: v2 ? 2 : 1,
     kind: meta.kind,
     tree,
+    ...(compiledPages ? { pages: compiledPages } : {}),
     assets,
     requires: {},
     ...(ctx.loops.size
@@ -302,8 +324,10 @@ for (const [slug, { file, data }] of sources) {
         }
       : {}),
   }
-  const extra = extractColorsAndEffects(tree, style, item.meta.theme, meta)
-  items.push({ libraryEntry, meta: item.meta, nodes: result.nodes, extra })
+  const extra = extractColorsAndEffects(tree, style, item.meta.theme, meta, compiledPages)
+  const pageCount = compiledPages ? compiledPages.length : undefined
+  const pageNames = compiledPages ? compiledPages.map((p) => p.title) : undefined
+  items.push({ libraryEntry, meta: item.meta, nodes: result.nodes, extra, pageCount, pageNames })
   outputs.set(`items/${slug}.json`, JSON.stringify(item, null, 2) + '\n')
 }
 
@@ -351,7 +375,7 @@ const catalog = {
   },
   colourSets: taxonomy.colourSets,
   styles: taxonomy.styles.map(({ id, label, theme, colors, fonts }) => ({ id, label, theme, colors, fonts })),
-  items: items.map(({ libraryEntry, meta, extra }) => ({
+  items: items.map(({ libraryEntry, meta, extra, pageCount, pageNames }) => ({
     slug: meta.slug,
     kind: libraryEntry.kind,
     title: meta.title,
@@ -372,6 +396,7 @@ const catalog = {
     ...(meta.pairWith ? { pairWith: meta.pairWith } : {}),
     ...(meta.colourSet ? { colourSet: meta.colourSet } : {}),
     ...(meta.sections ? { sections: meta.sections } : {}),
+    ...(pageCount !== undefined ? { pageCount, pageNames } : {}),
     preview: libraryEntry.preview,
     previewDark: `previews/${meta.slug}--dark.png`,
     file: libraryEntry.file,

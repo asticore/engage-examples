@@ -73,7 +73,7 @@ for (const it of items) {
     await page.evaluate(() => document.fonts.ready).catch(() => {})
     await page.waitForTimeout(150)
     const fullH = await page.evaluate(() => Math.ceil(document.body.getBoundingClientRect().height))
-    const h = Math.max(1, it.kind === 'page' ? Math.min(fullH, MAX_PAGE_HEIGHT) : fullH)
+    const h = Math.max(1, (it.kind === 'page' || it.kind === 'site-template') ? Math.min(fullH, MAX_PAGE_HEIGHT) : fullH)
     const shot = await page.screenshot({ fullPage: true, clip: { x: 0, y: 0, width: WIDTH, height: h } })
 
     // Downscale: draw the 1280 px shot into a 640 px <img> and screenshot that.
