@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "slug": "banner-cta-strip-download-card",
+    "kind": "section",
+    "title": "Split thumbnail banner with checklist and CTA",
+    "category": "banner-cta-strip",
+    "description": "Inline promo card pairing a preview thumbnail on the left with bulleted highlights and download CTA.",
+    "tags": [
+      "section",
+      "banner-cta-strip",
+      "banner",
+      "download",
+      "lead-magnet",
+      "split"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1100
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 12,
+            "paddingRight": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:laptop@800|Template kit preview",
+                "alt": "Template kit preview",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 8,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Starter Kit",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Grab our 18 ready-to-use launch checklists",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 24
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Instant Notion & CSV downloads"
+                  },
+                  {
+                    "text": "Step-by-step QA verification sheets"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "gap": 8,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Download kit",
+                "url": "#kit",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

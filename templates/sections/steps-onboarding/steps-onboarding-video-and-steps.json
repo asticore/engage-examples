@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "slug": "steps-onboarding-video-and-steps",
+    "kind": "section",
+    "title": "Walkthrough video paired with numbered quickstart steps",
+    "category": "steps-onboarding",
+    "description": "Split layout pairing an onboarding walkthrough video and tip box with numbered launch steps.",
+    "tags": [
+      "section",
+      "steps-onboarding",
+      "onboarding",
+      "video",
+      "steps",
+      "walkthrough"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1180
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "video",
+              "props": {
+                "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+                "poster": "img:woman-laptop@800|3-Minute Workspace Tour",
+                "title": "3-Minute Workspace Tour",
+                "caption": "Watch a quick walkthrough of the dashboard and vault."
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "info",
+                "title": "Need a live walkthrough?",
+                "text": "Join Tuesday office hours for live Q&A with an onboarding specialist.",
+                "placement": "inline"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Quickstart Tour",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Three steps to your first publish",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 32
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Follow these three core actions right after signing in.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 15,
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Open the template vault and pick a starter layout"
+                  },
+                  {
+                    "text": "Customize colors, fonts, and copy in the live editor"
+                  },
+                  {
+                    "text": "Verify your checklist and publish to your custom domain"
+                  }
+                ],
+                "marker": "numbers",
+                "iconColour": "{{color.primary}}",
+                "gap": 8,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Start step 1",
+                "url": "#step-1",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "slug": "resource-card-vertical-cover",
+    "kind": "loop",
+    "title": "Vertical resource card with cover image and CTA",
+    "category": "resource-card",
+    "description": "Reusable loop card displaying a 16:9 cover image, format label, title, summary, and download button.",
+    "tags": [
+      "loop",
+      "resource-card",
+      "resource",
+      "download",
+      "card",
+      "vertical"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 20,
+        "paddingLeft": 16,
+        "paddingRight": 16,
+        "mobile": {
+          "paddingTop": 16,
+          "paddingBottom": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 16
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 400
+        },
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "borderRadius": "{{radius}}"
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:workspace@800|Resource cover preview",
+                "alt": "Resource cover preview",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "PDF Guide · 24 Pages",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Member Onboarding Playbook",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 20
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Step-by-step launch sequences and activation checklists for new portals.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Download PDF",
+                "url": "#download",
+                "variant": "primary",
+                "size": "sm",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

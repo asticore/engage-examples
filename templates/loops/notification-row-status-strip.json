@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "slug": "notification-row-status-strip",
+    "kind": "loop",
+    "title": "System alert notification row with status badge",
+    "category": "notification-row",
+    "description": "Full-width notification loop row combining an inline status alert box with timestamp metadata.",
+    "tags": [
+      "loop",
+      "notification-row",
+      "notification",
+      "status",
+      "alert",
+      "row"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 12,
+        "paddingBottom": 12,
+        "paddingLeft": 14,
+        "paddingRight": 14,
+        "mobile": {
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 10,
+            "mobile": 16
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 860
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "success",
+                "title": "Course Milestone Unlocked",
+                "text": "You completed Module 3 of Retention Architecture · 2 hours ago.",
+                "placement": "inline",
+                "buttonText": "Continue",
+                "buttonUrl": {
+                  "url": "#resume"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "meta": {
+    "slug": "awards-trust-accordion-compliance",
+    "kind": "section",
+    "title": "Compliance accordion with trust overview sidebar",
+    "category": "awards-trust",
+    "description": "Left overview column paired with an expandable accordion detailing security and privacy certifications.",
+    "tags": [
+      "section",
+      "awards-trust",
+      "compliance",
+      "accordion",
+      "security",
+      "trust"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Trust Center",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Security & compliance standards",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 32
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Inspect our infrastructure safeguards, encryption protocols, and independent audit reports.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 15,
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Request NDA packet",
+                "url": "#contact",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 8,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.bg}}",
+                "textColor": "{{color.text}}",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 0,
+                "paddingBottom": 0,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "mobile": {
+                  "paddingTop": 48,
+                  "paddingBottom": 48
+                },
+                "layout": {
+                  "display": "accordion",
+                  "direction": {
+                    "desktop": "column",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 16,
+                    "mobile": 12
+                  },
+                  "contentWidth": "boxed",
+                  "boxedWidth": 800
+                }
+              },
+              "columns": [
+                {
+                  "label": "SOC 2 Type II & Encryption",
+                  "width": 12,
+                  "layout": {
+                    "gap": 10
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "All customer data is encrypted in transit via TLS 1.3 and at rest using AES-256 with automated key rotation.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.muted}}",
+                        "fontSize": 15,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "list",
+                      "props": {
+                        "items": [
+                          {
+                            "text": "Zero-downtime certificate rotation"
+                          },
+                          {
+                            "text": "Isolated tenant storage buckets"
+                          }
+                        ],
+                        "marker": "check",
+                        "iconColour": "{{color.primary}}",
+                        "gap": 8,
+                        "align": "left"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "GDPR & Data Residency",
+                  "width": 12,
+                  "layout": {
+                    "gap": 10
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "EU and US regional storage options with signed Data Processing Agreements available self-serve.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.muted}}",
+                        "fontSize": 15,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "list",
+                      "props": {
+                        "items": [
+                          {
+                            "text": "Subprocessor change notifications"
+                          },
+                          {
+                            "text": "Automated DSR export tools"
+                          }
+                        ],
+                        "marker": "check",
+                        "iconColour": "{{color.primary}}",
+                        "gap": 8,
+                        "align": "left"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Access Control & 2FA",
+                  "width": 12,
+                  "layout": {
+                    "gap": 10
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Role-based permissions, SAML SSO, and enforced hardware-key or TOTP two-factor authentication.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.muted}}",
+                        "fontSize": 15,
+                        "lineHeight": 1.6
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

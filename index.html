@@ -224,17 +224,11 @@
       </div>
 
       <div id="filters-panel" class="card card-flat p-4" hidden>
-        <div class="grid md:grid-cols-3 gap-3">
+        <div class="grid md:grid-cols-2 gap-3">
           <div>
             <label class="label text-xs" for="category-select">Category</label>
             <select id="category-select" class="select input-sm w-full">
               <option value="all">All categories</option>
-            </select>
-          </div>
-          <div>
-            <label class="label text-xs" for="industry-select">Industry</label>
-            <select id="industry-select" class="select input-sm w-full">
-              <option value="all">All industries</option>
             </select>
           </div>
           <div>
@@ -314,7 +308,6 @@
       kind: 'all',
       search: '',
       category: 'all',
-      industry: 'all',
       contentIndustry: 'default',
       selectedColors: [],
       shade: 'light',
@@ -342,7 +335,6 @@
       filtersPanel: document.getElementById('filters-panel'),
       search: document.getElementById('search-input'),
       category: document.getElementById('category-select'),
-      industry: document.getElementById('industry-select'),
       sort: document.getElementById('sort-select'),
       kindPills: document.getElementById('kind-pills'),
       headerColorPills: document.getElementById('header-color-pills'),
@@ -432,14 +424,9 @@
     }
 
     function populateFilters(catalog) {
-      const inds = new Set();
       const effects = new Set();
       for (const item of catalog.items || []) {
-        for (const ind of item.industry || []) inds.add(ind);
         for (const ef of item.effects || []) effects.add(ef);
-      }
-      for (const i of [...inds].sort()) {
-        els.industry.add(new Option(i, i));
       }
       for (const ef of [...effects].sort()) {
         const b = document.createElement('button');
@@ -456,7 +443,6 @@
       const q = state.search.trim().toLowerCase();
       if (state.kind !== 'all' && item.kind !== state.kind) return false;
       if (!ignoreCategory && state.category !== 'all' && item.category !== state.category) return false;
-      if (state.industry !== 'all' && !(item.industry || []).includes(state.industry)) return false;
       if (state.effects.size) {
         const itemEfs = item.effects || [];
         for (const ef of state.effects) if (!itemEfs.includes(ef)) return false;
@@ -506,7 +492,6 @@
     function updateFilterBadge() {
       let active = 0;
       if (state.category !== 'all') active++;
-      if (state.industry !== 'all') active++;
       active += state.effects.size;
       els.toggleFiltersBtn.textContent = active ? `Filters (${active})` : 'Filters';
     }
@@ -889,7 +874,6 @@
     });
     els.search.addEventListener('input', (e) => { state.search = e.target.value; updateCategoryOptions(); render(); });
     els.category.addEventListener('change', (e) => { state.category = e.target.value; render(); });
-    els.industry.addEventListener('change', (e) => { state.industry = e.target.value; updateCategoryOptions(); render(); });
     els.sort.addEventListener('change', (e) => { state.sort = e.target.value; render(); });
 
     els.headerColorPills.addEventListener('click', (e) => {
@@ -923,11 +907,9 @@
       state.kind = 'all';
       state.search = '';
       state.category = 'all';
-      state.industry = 'all';
       state.effects.clear();
       state.sort = 'default';
       els.search.value = '';
-      els.industry.value = 'all';
       els.sort.value = 'default';
       for (const b of els.kindPills.querySelectorAll('button')) {
         b.classList.toggle('btn-outline', b.dataset.kind !== 'all');

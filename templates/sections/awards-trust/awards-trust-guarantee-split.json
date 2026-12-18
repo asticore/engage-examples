@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "slug": "awards-trust-guarantee-split",
+    "kind": "section",
+    "title": "Split guarantee panel with verified review score",
+    "category": "awards-trust",
+    "description": "Asymmetric two-column trust section pairing compliance highlights with a highlighted guarantee card.",
+    "tags": [
+      "section",
+      "awards-trust",
+      "guarantee",
+      "trust",
+      "split",
+      "reviews"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1140
+        }
+      },
+      "columns": [
+        {
+          "width": 8,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Risk-Free Commitment",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Backed by transparent guarantees",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 34
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Every workspace includes full data portability, clear SLAs, and responsive human support.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 15,
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "30-day unconditional refund policy"
+                  },
+                  {
+                    "text": "Zero lock-in with one-click JSON export"
+                  },
+                  {
+                    "text": "Dedicated onboarding specialist on annual plans"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "gap": 8,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 4.9,
+                "scale": 5,
+                "title": "Rated 4.9/5 by independent teams",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface2}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "shield",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "30-Day Guarantee",
+                "titleTag": "h3",
+                "text": "Try every member feature risk-free. Cancel anytime in one click with full refund protection.",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "md",
+                "hoverEffect": "lift"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Review security docs",
+                "url": "#security",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

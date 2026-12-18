@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "slug": "onboarding-welcome-popup-tabbed-tips",
+    "kind": "popup",
+    "title": "Tabbed welcome tour modal with feature highlights",
+    "category": "onboarding-welcome-popup",
+    "description": "Interactive modal containing three feature-tour tabs for Workspace, Content Vault, and Team Collaboration.",
+    "tags": [
+      "popup",
+      "onboarding-welcome-popup",
+      "onboarding",
+      "tabs",
+      "tour",
+      "modal"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 28,
+        "paddingBottom": 28,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Open Feature Tour",
+          "modalWidth": 600,
+          "modalStyle": "button",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 600
+        },
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}"
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Quick Tour",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Everything included in your portal",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 24
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.bg}}",
+                "textColor": "{{color.text}}",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 8,
+                "paddingBottom": 8,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "mobile": {
+                  "paddingTop": 48,
+                  "paddingBottom": 48
+                },
+                "layout": {
+                  "display": "tabs",
+                  "tabsAlign": "center",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 24,
+                    "mobile": 16
+                  },
+                  "contentWidth": "boxed",
+                  "boxedWidth": 540
+                }
+              },
+              "columns": [
+                {
+                  "label": "Workspace",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Track progress, view live event countdowns, and manage workspace quotas from your home dashboard.",
+                        "align": "center"
+                      },
+                      "design": {
+                        "textColor": "{{color.muted}}",
+                        "fontSize": 14,
+                        "lineHeight": 1.6
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Vault",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Filter 100+ playbooks, starter templates, and HD workshop recordings anytime.",
+                        "align": "center"
+                      },
+                      "design": {
+                        "textColor": "{{color.muted}}",
+                        "fontSize": 14,
+                        "lineHeight": 1.6
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Team & Perks",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Invite teammates, share bookmarks, and redeem exclusive software partner deals.",
+                        "align": "center"
+                      },
+                      "design": {
+                        "textColor": "{{color.muted}}",
+                        "fontSize": 14,
+                        "lineHeight": 1.6
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Got it, let’s start",
+                "url": "#start",
+                "variant": "primary",
+                "size": "md",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

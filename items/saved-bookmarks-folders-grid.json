@@ -1,0 +1,488 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "page",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#e2e8f0"
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Member Hub"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Home, Vault, Saved, Settings",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "New Folder",
+                "url": "#new-folder",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 40,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "borderRadius": 12,
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Collections",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontWeight": 700,
+                "fontSize": 18
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "vertical",
+                "label": "All Saved (14), Onboarding Kits (4), Video Replays (5), Community Threads (5)",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "showLine": true,
+                "gap": 8,
+                "style": "solid",
+                "weight": 1,
+                "width": 100,
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 14,
+                "decimals": 0,
+                "prefix": "",
+                "suffix": "",
+                "title": "Total Bookmarks",
+                "separator": true,
+                "animate": true,
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 9,
+          "layout": {
+            "gap": 18
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {
+                "placeholder": "Search saved bookmarks...",
+                "buttonLabel": "Search",
+                "liveResults": true,
+                "maxResults": 6,
+                "showType": true
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "inter",
+                "paddingTop": 8,
+                "paddingBottom": 8,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "mobile": {
+                  "paddingTop": 48,
+                  "paddingBottom": 48
+                },
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 3,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 18,
+                  "contentWidth": "boxed",
+                  "boxedWidth": 900
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=800&q=80&auto=format&fit=crop",
+                          "alt": "Onboarding Playbook"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Onboarding Playbook",
+                        "titleTag": "h3",
+                        "text": "Saved May 08 · Playbooks",
+                        "link": {
+                          "url": "#action"
+                        },
+                        "linkLabel": "Open",
+                        "layout": "top",
+                        "align": "left",
+                        "iconSize": 36,
+                        "iconColour": "#4f46e5",
+                        "bgColour": "#f8fafc",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80&auto=format&fit=crop",
+                          "alt": "Retention Clinic Replay"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Retention Clinic Replay",
+                        "titleTag": "h3",
+                        "text": "Saved May 05 · Replays",
+                        "link": {
+                          "url": "#action"
+                        },
+                        "linkLabel": "Watch",
+                        "layout": "top",
+                        "align": "left",
+                        "iconSize": 36,
+                        "iconColour": "#4f46e5",
+                        "bgColour": "#f8fafc",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "info",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Token Naming Thread",
+                        "titleTag": "h3",
+                        "text": "Saved May 02 · Forum",
+                        "link": {
+                          "url": "#action"
+                        },
+                        "linkLabel": "Read thread",
+                        "layout": "top",
+                        "align": "left",
+                        "iconSize": 36,
+                        "iconColour": "#4f46e5",
+                        "bgColour": "#f8fafc",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "leaf",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Q2 Benchmark Sheet",
+                        "titleTag": "h3",
+                        "text": "Saved Apr 29 · Downloads",
+                        "link": {
+                          "url": "#action"
+                        },
+                        "linkLabel": "Download",
+                        "layout": "top",
+                        "align": "left",
+                        "iconSize": 36,
+                        "iconColour": "#4f46e5",
+                        "bgColour": "#f8fafc",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "image",
+                        "image": {
+                          "url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80&auto=format&fit=crop",
+                          "alt": "Billing UX Teardown"
+                        },
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Billing UX Teardown",
+                        "titleTag": "h3",
+                        "text": "Saved Apr 24 · Replays",
+                        "link": {
+                          "url": "#action"
+                        },
+                        "linkLabel": "Watch",
+                        "layout": "top",
+                        "align": "left",
+                        "iconSize": 36,
+                        "iconColour": "#4f46e5",
+                        "bgColour": "#f8fafc",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "check",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Launch QA Checklist",
+                        "titleTag": "h3",
+                        "text": "Saved Apr 19 · Checklists",
+                        "link": {
+                          "url": "#action"
+                        },
+                        "linkLabel": "Open",
+                        "layout": "top",
+                        "align": "left",
+                        "iconSize": 36,
+                        "iconColour": "#4f46e5",
+                        "bgColour": "#f8fafc",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "saved-bookmarks-folders-grid",
+    "title": "Saved bookmarks library with collection folders rail",
+    "category": "saved-bookmarks",
+    "description": "Collection folder sidebar with bookmark count paired with search bar and three-column saved card grid.",
+    "tags": [
+      "page",
+      "saved-bookmarks",
+      "bookmarks",
+      "saved",
+      "collections",
+      "folders"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "analytics",
+        "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "desk",
+        "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "payment",
+        "url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

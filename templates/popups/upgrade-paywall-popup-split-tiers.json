@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "slug": "upgrade-paywall-popup-split-tiers",
+    "kind": "popup",
+    "title": "Split upgrade modal with feature preview image",
+    "category": "upgrade-paywall-popup",
+    "description": "Two-column paywall modal pairing a visual vault preview on the left with plan highlights and upgrade CTA.",
+    "tags": [
+      "popup",
+      "upgrade-paywall-popup",
+      "paywall",
+      "upgrade",
+      "split",
+      "modal"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 28,
+        "paddingBottom": 28,
+        "paddingLeft": 28,
+        "paddingRight": 28,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "View Pro Benefits",
+          "modalWidth": 700,
+          "modalStyle": "button",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 700
+        },
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}"
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:analytics@800|Pro member vault preview",
+                "alt": "Pro member vault preview",
+                "ratio": "3:4",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Unlock Full Vault",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Ready for the complete toolkit?",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 24
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Switch to Pro Annual and save 20% while unlocking every gated playbook and replay.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Unlimited template downloads"
+                  },
+                  {
+                    "text": "5 team collaborator seats"
+                  },
+                  {
+                    "text": "$4,800+ in partner perks"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "gap": 8,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Switch to Pro Annual",
+                "url": "#billing",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

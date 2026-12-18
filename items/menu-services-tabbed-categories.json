@@ -1,0 +1,310 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 64,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 40,
+          "paddingBottom": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 920
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Service Menu",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Transparent rates by category",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontWeight": 700,
+                "fontSize": 36
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Browse individual sessions, add-ons, and bundled packages.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "center"
+              },
+              "design": {
+                "textColor": "#64748b",
+                "fontSize": 16,
+                "lineHeight": 1.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 8,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "tabs",
+          "tabsAlign": "center",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1080
+        }
+      },
+      "columns": [
+        {
+          "label": "Core Services",
+          "width": 12,
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "borderRadius": 12,
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Service | Duration | Rate\nInitial Strategy Consultation | 60 min | $150\nFull Brand & UX Audit | 3 days | $850\nExpress Review Session | 30 min | $85\nQuarterly Roadmap Workshop | Half day | $600",
+                "headerRow": true,
+                "striped": true,
+                "caption": "Core Advisory Services"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Book a session",
+                "url": "#book",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Add-Ons",
+          "width": 12,
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "borderRadius": 12,
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Add-On | Turnaround | Rate\nCopywriting Polish | 48 hrs | $240\nAccessibility QA Pass | 24 hrs | $180\nCustom Asset Pack | 3 days | $320",
+                "headerRow": true,
+                "striped": true,
+                "caption": "Optional Add-Ons"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Request an add-on",
+                "url": "#book",
+                "variant": "secondary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Packages",
+          "width": 12,
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "borderRadius": 12,
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Package | Included | Rate\nStarter Launch Bundle | Audit + 2 Workshops | $1,100\nGrowth Retainer | 4 Monthly Sessions | $1,800 / mo",
+                "headerRow": true,
+                "striped": true,
+                "caption": "Multi-Session Bundles"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Select a bundle",
+                "url": "#book",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "menu-services-tabbed-categories",
+    "title": "Tabbed service rate lists and package tables",
+    "category": "menu-services",
+    "description": "Interactive category tabs revealing itemized service tables with durations and transparent pricing.",
+    "tags": [
+      "section",
+      "menu-services",
+      "menu",
+      "services",
+      "tabs",
+      "rates"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

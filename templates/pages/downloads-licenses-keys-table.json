@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "slug": "downloads-licenses-keys-table",
+    "kind": "page",
+    "title": "Purchased downloads and active license keys table",
+    "category": "downloads-licenses",
+    "description": "Release update notice above an active license keys table and three-column digital download cards.",
+    "tags": [
+      "page",
+      "downloads-licenses",
+      "downloads",
+      "licenses",
+      "keys",
+      "table"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}"
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Member Hub"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Home, Downloads & Keys, Billing, Support",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Docs",
+                "url": "#docs",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 40,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "success",
+                "title": "Version 4.2 Released",
+                "text": "All active license holders can now download the v4.2 installer and token pack.",
+                "placement": "inline",
+                "buttonText": "Release Notes",
+                "buttonUrl": {
+                  "url": "#changelog"
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Active License Keys",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 30
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "rows": "Product | License Key | Seats | Expires | Status\nEngage Pro Suite | ENG-8842-9910-ABCD | 3 / 5 | Jan 15, 2027 | Active\nDesign Token Pack | TOK-4410-2091-EFGH | Unlimited | Lifetime | Active\nCLI Automation Add-on | CLI-1029-7731-IJKL | 1 / 2 | Jan 15, 2027 | Active",
+                "headerRow": true,
+                "striped": true,
+                "caption": "Your Active Licenses"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 40,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "grid",
+          "gridColumns": 3,
+          "gridColumnsTablet": 2,
+          "gridColumnsMobile": 1,
+          "gridGap": 24,
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "bolt",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Pro Suite v4.2.0 (ZIP)",
+                "titleTag": "h3",
+                "text": "18.4 MB · SHA-256 verified · Released May 2026",
+                "link": {
+                  "url": "#action"
+                },
+                "linkLabel": "Download ZIP",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "sparkle",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Token Kit v2.8.1 (JSON)",
+                "titleTag": "h3",
+                "text": "2.1 MB · Includes light & dark presets",
+                "link": {
+                  "url": "#action"
+                },
+                "linkLabel": "Download JSON",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "shield",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "CLI Binary v1.9.0",
+                "titleTag": "h3",
+                "text": "macOS & Linux · Signed archive",
+                "link": {
+                  "url": "#action"
+                },
+                "linkLabel": "Download Archive",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "meta": {
+    "slug": "timeline-roadmap-now-next-later",
+    "kind": "section",
+    "title": "Now Next Later three-column product roadmap",
+    "category": "timeline-roadmap",
+    "description": "Three-column roadmap grid separating shipped, active, and upcoming initiatives with progress meters.",
+    "tags": [
+      "section",
+      "timeline-roadmap",
+      "roadmap",
+      "now-next-later",
+      "product",
+      "grid"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 40,
+          "paddingBottom": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 920
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Product Roadmap",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "What we are shipping next",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 36
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Transparent priorities across current sprints and upcoming releases.",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 16,
+                "lineHeight": 1.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "grid",
+          "gridColumns": 3,
+          "gridColumnsTablet": 2,
+          "gridColumnsMobile": 1,
+          "gridGap": 24,
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Now · Q2",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "In Progress",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 22
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Release completion",
+                "percent": 85,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Unified member portal search"
+                  },
+                  {
+                    "text": "Custom webhook retries"
+                  },
+                  {
+                    "text": "Role-based folder locks"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "gap": 8,
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Next · Q3",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Scheduled Next",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 22
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Design readiness",
+                "percent": 45,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Automated invoice reminders"
+                  },
+                  {
+                    "text": "Multi-currency checkout"
+                  },
+                  {
+                    "text": "Mobile preview simulator"
+                  }
+                ],
+                "marker": "arrow",
+                "iconColour": "{{color.primary}}",
+                "gap": 8,
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Later · Q4",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Under Exploration",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 22
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Discovery phase",
+                "percent": 15,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Interactive telemetry charts"
+                  },
+                  {
+                    "text": "Offline draft sync"
+                  },
+                  {
+                    "text": "Community plugin registry"
+                  }
+                ],
+                "marker": "dash",
+                "iconColour": "{{color.primary}}",
+                "gap": 8,
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

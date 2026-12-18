@@ -1,0 +1,384 @@
+{
+  "meta": {
+    "slug": "member-dashboard-video-and-checklist",
+    "kind": "page",
+    "title": "Member hub with featured briefing video and checklist",
+    "category": "member-dashboard",
+    "description": "Split video briefing and onboarding progress checklist above a three-column featured resource strip.",
+    "tags": [
+      "page",
+      "member-dashboard",
+      "dashboard",
+      "video",
+      "checklist",
+      "cards"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}"
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Member Hub"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Hub, Vault, Community, Help",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Invite Team",
+                "url": "#referrals",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "video",
+              "props": {
+                "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+                "poster": "img:conference@800|Monthly Member Briefing · May",
+                "title": "Monthly Member Briefing · May",
+                "caption": "5-minute tour of new templates and live workshops."
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Getting Started",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Finish your member setup",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 30
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Onboarding Progress",
+                "percent": 75,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Profile & avatar completed"
+                  },
+                  {
+                    "text": "Interests & digest schedule saved"
+                  },
+                  {
+                    "text": "Join your first community thread"
+                  },
+                  {
+                    "text": "Download starter template kit"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "gap": 8,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Open onboarding wizard",
+                "url": "#onboarding",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "grid",
+          "gridColumns": 3,
+          "gridColumnsTablet": 2,
+          "gridColumnsMobile": 1,
+          "gridGap": 24,
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "sparkle",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "12 New Templates",
+                "titleTag": "h3",
+                "text": "Fresh layouts added to the vault this week.",
+                "link": {
+                  "url": "#action"
+                },
+                "linkLabel": "Explore vault",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "gift",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Partner Perks",
+                "titleTag": "h3",
+                "text": "Save up to 40% on cloud & productivity tools.",
+                "link": {
+                  "url": "#action"
+                },
+                "linkLabel": "Claim perks",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "heart",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Referral Rewards",
+                "titleTag": "h3",
+                "text": "Earn 25% recurring credit for invited peers.",
+                "link": {
+                  "url": "#action"
+                },
+                "linkLabel": "Get invite link",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

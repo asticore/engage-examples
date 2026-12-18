@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "slug": "member-events-countdown-replays",
+    "kind": "page",
+    "title": "Live office hours countdown with video replay grid",
+    "category": "member-events",
+    "description": "Upcoming live session banner with countdown timer and RSVP CTA above a three-column past replay grid.",
+    "tags": [
+      "page",
+      "member-events",
+      "events",
+      "replays",
+      "countdown",
+      "video"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}"
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Member Hub"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Hub, Events & Replays, Vault, Account",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "My RSVPs",
+                "url": "#rsvps",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 48,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Next Live Office Hours",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Designing Post-Login Member Hubs",
+                "tag": "h1",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 34
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Join our product team this Thursday at 2:00 PM UTC for live teardowns and member Q&A.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 16,
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "countdown",
+              "props": {
+                "target": "2027-07-15T14:00",
+                "expiredText": "Live stream is starting now.",
+                "units": 4
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "RSVP & add to calendar",
+                "url": "#rsvp",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:conference@800|Live workshop broadcast",
+                "alt": "Live workshop broadcast",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "grid",
+          "gridColumns": 3,
+          "gridColumnsTablet": 2,
+          "gridColumnsMobile": 1,
+          "gridGap": 24,
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:analytics@800|Replay · Retention Triggers",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Replay · Retention Triggers",
+                "titleTag": "h3",
+                "text": "46 min · May 02 · Includes slides",
+                "link": {
+                  "url": "#action"
+                },
+                "linkLabel": "Watch replay",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:payment@800|Replay · Billing & Upgrades",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Replay · Billing & Upgrades",
+                "titleTag": "h3",
+                "text": "39 min · Apr 25 · Includes checklist",
+                "link": {
+                  "url": "#action"
+                },
+                "linkLabel": "Watch replay",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:laptop-code@800|Replay · Design Token QA",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Replay · Design Token QA",
+                "titleTag": "h3",
+                "text": "52 min · Apr 18 · Includes JSON kit",
+                "link": {
+                  "url": "#action"
+                },
+                "linkLabel": "Watch replay",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

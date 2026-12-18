@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "slug": "upgrade-paywall-popup-centered-unlock",
+    "kind": "popup",
+    "title": "Centered tier upgrade paywall modal",
+    "category": "upgrade-paywall-popup",
+    "description": "Modal prompt asking members to upgrade their tier to unlock gated templates, replays, and extra seats.",
+    "tags": [
+      "popup",
+      "upgrade-paywall-popup",
+      "paywall",
+      "upgrade",
+      "modal",
+      "membership"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 28,
+        "paddingRight": 28,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Unlock Pro Access",
+          "modalWidth": 520,
+          "modalStyle": "button",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 520
+        },
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}"
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Pro Member Feature",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Upgrade to unlock this resource",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 26
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Get unlimited access to the full template vault, weekly live clinics, and 5 collaborator seats.",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 15,
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "140+ categorized section & page blueprints"
+                  },
+                  {
+                    "text": "Full HD workshop replays & starter kits"
+                  },
+                  {
+                    "text": "Priority support & partner discounts"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "gap": 8,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Upgrade to Pro ($49/mo)",
+                "url": "#upgrade",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Maybe later",
+                "url": "#close",
+                "variant": "plain",
+                "size": "sm",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

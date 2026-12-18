@@ -1,0 +1,319 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "page",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#e2e8f0"
+      },
+      "columns": [
+        {
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Member Hub"
+              }
+            }
+          ]
+        },
+        {
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Hub, Messages (3), Notifications, Account",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "New Message",
+                "url": "#compose",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 40,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "borderRadius": 12,
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Conversations",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontWeight": 700,
+                "fontSize": 22
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {
+                "placeholder": "Search messages...",
+                "buttonLabel": "Find",
+                "liveResults": true,
+                "maxResults": 6,
+                "showType": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Claire Bennett · Keynote Deck (2m)"
+                  },
+                  {
+                    "text": "Onboarding Team · Welcome! (1h)"
+                  },
+                  {
+                    "text": "Devon Brooks · Token Spec (Yesterday)"
+                  },
+                  {
+                    "text": "Billing Support · Receipt #409 (May 4)"
+                  }
+                ],
+                "marker": "arrow",
+                "iconColour": "#4f46e5",
+                "gap": 8,
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 8,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "borderRadius": 12,
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Direct Thread · Claire Bennett",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Re: Keynote Slides & Q&A Notes",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontWeight": 700,
+                "fontSize": 24
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "showLine": true,
+                "gap": 4,
+                "style": "solid",
+                "weight": 1,
+                "width": 100,
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "Hi! I uploaded the annotated slide deck to the vault—let me know if you need the source SVG files too.",
+                "cite": "Claire Bennett · 10:14 AM",
+                "style": "bar",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "Got them, thank you! Adding the SVG pack to Thursday’s clinic folder now.",
+                "cite": "You · 10:22 AM",
+                "style": "plain",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": true,
+              "heading": "Send Reply",
+              "intro": "Reply directly to Claire Bennett."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "messages-inbox-split-thread",
+    "title": "Split member inbox with thread sidebar and composer",
+    "category": "messages-inbox",
+    "description": "Classic split inbox pairing searchable conversation list on the left with message thread and reply form.",
+    "tags": [
+      "page",
+      "messages-inbox",
+      "messages",
+      "inbox",
+      "split",
+      "chat"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

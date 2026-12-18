@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "slug": "resource-card-icon-badge",
+    "kind": "loop",
+    "title": "Resource card with icon badge and progress bar",
+    "category": "resource-card",
+    "description": "Compact card combining an icon-featured resource block with a subtle reading-progress indicator.",
+    "tags": [
+      "loop",
+      "resource-card",
+      "resource",
+      "card",
+      "icon",
+      "progress"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 18,
+        "paddingRight": 18,
+        "mobile": {
+          "paddingTop": 16,
+          "paddingBottom": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 16
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 380
+        },
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "borderRadius": "{{radius}}"
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "shield",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Security Audit Packet",
+                "titleTag": "h3",
+                "text": "PDF · 18 pages · Includes SOC 2 Type II summary and DPA.",
+                "link": {
+                  "url": "#action"
+                },
+                "linkLabel": "Open packet",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Read progress",
+                "percent": 45,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

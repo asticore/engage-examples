@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "slug": "upgrade-paywall-popup-countdown-offer",
+    "kind": "popup",
+    "title": "Limited-time upgrade paywall modal with countdown",
+    "category": "upgrade-paywall-popup",
+    "description": "Urgency paywall modal featuring an annual upgrade alert, live countdown timer, and instant upgrade CTA.",
+    "tags": [
+      "popup",
+      "upgrade-paywall-popup",
+      "paywall",
+      "countdown",
+      "offer",
+      "modal"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 28,
+        "paddingRight": 28,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Claim Upgrade Offer",
+          "modalWidth": 560,
+          "modalStyle": "button",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 560
+        },
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.primary}}"
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "warning",
+                "title": "Founding Member Upgrade Window",
+                "text": "Lock in 25% off Pro Annual before this cohort closes.",
+                "placement": "inline"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Upgrade before the timer ends",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 26
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "countdown",
+              "props": {
+                "target": "2027-06-30T23:59",
+                "expiredText": "Offer window has closed.",
+                "units": 4
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Claim 25% annual discount",
+                "url": "#upgrade",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

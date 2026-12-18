@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "slug": "schedule-agenda-accordion-sessions",
+    "kind": "section",
+    "title": "Countdown sidebar with expandable track accordion",
+    "category": "schedule-agenda",
+    "description": "Left live event countdown and registration CTA paired with an expandable session track accordion.",
+    "tags": [
+      "section",
+      "schedule-agenda",
+      "schedule",
+      "countdown",
+      "accordion",
+      "events"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1180
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface2}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Starts Soon",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Reserve your track seats",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 30
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "countdown",
+              "props": {
+                "target": "2027-08-20T09:00",
+                "expiredText": "Event is live now.",
+                "units": 4
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "All registered members receive instant calendar invites and HD session replays.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14,
+                "lineHeight": 1.6
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Claim your pass",
+                "url": "#register",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 8,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.bg}}",
+                "textColor": "{{color.text}}",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 0,
+                "paddingBottom": 0,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "mobile": {
+                  "paddingTop": 48,
+                  "paddingBottom": 48
+                },
+                "layout": {
+                  "display": "accordion",
+                  "direction": {
+                    "desktop": "column",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 16,
+                    "mobile": 12
+                  },
+                  "contentWidth": "boxed",
+                  "boxedWidth": 800
+                }
+              },
+              "columns": [
+                {
+                  "label": "Track 1 · Getting Started",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "table",
+                      "props": {
+                        "rows": "Time | Topic | Host\n09:30 | Welcome & Orientation | Claire Bennett\n10:30 | Core Platform Demo | Devon Brooks",
+                        "headerRow": true,
+                        "striped": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Track 2 · Operations & Growth",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "table",
+                      "props": {
+                        "rows": "Time | Topic | Host\n13:00 | Scaling Member Communities | Jonas Lindqvist\n14:30 | Automating Workflows | Priya Nair",
+                        "headerRow": true,
+                        "striped": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Track 3 · Live Critiques",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "table",
+                      "props": {
+                        "rows": "Time | Topic | Host\n16:00 | Live Critique & Office Hours | Full Panel\n17:15 | Networking Mixer | Community Team",
+                        "headerRow": true,
+                        "striped": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

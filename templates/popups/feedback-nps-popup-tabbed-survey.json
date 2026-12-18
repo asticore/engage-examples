@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "slug": "feedback-nps-popup-tabbed-survey",
+    "kind": "popup",
+    "title": "Tabbed feedback modal for rating or feature request",
+    "category": "feedback-nps-popup",
+    "description": "Modal with two interactive tabs letting members submit either a quick NPS rating or a feature idea.",
+    "tags": [
+      "popup",
+      "feedback-nps-popup",
+      "feedback",
+      "nps",
+      "tabs",
+      "modal"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 28,
+        "paddingBottom": 28,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Send Feedback",
+          "modalWidth": 560,
+          "modalStyle": "button",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 560
+        },
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}"
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "We value your feedback",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 24
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.bg}}",
+                "textColor": "{{color.text}}",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 8,
+                "paddingBottom": 8,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "mobile": {
+                  "paddingTop": 48,
+                  "paddingBottom": 48
+                },
+                "layout": {
+                  "display": "tabs",
+                  "tabsAlign": "center",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 24,
+                    "mobile": 16
+                  },
+                  "contentWidth": "boxed",
+                  "boxedWidth": 500
+                }
+              },
+              "columns": [
+                {
+                  "label": "Quick Rating",
+                  "width": 12,
+                  "layout": {
+                    "gap": 12
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "star-rating",
+                      "props": {
+                        "rating": 5,
+                        "scale": 5,
+                        "title": "How likely are you to recommend this portal?",
+                        "align": "center"
+                      }
+                    },
+                    {
+                      "blockType": "form",
+                      "showTitle": false,
+                      "heading": "Optional Comment"
+                    }
+                  ]
+                },
+                {
+                  "label": "Feature Request",
+                  "width": 12,
+                  "layout": {
+                    "gap": 12
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "alert",
+                      "props": {
+                        "kind": "info",
+                        "title": "Vote & Suggest",
+                        "text": "Tell us which template category or integration would save you the most time.",
+                        "placement": "inline"
+                      }
+                    },
+                    {
+                      "blockType": "form",
+                      "showTitle": false,
+                      "heading": "Request a Feature"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

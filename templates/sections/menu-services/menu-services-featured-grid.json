@@ -1,0 +1,337 @@
+{
+  "meta": {
+    "slug": "menu-services-featured-grid",
+    "kind": "section",
+    "title": "Featured photo sidebar with four-card service menu",
+    "category": "menu-services",
+    "description": "Left spotlight image and opening hours paired with a two-by-two grid of featured service cards.",
+    "tags": [
+      "section",
+      "menu-services",
+      "services",
+      "menu",
+      "grid",
+      "hours"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "width": 4,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:salon@800|Studio service environment",
+                "alt": "Studio service environment",
+                "ratio": "3:4",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "business-hours",
+              "props": {
+                "title": "Studio Hours",
+                "rows": [
+                  {
+                    "day": "mon",
+                    "open": "09:00",
+                    "close": "18:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "tue",
+                    "open": "09:00",
+                    "close": "18:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "wed",
+                    "open": "09:00",
+                    "close": "18:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "thu",
+                    "open": "09:00",
+                    "close": "19:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "fri",
+                    "open": "09:00",
+                    "close": "17:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "sat",
+                    "open": "10:00",
+                    "close": "15:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "sun",
+                    "open": "",
+                    "close": "",
+                    "closed": true
+                  }
+                ],
+                "timezone": "UTC",
+                "showStatus": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Schedule appointment",
+                "url": "#book",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "width": 8,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Curated Treatments",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Signature care & express sessions",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 32
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.bg}}",
+                "textColor": "{{color.text}}",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 12,
+                "paddingBottom": 0,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "mobile": {
+                  "paddingTop": 48,
+                  "paddingBottom": 48
+                },
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 2,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 20,
+                  "contentWidth": "boxed",
+                  "boxedWidth": 800
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "clock",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Express Refresh · $65",
+                        "titleTag": "h3",
+                        "text": "30-minute targeted session for busy schedules.",
+                        "link": {
+                          "url": "#action"
+                        },
+                        "linkLabel": "Book 30m",
+                        "layout": "top",
+                        "align": "left",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "sparkle",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Deep Restoration · $140",
+                        "titleTag": "h3",
+                        "text": "75-minute comprehensive treatment and aftercare plan.",
+                        "link": {
+                          "url": "#action"
+                        },
+                        "linkLabel": "Book 75m",
+                        "layout": "top",
+                        "align": "left",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "heart",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Wellness Diagnostic · $95",
+                        "titleTag": "h3",
+                        "text": "45-minute assessment with personalized recommendations.",
+                        "link": {
+                          "url": "#action"
+                        },
+                        "linkLabel": "Book 45m",
+                        "layout": "top",
+                        "align": "left",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "gift",
+                        "imageRatio": "16:9",
+                        "imageFit": "cover",
+                        "title": "Monthly Membership · $199",
+                        "titleTag": "h3",
+                        "text": "Two full sessions monthly plus priority booking access.",
+                        "link": {
+                          "url": "#action"
+                        },
+                        "linkLabel": "Join club",
+                        "layout": "top",
+                        "align": "left",
+                        "iconSize": 36,
+                        "iconColour": "{{color.primary}}",
+                        "bgColour": "{{color.surface}}",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

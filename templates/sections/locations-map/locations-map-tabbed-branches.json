@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "slug": "locations-map-tabbed-branches",
+    "kind": "section",
+    "title": "Tabbed multi-branch locator with maps and hours",
+    "category": "locations-map",
+    "description": "Interactive branch tabs displaying dedicated opening hours, contact notes, and map for each site.",
+    "tags": [
+      "section",
+      "locations-map",
+      "locations",
+      "tabs",
+      "branches",
+      "map"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 40,
+          "paddingBottom": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 920
+        }
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "left"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Store Finder",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Choose your nearest branch",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700,
+                "fontSize": 36
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Select a location tab to inspect local hours, amenities, and directions.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 16,
+                "lineHeight": 1.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 8,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "tabs",
+          "tabsAlign": "start",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Northside Branch",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.bg}}",
+                "textColor": "{{color.text}}",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 24,
+                "paddingBottom": 24,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "mobile": {
+                  "paddingTop": 48,
+                  "paddingBottom": 48
+                },
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 28,
+                    "mobile": 16
+                  },
+                  "alignItems": "start",
+                  "contentWidth": "boxed",
+                  "boxedWidth": 1120
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 14
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": "{{radius}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "business-hours",
+                      "props": {
+                        "title": "Northside Hours",
+                        "rows": [
+                          {
+                            "day": "mon",
+                            "open": "09:00",
+                            "close": "18:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "tue",
+                            "open": "09:00",
+                            "close": "18:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "wed",
+                            "open": "09:00",
+                            "close": "18:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "thu",
+                            "open": "09:00",
+                            "close": "19:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "fri",
+                            "open": "09:00",
+                            "close": "17:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "sat",
+                            "open": "10:00",
+                            "close": "15:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "sun",
+                            "open": "",
+                            "close": "",
+                            "closed": true
+                          }
+                        ],
+                        "timezone": "UTC",
+                        "showStatus": true
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "list",
+                      "props": {
+                        "items": [
+                          {
+                            "text": "Step-free ground entrance"
+                          },
+                          {
+                            "text": "Express pickup counter"
+                          },
+                          {
+                            "text": "Bike racks out front"
+                          }
+                        ],
+                        "marker": "check",
+                        "iconColour": "{{color.primary}}",
+                        "gap": 8,
+                        "align": "left"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "map",
+                      "props": {
+                        "address": "210 North Ave, Chicago, IL",
+                        "zoom": 14,
+                        "height": 340,
+                        "title": "Northside Branch"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Harborview Branch",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.bg}}",
+                "textColor": "{{color.text}}",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 24,
+                "paddingBottom": 24,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "mobile": {
+                  "paddingTop": 48,
+                  "paddingBottom": 48
+                },
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 28,
+                    "mobile": 16
+                  },
+                  "alignItems": "start",
+                  "contentWidth": "boxed",
+                  "boxedWidth": 1120
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 14
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": "{{radius}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "business-hours",
+                      "props": {
+                        "title": "Harborview Hours",
+                        "rows": [
+                          {
+                            "day": "mon",
+                            "open": "09:00",
+                            "close": "18:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "tue",
+                            "open": "09:00",
+                            "close": "18:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "wed",
+                            "open": "09:00",
+                            "close": "18:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "thu",
+                            "open": "09:00",
+                            "close": "19:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "fri",
+                            "open": "09:00",
+                            "close": "17:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "sat",
+                            "open": "10:00",
+                            "close": "15:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "sun",
+                            "open": "",
+                            "close": "",
+                            "closed": true
+                          }
+                        ],
+                        "timezone": "UTC",
+                        "showStatus": true
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "list",
+                      "props": {
+                        "items": [
+                          {
+                            "text": "Private consultation rooms"
+                          },
+                          {
+                            "text": "Complimentary espresso bar"
+                          }
+                        ],
+                        "marker": "check",
+                        "iconColour": "{{color.primary}}",
+                        "gap": 8,
+                        "align": "left"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "map",
+                      "props": {
+                        "address": "88 Harbor Way, Seattle, WA",
+                        "zoom": 14,
+                        "height": 340,
+                        "title": "Harborview Branch"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Midtown Branch",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.bg}}",
+                "textColor": "{{color.text}}",
+                "fontFamily": "{{font.body}}",
+                "paddingTop": 24,
+                "paddingBottom": 24,
+                "paddingLeft": 0,
+                "paddingRight": 0,
+                "mobile": {
+                  "paddingTop": 48,
+                  "paddingBottom": 48
+                },
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 28,
+                    "mobile": 16
+                  },
+                  "alignItems": "start",
+                  "contentWidth": "boxed",
+                  "boxedWidth": 1120
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "layout": {
+                    "gap": 14
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": "{{radius}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "business-hours",
+                      "props": {
+                        "title": "Midtown Hours",
+                        "rows": [
+                          {
+                            "day": "mon",
+                            "open": "09:00",
+                            "close": "18:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "tue",
+                            "open": "09:00",
+                            "close": "18:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "wed",
+                            "open": "09:00",
+                            "close": "18:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "thu",
+                            "open": "09:00",
+                            "close": "19:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "fri",
+                            "open": "09:00",
+                            "close": "17:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "sat",
+                            "open": "10:00",
+                            "close": "15:00",
+                            "closed": false
+                          },
+                          {
+                            "day": "sun",
+                            "open": "",
+                            "close": "",
+                            "closed": true
+                          }
+                        ],
+                        "timezone": "UTC",
+                        "showStatus": true
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "list",
+                      "props": {
+                        "items": [
+                          {
+                            "text": "Late Thursday appointments"
+                          },
+                          {
+                            "text": "Weekend showroom access"
+                          }
+                        ],
+                        "marker": "check",
+                        "iconColour": "{{color.primary}}",
+                        "gap": 8,
+                        "align": "left"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "map",
+                      "props": {
+                        "address": "450 Peachtree St, Atlanta, GA",
+                        "zoom": 14,
+                        "height": 340,
+                        "title": "Midtown Branch"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

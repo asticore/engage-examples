@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "slug": "perk-card-compact-grid",
+    "kind": "loop",
+    "title": "Compact perk card with icon, divider and terms",
+    "category": "perk-card",
+    "description": "Clean icon-headed perk card separated by a subtle divider from redemption eligibility terms.",
+    "tags": [
+      "loop",
+      "perk-card",
+      "perk",
+      "card",
+      "compact",
+      "terms"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 18,
+        "paddingRight": 18,
+        "mobile": {
+          "paddingTop": 16,
+          "paddingBottom": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 16
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 380
+        },
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "borderRadius": "{{radius}}"
+      },
+      "columns": [
+        {
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "gift",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "MailCraft · 3 Months Free",
+                "titleTag": "h3",
+                "text": "Automated transactional emails and member digests · Code: CRAFT3M",
+                "link": {
+                  "url": "#action"
+                },
+                "linkLabel": "Redeem perk",
+                "layout": "top",
+                "align": "left",
+                "iconSize": 36,
+                "iconColour": "{{color.primary}}",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "showLine": true,
+                "gap": 4,
+                "style": "solid",
+                "weight": 1,
+                "width": 100,
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Eligible for active Pro & Team members. New accounts only.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 13,
+                "lineHeight": 1.6
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
