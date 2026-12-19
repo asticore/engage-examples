@@ -2052,7 +2052,7 @@
     const st = variant === 'secondary'
       ? `border:2px solid ${CTX.colorCount >= 2 ? accent : 'currentColor'};color:inherit;background:transparent`
       : variant === 'plain'
-        ? `color:${p};background:transparent;padding-left:0;padding-right:0;text-decoration:underline`
+        ? `color:inherit;background:transparent;padding-left:0;padding-right:0;text-decoration:underline`
         : `${useGrad ? `background:linear-gradient(135deg,${p},${sec})` : `background:${p}`};color:${on};border:2px solid ${p}`;
     return `<button type="button" class="btn demo-btn" ${extraAttr} style="padding:${pad};font-size:${fs}px;${st}">${esc(text)}</button>`;
   };
@@ -2214,7 +2214,7 @@
       return `<div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span>${esc(p.title)}</span><span>${p.showPercent === false ? '' : num(p.percent) + '%'}</span></div><div style="height:8px;border-radius:9px;background:${CTX.c.border || '#e5e7eb'}"><div style="width:${num(p.percent)}%;height:100%;border-radius:9px;background:${barCol}"></div></div></div>`;
     },
     'image-box': (p) => `<div style="${al(p.align)}">${imgBox(urlOf(p.image) || p.url, '4:3')}<h3 class="h" style="font-size:20px;margin-top:12px">${esc(p.title)}</h3><p class="muted" style="margin:6px 0 0">${esc(p.text)}</p></div>`,
-    countdown: () => `<div class="live-countdown" data-secs="1068330" style="display:flex;gap:16px;justify-content:center">${['Days', 'Hours', 'Mins', 'Secs'].map((u, i) => `<div style="text-align:center;padding:14px 18px;border-radius:10px;background:${CTX.c.surface2 || '#eee'};${CTX.colorCount >= 3 ? `border-top:3px solid ${CTX.c.secondary};` : ''}"><div class="big cd-val" data-unit="${i}" style="font-size:32px;${CTX.colorCount >= 2 ? `color:${i % 2 === 1 ? CTX.c.accent : CTX.primary}` : ''}">${String([12, 8, 45, 30][i]).padStart(2, '0')}</div><div class="muted" style="font-size:12px">${u}</div></div>`).join('')}</div>`,
+    countdown: () => `<div class="live-countdown" data-secs="1068330" style="display:flex;gap:16px;justify-content:center">${['Days', 'Hours', 'Mins', 'Secs'].map((u, i) => `<div style="text-align:center;padding:14px 18px;border-radius:10px;background:${CTX.c.surface2 || '#eee'};color:${CTX.c.text || '#0f172a'};${CTX.colorCount >= 3 ? `border-top:3px solid ${CTX.c.secondary};` : ''}"><div class="big cd-val" data-unit="${i}" style="font-size:32px;color:${CTX.colorCount >= 2 ? (i % 2 === 1 ? CTX.c.accent : CTX.primary) : (CTX.primary || CTX.c.text || '#0f172a')}">${String([12, 8, 45, 30][i]).padStart(2, '0')}</div><div class="muted" style="font-size:12px">${u}</div></div>`).join('')}</div>`,
     table: (p) => `<table class="tbl">${lines(p.rows).map((r, i) => `<tr>${r.split('|').map((c) => (i === 0 && p.headerRow !== false ? `<th>${esc(c.trim())}</th>` : `<td>${esc(c.trim())}</td>`)).join('')}</tr>`).join('')}</table>`,
     timeline: (p) => `<div style="border-left:2px solid ${CTX.colorCount >= 3 ? CTX.c.secondary : CTX.primary};padding-left:20px">${(p.items || []).map((it) => `<div style="margin-bottom:20px"><b style="color:${accentOrPrimary()}">${esc(it.date)}</b><div style="font-weight:700">${esc(it.title)}</div><div class="muted">${esc(it.text)}</div></div>`).join('')}</div>`,
     reviews: (p) => `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">${(p.items || []).map((it) => cardBox(`<div style="padding:18px">${stars(Number(it.rating))}<p style="margin:8px 0">${esc(it.text)}</p><b>${esc(it.name)}</b></div>`)).join('')}</div>`,
