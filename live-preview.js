@@ -2404,11 +2404,14 @@
       ? `<div class="site-page-bar"><strong>Pages:</strong> ${item.pages.map((pg, i) => `<button type="button" class="site-page-btn${i === 0 ? ' on' : ''}" data-site-page="${i}">${esc(pg.title || ('Page ' + (i + 1)))}</button>`).join('')}</div>` +
         item.pages.map((pg, i) => `<div class="site-page-view" data-site-page-view="${i}"${i ? ' hidden' : ''}>${(pg.tree || []).map((s) => section(s)).join('')}</div>`).join('')
       : (item.tree || []).map((s) => section(s)).join('');
+    const kind = item.kind || item.meta?.kind || '';
+    const centerV = !isMultiPage && kind !== 'page' && kind !== 'site-template';
     const bodyFont = fontStack(st.fonts?.body) || fontStack('inter');
     const fieldBg = st.theme === 'dark' ? (st.colors.surface || '#111827') : '#fff';
     const fieldCol = st.theme === 'dark' ? (st.colors.text || '#f8fafc') : '#0f172a';
     return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${fontsUrl}"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asticore/shine@main/dist/shine.min.css"><script src="https://cdn.jsdelivr.net/gh/asticore/spark@main/dist/spark.auto.min.js" defer></script><style>
 *{box-sizing:border-box}html,body{margin:0}body{width:100%;font-family:${bodyFont};background:${st.colors.bg};color:${st.colors.text};line-height:1.55;font-size:16px}
+body.center-v{min-height:100vh;display:flex;flex-direction:column;justify-content:center;justify-content:safe center}
 .blk{position:relative;overflow:hidden}.blk>div:first-child,.col>*{position:relative;z-index:1}
 .layer{position:absolute;inset:0;pointer-events:none;z-index:0}.div{position:absolute;left:0;width:100%;z-index:0;display:block}
 .particles i{position:absolute;border-radius:50%;background:currentColor;opacity:.5}
@@ -2442,7 +2445,7 @@
 .site-page-btn:hover{border-color:${st.colors.primary}}
 .site-page-btn.on{background:${st.colors.primary};color:${st.colors.onPrimary || '#fff'};border-color:${st.colors.primary}}
 .site-page-view[hidden]{display:none}
-</style></head><body>${body}<div id="demo-toast" class="demo-toast"></div><script>
+</style></head><body${centerV ? ' class="center-v"' : ''}>${body}<div id="demo-toast" class="demo-toast"></div><script>
 const toast = (msg) => {
   const el = document.getElementById('demo-toast');
   el.textContent = msg;
