@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "slug": "stats-animated-particles-kpi",
+    "kind": "section",
+    "title": "KPI metrics band with particles and wave divider",
+    "category": "stats",
+    "description": "Four-column counter grid framed by floating background particles and a flowing bottom wave shape divider.",
+    "tags": [
+      "stats",
+      "animated",
+      "particles",
+      "shape-divider",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 96,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "particles",
+        "bgEffectColor": "{{color.accent}}",
+        "bgEffectIntensity": 60,
+        "dividerBottom": "waves",
+        "dividerBottomHeight": 52,
+        "dividerBottomColor": "{{color.bg}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "KPI 1",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 98,
+                "suffix": "%",
+                "title": "Customer satisfaction",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "KPI 2",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 120,
+                "suffix": "k",
+                "title": "Monthly active views",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "KPI 3",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 4.9,
+                "decimals": 1,
+                "suffix": "/5",
+                "title": "Average rating",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "KPI 4",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 24,
+                "suffix": "/7",
+                "title": "Live reliability",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

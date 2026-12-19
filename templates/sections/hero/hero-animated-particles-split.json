@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "slug": "hero-animated-particles-split",
+    "kind": "section",
+    "title": "Split hero with animated particles and wave divider",
+    "category": "hero",
+    "description": "Two-column hero featuring floating particles backdrop, animated bottom wave divider, dual CTAs, and media preview.",
+    "tags": [
+      "hero",
+      "animated",
+      "particles",
+      "shape-divider",
+      "split",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 116,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "particles",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectIntensity": 65,
+        "dividerBottom": "wave",
+        "dividerBottomHeight": 64,
+        "dividerBottomColor": "{{color.surface2}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 24
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Copy",
+          "width": 6,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Kinetic design",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Launch faster with living motion",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 44,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Combine drifting ambient particles and smooth wave transitions that adapt automatically to your active palette."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Start building",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Media",
+          "width": 6,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:workspace",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 16,
+                "boxShadow": "lg"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "slug": "announcement-animated-marquee-strip",
+    "kind": "section",
+    "title": "Scrolling marquee announcement strip with CTA",
+    "category": "announcement",
+    "description": "Continuous looping ticker strip with accent separators and a crisp action button that pauses on hover.",
+    "tags": [
+      "announcement",
+      "animated",
+      "marquee",
+      "banner",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "gradient",
+        "bgGradientAngle": 90,
+        "bgGradientFrom": "{{color.primary}}",
+        "bgGradientTo": "{{color.secondary}}",
+        "textColor": "#ffffff",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 20,
+        "paddingRight": 20,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 10
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Ticker",
+          "width": 9,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "New release live now\nInteractive wave dividers\nFloating particle layers\nMulti-color palette switching"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Explore now",
+                "variant": "secondary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

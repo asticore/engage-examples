@@ -1959,11 +1959,17 @@
     else if (num(d.bgOverlay) && d.bgType === 'image') h += `<div class="layer" style="background:#000;opacity:${d.bgOverlay / 100}"></div>`;
     const fx = d.bgEffect, c1 = color(d.bgEffectColor) || CTX.primary, c2 = color(d.bgEffectColor2) || CTX.c.secondary, k = num(d.bgEffectIntensity, 50) / 100;
     if (fx === 'aurora' || fx === 'mesh' || fx === 'gradient-shift')
-      h += `<div class="layer" style="opacity:${0.25 + k * 0.5};background:radial-gradient(40% 50% at 20% 25%,${c1},transparent 70%),radial-gradient(35% 45% at 80% 30%,${c2},transparent 70%),radial-gradient(40% 50% at 55% 90%,${c1},transparent 70%);filter:blur(30px)"></div>`;
+      h += `<div class="layer fx-aurora" style="opacity:${0.3 + k * 0.5};background:radial-gradient(40% 50% at 20% 25%,${c1},transparent 70%),radial-gradient(35% 45% at 80% 30%,${c2},transparent 70%),radial-gradient(40% 50% at 55% 90%,${c1},transparent 70%);filter:blur(30px)"></div>`;
     else if (fx === 'particles') {
       let dots = '';
-      for (let i = 0; i < 28; i++) dots += `<i style="left:${(i * 37 + 11) % 97}%;top:${(i * 53 + 7) % 93}%;width:${3 + (i % 3) * 2}px;height:${3 + (i % 3) * 2}px"></i>`;
-      h += `<div class="layer particles" style="color:${c1}">${dots}</div>`;
+      for (let i = 0; i < 28; i++) {
+        const dur = (5 + (i % 6) * 1.4).toFixed(1);
+        const del = (-((i * 0.7) % 6)).toFixed(1);
+        const dx = ((i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 6));
+        const dy = -(16 + (i % 5) * 8);
+        dots += `<i style="left:${(i * 37 + 11) % 97}%;top:${(i * 53 + 7) % 93}%;width:${4 + (i % 3) * 2}px;height:${4 + (i % 3) * 2}px;--dx:${dx}px;--dy:${dy}px;animation-duration:${dur}s;animation-delay:${del}s"></i>`;
+      }
+      h += `<div class="layer particles fx-particles" style="color:${c1}">${dots}</div>`;
     } else if (fx === 'dots') h += `<div class="layer" style="opacity:.35;background-image:radial-gradient(${c1} 1.5px,transparent 1.5px);background-size:${num(d.dotSpacing, 22)}px ${num(d.dotSpacing, 22)}px"></div>`;
     else if (fx === 'grid') h += `<div class="layer" style="opacity:.25;background-image:linear-gradient(${c1} 1px,transparent 1px),linear-gradient(90deg,${c1} 1px,transparent 1px);background-size:${num(d.gridSize, 48)}px ${num(d.gridSize, 48)}px"></div>`;
     else if (fx === 'grain') h += `<div class="layer" style="opacity:.08;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/3px 3px"></div>`;
@@ -1976,8 +1982,16 @@
         tilt: 'M0 120 L1200 0 V120Z', slant: 'M0 120 L1200 0 V120Z', curve: 'M0 120 Q600 -40 1200 120Z', 'curve-asym': 'M0 120 Q400 -20 1200 100 V120Z',
         triangle: 'M0 120 H520 L600 20 L680 120 H1200 V120Z', arrow: 'M0 120 H540 L600 40 L660 120 H1200Z', zigzag: 'M0 120 L100 50 L200 120 L300 50 L400 120 L500 50 L600 120 L700 50 L800 120 L900 50 L1000 120 L1100 50 L1200 120Z',
       };
+      const isWave = shape === 'wave' || shape === 'waves';
       const p = paths[shape] || paths.wave, flip = d[`divider${pos}Flip`] ? 'scaleX(-1)' : '';
-      h += `<svg class="div" viewBox="0 0 1200 120" preserveAspectRatio="none" style="${pos === 'Top' ? 'top:-1px' : 'bottom:-1px'};height:${hgt}px;transform:${pos === 'Top' ? 'rotate(180deg) ' : ''}${flip}"><path d="${p}" fill="${col}"/></svg>`;
+      if (isWave) {
+        const wavePath = shape === 'waves'
+          ? 'M0 70 C150 20 300 110 450 60 S750 10 900 60 S1100 100 1200 70 C1350 20 1500 110 1650 60 S1950 10 2100 60 S2300 100 2400 70 V120 H0Z'
+          : 'M0 60 C200 0 400 120 600 60 S1000 0 1200 60 C1400 0 1600 120 1800 60 S2200 0 2400 60 V120 H0Z';
+        h += `<svg class="div fx-wave" viewBox="0 0 2400 120" preserveAspectRatio="none" style="${pos === 'Top' ? 'top:-1px' : 'bottom:-1px'};height:${hgt}px;width:200%;transform:${pos === 'Top' ? 'rotate(180deg) ' : ''}${flip}"><path d="${wavePath}" fill="${col}"/></svg>`;
+      } else {
+        h += `<svg class="div" viewBox="0 0 1200 120" preserveAspectRatio="none" style="${pos === 'Top' ? 'top:-1px' : 'bottom:-1px'};height:${hgt}px;transform:${pos === 'Top' ? 'rotate(180deg) ' : ''}${flip}"><path d="${p}" fill="${col}"/></svg>`;
+      }
     }
     return h;
   }
@@ -2200,20 +2214,26 @@
       return `<div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span>${esc(p.title)}</span><span>${p.showPercent === false ? '' : num(p.percent) + '%'}</span></div><div style="height:8px;border-radius:9px;background:${CTX.c.border || '#e5e7eb'}"><div style="width:${num(p.percent)}%;height:100%;border-radius:9px;background:${barCol}"></div></div></div>`;
     },
     'image-box': (p) => `<div style="${al(p.align)}">${imgBox(urlOf(p.image) || p.url, '4:3')}<h3 class="h" style="font-size:20px;margin-top:12px">${esc(p.title)}</h3><p class="muted" style="margin:6px 0 0">${esc(p.text)}</p></div>`,
-    countdown: () => `<div style="display:flex;gap:16px;justify-content:center">${['Days', 'Hours', 'Mins', 'Secs'].map((u, i) => `<div style="text-align:center;padding:14px 18px;border-radius:10px;background:${CTX.c.surface2 || '#eee'};${CTX.colorCount >= 3 ? `border-top:3px solid ${CTX.c.secondary};` : ''}"><div class="big" style="font-size:32px;${CTX.colorCount >= 2 ? `color:${i % 2 === 1 ? CTX.c.accent : CTX.primary}` : ''}">${[12, 8, 45, 30][i]}</div><div class="muted" style="font-size:12px">${u}</div></div>`).join('')}</div>`,
+    countdown: () => `<div class="live-countdown" data-secs="1068330" style="display:flex;gap:16px;justify-content:center">${['Days', 'Hours', 'Mins', 'Secs'].map((u, i) => `<div style="text-align:center;padding:14px 18px;border-radius:10px;background:${CTX.c.surface2 || '#eee'};${CTX.colorCount >= 3 ? `border-top:3px solid ${CTX.c.secondary};` : ''}"><div class="big cd-val" data-unit="${i}" style="font-size:32px;${CTX.colorCount >= 2 ? `color:${i % 2 === 1 ? CTX.c.accent : CTX.primary}` : ''}">${String([12, 8, 45, 30][i]).padStart(2, '0')}</div><div class="muted" style="font-size:12px">${u}</div></div>`).join('')}</div>`,
     table: (p) => `<table class="tbl">${lines(p.rows).map((r, i) => `<tr>${r.split('|').map((c) => (i === 0 && p.headerRow !== false ? `<th>${esc(c.trim())}</th>` : `<td>${esc(c.trim())}</td>`)).join('')}</tr>`).join('')}</table>`,
     timeline: (p) => `<div style="border-left:2px solid ${CTX.colorCount >= 3 ? CTX.c.secondary : CTX.primary};padding-left:20px">${(p.items || []).map((it) => `<div style="margin-bottom:20px"><b style="color:${accentOrPrimary()}">${esc(it.date)}</b><div style="font-weight:700">${esc(it.title)}</div><div class="muted">${esc(it.text)}</div></div>`).join('')}</div>`,
     reviews: (p) => `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">${(p.items || []).map((it) => cardBox(`<div style="padding:18px">${stars(Number(it.rating))}<p style="margin:8px 0">${esc(it.text)}</p><b>${esc(it.name)}</b></div>`)).join('')}</div>`,
     video: () => `<div style="aspect-ratio:16/9;background:#0f172a;border-radius:${CTX.radius}px;display:flex;align-items:center;justify-content:center"><button type="button" class="demo-btn" aria-label="Play video" style="width:64px;height:64px;border-radius:50%;border:${CTX.colorCount >= 2 ? `3px solid ${CTX.c.accent}` : 0};background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;color:#111;font-size:24px;cursor:pointer">▶</button></div>`,
     'dual-heading': (p) => `<${p.tag || 'h2'} class="h" style="${al(p.align)};font-size:${HSIZE[p.tag || 'h2']}px">${esc(p.first)} <span style="color:${CTX.colorCount >= 2 ? CTX.c.accent : (color(p.color) || CTX.primary)}">${esc(p.second)}</span></${p.tag || 'h2'}>`,
     'flip-box': (p) => cardBox(`<div style="padding:32px;text-align:center;min-height:${num(p.height, 220)}px;color:${accentOrPrimary()}">${icon(p.icon, 40)}<h3 class="h" style="font-size:20px;color:${CTX.c.text}">${esc(p.frontTitle)}</h3><p class="muted">${esc(p.frontText)}</p></div>`, p),
-    'image-carousel': (p) => `<div style="display:grid;grid-template-columns:repeat(${num(p.visible, 1)},1fr);gap:12px">${faux(num(p.visible, 1), (i) => imgBox(urlOf((p.images || [])[i]), p.ratio || '16:9'))}</div>`,
+    'image-carousel': (p) => {
+      const pv = Math.max(1, num(p.visible, 1));
+      const imgs = (p.images || []).map(urlOf).filter(Boolean);
+      const total = Math.max(imgs.length, pv + 2, 3);
+      return `<div class="live-carousel" data-per-view="${pv}" data-idx="0" style="position:relative;overflow:hidden"><div class="carousel-track" style="display:flex;gap:12px;transition:transform .35s ease">${faux(total, (i) => `<div style="flex:0 0 calc((100% - ${(pv - 1) * 12}px) / ${pv});min-width:0">${imgBox(imgs[i % Math.max(imgs.length, 1)], p.ratio || '16:9')}</div>`)}</div><button type="button" class="arrow arrow-prev" style="left:10px" aria-label="Previous slide">‹</button><button type="button" class="arrow arrow-next" style="right:10px" aria-label="Next slide">›</button></div>`;
+    },
     'text-ticker': (p) => {
       const items = lines(p.items);
       const sep = CTX.colorCount >= 2
-        ? `<span style="color:${CTX.c.accent};margin:0 10px">•</span>`
-        : '  •  ';
-      return `<div style="overflow:hidden;white-space:nowrap;font-weight:600">${items.map((it) => esc(it)).join(sep)}</div>`;
+        ? `<span style="color:${CTX.c.accent};margin:0 14px">•</span>`
+        : '<span style="margin:0 14px;opacity:.6">•</span>';
+      const chunk = items.map((it) => `<span>${esc(it)}</span>`).join(sep) + sep;
+      return `<div class="fx-marquee" style="overflow:hidden;white-space:nowrap;font-weight:600"><div class="fx-marquee-track">${chunk}${chunk}</div></div>`;
     },
     breadcrumbs: () => `<div class="muted" style="font-size:14px">Home / Section / <span style="color:${accentOrPrimary()};font-weight:600">Page</span></div>`,
     'search-box': () => `<input class="field" type="search" placeholder="Search…" style="width:100%">`,
@@ -2414,7 +2434,18 @@
 body.center-v{min-height:100vh;display:flex;flex-direction:column;justify-content:center;justify-content:safe center}
 .blk{position:relative;overflow:hidden}.blk>div:first-child,.col>*{position:relative;z-index:1}
 .layer{position:absolute;inset:0;pointer-events:none;z-index:0}.div{position:absolute;left:0;width:100%;z-index:0;display:block}
-.particles i{position:absolute;border-radius:50%;background:currentColor;opacity:.5}
+.particles i{position:absolute;border-radius:50%;background:currentColor;opacity:.55}
+.fx-aurora{animation:fxAurora 12s ease-in-out infinite alternate;transform-origin:center}
+@keyframes fxAurora{0%{transform:scale(1) translate3d(-2%,-2%,0) rotate(0deg)}100%{transform:scale(1.16) translate3d(3%,2%,0) rotate(4deg)}}
+.fx-particles i{animation:fxFloat 7s ease-in-out infinite alternate}
+@keyframes fxFloat{0%{transform:translate3d(0,0,0) scale(.9);opacity:.35}100%{transform:translate3d(var(--dx,14px),var(--dy,-24px),0) scale(1.25);opacity:.85}}
+.fx-wave{animation:fxWave 10s linear infinite}
+@keyframes fxWave{0%{margin-left:0}100%{margin-left:-100%}}
+.fx-marquee-track{display:inline-flex;align-items:center;animation:fxMarquee 22s linear infinite}
+.fx-marquee:hover .fx-marquee-track{animation-play-state:paused}
+@keyframes fxMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.el:hover .card{transition:transform .2s ease,box-shadow .2s ease}
+@media (prefers-reduced-motion:reduce){.fx-aurora,.fx-particles i,.fx-wave,.fx-marquee-track{animation:none}}
 .col{display:flex;flex-direction:column;min-width:0}.el{position:relative}
 .h{margin:0;font-family:inherit;color:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit}
 .el .h{line-height:1.2}.el [style*="font-size:inherit"]{line-height:inherit}
@@ -2529,6 +2560,20 @@ document.addEventListener('submit', (e) => {
   e.preventDefault();
   toast('Form submitted (interactive preview)');
 });
+setInterval(() => {
+  document.querySelectorAll('.live-countdown').forEach((cd) => {
+    let s = Math.max(0, Number(cd.dataset.secs || 0) - 1);
+    cd.dataset.secs = String(s);
+    const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    const m = Math.floor(s / 60); s %= 60;
+    const vals = [d, h, m, s];
+    cd.querySelectorAll('.cd-val').forEach((el) => {
+      const i = Number(el.dataset.unit);
+      if (vals[i] !== undefined) el.textContent = String(vals[i]).padStart(2, '0');
+    });
+  });
+}, 1000);
 </script></body></html>`;
   };
 

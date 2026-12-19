@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "slug": "cta-animated-particles-band",
+    "kind": "section",
+    "title": "CTA band with animated particles and wave edge",
+    "category": "cta",
+    "description": "Full-width call-to-action strip featuring drifting particles over a primary-to-secondary gradient and animated wave divider.",
+    "tags": [
+      "cta",
+      "animated",
+      "particles",
+      "shape-divider",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "gradient",
+        "bgGradientAngle": 135,
+        "bgGradientFrom": "{{color.primary}}",
+        "bgGradientTo": "{{color.secondary}}",
+        "textColor": "#ffffff",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 80,
+        "paddingBottom": 108,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "particles",
+        "bgEffectColor": "#ffffff",
+        "bgEffectIntensity": 70,
+        "dividerBottom": "wave",
+        "dividerBottomHeight": 56,
+        "dividerBottomColor": "{{color.bg}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 18
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Copy",
+          "width": 8,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Ready to ship with motion?",
+                "tag": "h2",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 36,
+                "fontWeight": 800,
+                "textColor": "#ffffff"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Drop animated hero, CTA, and ticker sections directly into your next project."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "textColor": "#f8fafc"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Action",
+          "width": 4,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Get started free",
+                "variant": "secondary",
+                "size": "lg",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

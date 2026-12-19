@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "slug": "hero-animated-wave-aurora",
+    "kind": "section",
+    "title": "Aurora gradient hero with dual animated waves",
+    "category": "hero",
+    "description": "Centered hero combining drifting aurora glow, top and bottom animated wave shape dividers, and countdown launch timer.",
+    "tags": [
+      "hero",
+      "animated",
+      "aurora",
+      "shape-divider",
+      "countdown",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 104,
+        "paddingBottom": 116,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "aurora",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectColor2": "{{color.secondary}}",
+        "bgEffectIntensity": 60,
+        "dividerTop": "waves",
+        "dividerTopHeight": 48,
+        "dividerTopColor": "{{color.surface2}}",
+        "dividerBottom": "wave",
+        "dividerBottomHeight": 64,
+        "dividerBottomColor": "{{color.surface}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 960
+        }
+      },
+      "columns": [
+        {
+          "label": "Main",
+          "width": 12,
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Live release countdown",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Layered aurora and animated wave transitions",
+                "tag": "h1",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 44,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "countdown",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Reserve early access",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -187,6 +187,10 @@ function extractColorsAndEffects(tree, style, theme, meta, pages) {
     for (const b of n.blocks || []) walk(b)
   }
   for (const s of tree || []) walk(s)
+  const ANIMATED_EFFECTS = new Set(['particles', 'aurora', 'shape-divider', 'marquee', 'parallax', 'glow', 'countdown', 'flip-card'])
+  if ([...effects].some((ef) => ANIMATED_EFFECTS.has(ef)) || (meta.tags || []).includes('animated')) {
+    effects.add('animated')
+  }
   return {
     colors: [...colors].sort(),
     shade: theme === 'dark' ? 'dark' : 'light',
