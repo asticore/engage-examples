@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "slug": "hero-duotone-editorial",
+    "kind": "section",
+    "category": "hero",
+    "title": "Editorial duotone hero with highlight headline",
+    "description": "Bold primary-surface editorial hero featuring an accent-highlighted headline, secondary metric strip, and portrait showcase photo.",
+    "tags": [
+      "hero",
+      "multi-color",
+      "split",
+      "photo",
+      "counter",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.primary}}",
+        "textColor": "{{color.onPrimary}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Editorial Copy",
+          "width": 8,
+          "layout": {
+            "gap": 22,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Editorial Showcase",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.secondary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Craft digital stories with unmistakable clarity",
+                "tag": "h1",
+                "align": "left",
+                "effect": "highlight",
+                "markerPhrase": "unmistakable clarity",
+                "markerStyle": "underline",
+                "markerColour": "{{color.accent}}"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 54,
+                "fontWeight": 800,
+                "lineHeight": 1.06,
+                "textColor": "{{color.onPrimary}}",
+                "mobile": {
+                  "fontSize": 36
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "A high-contrast editorial opener pairing bold display typography with clean structured proof.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 18,
+                "lineHeight": 1.6,
+                "textColor": "{{color.onPrimary}}"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface}}",
+                "textColor": "{{color.text}}",
+                "paddingTop": 18,
+                "paddingBottom": 18,
+                "paddingLeft": 20,
+                "paddingRight": 20,
+                "borderRadius": "{{radius}}",
+                "borderWidth": 2,
+                "borderStyle": "solid",
+                "borderColor": "{{color.secondary}}",
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 24
+                  },
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 140,
+                        "suffix": "+",
+                        "title": "Templates",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 99,
+                        "suffix": "%",
+                        "title": "Lighthouse",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.secondary}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Explore",
+                        "url": "/explore",
+                        "variant": "primary",
+                        "size": "md",
+                        "align": "right"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Editorial Photo",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:architecture@1200|Modern architectural facade",
+                "alt": "Modern architectural facade",
+                "ratio": "3:4",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "lg",
+                "borderWidth": 3,
+                "borderStyle": "solid",
+                "borderColor": "{{color.accent}}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

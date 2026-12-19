@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "slug": "comparison-tricolor-matrix",
+    "kind": "section",
+    "category": "comparison",
+    "title": "Tricolor plan comparison matrix",
+    "description": "Three color-coded tier summary cards positioned above a structured feature comparison table.",
+    "tags": [
+      "comparison",
+      "multi-color",
+      "grid",
+      "table",
+      "card",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Header",
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Compare Tiers",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Full capability breakdown",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700
+              }
+            }
+          ]
+        },
+        {
+          "label": "Tier Highlights",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 20,
+                    "mobile": 14
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.secondary}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Starter — $19/mo",
+                        "tag": "h4",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontWeight": 700,
+                        "textColor": "{{color.secondary}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.primary}}",
+                    "textColor": "{{color.onPrimary}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Growth — $49/mo",
+                        "tag": "h4",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontWeight": 700,
+                        "textColor": "{{color.onPrimary}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface2}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.accent}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Scale — $99/mo",
+                        "tag": "h4",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontWeight": 700,
+                        "textColor": "{{color.accent}}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Matrix Table",
+          "width": 12,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "striped": true,
+                "caption": "Plan comparison",
+                "rows": "Capability | Starter | Growth | Scale\nActive projects | 3 | Unlimited | Unlimited\nMulti-palette tokens | Included | Included | Custom presets\nTeam seats | 1 | 5 | 25\nPriority support | Email | Live chat | Dedicated SLA"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Select your plan",
+                "url": "/pricing",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

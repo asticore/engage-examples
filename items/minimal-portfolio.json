@@ -1138,19 +1138,17 @@
     {
       "blockType": "section",
       "design": {
-        "bgType": "color",
-        "bgColor": "#f8fafc",
-        "textColor": "#64748b",
-        "fontFamily": "inter",
-        "paddingTop": 28,
-        "paddingBottom": 28,
-        "borderWidth": 1,
-        "borderStyle": "solid",
-        "borderColor": "#e2e8f0",
+        "paddingTop": 40,
+        "paddingBottom": 40,
         "mobile": {
-          "paddingTop": 24,
-          "paddingBottom": 24
+          "paddingTop": 32,
+          "paddingBottom": 32,
+          "textAlign": "center"
         },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#64748b",
         "layout": {
           "display": "columns",
           "direction": {
@@ -1158,67 +1156,66 @@
             "mobile": "column"
           },
           "gap": {
-            "desktop": 20,
-            "mobile": 14
+            "desktop": 24,
+            "mobile": 20
           },
-          "justify": "between",
           "alignItems": "center",
           "contentWidth": "boxed",
-          "boxedWidth": 1200
+          "boxedWidth": 1200,
+          "justify": "between"
         }
       },
       "columns": [
         {
-          "label": "Logo",
+          "label": "Site title",
           "width": 4,
+          "layout": {
+            "gap": 0
+          },
           "blocks": [
             {
               "blockType": "element",
-              "elementType": "site-logo",
+              "elementType": "site-title",
               "props": {
-                "width": 120,
-                "alt": ""
+                "tag": "p",
+                "showTagline": false
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 20,
+                "fontWeight": 700,
+                "textColor": "#0f172a"
               }
             }
           ]
         },
         {
-          "label": "Copyright",
+          "label": "Links",
           "width": 4,
+          "layout": {
+            "gap": 0
+          },
           "blocks": [
             {
               "blockType": "element",
-              "elementType": "text-editor",
+              "elementType": "list",
               "props": {
-                "content": {
-                  "root": {
-                    "type": "root",
-                    "version": 1,
-                    "direction": "ltr",
-                    "format": "",
-                    "indent": 0,
-                    "children": [
-                      {
-                        "type": "paragraph",
-                        "version": 1,
-                        "direction": "ltr",
-                        "format": "",
-                        "indent": 0,
-                        "children": [
-                          {
-                            "type": "text",
-                            "version": 1,
-                            "text": "© 2026 Studio Name · Privacy · Terms",
-                            "format": 0,
-                            "style": "",
-                            "mode": "normal",
-                            "detail": 0
-                          }
-                        ]
-                      }
-                    ]
+                "items": [
+                  {
+                    "text": "Privacy",
+                    "href": "/privacy"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  },
+                  {
+                    "text": "Contact",
+                    "href": "/contact"
                   }
-                },
+                ],
+                "marker": "none",
+                "gap": 8,
                 "align": "center"
               },
               "design": {
@@ -1231,6 +1228,9 @@
         {
           "label": "Social",
           "width": 4,
+          "layout": {
+            "gap": 0
+          },
           "blocks": [
             {
               "blockType": "element",
@@ -1238,12 +1238,12 @@
               "props": {
                 "items": [
                   {
-                    "network": "x",
-                    "address": "https://x.com/"
-                  },
-                  {
                     "network": "instagram",
                     "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
                   },
                   {
                     "network": "linkedin",
@@ -1270,10 +1270,11 @@
     "description": "Sharp monochrome portfolio: floating pill header, bottom-image hero, numbered principles grid, four-column gallery, single centered quote, contact form, and minimal footer.",
     "tags": [
       "portfolio",
-      "minimal",
-      "studio",
-      "creative",
-      "shine-light"
+      "grid",
+      "centered",
+      "compact",
+      "form",
+      "card"
     ],
     "industry": [
       "general"
@@ -1291,7 +1292,7 @@
       "gallery-masonry-four",
       "testimonials-single-centered",
       "contact-centered-form",
-      "footer-minimal-links"
+      "footer-minimal"
     ],
     "images": [
       {

@@ -259,7 +259,7 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f8fafc",
+        "bgColor": "#ffffff",
         "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
@@ -274,13 +274,13 @@
             "desktop": "row",
             "mobile": "column"
           },
-          "contentWidth": "boxed",
-          "boxedWidth": 1200,
-          "alignItems": "center",
           "gap": {
             "desktop": 48,
             "mobile": 32
-          }
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
         }
       },
       "columns": [
@@ -296,26 +296,24 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Free on iOS and Android",
+                "text": "New in 2026",
                 "tag": "h6",
                 "align": "left",
                 "effect": "none"
               },
               "design": {
-                "fontFamily": "inter",
                 "textColor": "#4f46e5",
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
-                "fontSize": 13,
-                "reveal": "fade-up"
+                "fontSize": 13
               }
             },
             {
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Your daily habits, finally in one place",
+                "text": "Build pages your customers remember",
                 "tag": "h1",
                 "align": "left",
                 "effect": "none"
@@ -324,13 +322,12 @@
                 "fontFamily": "inter",
                 "fontSize": 56,
                 "fontWeight": 800,
-                "lineHeight": 1.06,
+                "lineHeight": 1.05,
                 "letterSpacing": -1,
                 "mobile": {
-                  "fontSize": 36
+                  "fontSize": 38
                 },
-                "reveal": "fade-up",
-                "revealDelay": 1
+                "reveal": "fade-up"
               }
             },
             {
@@ -356,7 +353,7 @@
                           {
                             "type": "text",
                             "version": 1,
-                            "text": "Track routines, celebrate streaks and get gentle nudges that fit your day.",
+                            "text": "Launch faster with sections that already look right. Swap the words, keep the polish.",
                             "format": 0,
                             "style": "",
                             "mode": "normal",
@@ -374,33 +371,6 @@
                 "lineHeight": 1.6,
                 "reveal": "fade-up",
                 "revealDelay": 2
-              }
-            },
-            {
-              "blockType": "element",
-              "elementType": "list",
-              "props": {
-                "items": [
-                  {
-                    "text": "Set up your first habit in under a minute"
-                  },
-                  {
-                    "text": "Smart reminders that learn your rhythm"
-                  },
-                  {
-                    "text": "Weekly insights that keep you motivated"
-                  }
-                ],
-                "marker": "check",
-                "iconColour": "#4f46e5",
-                "size": 20,
-                "gap": 10,
-                "align": "left"
-              },
-              "design": {
-                "fontSize": 17,
-                "reveal": "fade-up",
-                "revealDelay": 3
               }
             },
             {
@@ -436,8 +406,8 @@
                       "blockType": "element",
                       "elementType": "button",
                       "props": {
-                        "text": "Download the app",
-                        "url": "/download",
+                        "text": "Start free",
+                        "url": "/signup",
                         "variant": "primary",
                         "size": "lg",
                         "align": "left"
@@ -462,8 +432,8 @@
                       "blockType": "element",
                       "elementType": "button",
                       "props": {
-                        "text": "Watch the tour",
-                        "url": "#tour",
+                        "text": "See how it works",
+                        "url": "#how",
                         "variant": "secondary",
                         "size": "lg",
                         "align": "left"
@@ -476,7 +446,7 @@
           ]
         },
         {
-          "label": "Phone",
+          "label": "Photo",
           "width": 6,
           "blocks": [
             {
@@ -484,10 +454,10 @@
               "elementType": "image",
               "props": {
                 "image": {
-                  "url": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=80&auto=format&fit=crop",
-                  "alt": "Habit tracking app shown on a phone"
+                  "url": "https://images.unsplash.com/photo-1551434678-e076c223a692?w=1400&q=80&auto=format&fit=crop",
+                  "alt": "Team working together on laptops"
                 },
-                "alt": "Habit tracking app shown on a phone",
+                "alt": "Team working together on laptops",
                 "ratio": "4:3",
                 "fit": "cover",
                 "width": 100,
@@ -497,8 +467,8 @@
                 "borderRadius": 12,
                 "boxShadow": "lg",
                 "reveal": "zoom",
-                "parallax": "float-up",
-                "parallaxStrength": 30
+                "pointerFx": "tilt",
+                "pointerFxStrength": 20
               }
             }
           ]
@@ -2179,10 +2149,11 @@
     "description": "Launch page for a mobile app: app showcase hero, bento feature cards, numbered steps, quote carousel, newsletter sign-up and a centered footer.",
     "tags": [
       "landing",
-      "app",
-      "mobile",
-      "launch",
-      "shine-light"
+      "split",
+      "grid",
+      "centered",
+      "compact",
+      "carousel"
     ],
     "industry": [
       "general"
@@ -2196,7 +2167,7 @@
     "sections": [
       "announcement-bar-offer",
       "header-floating-pill",
-      "hero-app-showcase",
+      "hero-split-photo",
       "features-bento-cards",
       "process-numbered-steps",
       "testimonials-carousel-quote",
@@ -2204,12 +2175,6 @@
       "footer-centered-social"
     ],
     "images": [
-      {
-        "id": "phone-app",
-        "url": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c",
-        "source": "unsplash",
-        "license": "Unsplash License"
-      },
       {
         "id": "portrait-m2",
         "url": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e",
@@ -2225,6 +2190,12 @@
       {
         "id": "portrait-w4",
         "url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "team-laptop",
+        "url": "https://images.unsplash.com/photo-1551434678-e076c223a692",
         "source": "unsplash",
         "license": "Unsplash License"
       }

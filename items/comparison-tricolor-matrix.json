@@ -1,0 +1,255 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Header",
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Compare Tiers",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Full capability breakdown",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 38,
+                "fontWeight": 700
+              }
+            }
+          ]
+        },
+        {
+          "label": "Tier Highlights",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 20,
+                    "mobile": 14
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#f8fafc",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": 12,
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "#0ea5e9"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Starter — $19/mo",
+                        "tag": "h4",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontWeight": 700,
+                        "textColor": "#0ea5e9"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#4f46e5",
+                    "textColor": "#ffffff",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": 12
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Growth — $49/mo",
+                        "tag": "h4",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontWeight": 700,
+                        "textColor": "#ffffff"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#eef2ff",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": 12,
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "#f59e0b"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Scale — $99/mo",
+                        "tag": "h4",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontWeight": 700,
+                        "textColor": "#f59e0b"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Matrix Table",
+          "width": 12,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "striped": true,
+                "caption": "Plan comparison",
+                "rows": "Capability | Starter | Growth | Scale\nActive projects | 3 | Unlimited | Unlimited\nMulti-palette tokens | Included | Included | Custom presets\nTeam seats | 1 | 5 | 25\nPriority support | Email | Live chat | Dedicated SLA"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Select your plan",
+                "url": "/pricing",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "comparison-tricolor-matrix",
+    "title": "Tricolor plan comparison matrix",
+    "category": "comparison",
+    "description": "Three color-coded tier summary cards positioned above a structured feature comparison table.",
+    "tags": [
+      "comparison",
+      "multi-color",
+      "grid",
+      "table",
+      "card",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

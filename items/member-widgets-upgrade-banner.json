@@ -1,0 +1,168 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 40,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Usage Status",
+          "width": 8,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderRadius": 12,
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "#0ea5e9"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "You have used 85% of your monthly workspace quota",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 20,
+                "fontWeight": 700,
+                "textColor": "#4f46e5"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Published seats & templates (17 of 20)",
+                "percent": 85,
+                "showPercent": true,
+                "shape": "bar"
+              },
+              "design": {
+                "textColor": "#0ea5e9"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Upgrade Action",
+          "width": 4,
+          "layout": {
+            "gap": 12,
+            "vAlign": "center"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#4f46e5",
+            "textColor": "#ffffff",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderRadius": 12,
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "#f59e0b"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Save 20% annually",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 1,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Upgrade to Pro",
+                "url": "/billing/upgrade",
+                "variant": "secondary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "member-widgets-upgrade-banner",
+    "title": "Inline member plan upgrade banner with quota bar",
+    "category": "member-widgets",
+    "description": "Horizontal member upgrade banner pairing a live quota usage bar with an accent highlight notice and primary upgrade CTA.",
+    "tags": [
+      "member-widgets",
+      "multi-color",
+      "split",
+      "compact",
+      "progress-bar",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

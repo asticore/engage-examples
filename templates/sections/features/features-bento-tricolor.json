@@ -1,0 +1,435 @@
+{
+  "meta": {
+    "slug": "features-bento-tricolor",
+    "kind": "section",
+    "category": "features",
+    "title": "Asymmetric tricolor bento feature grid",
+    "description": "Two-row asymmetric bento layout pairing primary, secondary, and accent colored feature cards with icons, lists, and action links.",
+    "tags": [
+      "features",
+      "multi-color",
+      "grid",
+      "card",
+      "icon",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 24
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Header",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Platform Architecture",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Three-part system built to scale together",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": "Top Bento Row",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 24,
+                    "mobile": 20
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "label": "Primary Bento Tile",
+                  "width": 8,
+                  "layout": {
+                    "gap": 16,
+                    "vAlign": "between"
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.primary}}",
+                    "textColor": "{{color.onPrimary}}",
+                    "paddingTop": 36,
+                    "paddingBottom": 36,
+                    "paddingLeft": 32,
+                    "paddingRight": 32,
+                    "borderRadius": "{{radius}}",
+                    "boxShadow": "md",
+                    "hoverLift": true
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "icon",
+                      "props": {
+                        "icon": "sparkle",
+                        "size": 36,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.accent}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Unified design tokens across every surface",
+                        "tag": "h3",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 26,
+                        "fontWeight": 700,
+                        "textColor": "{{color.onPrimary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Coordinate primary, secondary, and accent palettes automatically across light and dark sections.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "textColor": "{{color.onPrimary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Explore tokens",
+                        "url": "/features",
+                        "variant": "secondary",
+                        "size": "md",
+                        "align": "left"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Secondary Bento Tile",
+                  "width": 4,
+                  "layout": {
+                    "gap": 14
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "textColor": "{{color.text}}",
+                    "paddingTop": 32,
+                    "paddingBottom": 32,
+                    "paddingLeft": 28,
+                    "paddingRight": 28,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.secondary}}",
+                    "hoverLift": true
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "icon",
+                      "props": {
+                        "icon": "bolt",
+                        "size": 32,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.secondary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Instant layout sync",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 21,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Update shared components once and propagate across every page.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "textColor": "{{color.muted}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "list",
+                      "props": {
+                        "items": [
+                          {
+                            "text": "Zero manual CSS overrides"
+                          },
+                          {
+                            "text": "Responsive mobile breakpoints"
+                          }
+                        ],
+                        "marker": "check",
+                        "iconColour": "{{color.secondary}}",
+                        "gap": 8,
+                        "align": "left"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Bottom Bento Row",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 24,
+                    "mobile": 20
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "label": "Accent Bento Tile",
+                  "width": 4,
+                  "layout": {
+                    "gap": 14
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface2}}",
+                    "textColor": "{{color.text}}",
+                    "paddingTop": 32,
+                    "paddingBottom": 32,
+                    "paddingLeft": 28,
+                    "paddingRight": 28,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.accent}}",
+                    "hoverLift": true
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "icon",
+                      "props": {
+                        "icon": "shield",
+                        "size": 32,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.accent}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Built-in accessibility",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 21,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Semantic headings, contrast-safe palettes, and keyboard navigation by default.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Wide Metrics Tile",
+                  "width": 8,
+                  "layout": {
+                    "gap": 16
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "textColor": "{{color.text}}",
+                    "paddingTop": 32,
+                    "paddingBottom": 32,
+                    "paddingLeft": 32,
+                    "paddingRight": 32,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Measurable rollout speed",
+                        "tag": "h3",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 22,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "progress-bar",
+                      "props": {
+                        "title": "Reusable section coverage",
+                        "percent": 94,
+                        "showPercent": true,
+                        "shape": "bar"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "progress-bar",
+                      "props": {
+                        "title": "Mobile readiness score",
+                        "percent": 98,
+                        "showPercent": true,
+                        "shape": "bar"
+                      },
+                      "design": {
+                        "textColor": "{{color.secondary}}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

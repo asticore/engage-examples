@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "slug": "content-empty-search-state",
+    "kind": "section",
+    "category": "content",
+    "title": "Empty search results recovery state",
+    "description": "Centered search-recovery block featuring a live search box, helpful tips, and three color-coded suggested destination cards.",
+    "tags": [
+      "content",
+      "multi-color",
+      "centered",
+      "grid",
+      "search",
+      "card"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1040
+        }
+      },
+      "columns": [
+        {
+          "label": "Search Recovery Header",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "icon",
+              "props": {
+                "icon": "info",
+                "size": 40,
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "No matching results found",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 34,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Try a broader keyword below or jump straight into one of our popular resource categories.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 16,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {
+                "placeholder": "Try searching templates, pricing, or guides...",
+                "buttonLabel": "Search",
+                "liveResults": true,
+                "maxResults": 5,
+                "showType": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Suggested Categories",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 20,
+                    "mobile": 14
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 10
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 22,
+                    "paddingBottom": 22,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.primary}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Getting Started",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 18,
+                        "fontWeight": 700,
+                        "textColor": "{{color.primary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Setup guides and quickstart checklists.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 14,
+                        "textColor": "{{color.muted}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Open docs",
+                        "url": "/docs",
+                        "variant": "plain",
+                        "size": "sm",
+                        "align": "left"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 10
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 22,
+                    "paddingBottom": 22,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.secondary}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Template Catalog",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 18,
+                        "fontWeight": 700,
+                        "textColor": "{{color.secondary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Browse all 140+ section and page layouts.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 14,
+                        "textColor": "{{color.muted}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Browse all",
+                        "url": "/templates",
+                        "variant": "plain",
+                        "size": "sm",
+                        "align": "left"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "layout": {
+                    "gap": 10
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 22,
+                    "paddingBottom": 22,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.accent}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Contact Support",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 18,
+                        "fontWeight": 700,
+                        "textColor": "{{color.accent}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Ask our team to point you to the right page.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 14,
+                        "textColor": "{{color.muted}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Get help",
+                        "url": "/contact",
+                        "variant": "plain",
+                        "size": "sm",
+                        "align": "left"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

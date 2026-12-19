@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "slug": "comparison-vs-cards",
+    "kind": "section",
+    "category": "comparison",
+    "title": "Split legacy vs modern comparison cards",
+    "description": "Side-by-side comparison cards separated by a centered VS divider column, using primary, secondary, and accent highlights.",
+    "tags": [
+      "comparison",
+      "multi-color",
+      "split",
+      "card",
+      "list",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 16
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Manual Approach",
+          "widthDesktop": {
+            "value": 42,
+            "unit": "percent"
+          },
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "paddingTop": 32,
+            "paddingBottom": 32,
+            "paddingLeft": 28,
+            "paddingRight": 28,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "{{color.secondary}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Manual workflow",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 24,
+                "fontWeight": 700,
+                "textColor": "{{color.secondary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Fragmented spreadsheets, manual styling tweaks, and slow mobile QA.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Hard-coded hex values per page"
+                  },
+                  {
+                    "text": "Duplicated section markup"
+                  },
+                  {
+                    "text": "Inconsistent responsive spacing"
+                  }
+                ],
+                "marker": "dash",
+                "iconColour": "{{color.secondary}}",
+                "gap": 10
+              }
+            }
+          ]
+        },
+        {
+          "label": "VS Badge",
+          "widthDesktop": {
+            "value": 16,
+            "unit": "percent"
+          },
+          "layout": {
+            "vAlign": "middle",
+            "gap": 8
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "icon",
+              "props": {
+                "icon": "bolt",
+                "size": 32,
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "VS",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 28,
+                "fontWeight": 800,
+                "textColor": "{{color.accent}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "System Approach",
+          "widthDesktop": {
+            "value": 42,
+            "unit": "percent"
+          },
+          "layout": {
+            "gap": 16,
+            "vAlign": "between"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.primary}}",
+            "textColor": "{{color.onPrimary}}",
+            "paddingTop": 32,
+            "paddingBottom": 32,
+            "paddingLeft": 28,
+            "paddingRight": 28,
+            "borderRadius": "{{radius}}",
+            "boxShadow": "md"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Token-driven builder",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 24,
+                "fontWeight": 700,
+                "textColor": "{{color.onPrimary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Coordinated design tokens, responsive grids, and instant dark/light previews.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.onPrimary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Live primary, secondary, and accent palettes"
+                  },
+                  {
+                    "text": "Reusable section and loop library"
+                  },
+                  {
+                    "text": "Tested mobile breakpoints included"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.accent}}",
+                "gap": 10
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Switch today",
+                "url": "/start",
+                "variant": "secondary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

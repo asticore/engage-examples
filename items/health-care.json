@@ -1485,14 +1485,14 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#f8fafc",
+        "bgColor": "#ffffff",
         "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
         "mobile": {
-          "paddingTop": 58,
-          "paddingBottom": 58
+          "paddingTop": 56,
+          "paddingBottom": 56
         },
         "layout": {
           "display": "columns",
@@ -1501,27 +1501,28 @@
             "mobile": "column"
           },
           "gap": {
-            "desktop": 40,
-            "mobile": 28
+            "desktop": 48,
+            "mobile": 32
           },
+          "alignItems": "center",
           "contentWidth": "boxed",
-          "boxedWidth": 1200,
-          "alignItems": "center"
+          "boxedWidth": 1160
         }
       },
       "columns": [
         {
-          "label": "Info",
+          "label": "Walkthrough",
           "width": 6,
           "layout": {
-            "gap": 16
+            "gap": 18,
+            "vAlign": "middle"
           },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Appointments",
+                "text": "Book a demo",
                 "tag": "h6",
                 "align": "left",
                 "effect": "none"
@@ -1538,14 +1539,14 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Book your next visit online",
+                "text": "See how it fits your team in 20 minutes",
                 "tag": "h2",
                 "align": "left",
                 "effect": "none"
               },
               "design": {
                 "fontFamily": "inter",
-                "fontSize": 40,
+                "fontSize": 38,
                 "fontWeight": 700,
                 "lineHeight": 1.12,
                 "mobile": {
@@ -1576,7 +1577,7 @@
                           {
                             "type": "text",
                             "version": 1,
-                            "text": "Open Monday to Saturday · Same-day urgent care slots available.",
+                            "text": "A product specialist will walk through your use case, answer technical questions, and help plan your rollout.",
                             "format": 0,
                             "style": "",
                             "mode": "normal",
@@ -1590,7 +1591,7 @@
                 "align": "left"
               },
               "design": {
-                "fontSize": 17,
+                "fontSize": 16,
                 "textColor": "#64748b",
                 "lineHeight": 1.65
               }
@@ -1601,13 +1602,13 @@
               "props": {
                 "items": [
                   {
-                    "text": "Direct reply from a specialist"
+                    "text": "Live walkthrough tailored to your workflow"
                   },
                   {
-                    "text": "Clear timeline & transparent quote"
+                    "text": "Pricing and migration checklist for your team"
                   },
                   {
-                    "text": "No obligation"
+                    "text": "Free sandbox workspace included after the call"
                   }
                 ],
                 "marker": "check",
@@ -1616,15 +1617,17 @@
                 "align": "left"
               },
               "design": {
-                "fontSize": 15,
-                "textColor": "#0f172a"
+                "fontSize": 15
               }
             }
           ]
         },
         {
-          "label": "Form",
+          "label": "Request Form",
           "width": 6,
+          "layout": {
+            "gap": 14
+          },
           "design": {
             "bgType": "color",
             "bgColor": "#f8fafc",
@@ -1635,9 +1638,27 @@
             "borderRadius": 12,
             "borderWidth": 1,
             "borderStyle": "solid",
-            "borderColor": "#e2e8f0"
+            "borderColor": "#e2e8f0",
+            "boxShadow": "md",
+            "reveal": "fade-up",
+            "revealDelay": 2
           },
           "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Request a time",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 20,
+                "fontWeight": 700
+              }
+            },
             {
               "blockType": "form",
               "showTitle": false
@@ -1649,16 +1670,16 @@
     {
       "blockType": "section",
       "design": {
+        "paddingTop": 80,
+        "paddingBottom": 32,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 24
+        },
+        "fontFamily": "inter",
         "bgType": "color",
         "bgColor": "#f8fafc",
         "textColor": "#0f172a",
-        "fontFamily": "inter",
-        "paddingTop": 64,
-        "paddingBottom": 40,
-        "mobile": {
-          "paddingTop": 38,
-          "paddingBottom": 24
-        },
         "layout": {
           "display": "columns",
           "direction": {
@@ -1669,24 +1690,25 @@
             "desktop": 40,
             "mobile": 28
           },
+          "alignItems": "start",
           "contentWidth": "boxed",
-          "boxedWidth": 1200,
-          "alignItems": "start"
+          "boxedWidth": 1200
         }
       },
       "columns": [
         {
-          "label": "Brand",
-          "width": 4,
+          "label": "About",
+          "width": 3,
           "layout": {
-            "gap": 12
+            "gap": 16,
+            "vAlign": "top"
           },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "site-logo",
               "props": {
-                "width": 130,
+                "width": 140,
                 "alt": ""
               }
             },
@@ -1694,6 +1716,7 @@
               "blockType": "element",
               "elementType": "text-editor",
               "props": {
+                "align": "left",
                 "content": {
                   "root": {
                     "type": "root",
@@ -1712,7 +1735,7 @@
                           {
                             "type": "text",
                             "version": 1,
-                            "text": "Dependable templates for modern websites.",
+                            "text": "Simple, dependable tools and honest advice for growing teams.",
                             "format": 0,
                             "style": "",
                             "mode": "normal",
@@ -1722,36 +1745,95 @@
                       }
                     ]
                   }
-                },
-                "align": "left"
+                }
               },
               "design": {
-                "fontSize": 14,
-                "textColor": "#64748b"
+                "textColor": "#64748b",
+                "fontSize": 15,
+                "lineHeight": 1.6
               }
             }
           ]
         },
         {
-          "label": "Links 1",
-          "width": 4,
+          "label": "Company",
+          "width": 3,
           "layout": {
-            "gap": 10
+            "gap": 16,
+            "vAlign": "top"
           },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Explore",
+                "text": "Company",
                 "tag": "h6",
                 "align": "left",
                 "effect": "none"
               },
               "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
                 "fontSize": 13,
-                "fontWeight": 700,
-                "textTransform": "uppercase"
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "About us",
+                    "href": "/about"
+                  },
+                  {
+                    "text": "Careers",
+                    "href": "/careers"
+                  },
+                  {
+                    "text": "Blog",
+                    "href": "/blog"
+                  },
+                  {
+                    "text": "Contact",
+                    "href": "/contact"
+                  }
+                ],
+                "marker": "none",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "#64748b"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Product",
+          "width": 3,
+          "layout": {
+            "gap": 16,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Product",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 13,
+                "fontWeight": 700
               }
             },
             {
@@ -1768,41 +1850,47 @@
                     "href": "/pricing"
                   },
                   {
-                    "text": "Blog",
-                    "href": "/blog"
+                    "text": "Updates",
+                    "href": "/changelog"
+                  },
+                  {
+                    "text": "Status",
+                    "href": "/status"
                   }
                 ],
                 "marker": "none",
-                "gap": 8,
+                "gap": 10,
                 "align": "left"
               },
               "design": {
-                "fontSize": 14,
+                "fontSize": 15,
                 "textColor": "#64748b"
               }
             }
           ]
         },
         {
-          "label": "Links 2",
-          "width": 4,
+          "label": "Support",
+          "width": 3,
           "layout": {
-            "gap": 10
+            "gap": 16,
+            "vAlign": "top"
           },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Company",
+                "text": "Support",
                 "tag": "h6",
                 "align": "left",
                 "effect": "none"
               },
               "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
                 "fontSize": 13,
-                "fontWeight": 700,
-                "textTransform": "uppercase"
+                "fontWeight": 700
               }
             },
             {
@@ -1811,25 +1899,149 @@
               "props": {
                 "items": [
                   {
-                    "text": "About",
-                    "href": "/about"
+                    "text": "Help centre",
+                    "href": "/help"
                   },
                   {
-                    "text": "Contact",
-                    "href": "/contact"
+                    "text": "Guides",
+                    "href": "/guides"
                   },
                   {
                     "text": "Privacy",
                     "href": "/privacy"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
                   }
                 ],
                 "marker": "none",
-                "gap": 8,
+                "gap": 10,
                 "align": "left"
               },
               "design": {
-                "fontSize": 14,
+                "fontSize": 15,
                 "textColor": "#64748b"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "paddingTop": 0,
+        "paddingBottom": 32,
+        "mobile": {
+          "paddingTop": 0,
+          "paddingBottom": 32
+        },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#64748b",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column-reverse"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Copyright",
+          "width": 6,
+          "layout": {
+            "gap": 0
+          },
+          "design": {},
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "© 2026 Your Business. All rights reserved.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "#64748b",
+                "borderColor": "#e2e8f0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Social",
+          "width": 6,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
               }
             }
           ]
@@ -1845,8 +2057,12 @@
     "category": "health",
     "description": "Complete dental clinic page: utility header, clinic hero, four-column care features, medical team, split FAQ, clinic booking, and footer.",
     "tags": [
-      "booking",
-      "shine-light"
+      "health",
+      "split",
+      "grid",
+      "centered",
+      "compact",
+      "accordion"
     ],
     "industry": [
       "general"
@@ -1863,8 +2079,8 @@
       "features-four-col-icons",
       "team-medical-specialists",
       "faq-split-photo-right",
-      "contact-booking",
-      "footer-ocean-four-col"
+      "contact-booking-split",
+      "footer-four-column"
     ],
     "images": [
       {

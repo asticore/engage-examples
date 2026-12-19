@@ -310,14 +310,14 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#ffffff",
+        "bgColor": "#f8fafc",
         "textColor": "#0f172a",
         "fontFamily": "inter",
         "paddingTop": 96,
         "paddingBottom": 96,
         "mobile": {
-          "paddingTop": 58,
-          "paddingBottom": 58
+          "paddingTop": 56,
+          "paddingBottom": 56
         },
         "layout": {
           "display": "columns",
@@ -326,8 +326,8 @@
             "mobile": "column"
           },
           "gap": {
-            "desktop": 40,
-            "mobile": 28
+            "desktop": 48,
+            "mobile": 32
           },
           "contentWidth": "boxed",
           "boxedWidth": 1200
@@ -338,7 +338,7 @@
           "label": "Heading",
           "width": 12,
           "layout": {
-            "gap": 10
+            "gap": 12
           },
           "design": {
             "textAlign": "center"
@@ -348,7 +348,7 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Signature service",
+                "text": "Why teams switch",
                 "tag": "h6",
                 "align": "center",
                 "effect": "none"
@@ -365,7 +365,7 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Crafted to exacting standards",
+                "text": "Everything needed to launch with confidence",
                 "tag": "h2",
                 "align": "center",
                 "effect": "none"
@@ -384,7 +384,7 @@
           ]
         },
         {
-          "label": "Grid",
+          "label": "Cards",
           "width": 12,
           "blocks": [
             {
@@ -401,7 +401,8 @@
               },
               "columns": [
                 {
-                  "label": "F1",
+                  "label": "Card 1",
+                  "width": 4,
                   "design": {
                     "reveal": "fade-up",
                     "revealDelay": 0
@@ -412,13 +413,17 @@
                       "elementType": "card",
                       "props": {
                         "media": "icon",
-                        "icon": "star",
-                        "title": "Bespoke finish",
-                        "titleTag": "h4",
-                        "text": "Refined typography and generous breathing room.",
+                        "icon": "bolt",
+                        "title": "Fast setup",
+                        "titleTag": "h3",
+                        "text": "Pick a layout, swap your words, and publish a clean site in minutes.",
+                        "link": {
+                          "url": "/features"
+                        },
+                        "linkLabel": "Explore setup",
                         "layout": "top",
                         "align": "left",
-                        "bgColour": "#f8fafc",
+                        "bgColour": "#ffffff",
                         "borderRadius": 12,
                         "shadow": "sm",
                         "hoverEffect": "lift"
@@ -427,33 +432,8 @@
                   ]
                 },
                 {
-                  "label": "F2",
-                  "design": {
-                    "reveal": "fade-up",
-                    "revealDelay": 1
-                  },
-                  "blocks": [
-                    {
-                      "blockType": "element",
-                      "elementType": "card",
-                      "props": {
-                        "media": "icon",
-                        "icon": "shield",
-                        "title": "Private support",
-                        "titleTag": "h4",
-                        "text": "Dedicated specialist guidance from day one.",
-                        "layout": "top",
-                        "align": "left",
-                        "bgColour": "#f8fafc",
-                        "borderRadius": 12,
-                        "shadow": "sm",
-                        "hoverEffect": "lift"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "label": "F3",
+                  "label": "Card 2",
+                  "width": 4,
                   "design": {
                     "reveal": "fade-up",
                     "revealDelay": 2
@@ -464,13 +444,48 @@
                       "elementType": "card",
                       "props": {
                         "media": "icon",
-                        "icon": "sparkle",
-                        "title": "Timeless palette",
-                        "titleTag": "h4",
-                        "text": "Warm contrast designed for editorial elegance.",
+                        "icon": "shield",
+                        "title": "Reliable hosting",
+                        "titleTag": "h3",
+                        "text": "Automatic backups, SSL, and global caching keep every page quick and safe.",
+                        "link": {
+                          "url": "/security"
+                        },
+                        "linkLabel": "Read about security",
                         "layout": "top",
                         "align": "left",
-                        "bgColour": "#f8fafc",
+                        "bgColour": "#ffffff",
+                        "borderRadius": 12,
+                        "shadow": "sm",
+                        "hoverEffect": "lift"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Card 3",
+                  "width": 4,
+                  "design": {
+                    "reveal": "fade-up",
+                    "revealDelay": 4
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "card",
+                      "props": {
+                        "media": "icon",
+                        "icon": "sparkle",
+                        "title": "Consistent branding",
+                        "titleTag": "h3",
+                        "text": "Update your primary colour and fonts once to restyle every section together.",
+                        "link": {
+                          "url": "/themes"
+                        },
+                        "linkLabel": "See style presets",
+                        "layout": "top",
+                        "align": "left",
+                        "bgColour": "#ffffff",
                         "borderRadius": 12,
                         "shadow": "sm",
                         "hoverEffect": "lift"
@@ -816,15 +831,18 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#eef2ff",
         "textColor": "#0f172a",
         "fontFamily": "inter",
-        "paddingTop": 80,
-        "paddingBottom": 80,
+        "paddingTop": 140,
+        "paddingBottom": 120,
         "mobile": {
-          "paddingTop": 48,
-          "paddingBottom": 48
+          "paddingTop": 96,
+          "paddingBottom": 72
         },
+        "bgColor": "#f8fafc",
+        "dividerTop": "curve",
+        "dividerTopColor": "#ffffff",
+        "dividerTopHeight": 60,
         "layout": {
           "display": "columns",
           "direction": {
@@ -832,11 +850,11 @@
             "mobile": "column"
           },
           "gap": {
-            "desktop": 40,
-            "mobile": 28
+            "desktop": 32,
+            "mobile": 24
           },
           "contentWidth": "boxed",
-          "boxedWidth": 820
+          "boxedWidth": 900
         }
       },
       "columns": [
@@ -844,7 +862,8 @@
           "label": "CTA",
           "width": 12,
           "layout": {
-            "gap": 16
+            "gap": 24,
+            "alignSelf": "center"
           },
           "design": {
             "textAlign": "center"
@@ -854,20 +873,38 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Ready to make something memorable?",
+                "text": "Your move",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Ship the site you have been picturing",
                 "tag": "h2",
                 "align": "center",
                 "effect": "none"
               },
               "design": {
                 "fontFamily": "inter",
-                "fontSize": 40,
-                "fontWeight": 700,
-                "lineHeight": 1.12,
+                "fontSize": 60,
+                "fontWeight": 800,
+                "lineHeight": 1.05,
+                "letterSpacing": -1.5,
+                "reveal": "fade-up",
                 "mobile": {
-                  "fontSize": 28
-                },
-                "reveal": "fade-up"
+                  "fontSize": 36
+                }
               }
             },
             {
@@ -892,7 +929,7 @@
                           {
                             "type": "text",
                             "version": 1,
-                            "text": "Pick a template, customise colours, and publish today.",
+                            "text": "Free to start, simple to scale. Your first page can be live before your coffee gets cold.",
                             "format": 0,
                             "style": "",
                             "mode": "normal",
@@ -906,22 +943,27 @@
                 "align": "center"
               },
               "design": {
-                "fontSize": 17,
-                "textColor": "#64748b"
+                "textColor": "#64748b",
+                "fontSize": 19,
+                "lineHeight": 1.65,
+                "reveal": "fade-up",
+                "revealDelay": 2
               }
             },
             {
               "blockType": "element",
               "elementType": "button",
               "props": {
-                "text": "Create free account",
+                "text": "Start building",
                 "url": "/signup",
                 "variant": "primary",
                 "size": "lg",
                 "align": "center"
               },
               "design": {
-                "pointerFx": "magnetic"
+                "pointerFx": "magnetic",
+                "reveal": "fade-up",
+                "revealDelay": 4
               }
             }
           ]
@@ -931,16 +973,16 @@
     {
       "blockType": "section",
       "design": {
+        "paddingTop": 80,
+        "paddingBottom": 32,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 24
+        },
+        "fontFamily": "inter",
         "bgType": "color",
         "bgColor": "#f8fafc",
         "textColor": "#0f172a",
-        "fontFamily": "inter",
-        "paddingTop": 64,
-        "paddingBottom": 40,
-        "mobile": {
-          "paddingTop": 38,
-          "paddingBottom": 24
-        },
         "layout": {
           "display": "columns",
           "direction": {
@@ -951,24 +993,25 @@
             "desktop": 40,
             "mobile": 28
           },
+          "alignItems": "start",
           "contentWidth": "boxed",
-          "boxedWidth": 1200,
-          "alignItems": "start"
+          "boxedWidth": 1200
         }
       },
       "columns": [
         {
-          "label": "Brand",
-          "width": 4,
+          "label": "About",
+          "width": 3,
           "layout": {
-            "gap": 12
+            "gap": 16,
+            "vAlign": "top"
           },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "site-logo",
               "props": {
-                "width": 130,
+                "width": 140,
                 "alt": ""
               }
             },
@@ -976,6 +1019,7 @@
               "blockType": "element",
               "elementType": "text-editor",
               "props": {
+                "align": "left",
                 "content": {
                   "root": {
                     "type": "root",
@@ -994,7 +1038,7 @@
                           {
                             "type": "text",
                             "version": 1,
-                            "text": "Dependable templates for modern websites.",
+                            "text": "Simple, dependable tools and honest advice for growing teams.",
                             "format": 0,
                             "style": "",
                             "mode": "normal",
@@ -1004,36 +1048,95 @@
                       }
                     ]
                   }
-                },
-                "align": "left"
+                }
               },
               "design": {
-                "fontSize": 14,
-                "textColor": "#64748b"
+                "textColor": "#64748b",
+                "fontSize": 15,
+                "lineHeight": 1.6
               }
             }
           ]
         },
         {
-          "label": "Links 1",
-          "width": 4,
+          "label": "Company",
+          "width": 3,
           "layout": {
-            "gap": 10
+            "gap": 16,
+            "vAlign": "top"
           },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Explore",
+                "text": "Company",
                 "tag": "h6",
                 "align": "left",
                 "effect": "none"
               },
               "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
                 "fontSize": 13,
-                "fontWeight": 700,
-                "textTransform": "uppercase"
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "About us",
+                    "href": "/about"
+                  },
+                  {
+                    "text": "Careers",
+                    "href": "/careers"
+                  },
+                  {
+                    "text": "Blog",
+                    "href": "/blog"
+                  },
+                  {
+                    "text": "Contact",
+                    "href": "/contact"
+                  }
+                ],
+                "marker": "none",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "#64748b"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Product",
+          "width": 3,
+          "layout": {
+            "gap": 16,
+            "vAlign": "top"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Product",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
+                "fontSize": 13,
+                "fontWeight": 700
               }
             },
             {
@@ -1050,41 +1153,47 @@
                     "href": "/pricing"
                   },
                   {
-                    "text": "Blog",
-                    "href": "/blog"
+                    "text": "Updates",
+                    "href": "/changelog"
+                  },
+                  {
+                    "text": "Status",
+                    "href": "/status"
                   }
                 ],
                 "marker": "none",
-                "gap": 8,
+                "gap": 10,
                 "align": "left"
               },
               "design": {
-                "fontSize": 14,
+                "fontSize": 15,
                 "textColor": "#64748b"
               }
             }
           ]
         },
         {
-          "label": "Links 2",
-          "width": 4,
+          "label": "Support",
+          "width": 3,
           "layout": {
-            "gap": 10
+            "gap": 16,
+            "vAlign": "top"
           },
           "blocks": [
             {
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Company",
+                "text": "Support",
                 "tag": "h6",
                 "align": "left",
                 "effect": "none"
               },
               "design": {
+                "textTransform": "uppercase",
+                "letterSpacing": 1.5,
                 "fontSize": 13,
-                "fontWeight": 700,
-                "textTransform": "uppercase"
+                "fontWeight": 700
               }
             },
             {
@@ -1093,25 +1202,149 @@
               "props": {
                 "items": [
                   {
-                    "text": "About",
-                    "href": "/about"
+                    "text": "Help centre",
+                    "href": "/help"
                   },
                   {
-                    "text": "Contact",
-                    "href": "/contact"
+                    "text": "Guides",
+                    "href": "/guides"
                   },
                   {
                     "text": "Privacy",
                     "href": "/privacy"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
                   }
                 ],
                 "marker": "none",
-                "gap": 8,
+                "gap": 10,
                 "align": "left"
               },
               "design": {
-                "fontSize": 14,
+                "fontSize": 15,
                 "textColor": "#64748b"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "paddingTop": 0,
+        "paddingBottom": 32,
+        "mobile": {
+          "paddingTop": 0,
+          "paddingBottom": 32
+        },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#64748b",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column-reverse"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Copyright",
+          "width": 6,
+          "layout": {
+            "gap": 0
+          },
+          "design": {},
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "© 2026 Your Business. All rights reserved.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "#64748b",
+                "borderColor": "#e2e8f0"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Social",
+          "width": 6,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
               }
             }
           ]
@@ -1127,10 +1360,12 @@
     "category": "events",
     "description": "Refined Luxe events page: minimal header, luxe serif hero, luxe feature cards, gallery, luxe quote, consultation CTA, and luxe footer.",
     "tags": [
-      "wedding",
-      "luxury",
-      "planner",
-      "shine-light"
+      "events",
+      "split",
+      "grid",
+      "centered",
+      "compact",
+      "wave-divider"
     ],
     "industry": [
       "general"
@@ -1144,11 +1379,11 @@
     "sections": [
       "header-minimal-brand",
       "hero-video-showcase",
-      "features-luxe-cards",
-      "content-dark-architecture",
-      "testimonials-luxe-quote",
-      "cta-candy-signup",
-      "footer-ocean-four-col"
+      "features-three-col-cards",
+      "content-architecture",
+      "testimonials-centered-endorsement",
+      "cta-centered",
+      "footer-four-column"
     ],
     "images": [
       {

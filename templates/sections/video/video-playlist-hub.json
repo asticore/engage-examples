@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "slug": "video-playlist-hub",
+    "kind": "section",
+    "category": "video",
+    "title": "Video playlist showcase hub",
+    "description": "Multi-video learning hub featuring an interactive video playlist alongside color-coded chapter overview cards.",
+    "tags": [
+      "video",
+      "multi-color",
+      "grid",
+      "card",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Header",
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Video Series",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Guided walkthroughs and product demos",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 36,
+                "fontWeight": 700
+              }
+            }
+          ]
+        },
+        {
+          "label": "Playlist Player",
+          "width": 12,
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "paddingTop": 20,
+            "paddingBottom": 20,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "{{color.primary}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "video-playlist",
+              "props": {
+                "label": "Product walkthrough playlist",
+                "items": "https://www.youtube.com/watch?v=dQw4w9WgXcQ | 1. Workspace Tour\nhttps://www.youtube.com/watch?v=dQw4w9WgXcQ | 2. Theme & Color Tokens\nhttps://www.youtube.com/watch?v=dQw4w9WgXcQ | 3. Publishing & QA"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Chapter Cards",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 20,
+                    "mobile": 14
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.primary}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "01. Workspace Setup",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 18,
+                        "fontWeight": 700,
+                        "textColor": "{{color.primary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Configure your workspace defaults in under 5 minutes.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 14,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.secondary}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "02. Palette Tokens",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 18,
+                        "fontWeight": 700,
+                        "textColor": "{{color.secondary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Pair primary, secondary, and accent shades safely.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 14,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.bg}}",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.accent}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "03. Launch Checklist",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 18,
+                        "fontWeight": 700,
+                        "textColor": "{{color.accent}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Review responsive breakpoints before publishing.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 14,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

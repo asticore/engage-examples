@@ -1,0 +1,188 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 780
+        }
+      },
+      "columns": [
+        {
+          "label": "Access Restricted Panel",
+          "width": 12,
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#eef2ff",
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "paddingLeft": 32,
+            "paddingRight": 32,
+            "borderRadius": 12,
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "#f59e0b",
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "warning",
+                "title": "Permission Required",
+                "text": "Your current workspace role does not include access to this resource.",
+                "placement": "inline"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Unlock team-level permissions",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 30,
+                "fontWeight": 700,
+                "textColor": "#4f46e5"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Request workspace admin approval"
+                  },
+                  {
+                    "text": "Or upgrade to Pro for immediate self-serve access"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "#0ea5e9",
+                "gap": 8,
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 12
+                  },
+                  "justify": "center",
+                  "wrap": true
+                }
+              },
+              "columns": [
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Upgrade workspace",
+                        "url": "/billing",
+                        "variant": "primary",
+                        "size": "md",
+                        "align": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Return to dashboard",
+                        "url": "/dashboard",
+                        "variant": "secondary",
+                        "size": "md",
+                        "align": "center"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "member-widgets-access-denied",
+    "title": "Member role access restricted notice",
+    "category": "member-widgets",
+    "description": "Centered access-restricted member block displaying an alert banner, permission summary list, and upgrade or return actions.",
+    "tags": [
+      "member-widgets",
+      "multi-color",
+      "centered",
+      "badge",
+      "list",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

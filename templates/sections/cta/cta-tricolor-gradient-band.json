@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "slug": "cta-tricolor-gradient-band",
+    "kind": "section",
+    "category": "cta",
+    "title": "Gradient CTA band with wave divider",
+    "description": "Full-width primary-to-secondary gradient call-to-action band with an accent badge, curved bottom divider, and dual buttons.",
+    "tags": [
+      "cta",
+      "multi-color",
+      "centered",
+      "gradient",
+      "wave-divider",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "gradient",
+        "bgGradientAngle": 135,
+        "bgGradientFrom": "{{color.primary}}",
+        "bgGradientTo": "{{color.secondary}}",
+        "textColor": "{{color.onPrimary}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 96,
+        "paddingBottom": 120,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "dividerBottom": "wave",
+        "dividerBottomColor": "{{color.bg}}",
+        "dividerBottomHeight": 56,
+        "mobile": {
+          "paddingTop": 64,
+          "paddingBottom": 88
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 920
+        }
+      },
+      "columns": [
+        {
+          "label": "CTA Content",
+          "width": 12,
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "icon",
+              "props": {
+                "icon": "sparkle",
+                "size": 36,
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Launch your next site with coordinated color",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 42,
+                "fontWeight": 800,
+                "lineHeight": 1.12,
+                "textColor": "{{color.onPrimary}}",
+                "mobile": {
+                  "fontSize": 30
+                }
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Start from production-ready sections that automatically inherit your primary, secondary, and accent palette.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 18,
+                "textColor": "{{color.onPrimary}}"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 14
+                  },
+                  "justify": "center",
+                  "wrap": true
+                }
+              },
+              "columns": [
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Create free account",
+                        "url": "/signup",
+                        "variant": "secondary",
+                        "size": "lg",
+                        "align": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Book a walkthrough",
+                        "url": "/demo",
+                        "variant": "secondary",
+                        "size": "lg",
+                        "align": "center"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

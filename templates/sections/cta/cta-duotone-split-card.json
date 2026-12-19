@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "slug": "cta-duotone-split-card",
+    "kind": "section",
+    "category": "cta",
+    "title": "Duotone split call-to-action card",
+    "description": "Two-panel CTA card pairing a primary-colored action column on the left with a secondary-bordered quickstart summary on the right.",
+    "tags": [
+      "cta",
+      "multi-color",
+      "split",
+      "card",
+      "list",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 20
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Primary Action Panel",
+          "width": 8,
+          "layout": {
+            "gap": 18,
+            "vAlign": "middle"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.primary}}",
+            "textColor": "{{color.onPrimary}}",
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "paddingLeft": 36,
+            "paddingRight": 36,
+            "borderRadius": "{{radius}}",
+            "boxShadow": "md"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Ready to switch?",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Move your team over in a single afternoon",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 34,
+                "fontWeight": 800,
+                "textColor": "{{color.onPrimary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Guided migration checklist"
+                  },
+                  {
+                    "text": "14-day full workspace trial"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.accent}}",
+                "gap": 8
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Start free trial",
+                "url": "/signup",
+                "variant": "secondary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Secondary Stat Panel",
+          "width": 4,
+          "layout": {
+            "gap": 16,
+            "vAlign": "center"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "paddingTop": 36,
+            "paddingBottom": 36,
+            "paddingLeft": 32,
+            "paddingRight": 32,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "{{color.secondary}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 15,
+                "suffix": " min",
+                "title": "Average onboarding setup",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.secondary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Includes live template previews, palette switching, and team permissions out of the box.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Talk to sales",
+                "url": "/contact",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

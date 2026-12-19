@@ -1,0 +1,179 @@
+{
+  "meta": {
+    "slug": "member-widgets-empty-state",
+    "kind": "section",
+    "category": "member-widgets",
+    "title": "Member dashboard empty state card",
+    "description": "Centered empty-state widget with icon, helpful onboarding guidance, and primary plus secondary recovery actions.",
+    "tags": [
+      "member-widgets",
+      "multi-color",
+      "centered",
+      "card",
+      "icon",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 760
+        }
+      },
+      "columns": [
+        {
+          "label": "Empty State Card",
+          "width": 12,
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "paddingTop": 48,
+            "paddingBottom": 48,
+            "paddingLeft": 32,
+            "paddingRight": 32,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "{{color.secondary}}",
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "icon",
+              "props": {
+                "icon": "star",
+                "size": 44,
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "No saved items yet",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 30,
+                "fontWeight": 700,
+                "textColor": "{{color.primary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Bookmark lessons, templates, or discussion threads as you browse to build your personal workspace library.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 16,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 12
+                  },
+                  "justify": "center",
+                  "wrap": true
+                }
+              },
+              "columns": [
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Browse library",
+                        "url": "/library",
+                        "variant": "primary",
+                        "size": "md",
+                        "align": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "widthDesktop": {
+                    "value": 0,
+                    "unit": "auto"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "View quickstart",
+                        "url": "/onboarding",
+                        "variant": "secondary",
+                        "size": "md",
+                        "align": "center"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

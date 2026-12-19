@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "slug": "stats-tricolor-kpi-bars",
+    "kind": "section",
+    "category": "stats",
+    "title": "Three-column KPI counters with tricolor progress bars",
+    "description": "Three metric cards pairing animated counters with primary, secondary, and accent progress bars.",
+    "tags": [
+      "stats",
+      "multi-color",
+      "grid",
+      "card",
+      "counter",
+      "progress-bar"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 24
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Heading",
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Performance Benchmarks",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Consistent results across every milestone",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 700
+              }
+            }
+          ]
+        },
+        {
+          "label": "KPI Cards",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 24,
+                    "mobile": 18
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "label": "Primary KPI",
+                  "width": 4,
+                  "layout": {
+                    "gap": 14
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.primary}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 96,
+                        "suffix": "%",
+                        "title": "Customer retention rate",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "progress-bar",
+                      "props": {
+                        "title": "Annual renewal target",
+                        "percent": 96,
+                        "showPercent": true,
+                        "shape": "bar"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Secondary KPI",
+                  "width": 4,
+                  "layout": {
+                    "gap": 14
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.secondary}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 89,
+                        "suffix": "%",
+                        "title": "First-visit resolution",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.secondary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "progress-bar",
+                      "props": {
+                        "title": "Support SLA compliance",
+                        "percent": 89,
+                        "showPercent": true,
+                        "shape": "bar"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Accent KPI",
+                  "width": 4,
+                  "layout": {
+                    "gap": 14
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.accent}}"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 99,
+                        "suffix": "%",
+                        "title": "Platform uptime",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.accent}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "progress-bar",
+                      "props": {
+                        "title": "Global edge availability",
+                        "percent": 99,
+                        "showPercent": true,
+                        "shape": "bar"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

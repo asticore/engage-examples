@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "slug": "video-podcast-episode-player",
+    "kind": "section",
+    "category": "video",
+    "title": "Podcast episode audio player with transcript accordion",
+    "description": "Split podcast episode player combining cover artwork, an audio player, host notes, and an expandable transcript accordion.",
+    "tags": [
+      "video",
+      "multi-color",
+      "split",
+      "audio",
+      "accordion",
+      "photo"
+    ],
+    "industry": [
+      "media"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 24
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Artwork & Episode Meta",
+          "width": 4,
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "{{color.secondary}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:podcast@1000|Studio microphone for podcast recording",
+                "alt": "Studio microphone for podcast recording",
+                "ratio": "1:1",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Episode 42 · 38 min",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Designing resilient multi-brand systems",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 24,
+                "fontWeight": 700
+              }
+            }
+          ]
+        },
+        {
+          "label": "Player & Transcript",
+          "width": 8,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "audio",
+              "props": {
+                "title": "Episode 42: Designing resilient multi-brand systems",
+                "url": "https://example.com/audio/episode-42.mp3",
+                "loop": false
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface2}}",
+                "paddingTop": 16,
+                "paddingBottom": 16,
+                "paddingLeft": 16,
+                "paddingRight": 16,
+                "borderRadius": "{{radius}}",
+                "borderWidth": 2,
+                "borderStyle": "solid",
+                "borderColor": "{{color.primary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "In this conversation, we cover token naming conventions, palette contrast checks, and structuring reusable section templates.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 16,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "accordion",
+                  "tabsColor": "{{color.primary}}"
+                }
+              },
+              "columns": [
+                {
+                  "label": "Episode Transcript (00:00 – 12:30)",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Host: Welcome back to the show. Today we are breaking down how teams structure color tokens for scale without adding maintenance overhead.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 15,
+                        "textColor": "{{color.muted}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Key Takeaways & Chapter Links",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "list",
+                      "props": {
+                        "items": [
+                          {
+                            "text": "04:15 — Separating surface roles from brand accents"
+                          },
+                          {
+                            "text": "18:40 — Testing dark and light contrast ratios"
+                          },
+                          {
+                            "text": "29:10 — Migrating legacy pages cleanly"
+                          }
+                        ],
+                        "marker": "arrow",
+                        "iconColour": "{{color.secondary}}",
+                        "gap": 8
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

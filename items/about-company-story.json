@@ -537,43 +537,17 @@
             "mobile": "column"
           },
           "gap": {
-            "desktop": 72,
+            "desktop": 48,
             "mobile": 32
           },
+          "alignItems": "center",
           "contentWidth": "boxed",
-          "boxedWidth": 1200,
-          "alignItems": "center"
+          "boxedWidth": 1200
         }
       },
       "columns": [
         {
-          "label": "Photo",
-          "width": 6,
-          "blocks": [
-            {
-              "blockType": "element",
-              "elementType": "image",
-              "props": {
-                "image": {
-                  "url": "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1400&q=80&auto=format&fit=crop",
-                  "alt": "Advisers meeting with a client"
-                },
-                "alt": "Advisers meeting with a client",
-                "ratio": "3:4",
-                "fit": "cover",
-                "width": 100,
-                "align": "center"
-              },
-              "design": {
-                "borderRadius": 12,
-                "boxShadow": "lg",
-                "reveal": "slide-right"
-              }
-            }
-          ]
-        },
-        {
-          "label": "Text",
+          "label": "Story",
           "width": 6,
           "layout": {
             "gap": 20,
@@ -584,7 +558,7 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "About the firm",
+                "text": "About us",
                 "tag": "h6",
                 "align": "left",
                 "effect": "none"
@@ -594,38 +568,33 @@
                 "textTransform": "uppercase",
                 "letterSpacing": 2,
                 "fontWeight": 700,
-                "fontSize": 13,
-                "reveal": "fade-up",
-                "revealDelay": 0
+                "fontSize": 13
               }
             },
             {
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Straight answers from people who care",
+                "text": "Built by practitioners who care about craft",
                 "tag": "h2",
                 "align": "left",
                 "effect": "none"
               },
               "design": {
                 "fontFamily": "inter",
-                "fontSize": 42,
+                "fontSize": 38,
                 "fontWeight": 700,
-                "lineHeight": 1.15,
-                "letterSpacing": -0.5,
+                "lineHeight": 1.12,
                 "mobile": {
-                  "fontSize": 30
+                  "fontSize": 28
                 },
-                "reveal": "fade-up",
-                "revealDelay": 1
+                "reveal": "fade-up"
               }
             },
             {
               "blockType": "element",
               "elementType": "text-editor",
               "props": {
-                "align": "left",
                 "content": {
                   "root": {
                     "type": "root",
@@ -644,7 +613,7 @@
                           {
                             "type": "text",
                             "version": 1,
-                            "text": "We keep things plain: clear advice, fair fees and no jargon. Whether you are starting out or starting over, you will always know where you stand and what happens next.",
+                            "text": "Since 2019 we have helped product teams and local businesses launch clean, accessible sites without agency bloat.",
                             "format": 0,
                             "style": "",
                             "mode": "normal",
@@ -654,146 +623,123 @@
                       }
                     ]
                   }
-                }
+                },
+                "align": "left"
               },
               "design": {
-                "textColor": "#64748b",
                 "fontSize": 17,
-                "lineHeight": 1.65,
-                "reveal": "fade-up",
-                "revealDelay": 2
+                "textColor": "#64748b",
+                "lineHeight": 1.65
               }
             },
             {
               "blockType": "section",
               "design": {
                 "layout": {
-                  "display": "columns",
-                  "direction": {
-                    "desktop": "row",
-                    "mobile": "row"
-                  },
-                  "gap": {
-                    "desktop": 24,
-                    "mobile": 12
-                  },
-                  "wrap": false,
-                  "alignItems": "start"
-                },
-                "paddingTop": 24,
-                "reveal": "fade-up",
-                "revealDelay": 4
+                  "display": "grid",
+                  "gridColumns": 3,
+                  "gridColumnsTablet": 3,
+                  "gridColumnsMobile": 3,
+                  "gridGap": 16
+                }
               },
               "columns": [
                 {
-                  "label": "Years in practice",
+                  "label": "S1",
                   "width": 4,
-                  "widthDesktop": {
-                    "value": 4,
-                    "unit": "fraction"
-                  },
-                  "widthMobile": {
-                    "value": 4,
-                    "unit": "fraction"
-                  },
                   "blocks": [
                     {
                       "blockType": "element",
                       "elementType": "counter",
                       "props": {
-                        "number": 12,
+                        "number": 7,
                         "decimals": 0,
-                        "suffix": "+",
-                        "title": "Years in practice",
+                        "suffix": " yrs",
+                        "title": "In business",
                         "separator": false,
                         "animate": true,
                         "align": "left"
                       },
                       "design": {
-                        "fontFamily": "inter",
-                        "fontSize": 40,
-                        "fontWeight": 800,
                         "textColor": "#4f46e5",
-                        "mobile": {
-                          "fontSize": 32
-                        }
+                        "fontWeight": 800
                       }
                     }
                   ]
                 },
                 {
-                  "label": "Clients helped",
+                  "label": "S2",
                   "width": 4,
-                  "widthDesktop": {
-                    "value": 4,
-                    "unit": "fraction"
-                  },
-                  "widthMobile": {
-                    "value": 4,
-                    "unit": "fraction"
-                  },
                   "blocks": [
                     {
                       "blockType": "element",
                       "elementType": "counter",
                       "props": {
-                        "number": 4800,
+                        "number": 320,
                         "decimals": 0,
                         "suffix": "+",
-                        "title": "Clients helped",
+                        "title": "Launches",
                         "separator": false,
                         "animate": true,
                         "align": "left"
                       },
                       "design": {
-                        "fontFamily": "inter",
-                        "fontSize": 40,
-                        "fontWeight": 800,
                         "textColor": "#4f46e5",
-                        "mobile": {
-                          "fontSize": 32
-                        }
+                        "fontWeight": 800
                       }
                     }
                   ]
                 },
                 {
-                  "label": "Would recommend",
+                  "label": "S3",
                   "width": 4,
-                  "widthDesktop": {
-                    "value": 4,
-                    "unit": "fraction"
-                  },
-                  "widthMobile": {
-                    "value": 4,
-                    "unit": "fraction"
-                  },
                   "blocks": [
                     {
                       "blockType": "element",
                       "elementType": "counter",
                       "props": {
-                        "number": 98,
+                        "number": 18,
                         "decimals": 0,
-                        "suffix": "%",
-                        "title": "Would recommend",
+                        "suffix": "",
+                        "title": "Specialists",
                         "separator": false,
                         "animate": true,
                         "align": "left"
                       },
                       "design": {
-                        "fontFamily": "inter",
-                        "fontSize": 40,
-                        "fontWeight": 800,
                         "textColor": "#4f46e5",
-                        "mobile": {
-                          "fontSize": 32
-                        }
+                        "fontWeight": 800
                       }
                     }
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "label": "Photo",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80&auto=format&fit=crop",
+                  "alt": "Bright collaborative studio"
+                },
+                "alt": "Bright collaborative studio",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": 12,
+                "boxShadow": "md",
+                "reveal": "zoom"
+              }
             }
           ]
         }
@@ -2790,10 +2736,11 @@
     "description": "About page: full-image hero, company story, stats with picture, leadership, team grid, testimonials and a call to action.",
     "tags": [
       "about",
-      "story",
-      "team",
-      "values",
-      "shine-light"
+      "split",
+      "grid",
+      "centered",
+      "compact",
+      "particles"
     ],
     "industry": [
       "general"
@@ -2808,7 +2755,7 @@
       "header-centered-logo",
       "hero-fullscreen-image-overlay",
       "content-split-story",
-      "content-image-text-stats",
+      "content-stats-split",
       "team-leadership-split",
       "team-four-grid",
       "testimonials-photo-split",
@@ -2819,12 +2766,6 @@
       {
         "id": "landscape",
         "url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
-        "source": "unsplash",
-        "license": "Unsplash License"
-      },
-      {
-        "id": "meeting2",
-        "url": "https://images.unsplash.com/photo-1557804506-669a67965ba0",
         "source": "unsplash",
         "license": "Unsplash License"
       },
@@ -2867,6 +2808,12 @@
       {
         "id": "portrait-w5",
         "url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "workspace",
+        "url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
         "source": "unsplash",
         "license": "Unsplash License"
       }

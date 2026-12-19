@@ -1644,6 +1644,7 @@
       id,
       label: list.length ? list.join(' + ') : (isDark ? 'Shine Dark' : 'Shine Light'),
       theme,
+      colorCount: list.length,
       ...colors,
       colors,
       fonts: { heading: 'inter', body: 'inter' },
@@ -1702,6 +1703,7 @@
     const resolvedTarget = {
       ...basePreset,
       ...targetPalette,
+      colorCount: targetPalette.colorCount ?? 0,
       colors: tc,
     };
 
@@ -1760,8 +1762,8 @@
       const pBg = normalizeHex(parentBgHex);
       const isMediaBg = parentDesign && (parentDesign.bgType === 'image' || parentDesign.bgType === 'slideshow' || parentDesign.bgType === 'video');
 
-      // Keep gradient second stop distinct when source uses indigo-500 (#6366f1)
-      if (isSecondaryRole && (h === '#6366f1' || h === srcPrimary)) {
+      // Keep gradient second stop distinct when source uses indigo-500 (#6366f1) or primary
+      if (isSecondaryRole && (h === '#6366f1' || h === srcPrimary || ((resolvedTarget.colorCount || 0) >= 3 && (h === '#4f46e5' || h === '#8b5cf6' || h === '#3b82f6')))) {
         return tc.secondary || tc.accent || tc.primary;
       }
 
@@ -1859,6 +1861,17 @@
           if (typeof n.props[k] === 'string' && n.props[k].trim()) {
             n.props[k] = mapHex(n.props[k], k, propBg, nextDesign);
           }
+        }
+        if ((resolvedTarget.colorCount || 0) >= 2 && n.elementType === 'draw-line') {
+          n.props.color = tc.accent;
+        }
+      }
+      if ((resolvedTarget.colorCount || 0) >= 2 && n.elementType === 'heading' && n.props?.tag === 'h6' && n.design) {
+        const isEyebrow = n.design.textTransform === 'uppercase' || (num(n.design.fontSize, 20) <= 14 && String(n.props.text || '').length <= 36);
+        const mappedCol = normalizeHex(n.design.textColor);
+        const isWhite = mappedCol === '#ffffff' || mappedCol === '#f8fafc';
+        if (isEyebrow && mappedCol && !isWhite && (mappedCol === normalizeHex(tc.primary) || mappedCol === normalizeHex(tc.secondary))) {
+          n.design.textColor = tc.accent;
         }
       }
       if (Array.isArray(n.columns)) {
@@ -2020,9 +2033,13 @@
     const pad = { sm: '8px 16px', md: '12px 24px', lg: '15px 30px' }[size] || '12px 24px';
     const fs = { sm: 14, md: 15, lg: 17 }[size] || 15;
     const p = CTX.primary, on = CTX.c.onPrimary || '#fff';
-    const st = variant === 'secondary' ? 'border:2px solid currentColor;color:inherit;background:transparent'
-      : variant === 'plain' ? `color:${p};background:transparent;padding-left:0;padding-right:0;text-decoration:underline`
-      : `background:${p};color:${on};border:2px solid ${p}`;
+    const accent = CTX.c.accent || p, sec = CTX.c.secondary || p;
+    const useGrad = CTX.colorCount >= 3 && sec && contrastTextFor(sec) === on;
+    const st = variant === 'secondary'
+      ? `border:2px solid ${CTX.colorCount >= 2 ? accent : 'currentColor'};color:inherit;background:transparent`
+      : variant === 'plain'
+        ? `color:${p};background:transparent;padding-left:0;padding-right:0;text-decoration:underline`
+        : `${useGrad ? `background:linear-gradient(135deg,${p},${sec})` : `background:${p}`};color:${on};border:2px solid ${p}`;
     return `<button type="button" class="btn demo-btn" ${extraAttr} style="padding:${pad};font-size:${fs}px;${st}">${esc(text)}</button>`;
   };
 
@@ -2031,43 +2048,102 @@
     return src ? `<img src="${esc(src)}" style="width:100%;${ar}object-fit:${fit};display:block;${ar ? 'height:auto;' : ''}${extra}">`
       : `<div class="imgph" style="${ar || 'aspect-ratio:16/10;'}${extra}"></div>`;
   };
-  const stars = (n, max = 5, col = '#f59e0b') => `<span style="color:${col};letter-spacing:2px;font-size:18px">${'★'.repeat(Math.round(n))}<span style="opacity:.25">${'★'.repeat(Math.max(0, max - Math.round(n)))}</span></span>`;
+  const stars = (n, max = 5, col = CTX.c.accent || '#f59e0b') => `<span style="color:${col};letter-spacing:2px;font-size:18px">${'★'.repeat(Math.round(n))}<span style="opacity:.25">${'★'.repeat(Math.max(0, max - Math.round(n)))}</span></span>`;
   const faux = (n = 3, mk) => Array.from({ length: n }, (_, i) => mk(i)).join('');
-  const cardBox = (inner, p = {}) => `<div class="card" style="background:${color(p.bgColour) || CTX.c.surface || '#fff'};border-radius:${num(p.borderRadius, CTX.radius)}px;box-shadow:${shadows[p.shadow] || 'none'};${al(p.align)}">${inner}</div>`;
+  const cardBox = (inner, p = {}) => `<div class="card" style="background:${color(p.bgColour) || CTX.c.surface || '#fff'};border-radius:${num(p.borderRadius, CTX.radius)}px;box-shadow:${shadows[p.shadow] || 'none'};${CTX.colorCount >= 3 ? `border-top:3px solid ${CTX.c.secondary};` : ''}${al(p.align)}">${inner}</div>`;
+  const accentOrPrimary = () => (CTX.colorCount >= 2 ? CTX.c.accent : CTX.primary);
 
   const E = {
-    heading: (p, d) => heading(p.text, p.tag, d, al(p.align) + ';'),
+    heading: (p, d) => {
+      const tc = normalizeHex(color(d.textColor));
+      const isWhiteOnDark = tc === '#ffffff' || tc === '#f8fafc';
+      const isEyebrow = p.tag === 'h6' && (d.textTransform === 'uppercase' || (num(d.fontSize, 20) <= 14 && String(p.text || '').length <= 36));
+      const eyebrowCol = CTX.colorCount >= 2 && isEyebrow && !isWhiteOnDark ? `color:${CTX.c.accent};` : '';
+      return heading(p.text, p.tag, d, al(p.align) + ';' + eyebrowCol);
+    },
     'text-editor': (p) => `<div class="rt" style="${al(p.align)}">${typeof p.content === 'string' ? `<p>${esc(p.content)}</p>` : lexical(p.content?.root)}</div>`,
     button: (p) => `<div style="${flexAl(p.align)}">${btn(p.text || 'Learn more', p.variant, p.size)}</div>`,
     image: (p) => `<figure style="margin:0;${flexAl(p.align)};flex-direction:column;align-items:${p.align === 'center' ? 'center' : p.align === 'right' ? 'flex-end' : 'flex-start'}"><div style="width:${num(p.width, 100)}%">${imgBox(urlOf(p.image) || p.url, p.ratio, p.fit)}</div>${p.caption ? `<figcaption class="muted">${esc(p.caption)}</figcaption>` : ''}</figure>`,
-    card: (p) => cardBox(`${p.media === 'image' ? imgBox(urlOf(p.image), p.imageRatio === 'auto' ? '16:10' : p.imageRatio, p.imageFit) : ''}<div style="padding:20px">${p.media === 'icon' ? `<div style="color:${CTX.primary};margin-bottom:12px">${icon(p.icon, 36)}</div>` : ''}${heading(p.title, p.titleTag || 'h3').replace('font-size:26px', 'font-size:20px')}<p class="muted" style="margin:8px 0 0">${esc(p.text)}</p>${p.linkLabel ? `<p style="margin:12px 0 0"><a href="#" class="demo-link" style="color:${CTX.primary};font-weight:600">${esc(p.linkLabel)} →</a></p>` : ''}</div>`, p),
-    icon: (p) => `<div style="${flexAl(p.align)};flex-direction:column;align-items:${p.align === 'center' ? 'center' : 'flex-start'};color:${CTX.primary}">${icon(p.icon, num(p.size, 48))}${p.label ? `<span style="color:inherit;font-size:14px;margin-top:6px">${esc(p.label)}</span>` : ''}</div>`,
-    'icon-box': (p) => `<div style="display:flex;gap:16px;flex-direction:${p.layout === 'left' ? 'row' : 'column'};align-items:${p.layout === 'left' ? 'flex-start' : p.align === 'center' ? 'center' : 'flex-start'};${al(p.align)}"><div style="color:${CTX.primary}">${icon(p.icon, num(p.size, 40))}</div><div>${heading(p.title, p.tag === 'p' ? 'h4' : p.tag || 'h3').replace(/font-size:\d+px/, 'font-size:20px')}<p class="muted" style="margin:6px 0 0">${esc(p.text)}</p></div></div>`,
-    list: (p) => `<ul class="ul" style="${al(p.align)}">${(p.items || []).map((it, i) => `<li style="margin-bottom:${num(p.gap, 8)}px">${p.marker === 'none' ? '' : ['bullets', 'numbers', undefined].includes(p.marker) || !p.marker ? `<b style="min-width:18px;color:${color(p.iconColour) || CTX.primary}">${p.marker === 'numbers' ? i + 1 + '.' : '•'}</b>` : `<b style="color:${color(p.iconColour) || CTX.primary}">${{ check: '✓', arrow: '→', dash: '–', icon: '✓' }[p.marker] ?? '•'}</b>`}<span>${esc(it.text)}</span></li>`).join('')}</ul>`,
-    'icon-list': (p) => `<ul class="ul" style="${p.layout === 'inline' ? 'flex-direction:row;gap:24px;flex-wrap:wrap;' : ''}${flexAl(p.align)}">${(p.items || []).map((it) => `<li style="gap:10px"><span style="color:${CTX.primary};display:flex">${icon(p.icon || 'check', 20)}</span><span>${esc(it.text)}</span></li>`).join('')}</ul>`,
-    counter: (p, d) => `<div style="${al(p.align || 'center')}"><div class="big"${d.fontSize ? ' style="font-size:inherit"' : ''}>${esc(p.prefix)}${Number(p.number ?? 0).toLocaleString('en-US', { useGrouping: !!p.separator, minimumFractionDigits: num(p.decimals), maximumFractionDigits: num(p.decimals) })}${esc(p.suffix)}</div><div class="muted lbl">${esc(p.title)}</div></div>`,
-    'count-up': (p, d) => `<div style="text-align:center"><div class="big"${d.fontSize ? ' style="font-size:inherit"' : ''}>${esc(p.prefix)}${Number(p.end ?? 0).toFixed(Number(p.decimals) || 0)}${esc(p.suffix)}</div><div class="muted lbl">${esc(p.label)}</div></div>`,
-    'pricing-table': (p) => `<div class="card" style="padding:32px 28px;text-align:center;background:${p.highlight ? CTX.primary : CTX.c.surface || '#fff'};color:${p.highlight ? CTX.c.onPrimary || '#fff' : 'inherit'};border:${p.highlight ? 0 : '1px'} solid ${CTX.c.border || '#e5e7eb'};box-shadow:${p.highlight ? shadows.lg : 'none'};border-radius:${CTX.radius}px;position:relative">${p.ribbon ? `<span style="position:absolute;top:12px;right:12px;background:${CTX.c.accent || '#f59e0b'};color:#111;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px">${esc(p.ribbon)}</span>` : ''}<h3 class="h" style="font-size:20px">${esc(p.title)}</h3><div style="margin:16px 0"><span style="font-size:44px;font-weight:800">${esc(p.currency)}${esc(p.price)}</span> <span style="opacity:.7">${esc(p.period)}</span></div><ul class="ul" style="text-align:left;margin-bottom:24px">${(p.features || []).map((f) => `<li style="margin-bottom:8px;gap:10px;opacity:${f.included === false ? 0.4 : 1}"><b>${f.included === false ? '×' : '✓'}</b><span>${esc(f.text)}</span></li>`).join('')}</ul><button type="button" class="btn demo-btn" style="display:block;width:100%;padding:12px;${p.highlight ? `background:${CTX.c.onPrimary || '#fff'};color:${CTX.primary}` : `background:${CTX.primary};color:${CTX.c.onPrimary || '#fff'}`}">${esc(p.buttonText || 'Choose')}</button></div>`,
+    card: (p) => {
+      const cIdx = (CTX.cardIdx = (CTX.cardIdx || 0) + 1) - 1;
+      const iconCol = CTX.colorCount >= 3
+        ? [CTX.primary, CTX.c.accent, CTX.c.secondary][cIdx % 3]
+        : CTX.colorCount >= 2
+          ? (cIdx % 2 === 0 ? CTX.primary : CTX.c.accent)
+          : CTX.primary;
+      return cardBox(`${p.media === 'image' ? imgBox(urlOf(p.image), p.imageRatio === 'auto' ? '16:10' : p.imageRatio, p.imageFit) : ''}<div style="padding:20px">${p.media === 'icon' ? `<div style="color:${iconCol};margin-bottom:12px">${icon(p.icon, 36)}</div>` : ''}${heading(p.title, p.titleTag || 'h3').replace('font-size:26px', 'font-size:20px')}<p class="muted" style="margin:8px 0 0">${esc(p.text)}</p>${p.linkLabel ? `<p style="margin:12px 0 0"><a href="#" class="demo-link" style="color:${CTX.primary};font-weight:600">${esc(p.linkLabel)} →</a></p>` : ''}</div>`, p);
+    },
+    icon: (p) => `<div style="${flexAl(p.align)};flex-direction:column;align-items:${p.align === 'center' ? 'center' : 'flex-start'};color:${accentOrPrimary()}">${icon(p.icon, num(p.size, 48))}${p.label ? `<span style="color:inherit;font-size:14px;margin-top:6px">${esc(p.label)}</span>` : ''}</div>`,
+    'icon-box': (p) => {
+      const ibIdx = (CTX.iconBoxIdx = (CTX.iconBoxIdx || 0) + 1) - 1;
+      const ibCol = CTX.colorCount >= 2 ? (ibIdx % 2 === 0 ? CTX.c.accent : CTX.primary) : CTX.primary;
+      return `<div style="display:flex;gap:16px;flex-direction:${p.layout === 'left' ? 'row' : 'column'};align-items:${p.layout === 'left' ? 'flex-start' : p.align === 'center' ? 'center' : 'flex-start'};${al(p.align)}"><div style="color:${ibCol}">${icon(p.icon, num(p.size, 40))}</div><div>${heading(p.title, p.tag === 'p' ? 'h4' : p.tag || 'h3').replace(/font-size:\d+px/, 'font-size:20px')}<p class="muted" style="margin:6px 0 0">${esc(p.text)}</p></div></div>`;
+    },
+    list: (p) => {
+      const mCol = CTX.colorCount >= 2 ? CTX.c.accent : (color(p.iconColour) || CTX.primary);
+      return `<ul class="ul" style="${al(p.align)}">${(p.items || []).map((it, i) => `<li style="margin-bottom:${num(p.gap, 8)}px">${p.marker === 'none' ? '' : ['bullets', 'numbers', undefined].includes(p.marker) || !p.marker ? `<b style="min-width:18px;color:${mCol}">${p.marker === 'numbers' ? i + 1 + '.' : '•'}</b>` : `<b style="color:${mCol}">${{ check: '✓', arrow: '→', dash: '–', icon: '✓' }[p.marker] ?? '•'}</b>`}<span>${esc(it.text)}</span></li>`).join('')}</ul>`;
+    },
+    'icon-list': (p) => `<ul class="ul" style="${p.layout === 'inline' ? 'flex-direction:row;gap:24px;flex-wrap:wrap;' : ''}${flexAl(p.align)}">${(p.items || []).map((it) => `<li style="gap:10px"><span style="color:${accentOrPrimary()};display:flex">${icon(p.icon || 'check', 20)}</span><span>${esc(it.text)}</span></li>`).join('')}</ul>`,
+    counter: (p, d) => {
+      const idx = (CTX.counterIdx = (CTX.counterIdx || 0) + 1) - 1;
+      const tc = normalizeHex(color(d.textColor));
+      const isWhiteOnDark = tc === '#ffffff' || tc === '#f8fafc';
+      const statCol = isWhiteOnDark ? '' : CTX.colorCount >= 3
+        ? `color:${[CTX.primary, CTX.c.secondary, CTX.c.accent][idx % 3]};`
+        : CTX.colorCount >= 2
+          ? `color:${idx % 2 === 1 ? CTX.c.accent : CTX.primary};`
+          : '';
+      return `<div style="${al(p.align || 'center')}"><div class="big" style="${statCol}${d.fontSize ? 'font-size:inherit;' : ''}">${esc(p.prefix)}${Number(p.number ?? 0).toLocaleString('en-US', { useGrouping: !!p.separator, minimumFractionDigits: num(p.decimals), maximumFractionDigits: num(p.decimals) })}${esc(p.suffix)}</div><div class="muted lbl">${esc(p.title)}</div></div>`;
+    },
+    'count-up': (p, d) => {
+      const idx = (CTX.counterIdx = (CTX.counterIdx || 0) + 1) - 1;
+      const tc = normalizeHex(color(d.textColor));
+      const isWhiteOnDark = tc === '#ffffff' || tc === '#f8fafc';
+      const statCol = isWhiteOnDark ? '' : CTX.colorCount >= 3
+        ? `color:${[CTX.primary, CTX.c.secondary, CTX.c.accent][idx % 3]};`
+        : CTX.colorCount >= 2
+          ? `color:${idx % 2 === 1 ? CTX.c.accent : CTX.primary};`
+          : '';
+      return `<div style="text-align:center"><div class="big" style="${statCol}${d.fontSize ? 'font-size:inherit;' : ''}">${esc(p.prefix)}${Number(p.end ?? 0).toFixed(Number(p.decimals) || 0)}${esc(p.suffix)}</div><div class="muted lbl">${esc(p.label)}</div></div>`;
+    },
+    'pricing-table': (p) => {
+      const ribBg = CTX.c.accent || '#f59e0b';
+      const checkCol = CTX.colorCount >= 2 && !p.highlight ? `color:${CTX.c.accent};` : '';
+      const secTop = CTX.colorCount >= 3 && !p.highlight ? `border-top:3px solid ${CTX.c.secondary};` : '';
+      return `<div class="card" style="padding:32px 28px;text-align:center;background:${p.highlight ? CTX.primary : CTX.c.surface || '#fff'};color:${p.highlight ? CTX.c.onPrimary || '#fff' : 'inherit'};border:${p.highlight ? 0 : '1px'} solid ${CTX.c.border || '#e5e7eb'};${secTop}box-shadow:${p.highlight ? shadows.lg : 'none'};border-radius:${CTX.radius}px;position:relative">${p.ribbon ? `<span style="position:absolute;top:12px;right:12px;background:${ribBg};color:${contrastTextFor(ribBg)};font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px">${esc(p.ribbon)}</span>` : ''}<h3 class="h" style="font-size:20px">${esc(p.title)}</h3><div style="margin:16px 0"><span style="font-size:44px;font-weight:800">${esc(p.currency)}${esc(p.price)}</span> <span style="opacity:.7">${esc(p.period)}</span></div><ul class="ul" style="text-align:left;margin-bottom:24px">${(p.features || []).map((f) => `<li style="margin-bottom:8px;gap:10px;opacity:${f.included === false ? 0.4 : 1}"><b style="${checkCol}">${f.included === false ? '×' : '✓'}</b><span>${esc(f.text)}</span></li>`).join('')}</ul><button type="button" class="btn demo-btn" style="display:block;width:100%;padding:12px;${p.highlight ? `background:${CTX.c.onPrimary || '#fff'};color:${CTX.primary}` : `background:${CTX.primary};color:${CTX.c.onPrimary || '#fff'}`}">${esc(p.buttonText || 'Choose')}</button></div>`;
+    },
     testimonial: (p) => `<div style="${al(p.align)}">${p.stars ? `<div style="margin-bottom:12px">${stars(p.stars)}</div>` : ''}<p style="font-size:1.15em;margin:0 0 16px;line-height:1.5">“${esc(p.quote)}”</p><div style="display:flex;gap:12px;align-items:center;justify-content:${p.align === 'center' ? 'center' : 'flex-start'}">${urlOf(p.photo) ? `<img src="${esc(urlOf(p.photo))}" style="width:44px;height:44px;border-radius:50%;object-fit:cover">` : ''}<div style="text-align:left"><b>${esc(p.name)}</b><div class="muted" style="font-size:14px">${esc(p.role)}</div></div></div></div>`,
-    'team-member': (p) => `<div style="${al(p.align || 'center')}">${imgBox(urlOf(p.photo), '1:1', 'cover', `border-radius:${CTX.radius}px`)}<h4 class="h" style="font-size:20px;margin-top:14px">${esc(p.name)}</h4><div style="color:${CTX.primary};font-size:14px;font-weight:600">${esc(p.role)}</div><p class="muted" style="margin:8px 0">${esc(p.bio)}</p></div>`,
+    'team-member': (p) => `<div style="${al(p.align || 'center')}">${imgBox(urlOf(p.photo), '1:1', 'cover', `border-radius:${CTX.radius}px`)}<h4 class="h" style="font-size:20px;margin-top:14px">${esc(p.name)}</h4><div style="color:${accentOrPrimary()};font-size:14px;font-weight:600">${esc(p.role)}</div><p class="muted" style="margin:8px 0">${esc(p.bio)}</p></div>`,
     accordion: (p) => `<div class="acc">${(p.items || []).map((it, i) => `<details class="accitem"${i === 0 && p.openFirst !== false ? ' open' : ''}><summary class="acch"><span>${esc(it.heading)}</span><span class="acc-icon"></span></summary><div class="muted" style="padding:0 0 16px">${esc(it.content)}</div></details>`).join('')}</div>`,
     tabs: (p) => `<div class="live-tabs"><div class="tabbar">${(p.items || []).map((it, i) => `<button type="button" class="tab-btn${i ? '' : ' on'}" data-tab="${i}">${esc(it.title)}</button>`).join('')}</div>${(p.items || []).map((it, i) => `<div class="tab-panel" data-panel="${i}" style="${i ? 'display:none' : ''}"><p class="muted" style="margin:0">${esc(it.content)}</p></div>`).join('')}</div>`,
     toggle: (p) => E.accordion({ openFirst: p.openFirst, items: lines(p.items).map((l) => ({ heading: l.split('|')[0], content: l.split('|')[1] })) }),
-    'social-icons': (p) => `<div style="${flexAl(p.align)};gap:10px">${(p.items || []).map((it) => `<a href="#" class="demo-link" style="width:${num(p.size, 20) + 20}px;height:${num(p.size, 20) + 20}px;border-radius:${p.shape === 'square' ? 6 : 50}%;background:${p.shape === 'plain' ? 'transparent' : CTX.primary};color:${p.shape === 'plain' ? CTX.primary : CTX.c.onPrimary || '#fff'};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${num(p.size, 20) * 0.7}px;text-decoration:none">${esc((it.network || '?')[0].toUpperCase())}</a>`).join('')}</div>`,
+    'social-icons': (p) => `<div style="${flexAl(p.align)};gap:10px">${(p.items || []).map((it, i) => {
+      const bgCol = p.shape === 'plain' ? 'transparent' : (CTX.colorCount >= 3 && i % 3 === 2 ? CTX.c.secondary : CTX.colorCount >= 2 && i % 2 === 1 ? CTX.c.accent : CTX.primary);
+      const fgCol = p.shape === 'plain' ? (CTX.colorCount >= 2 && i % 2 === 1 ? CTX.c.accent : CTX.primary) : contrastTextFor(bgCol);
+      return `<a href="#" class="demo-link" style="width:${num(p.size, 20) + 20}px;height:${num(p.size, 20) + 20}px;border-radius:${p.shape === 'square' ? 6 : 50}%;background:${bgCol};color:${fgCol};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${num(p.size, 20) * 0.7}px;text-decoration:none">${esc((it.network || '?')[0].toUpperCase())}</a>`;
+    }).join('')}</div>`,
     'nav-menu': (p) => {
       const navItems = Array.isArray(p.links) && p.links.length ? p.links : (CTX.preset?.navLinks || ['Home', 'Features', 'Pricing', 'Contact']);
       return `<nav style="display:flex;gap:${p.layout === 'vertical' ? 10 : 28}px;flex-direction:${p.layout === 'vertical' ? 'column' : 'row'};font-weight:500">${navItems.map((t) => `<a href="#" class="demo-link" style="color:inherit;text-decoration:none">${esc(t)}</a>`).join('')}</nav>`;
     },
-    'site-logo': (p) => `<div class="logo"><span style="background:${CTX.primary};width:28px;height:28px;border-radius:8px;display:inline-block"></span>${esc(p.text || p.brand || CTX.brand || 'Brand')}</div>`,
-    'site-title': (p) => `<div class="logo">${esc(p.text || p.brand || CTX.brand || 'Brand')}</div>`,
-    map: () => `<div class="imgph" style="min-height:240px;display:flex;align-items:center;justify-content:center;border-radius:${CTX.radius}px;color:#64748b">${icon('pin', 44, CTX.primary)}</div>`,
+    'site-logo': (p) => {
+      const markBg = CTX.colorCount >= 3
+        ? `linear-gradient(135deg,${CTX.primary},${CTX.c.secondary})`
+        : CTX.colorCount >= 2
+          ? `linear-gradient(135deg,${CTX.primary},${CTX.c.accent})`
+          : CTX.primary;
+      const dot = CTX.colorCount >= 2 ? `<span style="width:8px;height:8px;border-radius:50%;background:${CTX.c.accent};display:inline-block;margin-left:-4px"></span>` : '';
+      return `<div class="logo"><span style="background:${markBg};width:28px;height:28px;border-radius:8px;display:inline-block"></span>${dot}${esc(p.text || p.brand || CTX.brand || 'Brand')}</div>`;
+    },
+    'site-title': (p) => `<div class="logo">${CTX.colorCount >= 2 ? `<span style="width:8px;height:8px;border-radius:50%;background:${CTX.c.accent};display:inline-block"></span>` : ''}${esc(p.text || p.brand || CTX.brand || 'Brand')}</div>`,
+    map: () => `<div class="imgph" style="min-height:240px;display:flex;align-items:center;justify-content:center;border-radius:${CTX.radius}px;color:${CTX.c.muted || '#64748b'}">${icon('pin', 44, accentOrPrimary())}</div>`,
     'post-featured-image': (p, d) => {
       const idx = (CTX.postImgIdx = (CTX.postImgIdx || 0) + 1) - 1;
       const pool = CTX.preset?.images || [VERIFIED_IMAGES.office, VERIFIED_IMAGES.workspace, VERIFIED_IMAGES.team];
       const src = unsplashUrl(pool[idx % pool.length], 800);
       return imgBox(src, p.ratio || '16:10', p.fit || 'cover', `border-radius:${num(d.borderRadius, Math.max(4, CTX.radius - 4))}px`);
     },
-    'post-meta': () => `<div class="muted" style="font-size:13px;font-weight:600;letter-spacing:.02em">${esc(CTX.preset ? `${CTX.preset.eyebrow} · 4 min read` : 'Editorial · 4 min read')}</div>`,
+    'post-meta': () => `<div class="muted" style="font-size:13px;font-weight:600;letter-spacing:.02em">${CTX.colorCount >= 2 ? `<span style="color:${CTX.c.accent}">${esc(CTX.preset ? CTX.preset.eyebrow : 'Editorial')}</span>` : esc(CTX.preset ? CTX.preset.eyebrow : 'Editorial')} · 4 min read</div>`,
     'post-title': (p, d) => {
       const idx = (CTX.postTitleIdx = (CTX.postTitleIdx || 0) + 1) - 1;
       const title = CTX.preset
@@ -2089,36 +2165,127 @@
         'Practical notes on layout rhythm, accessible contrast, and shipping cohesive component systems.',
         'How small teams streamline customer onboarding and eliminate manual handoffs.',
       ];
-      return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">${faux(3, (i) => cardBox(`${imgBox(unsplashUrl(imgs[i % imgs.length], 800), '16:10')}<div style="padding:16px"><div class="muted" style="font-size:12px;font-weight:600;margin-bottom:6px">${esc(CTX.preset?.eyebrow || 'Featured')}</div><h4 class="h" style="font-size:18px">${esc(heads[i % heads.length])}</h4><p class="muted" style="margin:6px 0 0;font-size:14px">${esc(paras[i % paras.length])}</p></div>`))}</div>`;
+      const eyeCol = CTX.colorCount >= 2 ? `color:${CTX.c.accent};` : '';
+      return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">${faux(3, (i) => cardBox(`${imgBox(unsplashUrl(imgs[i % imgs.length], 800), '16:10')}<div style="padding:16px"><div class="muted" style="${eyeCol}font-size:12px;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">${esc(CTX.preset?.eyebrow || 'Featured')}</div><h4 class="h" style="font-size:18px">${esc(heads[i % heads.length])}</h4><p class="muted" style="margin:6px 0 0;font-size:14px">${esc(paras[i % paras.length])}</p><p style="margin:10px 0 0;font-size:13px;font-weight:600"><a href="#" class="demo-link" style="color:${CTX.primary};text-decoration:none">Read more →</a></p></div>`))}</div>`;
     },
-    'price-list': (p) => `<div>${(p.items || []).map((it) => `<div style="display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed ${CTX.c.border || '#ddd'}"><div style="flex:1"><b>${esc(it.name)}</b><div class="muted" style="font-size:14px">${esc(it.description)}</div></div><b>${esc(it.price)}</b></div>`).join('')}</div>`,
+    'price-list': (p) => `<div>${(p.items || []).map((it) => `<div style="display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed ${CTX.c.border || '#ddd'}"><div style="flex:1"><b>${esc(it.name)}</b><div class="muted" style="font-size:14px">${esc(it.description)}</div></div><b style="color:${accentOrPrimary()}">${esc(it.price)}</b></div>`).join('')}</div>`,
     'logo-strip': (p) => `<div style="display:flex;gap:32px;align-items:center;justify-content:center;flex-wrap:wrap;opacity:.75">${(p.items || []).map((it, i) => (urlOf(it.image) || it.url ? `<img src="${esc(urlOf(it.image) || it.url)}" style="height:${num(p.height, 40)}px;${p.grayscale === false ? '' : 'filter:grayscale(1)'}">` : `<b style="font-size:18px;letter-spacing:1px">${esc(it.alt || 'LOGO ' + (i + 1))}</b>`)).join('')}</div>`,
     'image-gallery': (p) => {
       const imgs = (p.images || []).map(urlOf).filter(Boolean).concat(lines(p.urls).map((l) => l.split('|')[0].trim()));
       const n = imgs.length || 6;
       return `<div style="display:grid;grid-template-columns:repeat(${num(p.columns, 3)},1fr);gap:${num(p.gap, 12)}px">${faux(n, (i) => imgBox(imgs[i], p.ratio || '1:1', p.fit))}</div>`;
     },
-    'business-hours': (p) => `<div>${p.title ? `<h4 class="h" style="font-size:20px;margin-bottom:10px">${esc(p.title)}</h4>` : ''}${(p.rows || []).map((r) => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid ${CTX.c.border || '#eee'}"><span style="text-transform:capitalize">${esc(r.day)}</span><span>${r.closed ? 'Closed' : esc(r.open) + ' – ' + esc(r.close)}</span></div>`).join('')}</div>`,
+    'business-hours': (p) => `<div>${p.title ? `<h4 class="h" style="font-size:20px;margin-bottom:10px">${esc(p.title)}</h4>` : ''}${(p.rows || []).map((r) => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid ${CTX.c.border || '#eee'}"><span style="text-transform:capitalize">${esc(r.day)}</span><span style="color:${r.closed ? CTX.c.muted : accentOrPrimary()};font-weight:600">${r.closed ? 'Closed' : esc(r.open) + ' – ' + esc(r.close)}</span></div>`).join('')}</div>`,
     'star-rating': (p) => `<div style="${al(p.align)}">${p.title ? `<div class="muted">${esc(p.title)}</div>` : ''}${stars(num(p.rating, 5), num(p.scale, 5))}</div>`,
-    'call-to-action': (p) => `<div style="${al(p.align || 'center')};padding:36px;border-radius:${CTX.radius}px;background:${p.tone === 'light' ? CTX.c.surface : p.tone === 'dark' ? CTX.c.dark || '#111827' : CTX.primary};color:${p.tone === 'light' ? CTX.c.text : p.tone === 'dark' ? '#fff' : CTX.c.onPrimary || '#fff'}">${heading(p.title, 'h3')}<p style="margin:10px 0 20px;opacity:.85">${esc(p.text)}</p><div style="${flexAl(p.align || 'center')};gap:12px">${p.buttonText ? `<button type="button" class="btn demo-btn" style="background:#fff;color:#111;padding:12px 24px">${esc(p.buttonText)}</button>` : ''}${p.secondText ? `<button type="button" class="btn demo-btn" style="border:2px solid currentColor;background:transparent;color:inherit;padding:10px 22px">${esc(p.secondText)}</button>` : ''}</div></div>`,
-    quote: (p) => `<blockquote style="margin:0;padding-left:20px;border-left:4px solid ${CTX.primary};${al(p.align)}"><p style="font-size:1.2em;font-style:italic;margin:0 0 8px">${esc(p.text)}</p><cite class="muted">${esc(p.cite)}</cite></blockquote>`,
-    alert: (p) => `<div style="padding:14px 18px;border-radius:8px;background:${CTX.c.surface2 || '#eef'};border-left:4px solid ${CTX.primary}"><b>${esc(p.title)}</b> ${esc(p.text)}</div>`,
-    'progress-bar': (p) => `<div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span>${esc(p.title)}</span><span>${p.showPercent === false ? '' : num(p.percent) + '%'}</span></div><div style="height:8px;border-radius:9px;background:${CTX.c.border || '#e5e7eb'}"><div style="width:${num(p.percent)}%;height:100%;border-radius:9px;background:${CTX.primary}"></div></div></div>`,
+    'call-to-action': (p) => {
+      const bg = p.tone === 'light'
+        ? CTX.c.surface
+        : p.tone === 'dark'
+          ? CTX.c.dark || '#111827'
+          : CTX.colorCount >= 3
+            ? `linear-gradient(135deg,${CTX.primary},${CTX.c.secondary})`
+            : CTX.primary;
+      const secBtnBorder = CTX.colorCount >= 2 ? CTX.c.accent : 'currentColor';
+      return `<div style="${al(p.align || 'center')};padding:36px;border-radius:${CTX.radius}px;background:${bg};color:${p.tone === 'light' ? CTX.c.text : p.tone === 'dark' ? '#fff' : CTX.c.onPrimary || '#fff'}">${heading(p.title, 'h3')}<p style="margin:10px 0 20px;opacity:.85">${esc(p.text)}</p><div style="${flexAl(p.align || 'center')};gap:12px">${p.buttonText ? `<button type="button" class="btn demo-btn" style="background:#fff;color:#111;padding:12px 24px">${esc(p.buttonText)}</button>` : ''}${p.secondText ? `<button type="button" class="btn demo-btn" style="border:2px solid ${secBtnBorder};background:transparent;color:inherit;padding:10px 22px">${esc(p.secondText)}</button>` : ''}</div></div>`;
+    },
+    quote: (p) => `<blockquote style="margin:0;padding-left:20px;border-left:4px solid ${accentOrPrimary()};${al(p.align)}"><p style="font-size:1.2em;font-style:italic;margin:0 0 8px">${esc(p.text)}</p>${p.cite ? `<cite style="color:${CTX.colorCount >= 2 ? CTX.primary : CTX.c.muted};font-style:normal;font-weight:600">${esc(p.cite)}</cite>` : ''}</blockquote>`,
+    alert: (p) => `<div style="padding:14px 18px;border-radius:8px;background:${CTX.c.surface2 || '#eef'};border-left:4px solid ${accentOrPrimary()}"><b>${esc(p.title)}</b> ${esc(p.text)}</div>`,
+    'progress-bar': (p) => {
+      const pbIdx = (CTX.pbIdx = (CTX.pbIdx || 0) + 1) - 1;
+      const barCol = CTX.colorCount >= 3
+        ? [CTX.c.accent, CTX.primary, CTX.c.secondary][pbIdx % 3]
+        : CTX.colorCount >= 2
+          ? (pbIdx % 2 === 0 ? CTX.c.accent : CTX.primary)
+          : CTX.primary;
+      return `<div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span>${esc(p.title)}</span><span>${p.showPercent === false ? '' : num(p.percent) + '%'}</span></div><div style="height:8px;border-radius:9px;background:${CTX.c.border || '#e5e7eb'}"><div style="width:${num(p.percent)}%;height:100%;border-radius:9px;background:${barCol}"></div></div></div>`;
+    },
     'image-box': (p) => `<div style="${al(p.align)}">${imgBox(urlOf(p.image) || p.url, '4:3')}<h3 class="h" style="font-size:20px;margin-top:12px">${esc(p.title)}</h3><p class="muted" style="margin:6px 0 0">${esc(p.text)}</p></div>`,
-    countdown: () => `<div style="display:flex;gap:16px;justify-content:center">${['Days', 'Hours', 'Mins', 'Secs'].map((u, i) => `<div style="text-align:center;padding:14px 18px;border-radius:10px;background:${CTX.c.surface2 || '#eee'}"><div class="big" style="font-size:32px">${[12, 8, 45, 30][i]}</div><div class="muted" style="font-size:12px">${u}</div></div>`).join('')}</div>`,
+    countdown: () => `<div style="display:flex;gap:16px;justify-content:center">${['Days', 'Hours', 'Mins', 'Secs'].map((u, i) => `<div style="text-align:center;padding:14px 18px;border-radius:10px;background:${CTX.c.surface2 || '#eee'};${CTX.colorCount >= 3 ? `border-top:3px solid ${CTX.c.secondary};` : ''}"><div class="big" style="font-size:32px;${CTX.colorCount >= 2 ? `color:${i % 2 === 1 ? CTX.c.accent : CTX.primary}` : ''}">${[12, 8, 45, 30][i]}</div><div class="muted" style="font-size:12px">${u}</div></div>`).join('')}</div>`,
     table: (p) => `<table class="tbl">${lines(p.rows).map((r, i) => `<tr>${r.split('|').map((c) => (i === 0 && p.headerRow !== false ? `<th>${esc(c.trim())}</th>` : `<td>${esc(c.trim())}</td>`)).join('')}</tr>`).join('')}</table>`,
-    timeline: (p) => `<div style="border-left:2px solid ${CTX.primary};padding-left:20px">${(p.items || []).map((it) => `<div style="margin-bottom:20px"><b style="color:${CTX.primary}">${esc(it.date)}</b><div style="font-weight:700">${esc(it.title)}</div><div class="muted">${esc(it.text)}</div></div>`).join('')}</div>`,
+    timeline: (p) => `<div style="border-left:2px solid ${CTX.colorCount >= 3 ? CTX.c.secondary : CTX.primary};padding-left:20px">${(p.items || []).map((it) => `<div style="margin-bottom:20px"><b style="color:${accentOrPrimary()}">${esc(it.date)}</b><div style="font-weight:700">${esc(it.title)}</div><div class="muted">${esc(it.text)}</div></div>`).join('')}</div>`,
     reviews: (p) => `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">${(p.items || []).map((it) => cardBox(`<div style="padding:18px">${stars(Number(it.rating))}<p style="margin:8px 0">${esc(it.text)}</p><b>${esc(it.name)}</b></div>`)).join('')}</div>`,
-    video: () => `<div style="aspect-ratio:16/9;background:#0f172a;border-radius:${CTX.radius}px;display:flex;align-items:center;justify-content:center"><button type="button" class="demo-btn" aria-label="Play video" style="width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;color:#111;font-size:24px;cursor:pointer">▶</button></div>`,
-    'dual-heading': (p) => `<${p.tag || 'h2'} class="h" style="${al(p.align)};font-size:${HSIZE[p.tag || 'h2']}px">${esc(p.first)} <span style="color:${color(p.color) || CTX.primary}">${esc(p.second)}</span></${p.tag || 'h2'}>`,
-    'flip-box': (p) => cardBox(`<div style="padding:32px;text-align:center;min-height:${num(p.height, 220)}px;color:${CTX.primary}">${icon(p.icon, 40)}<h3 class="h" style="font-size:20px;color:${CTX.c.text}">${esc(p.frontTitle)}</h3><p class="muted">${esc(p.frontText)}</p></div>`, p),
+    video: () => `<div style="aspect-ratio:16/9;background:#0f172a;border-radius:${CTX.radius}px;display:flex;align-items:center;justify-content:center"><button type="button" class="demo-btn" aria-label="Play video" style="width:64px;height:64px;border-radius:50%;border:${CTX.colorCount >= 2 ? `3px solid ${CTX.c.accent}` : 0};background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;color:#111;font-size:24px;cursor:pointer">▶</button></div>`,
+    'dual-heading': (p) => `<${p.tag || 'h2'} class="h" style="${al(p.align)};font-size:${HSIZE[p.tag || 'h2']}px">${esc(p.first)} <span style="color:${CTX.colorCount >= 2 ? CTX.c.accent : (color(p.color) || CTX.primary)}">${esc(p.second)}</span></${p.tag || 'h2'}>`,
+    'flip-box': (p) => cardBox(`<div style="padding:32px;text-align:center;min-height:${num(p.height, 220)}px;color:${accentOrPrimary()}">${icon(p.icon, 40)}<h3 class="h" style="font-size:20px;color:${CTX.c.text}">${esc(p.frontTitle)}</h3><p class="muted">${esc(p.frontText)}</p></div>`, p),
     'image-carousel': (p) => `<div style="display:grid;grid-template-columns:repeat(${num(p.visible, 1)},1fr);gap:12px">${faux(num(p.visible, 1), (i) => imgBox(urlOf((p.images || [])[i]), p.ratio || '16:9'))}</div>`,
-    'text-ticker': (p) => `<div style="overflow:hidden;white-space:nowrap;font-weight:600">${lines(p.items).join('  •  ')}</div>`,
-    breadcrumbs: () => `<div class="muted" style="font-size:14px">Home / Section / Page</div>`,
+    'text-ticker': (p) => {
+      const items = lines(p.items);
+      const sep = CTX.colorCount >= 2
+        ? `<span style="color:${CTX.c.accent};margin:0 10px">•</span>`
+        : '  •  ';
+      return `<div style="overflow:hidden;white-space:nowrap;font-weight:600">${items.map((it) => esc(it)).join(sep)}</div>`;
+    },
+    breadcrumbs: () => `<div class="muted" style="font-size:14px">Home / Section / <span style="color:${accentOrPrimary()};font-weight:600">Page</span></div>`,
     'search-box': () => `<input class="field" type="search" placeholder="Search…" style="width:100%">`,
     'share-buttons': () => E['social-icons']({ items: [{ network: 'facebook' }, { network: 'x' }, { network: 'linkedin' }], shape: 'circle' }),
-    divider: (p) => `<div style="display:flex;align-items:center;gap:12px;padding:${num(p.gap, 16)}px 0;width:${num(p.width, 100)}%;margin:${p.align === 'center' ? '0 auto' : '0'}">${p.showLine === false ? '' : `<hr style="flex:1;border:0;border-top:${num(p.weight, 1)}px ${p.style || 'solid'} ${CTX.c.border || '#ccc'}">`}${p.label ? `<span class="muted">${esc(p.label)}</span><hr style="flex:1;border:0;border-top:${num(p.weight, 1)}px ${p.style || 'solid'} ${CTX.c.border || '#ccc'}">` : ''}</div>`,
+    divider: (p) => {
+      const lineCol = CTX.colorCount >= 3 ? CTX.c.secondary : (CTX.c.border || '#ccc');
+      const lineW = CTX.colorCount >= 3 ? Math.max(num(p.weight, 1), 2) : num(p.weight, 1);
+      return `<div style="display:flex;align-items:center;gap:12px;padding:${num(p.gap, 16)}px 0;width:${num(p.width, 100)}%;margin:${p.align === 'center' ? '0 auto' : '0'}">${p.showLine === false ? '' : `<hr style="flex:1;border:0;border-top:${lineW}px ${p.style || 'solid'} ${lineCol}">`}${p.label ? `<span class="muted">${esc(p.label)}</span><hr style="flex:1;border:0;border-top:${lineW}px ${p.style || 'solid'} ${lineCol}">` : ''}</div>`;
+    },
     spacer: (p) => `<div style="height:${num(p.height, 32)}px"></div>`,
+    'product-price': (p) => {
+      const cur = p.currency || '';
+      const rawPrice = p.price || '$49';
+      const priceText = cur && !String(rawPrice).startsWith(cur) ? cur + rawPrice : rawPrice;
+      const cmpText = p.compareAt ? (cur && !String(p.compareAt).startsWith(cur) ? cur + p.compareAt : p.compareAt) : '';
+      return `<div style="${flexAl(p.align)};align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:24px;font-weight:800;color:${CTX.primary}">${esc(priceText)}</span>${cmpText ? `<span class="muted" style="font-size:15px;font-weight:500;text-decoration:line-through">${esc(cmpText)}</span>` : ''}</div>`;
+    },
+    'product-rating': (p) => `<div style="${flexAl(p.align)};align-items:center;gap:6px">${stars(num(p.rating, 4.8), 5, CTX.c.accent)}<span class="muted" style="font-size:13px;font-weight:600">${esc(p.count ? '(' + p.count + ')' : '(128)')}</span></div>`,
+    'add-to-cart': (p) => {
+      const qty = p.showQuantity || p.quantity != null
+        ? `<span style="display:inline-flex;align-items:center;gap:8px;border:1px solid ${CTX.c.border || '#cbd5e1'};border-radius:${CTX.radius}px;padding:10px 14px;font-size:14px;font-weight:600;background:${CTX.c.surface || '#f8fafc'}"><span style="opacity:.6">−</span><span>${num(p.quantity, 1)}</span><span style="opacity:.6">+</span></span>`
+        : '';
+      return `<div style="${flexAl(p.align)};align-items:center;gap:10px;flex-wrap:wrap">${qty}${btn(p.label || p.text || 'Add to cart', 'primary', p.size || 'md')}</div>`;
+    },
+    'code-highlight': (p) => {
+      const lang = p.language || 'bash';
+      const code = p.code || p.text || 'npm install @asticore/shine';
+      const badgeBg = CTX.colorCount >= 2 ? CTX.c.accent : CTX.primary;
+      return `<div style="background:#0f172a;color:#e2e8f0;border-radius:${CTX.radius}px;overflow:hidden;border:1px solid rgba(255,255,255,.12)"><div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.08);font-size:12px"><span style="background:${badgeBg};color:${contrastTextFor(badgeBg)};font-weight:700;padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em">${esc(lang)}</span>${p.copy === false ? '' : '<button type="button" class="demo-btn" style="background:transparent;border:1px solid rgba(255,255,255,.2);color:#e2e8f0;border-radius:6px;padding:2px 8px;font-size:11px;cursor:pointer">Copy</button>'}</div><pre style="margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace"><code>${esc(code)}</code></pre></div>`;
+    },
+    'draw-line': (p) => {
+      const col = CTX.colorCount >= 2 ? CTX.c.accent : (color(p.color) || CTX.c.accent || CTX.primary);
+      const sw = num(p.strokeWidth, 3);
+      const w = num(p.width, 160);
+      const shape = p.shape === 'zigzag'
+        ? 'M2 12 L18 4 L34 12 L50 4 L66 12 L82 4 L98 12 L114 4 L130 12 L146 4 L158 10'
+        : p.shape === 'line'
+          ? 'M2 8 H158'
+          : 'M2 8 Q22 2 42 8 T82 8 T122 8 T158 8';
+      return `<div style="${flexAl(p.align)}"><svg viewBox="0 0 160 16" width="${w}" height="16" fill="none" stroke="${esc(col)}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" style="display:block;max-width:100%"><path d="${shape}"/></svg></div>`;
+    },
+    'ff-address': (p) => `<div style="margin-bottom:4px"><label style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">${esc(p.label || 'Address')}</label><div style="display:flex;flex-direction:column;gap:8px"><input class="field" type="text" placeholder="Street address"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input class="field" type="text" placeholder="City"><input class="field" type="text" placeholder="Postcode"></div></div></div>`,
+    anchor: (p) => `<div id="${esc(p.id || 'section')}" style="height:0;overflow:hidden"></div>`,
+    audio: (p) => {
+      const trackFill = CTX.colorCount >= 2 ? `linear-gradient(90deg,${CTX.primary},${CTX.c.accent})` : CTX.primary;
+      return `<div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:${CTX.radius}px;background:${CTX.c.surface || '#f8fafc'};border:1px solid ${CTX.c.border || '#e2e8f0'}"><button type="button" class="demo-btn" aria-label="Play audio" style="width:38px;height:38px;border-radius:50%;border:0;background:${CTX.primary};color:${CTX.c.onPrimary || '#fff'};display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;flex:none">▶</button><div style="flex:1;min-width:0">${p.title ? `<div style="font-size:13px;font-weight:600;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.title)}</div>` : ''}<div style="height:6px;border-radius:99px;background:${CTX.c.border || '#e2e8f0'};overflow:hidden"><div style="width:${num(p.progress, 42)}%;height:100%;border-radius:99px;background:${trackFill}"></div></div></div><span class="muted" style="font-size:12px;font-weight:600;flex:none">${esc(p.duration || '12:34')}</span></div>`;
+    },
+    'sticky-bar': (p) => {
+      const bg = CTX.colorCount >= 3 ? `linear-gradient(135deg,${CTX.primary},${CTX.c.secondary})` : CTX.primary;
+      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 18px;border-radius:${CTX.radius}px;background:${bg};color:${CTX.c.onPrimary || '#fff'}"><span style="font-size:14px;font-weight:600">${esc(p.text || p.title || 'Special announcement — limited time offer')}</span>${p.buttonText || p.label ? `<button type="button" class="btn demo-btn" style="padding:6px 14px;font-size:13px;background:${CTX.colorCount >= 2 ? CTX.c.accent : '#fff'};color:${CTX.colorCount >= 2 ? contrastTextFor(CTX.c.accent) : '#111'};border:0">${esc(p.buttonText || p.label)}</button>` : ''}</div>`;
+    },
+    'coupon-code': (p) => {
+      const code = p.code || p.placeholder || 'SAVE20';
+      return `<div style="display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:${CTX.radius}px;border:1px dashed ${accentOrPrimary()};background:${CTX.c.surface || '#f8fafc'}"><span style="font:700 13px/1 ui-monospace,monospace;letter-spacing:.06em;color:${CTX.primary}">${esc(code)}</span><button type="button" class="btn demo-btn" style="padding:4px 10px;font-size:12px;background:${accentOrPrimary()};color:${contrastTextFor(accentOrPrimary())};border:0">${esc(p.buttonText || 'Apply')}</button></div>`;
+    },
+    'cart-link': (p) => {
+      const count = p.count ?? 2;
+      const badgeBg = CTX.colorCount >= 2 ? CTX.c.accent : CTX.primary;
+      return `<a href="#" class="demo-link" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;color:inherit;text-decoration:none"><span>🛒</span><span>${esc(p.label || 'Cart')}</span><span style="min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:${badgeBg};color:${contrastTextFor(badgeBg)};font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">${esc(String(count))}</span></a>`;
+    },
+    'ff-calculation': (p) => {
+      const val = p.value || p.defaultValue || '$2,450 / mo';
+      return `<div style="padding:14px 16px;border-radius:${CTX.radius}px;background:${CTX.c.surface2 || CTX.c.surface || '#f1f5f9'};border-left:4px solid ${accentOrPrimary()};display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span style="font-size:14px;font-weight:600">${esc(p.label || 'Estimated total')}</span><span style="font-size:24px;font-weight:800;color:${CTX.primary}">${esc(val)}</span></div>`;
+    },
+    'video-playlist': (p) => {
+      const list = Array.isArray(p.items) && p.items.length ? p.items : [
+        { title: '01 · Getting started overview', duration: '04:12' },
+        { title: '02 · Core workflow walkthrough', duration: '08:45' },
+        { title: '03 · Advanced tips & templates', duration: '06:30' },
+      ];
+      return `<div style="display:flex;flex-direction:column;gap:8px">${list.map((it, i) => `<div class="demo-btn" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:${CTX.radius}px;background:${i === 0 ? (CTX.c.surface2 || CTX.c.surface || '#eef2ff') : (CTX.c.surface || '#f8fafc')};border:1px solid ${i === 0 ? accentOrPrimary() : (CTX.c.border || '#e2e8f0')};cursor:pointer"><div style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:50%;background:${i === 0 ? CTX.primary : accentOrPrimary()};color:${contrastTextFor(i === 0 ? CTX.primary : accentOrPrimary())};display:flex;align-items:center;justify-content:center;font-size:11px">▶</span><span style="font-size:14px;font-weight:${i === 0 ? 700 : 500}">${esc(it.title || `Episode ${i + 1}`)}</span></div><span class="muted" style="font-size:12px">${esc(it.duration || '05:00')}</span></div>`).join('')}</div>`;
+    },
   };
   E['loop-grid'] = E.loop = E['post-list'];
   E.gallery = E['image-gallery'];
@@ -2132,6 +2299,7 @@
 
   function element(n) {
     const p = n.props || {}, d = n.design || {};
+    if (n.elementType === 'anchor') return E.anchor(p);
     let inner;
     try { inner = E[n.elementType] ? E[n.elementType](p, d) : ph(n.elementType); }
     catch (e) { inner = ph(`${n.elementType} (render error)`); }
@@ -2177,7 +2345,7 @@
       const pv = num(l.carouselPerView, 1), cg = num(l.carouselGap, 16);
       inner = `<div class="live-carousel" data-per-view="${pv}" style="position:relative;overflow:hidden"><div class="carousel-track" style="display:flex;gap:${cg}px;transition:transform .3s ease">${cols.map((c) => column(c, `flex:0 0 calc((100% - ${(pv - 1) * cg}px) / ${pv})`)).join('')}</div>${l.carouselArrows === false ? '' : '<button type="button" class="arrow arrow-prev" aria-label="Previous" style="left:8px">‹</button><button type="button" class="arrow arrow-next" aria-label="Next" style="right:8px">›</button>'}</div>`;
     } else if (disp === 'tabs') {
-      inner = `<div class="live-tabs"><div class="tabbar" style="justify-content:${SIDE[l.tabsAlign] || 'flex-start'}">${cols.map((c, i) => `<button type="button" class="tab-btn${i ? '' : ' on'}" data-tab="${i}" ${i === 0 && l.tabsColor ? `style="border-color:${color(l.tabsColor)}"` : ''}>${esc(c.label || 'Tab ' + (i + 1))}</button>`).join('')}</div>${cols.map((c, i) => column(c, i ? 'display:none' : '', 'tab-panel', `data-panel="${i}"`)).join('')}</div>`;
+      inner = `<div class="live-tabs"><div class="tabbar" style="justify-content:${SIDE[l.tabsAlign] || 'flex-start'}">${cols.map((c, i) => `<button type="button" class="tab-btn${i ? '' : ' on'}" data-tab="${i}" ${i === 0 && l.tabsColor && CTX.colorCount < 2 ? `style="border-color:${color(l.tabsColor)}"` : ''}>${esc(c.label || 'Tab ' + (i + 1))}</button>`).join('')}</div>${cols.map((c, i) => column(c, i ? 'display:none' : '', 'tab-panel', `data-panel="${i}"`)).join('')}</div>`;
     } else if (disp === 'accordion') {
       inner = `<div class="acc">${cols.map((c, i) => `<details class="accitem"${i === 0 ? ' open' : ''}><summary class="acch"><span>${esc(c.label || 'Panel ' + (i + 1))}</span><span class="acc-icon"></span></summary><div style="padding-bottom:16px">${column(c)}</div></details>`).join('')}</div>`;
     } else if (disp === 'modal') {
@@ -2199,7 +2367,10 @@
       inner = `<div style="display:flex;flex-direction:${dir};flex-wrap:${l.wrap === false ? 'nowrap' : 'wrap'};gap:${g}px;justify-content:${SIDE[l.justify] || 'flex-start'};align-items:${SIDE[l.alignItems] || 'stretch'}">${items.join('')}</div>`;
     }
     const bw = boxed ? `max-width:${num(l.boxedWidth, 1200)}px;margin:0 auto;` : '';
-    return `<section class="blk" style="${css(d)}${nested ? '' : ';width:100%'}"><div style="position:relative;${bw}">${inner}</div>${layers(d)}</section>`;
+    const primaryGrad = !nested && CTX.colorCount >= 3 && d.bgType === 'color' && normalizeHex(color(d.bgColor)) === normalizeHex(CTX.primary) && contrastTextFor(CTX.c.secondary) === (CTX.c.onPrimary || '#ffffff')
+      ? `;background:linear-gradient(135deg,${CTX.primary},${CTX.c.secondary})`
+      : '';
+    return `<section class="blk" style="${css(d)}${primaryGrad}${nested ? '' : ';width:100%'}"><div style="position:relative;${bw}">${inner}</div>${layers(d)}</section>`;
   }
 
   function formStub(n) {
@@ -2226,7 +2397,8 @@
     };
     const brand = item.meta?.brand || item.brand || 'Brand';
     const preset = item.meta?.previewIndustry ? INDUSTRY_PRESETS[item.meta.previewIndustry] : null;
-    CTX = { c: st.colors, primary: st.colors.primary, radius: st.radius ?? 12, brand, preset, postImgIdx: 0, postTitleIdx: 0, postExcerptIdx: 0 };
+    const colorCount = st.colorCount || 0;
+    CTX = { c: st.colors, primary: st.colors.primary, radius: st.radius ?? 12, brand, preset, colorCount, postImgIdx: 0, postTitleIdx: 0, postExcerptIdx: 0, counterIdx: 0, cardIdx: 0, iconBoxIdx: 0, pbIdx: 0 };
     const isMultiPage = Array.isArray(item.pages) && item.pages.length > 1;
     const body = isMultiPage
       ? `<div class="site-page-bar"><strong>Pages:</strong> ${item.pages.map((pg, i) => `<button type="button" class="site-page-btn${i === 0 ? ' on' : ''}" data-site-page="${i}">${esc(pg.title || ('Page ' + (i + 1)))}</button>`).join('')}</div>` +
@@ -2251,13 +2423,13 @@
 .ph{border:2px dashed #94a3b8;color:#64748b;padding:18px;text-align:center;font:600 13px monospace;border-radius:8px;background:rgba(148,163,184,.1)}
 .imgph{background:linear-gradient(135deg,#e2e8f0,#cbd5e1);width:100%}
 .field{width:100%;border:1px solid ${st.colors.border};background:${fieldBg};color:${fieldCol};border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit}
-.card{overflow:hidden}.tbl{border-collapse:collapse;width:100%}.tbl td,.tbl th{border-bottom:1px solid ${st.colors.border};padding:8px 10px;text-align:left}
+.card{overflow:hidden}.tbl{border-collapse:collapse;width:100%}.tbl td,.tbl th{border-bottom:1px solid ${st.colors.border};padding:8px 10px;text-align:left}${colorCount >= 3 ? `.tbl th{border-bottom:2px solid ${st.colors.secondary};color:${st.colors.primary}}` : colorCount >= 2 ? `.tbl th{border-bottom:2px solid ${st.colors.accent}}` : ''}
 .acc,.accitem{width:100%}.accitem{border-bottom:1px solid ${st.colors.border}}
 .acch{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-weight:600;cursor:pointer;list-style:none}
 .acch::-webkit-details-marker{display:none}.acc-icon::before{content:'+';font-size:18px}.accitem[open] .acc-icon::before{content:'−'}
 .tabbar{display:flex;gap:6px;border-bottom:1px solid ${st.colors.border};margin-bottom:18px;flex-wrap:wrap}
 .tab-btn{background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px;font-weight:600;opacity:.6;cursor:pointer;color:inherit;font:inherit}
-.tab-btn.on{opacity:1;border-color:${st.colors.primary}}
+.tab-btn.on{opacity:1;border-color:${colorCount >= 2 ? st.colors.accent : st.colors.primary}}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:2;cursor:pointer;font-size:20px}
 .live-popup-overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
 .live-popup-overlay[hidden]{display:none}

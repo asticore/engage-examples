@@ -1,0 +1,238 @@
+{
+  "meta": {
+    "slug": "stats-duotone-ring-grid",
+    "kind": "section",
+    "category": "stats",
+    "title": "Four-column ring progress KPI grid",
+    "description": "Four metric cards pairing circular ring progress gauges with counters and multi-color top accent borders.",
+    "tags": [
+      "stats",
+      "multi-color",
+      "grid",
+      "card",
+      "progress-bar",
+      "counter"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 16
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Ring 1",
+          "width": 3,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "{{color.primary}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Adoption",
+                "percent": 92,
+                "showPercent": true,
+                "shape": "ring"
+              },
+              "design": {
+                "textColor": "{{color.primary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 1240,
+                "separator": true,
+                "title": "Active teams",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Ring 2",
+          "width": 3,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "{{color.secondary}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Completion",
+                "percent": 84,
+                "showPercent": true,
+                "shape": "ring"
+              },
+              "design": {
+                "textColor": "{{color.secondary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 84,
+                "suffix": "%",
+                "title": "Onboarded in week 1",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Ring 3",
+          "width": 3,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "{{color.accent}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Satisfaction",
+                "percent": 97,
+                "showPercent": true,
+                "shape": "ring"
+              },
+              "design": {
+                "textColor": "{{color.accent}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 49,
+                "decimals": 1,
+                "title": "Average review score",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Ring 4",
+          "width": 3,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.primary}}",
+            "textColor": "{{color.onPrimary}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "borderRadius": "{{radius}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Automation",
+                "percent": 78,
+                "showPercent": true,
+                "shape": "ring"
+              },
+              "design": {
+                "textColor": "{{color.onPrimary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 3,
+                "suffix": "x",
+                "title": "Delivery velocity",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.onPrimary}}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

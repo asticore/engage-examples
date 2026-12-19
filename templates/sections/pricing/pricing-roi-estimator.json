@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "slug": "pricing-roi-estimator",
+    "kind": "section",
+    "category": "pricing",
+    "title": "Interactive ROI and plan cost estimator",
+    "description": "Split pricing estimator with input controls on the left and color-coded savings breakdown metrics on the right.",
+    "tags": [
+      "pricing",
+      "multi-color",
+      "split",
+      "form",
+      "counter",
+      "progress-bar"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 24
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Estimator Inputs",
+          "width": 6,
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "paddingTop": 32,
+            "paddingBottom": 32,
+            "paddingLeft": 28,
+            "paddingRight": 28,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "{{color.secondary}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Estimate your savings",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 26,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Adjust team size and billing cadence to preview your projected monthly investment.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "ff-number",
+              "props": {
+                "label": "Active team members",
+                "name": "seats",
+                "placeholder": "12",
+                "min": 1,
+                "max": 500,
+                "width": "full"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "ff-select",
+              "props": {
+                "label": "Workspace tier",
+                "name": "tier",
+                "placeholder": "Pro Workspace ($29/seat)",
+                "options": "Starter ($15/seat)\nPro ($29/seat)\nEnterprise ($49/seat)",
+                "width": "full"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "ff-radio",
+              "props": {
+                "label": "Billing cycle",
+                "name": "billing",
+                "options": "Annual (20% off)\nMonthly",
+                "width": "full"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "ff-calculation",
+              "props": {
+                "label": "Estimated monthly total",
+                "name": "monthlyTotal",
+                "formula": "seats * 29",
+                "prefix": "$",
+                "decimalPlaces": 0
+              }
+            }
+          ]
+        },
+        {
+          "label": "Breakdown Summary",
+          "width": 6,
+          "layout": {
+            "gap": 20,
+            "vAlign": "between"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.primary}}",
+            "textColor": "{{color.onPrimary}}",
+            "paddingTop": 36,
+            "paddingBottom": 36,
+            "paddingLeft": 32,
+            "paddingRight": 32,
+            "borderRadius": "{{radius}}",
+            "boxShadow": "md"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Projected annual impact",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Save 18+ hours every week across launches",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 28,
+                "fontWeight": 700,
+                "textColor": "{{color.onPrimary}}"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 16
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 24,
+                        "suffix": "h",
+                        "title": "Monthly time saved",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.onPrimary}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 4200,
+                        "prefix": "$",
+                        "separator": true,
+                        "title": "Estimated annual ROI",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.accent}}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Payback efficiency",
+                "percent": 88,
+                "showPercent": true,
+                "shape": "bar"
+              },
+              "design": {
+                "textColor": "{{color.secondary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Lock in annual estimate",
+                "url": "/signup",
+                "variant": "secondary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

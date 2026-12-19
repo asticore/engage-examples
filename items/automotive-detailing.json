@@ -1128,8 +1128,8 @@
         "paddingTop": 96,
         "paddingBottom": 96,
         "mobile": {
-          "paddingTop": 58,
-          "paddingBottom": 58
+          "paddingTop": 56,
+          "paddingBottom": 56
         },
         "layout": {
           "display": "columns",
@@ -1138,17 +1138,20 @@
             "mobile": "column"
           },
           "gap": {
-            "desktop": 40,
-            "mobile": 28
+            "desktop": 48,
+            "mobile": 32
           },
           "contentWidth": "boxed",
-          "boxedWidth": 1200
+          "boxedWidth": 960
         }
       },
       "columns": [
         {
-          "label": "Head",
+          "label": "Heading",
           "width": 12,
+          "layout": {
+            "gap": 10
+          },
           "design": {
             "textAlign": "center"
           },
@@ -1174,7 +1177,7 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Transparent plans for every stage",
+                "text": "Two straightforward plans",
                 "tag": "h2",
                 "align": "center",
                 "effect": "none"
@@ -1183,7 +1186,6 @@
                 "fontFamily": "inter",
                 "fontSize": 40,
                 "fontWeight": 700,
-                "lineHeight": 1.12,
                 "mobile": {
                   "fontSize": 28
                 },
@@ -1193,7 +1195,7 @@
           ]
         },
         {
-          "label": "Tiers",
+          "label": "Cards",
           "width": 12,
           "blocks": [
             {
@@ -1204,22 +1206,24 @@
                   "gridColumns": 2,
                   "gridColumnsTablet": 2,
                   "gridColumnsMobile": 1,
-                  "gridGap": 20
+                  "gridGap": 24,
+                  "gridGapMobile": 20
                 }
               },
               "columns": [
                 {
-                  "label": "Team",
+                  "label": "Essential",
+                  "width": 6,
                   "layout": {
                     "gap": 16
                   },
                   "design": {
                     "bgType": "color",
-                    "bgColor": "#f8fafc",
-                    "paddingTop": 28,
-                    "paddingBottom": 28,
-                    "paddingLeft": 24,
-                    "paddingRight": 24,
+                    "bgColor": "#ffffff",
+                    "paddingTop": 32,
+                    "paddingBottom": 32,
+                    "paddingLeft": 28,
+                    "paddingRight": 28,
                     "borderRadius": 12,
                     "borderWidth": 1,
                     "borderStyle": "solid",
@@ -1230,29 +1234,27 @@
                       "blockType": "element",
                       "elementType": "heading",
                       "props": {
-                        "text": "Team",
+                        "text": "Essential",
                         "tag": "h4",
                         "align": "left",
                         "effect": "none"
                       },
                       "design": {
-                        "fontSize": 19,
-                        "fontWeight": 700,
-                        "textColor": "#0f172a"
+                        "fontSize": 20,
+                        "fontWeight": 700
                       }
                     },
                     {
                       "blockType": "element",
                       "elementType": "heading",
                       "props": {
-                        "text": "$79 / mo",
+                        "text": "$15 / mo",
                         "tag": "h2",
                         "align": "left",
                         "effect": "none"
                       },
                       "design": {
-                        "fontFamily": "inter",
-                        "fontSize": 32,
+                        "fontSize": 36,
                         "fontWeight": 800
                       }
                     },
@@ -1262,13 +1264,13 @@
                       "props": {
                         "items": [
                           {
-                            "text": "Up to 10 seats"
+                            "text": "Single site & custom domain"
                           },
                           {
-                            "text": "Shared component kit"
+                            "text": "All standard sections"
                           },
                           {
-                            "text": "Role permissions"
+                            "text": "Email support"
                           }
                         ],
                         "marker": "check",
@@ -1277,53 +1279,53 @@
                         "align": "left"
                       },
                       "design": {
-                        "fontSize": 15,
-                        "textColor": "#0f172a"
+                        "fontSize": 15
                       }
                     },
                     {
                       "blockType": "element",
                       "elementType": "button",
                       "props": {
-                        "text": "Choose Team",
-                        "url": "/signup",
+                        "text": "Get Essential",
+                        "url": "/signup?plan=essential",
                         "variant": "secondary",
-                        "size": "md",
+                        "size": "lg",
                         "align": "left"
-                      },
-                      "design": {}
+                      }
                     }
                   ]
                 },
                 {
-                  "label": "Enterprise",
+                  "label": "Studio",
+                  "width": 6,
                   "layout": {
                     "gap": 16
                   },
                   "design": {
                     "bgType": "color",
-                    "bgColor": "#eef2ff",
-                    "paddingTop": 28,
-                    "paddingBottom": 28,
-                    "paddingLeft": 24,
-                    "paddingRight": 24,
+                    "bgColor": "#ffffff",
+                    "paddingTop": 32,
+                    "paddingBottom": 32,
+                    "paddingLeft": 28,
+                    "paddingRight": 28,
                     "borderRadius": 12,
                     "borderWidth": 2,
                     "borderStyle": "solid",
-                    "borderColor": "#4f46e5"
+                    "borderColor": "#4f46e5",
+                    "boxShadow": "md"
                   },
                   "blocks": [
                     {
                       "blockType": "element",
                       "elementType": "heading",
                       "props": {
-                        "text": "Enterprise",
+                        "text": "Studio",
                         "tag": "h4",
                         "align": "left",
                         "effect": "none"
                       },
                       "design": {
-                        "fontSize": 19,
+                        "fontSize": 20,
                         "fontWeight": 700,
                         "textColor": "#4f46e5"
                       }
@@ -1332,14 +1334,13 @@
                       "blockType": "element",
                       "elementType": "heading",
                       "props": {
-                        "text": "$199 / mo",
+                        "text": "$39 / mo",
                         "tag": "h2",
                         "align": "left",
                         "effect": "none"
                       },
                       "design": {
-                        "fontFamily": "inter",
-                        "fontSize": 32,
+                        "fontSize": 36,
                         "fontWeight": 800
                       }
                     },
@@ -1349,13 +1350,13 @@
                       "props": {
                         "items": [
                           {
-                            "text": "Unlimited seats"
+                            "text": "Unlimited client sites"
                           },
                           {
-                            "text": "Dedicated SLA"
+                            "text": "Shared team library"
                           },
                           {
-                            "text": "Security review"
+                            "text": "Priority live chat"
                           }
                         ],
                         "marker": "check",
@@ -1364,21 +1365,19 @@
                         "align": "left"
                       },
                       "design": {
-                        "fontSize": 15,
-                        "textColor": "#0f172a"
+                        "fontSize": 15
                       }
                     },
                     {
                       "blockType": "element",
                       "elementType": "button",
                       "props": {
-                        "text": "Choose Enterprise",
-                        "url": "/signup",
+                        "text": "Get Studio",
+                        "url": "/signup?plan=studio",
                         "variant": "primary",
-                        "size": "md",
+                        "size": "lg",
                         "align": "left"
-                      },
-                      "design": {}
+                      }
                     }
                   ]
                 }
@@ -1532,19 +1531,17 @@
     {
       "blockType": "section",
       "design": {
-        "bgType": "color",
-        "bgColor": "#f8fafc",
-        "textColor": "#64748b",
-        "fontFamily": "inter",
-        "paddingTop": 28,
-        "paddingBottom": 28,
-        "borderWidth": 1,
-        "borderStyle": "solid",
-        "borderColor": "#e2e8f0",
+        "paddingTop": 40,
+        "paddingBottom": 40,
         "mobile": {
-          "paddingTop": 24,
-          "paddingBottom": 24
+          "paddingTop": 32,
+          "paddingBottom": 32,
+          "textAlign": "center"
         },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#64748b",
         "layout": {
           "display": "columns",
           "direction": {
@@ -1552,67 +1549,66 @@
             "mobile": "column"
           },
           "gap": {
-            "desktop": 20,
-            "mobile": 14
+            "desktop": 24,
+            "mobile": 20
           },
-          "justify": "between",
           "alignItems": "center",
           "contentWidth": "boxed",
-          "boxedWidth": 1200
+          "boxedWidth": 1200,
+          "justify": "between"
         }
       },
       "columns": [
         {
-          "label": "Logo",
+          "label": "Site title",
           "width": 4,
+          "layout": {
+            "gap": 0
+          },
           "blocks": [
             {
               "blockType": "element",
-              "elementType": "site-logo",
+              "elementType": "site-title",
               "props": {
-                "width": 120,
-                "alt": ""
+                "tag": "p",
+                "showTagline": false
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 20,
+                "fontWeight": 700,
+                "textColor": "#0f172a"
               }
             }
           ]
         },
         {
-          "label": "Copyright",
+          "label": "Links",
           "width": 4,
+          "layout": {
+            "gap": 0
+          },
           "blocks": [
             {
               "blockType": "element",
-              "elementType": "text-editor",
+              "elementType": "list",
               "props": {
-                "content": {
-                  "root": {
-                    "type": "root",
-                    "version": 1,
-                    "direction": "ltr",
-                    "format": "",
-                    "indent": 0,
-                    "children": [
-                      {
-                        "type": "paragraph",
-                        "version": 1,
-                        "direction": "ltr",
-                        "format": "",
-                        "indent": 0,
-                        "children": [
-                          {
-                            "type": "text",
-                            "version": 1,
-                            "text": "© 2026 Studio Name · Privacy · Terms",
-                            "format": 0,
-                            "style": "",
-                            "mode": "normal",
-                            "detail": 0
-                          }
-                        ]
-                      }
-                    ]
+                "items": [
+                  {
+                    "text": "Privacy",
+                    "href": "/privacy"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  },
+                  {
+                    "text": "Contact",
+                    "href": "/contact"
                   }
-                },
+                ],
+                "marker": "none",
+                "gap": 8,
                 "align": "center"
               },
               "design": {
@@ -1625,6 +1621,9 @@
         {
           "label": "Social",
           "width": 4,
+          "layout": {
+            "gap": 0
+          },
           "blocks": [
             {
               "blockType": "element",
@@ -1632,12 +1631,12 @@
               "props": {
                 "items": [
                   {
-                    "network": "x",
-                    "address": "https://x.com/"
-                  },
-                  {
                     "network": "instagram",
                     "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
                   },
                   {
                     "network": "linkedin",
@@ -1663,10 +1662,12 @@
     "category": "services",
     "description": "Sharp monochrome automotive services page: header, split hero, numbered principles, four-step grid, two-tier pricing, contact form, and minimal footer.",
     "tags": [
-      "automotive",
       "services",
-      "detailing",
-      "shine-light"
+      "split",
+      "grid",
+      "centered",
+      "compact",
+      "form"
     ],
     "industry": [
       "general"
@@ -1682,9 +1683,9 @@
       "hero-split-photo",
       "features-numbered-grid",
       "process-four-step-grid",
-      "pricing-enterprise-split",
+      "pricing-two-plan",
       "contact-centered-form",
-      "footer-minimal-links"
+      "footer-minimal"
     ],
     "images": [
       {

@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "slug": "header-store-utility-bar",
+    "kind": "section",
+    "category": "header",
+    "title": "Storefront header with utility bar and cart link",
+    "description": "Ecommerce header pairing a secondary-tinted promo topbar and coupon highlight with logo, navigation, search box, and cart link.",
+    "tags": [
+      "header",
+      "multi-color",
+      "horizontal",
+      "compact",
+      "search",
+      "button"
+    ],
+    "industry": [
+      "ecommerce"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 8,
+        "paddingBottom": 8,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.secondary}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 6
+          },
+          "justify": "between",
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Complimentary express shipping on orders over $75",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 13,
+                "textColor": "{{color.secondary}}",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "coupon-code",
+              "props": {
+                "label": "Code:",
+                "code": "SAVE15",
+                "note": "15% off today"
+              },
+              "design": {
+                "textColor": "{{color.accent}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.primary}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "row"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 12
+          },
+          "justify": "between",
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 128,
+                "alt": "Store logo"
+              }
+            }
+          ]
+        },
+        {
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Store menu",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "hamburger-dropdown",
+                "submenuStyle": "dropdown",
+                "sticky": false
+              }
+            }
+          ]
+        },
+        {
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {
+                "placeholder": "Search catalog...",
+                "buttonLabel": "Find",
+                "liveResults": true,
+                "maxResults": 5,
+                "showType": false
+              }
+            }
+          ]
+        },
+        {
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "cart-link",
+              "props": {
+                "label": "Bag",
+                "showCount": true
+              }
+            }
+          ]
+        },
+        {
+          "widthDesktop": {
+            "value": 0,
+            "unit": "auto"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Shop new",
+                "url": "/shop",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

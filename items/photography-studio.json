@@ -1112,15 +1112,18 @@
       "blockType": "section",
       "design": {
         "bgType": "color",
-        "bgColor": "#eef2ff",
         "textColor": "#0f172a",
         "fontFamily": "inter",
-        "paddingTop": 80,
-        "paddingBottom": 80,
+        "paddingTop": 140,
+        "paddingBottom": 120,
         "mobile": {
-          "paddingTop": 48,
-          "paddingBottom": 48
+          "paddingTop": 96,
+          "paddingBottom": 72
         },
+        "bgColor": "#f8fafc",
+        "dividerTop": "curve",
+        "dividerTopColor": "#ffffff",
+        "dividerTopHeight": 60,
         "layout": {
           "display": "columns",
           "direction": {
@@ -1128,11 +1131,11 @@
             "mobile": "column"
           },
           "gap": {
-            "desktop": 40,
-            "mobile": 28
+            "desktop": 32,
+            "mobile": 24
           },
           "contentWidth": "boxed",
-          "boxedWidth": 820
+          "boxedWidth": 900
         }
       },
       "columns": [
@@ -1140,7 +1143,8 @@
           "label": "CTA",
           "width": 12,
           "layout": {
-            "gap": 16
+            "gap": 24,
+            "alignSelf": "center"
           },
           "design": {
             "textAlign": "center"
@@ -1150,20 +1154,38 @@
               "blockType": "element",
               "elementType": "heading",
               "props": {
-                "text": "Ready to make something memorable?",
+                "text": "Your move",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Ship the site you have been picturing",
                 "tag": "h2",
                 "align": "center",
                 "effect": "none"
               },
               "design": {
                 "fontFamily": "inter",
-                "fontSize": 40,
-                "fontWeight": 700,
-                "lineHeight": 1.12,
+                "fontSize": 60,
+                "fontWeight": 800,
+                "lineHeight": 1.05,
+                "letterSpacing": -1.5,
+                "reveal": "fade-up",
                 "mobile": {
-                  "fontSize": 28
-                },
-                "reveal": "fade-up"
+                  "fontSize": 36
+                }
               }
             },
             {
@@ -1188,7 +1210,7 @@
                           {
                             "type": "text",
                             "version": 1,
-                            "text": "Pick a template, customise colours, and publish today.",
+                            "text": "Free to start, simple to scale. Your first page can be live before your coffee gets cold.",
                             "format": 0,
                             "style": "",
                             "mode": "normal",
@@ -1202,22 +1224,27 @@
                 "align": "center"
               },
               "design": {
-                "fontSize": 17,
-                "textColor": "#64748b"
+                "textColor": "#64748b",
+                "fontSize": 19,
+                "lineHeight": 1.65,
+                "reveal": "fade-up",
+                "revealDelay": 2
               }
             },
             {
               "blockType": "element",
               "elementType": "button",
               "props": {
-                "text": "Create free account",
+                "text": "Start building",
                 "url": "/signup",
                 "variant": "primary",
                 "size": "lg",
                 "align": "center"
               },
               "design": {
-                "pointerFx": "magnetic"
+                "pointerFx": "magnetic",
+                "reveal": "fade-up",
+                "revealDelay": 4
               }
             }
           ]
@@ -1227,19 +1254,17 @@
     {
       "blockType": "section",
       "design": {
-        "bgType": "color",
-        "bgColor": "#f8fafc",
-        "textColor": "#64748b",
-        "fontFamily": "inter",
-        "paddingTop": 28,
-        "paddingBottom": 28,
-        "borderWidth": 1,
-        "borderStyle": "solid",
-        "borderColor": "#e2e8f0",
+        "paddingTop": 40,
+        "paddingBottom": 40,
         "mobile": {
-          "paddingTop": 24,
-          "paddingBottom": 24
+          "paddingTop": 32,
+          "paddingBottom": 32,
+          "textAlign": "center"
         },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#64748b",
         "layout": {
           "display": "columns",
           "direction": {
@@ -1247,67 +1272,66 @@
             "mobile": "column"
           },
           "gap": {
-            "desktop": 20,
-            "mobile": 14
+            "desktop": 24,
+            "mobile": 20
           },
-          "justify": "between",
           "alignItems": "center",
           "contentWidth": "boxed",
-          "boxedWidth": 1200
+          "boxedWidth": 1200,
+          "justify": "between"
         }
       },
       "columns": [
         {
-          "label": "Logo",
+          "label": "Site title",
           "width": 4,
+          "layout": {
+            "gap": 0
+          },
           "blocks": [
             {
               "blockType": "element",
-              "elementType": "site-logo",
+              "elementType": "site-title",
               "props": {
-                "width": 120,
-                "alt": ""
+                "tag": "p",
+                "showTagline": false
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 20,
+                "fontWeight": 700,
+                "textColor": "#0f172a"
               }
             }
           ]
         },
         {
-          "label": "Copyright",
+          "label": "Links",
           "width": 4,
+          "layout": {
+            "gap": 0
+          },
           "blocks": [
             {
               "blockType": "element",
-              "elementType": "text-editor",
+              "elementType": "list",
               "props": {
-                "content": {
-                  "root": {
-                    "type": "root",
-                    "version": 1,
-                    "direction": "ltr",
-                    "format": "",
-                    "indent": 0,
-                    "children": [
-                      {
-                        "type": "paragraph",
-                        "version": 1,
-                        "direction": "ltr",
-                        "format": "",
-                        "indent": 0,
-                        "children": [
-                          {
-                            "type": "text",
-                            "version": 1,
-                            "text": "© 2026 Studio Name · Privacy · Terms",
-                            "format": 0,
-                            "style": "",
-                            "mode": "normal",
-                            "detail": 0
-                          }
-                        ]
-                      }
-                    ]
+                "items": [
+                  {
+                    "text": "Privacy",
+                    "href": "/privacy"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  },
+                  {
+                    "text": "Contact",
+                    "href": "/contact"
                   }
-                },
+                ],
+                "marker": "none",
+                "gap": 8,
                 "align": "center"
               },
               "design": {
@@ -1320,6 +1344,9 @@
         {
           "label": "Social",
           "width": 4,
+          "layout": {
+            "gap": 0
+          },
           "blocks": [
             {
               "blockType": "element",
@@ -1327,12 +1354,12 @@
               "props": {
                 "items": [
                   {
-                    "network": "x",
-                    "address": "https://x.com/"
-                  },
-                  {
                     "network": "instagram",
                     "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
                   },
                   {
                     "network": "linkedin",
@@ -1358,11 +1385,12 @@
     "category": "portfolio",
     "description": "Vibrant Candy portfolio page: floating header, diagonal split hero, three-col feature cards, four-col gallery, founder quote, signup CTA, and minimal footer.",
     "tags": [
-      "photography",
       "portfolio",
-      "creative",
-      "studio",
-      "shine-light"
+      "split",
+      "grid",
+      "centered",
+      "compact",
+      "wave-divider"
     ],
     "industry": [
       "general"
@@ -1379,8 +1407,8 @@
       "features-split-right-image",
       "gallery-masonry-four",
       "testimonials-avatar-grid",
-      "cta-candy-signup",
-      "footer-minimal-links"
+      "cta-centered",
+      "footer-minimal"
     ],
     "images": [
       {
