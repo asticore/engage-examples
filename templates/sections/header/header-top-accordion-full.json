@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "slug": "header-top-accordion-full",
+    "kind": "section",
+    "category": "header",
+    "title": "Header with full-height top-down accordion menu",
+    "description": "Drops a full-screen top-down accordion menu panel with expandable nested links and close (×) button.",
+    "tags": [
+      "header",
+      "accordion",
+      "menu",
+      "dropdown",
+      "off-canvas"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": { "desktop": "row", "mobile": "row" },
+          "gap": { "desktop": 20, "mobile": 12 },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center",
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 4,
+          "blocks": [
+            { "blockType": "element", "elementType": "site-logo", "props": { "text": "Studio" } }
+          ]
+        },
+        {
+          "label": "Search",
+          "width": 4,
+          "blocks": [
+            { "blockType": "element", "elementType": "search-box", "props": {} }
+          ]
+        },
+        {
+          "label": "Top Menu",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "drawer": "top-accordion-full",
+                "triggerLabel": "☰ Menu",
+                "showInline": false,
+                "drawerTitle": "Full Top Menu",
+                "drawerCta": "Contact us",
+                "menuItems": [
+                  { "label": "Explore", "children": ["Sections", "Pages", "Full websites", "Popups"] },
+                  { "label": "Resources", "children": ["Docs", "Changelog", "Support"] },
+                  { "label": "Pricing" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "slug": "header-offcanvas-right-partial",
+    "kind": "section",
+    "category": "header",
+    "title": "Header with partial right off-canvas drawer",
+    "description": "Includes inline dropdown links plus a right-side button that opens a partial 320px slide-in drawer with accordion links and close (×) button.",
+    "tags": [
+      "header",
+      "off-canvas",
+      "drawer",
+      "menu",
+      "accordion",
+      "dropdown"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": { "desktop": "row", "mobile": "row" },
+          "gap": { "desktop": 20, "mobile": 12 },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center",
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "blocks": [
+            { "blockType": "element", "elementType": "site-logo", "props": { "text": "Studio" } }
+          ]
+        },
+        {
+          "label": "Nav and Drawer",
+          "width": 9,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "drawer": "right-partial",
+                "triggerLabel": "☰",
+                "showInline": true,
+                "drawerTitle": "Menu",
+                "drawerCta": "Get started",
+                "menuItems": [
+                  { "label": "Products", "children": ["Overview", "Templates", "Pricing"] },
+                  { "label": "Resources", "children": ["Docs", "Blog", "Help Center"] },
+                  { "label": "About" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

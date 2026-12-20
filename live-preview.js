@@ -2137,8 +2137,50 @@
       return `<a href="#" class="demo-link" style="width:${num(p.size, 20) + 20}px;height:${num(p.size, 20) + 20}px;border-radius:${p.shape === 'square' ? 6 : 50}%;background:${bgCol};color:${fgCol};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${num(p.size, 20) * 0.7}px;text-decoration:none">${esc((it.network || '?')[0].toUpperCase())}</a>`;
     }).join('')}</div>`,
     'nav-menu': (p) => {
-      const navItems = Array.isArray(p.links) && p.links.length ? p.links : (CTX.preset?.navLinks || ['Home', 'Features', 'Pricing', 'Contact']);
-      return `<nav style="display:flex;gap:${p.layout === 'vertical' ? 10 : 28}px;flex-direction:${p.layout === 'vertical' ? 'column' : 'row'};font-weight:500">${navItems.map((t) => `<a href="#" class="demo-link" style="color:inherit;text-decoration:none">${esc(t)}</a>`).join('')}</nav>`;
+      const defaultMenu = [
+        { label: 'Products', children: ['Overview', 'Pricing', 'Integrations', 'Changelog'] },
+        { label: 'Solutions', children: ['Teams', 'Agencies', 'Enterprise'] },
+        { label: 'Resources', children: ['Docs', 'Guides', 'Blog'] },
+        { label: 'Contact' },
+      ];
+      const rawItems = Array.isArray(p.menuItems) && p.menuItems.length
+        ? p.menuItems
+        : (Array.isArray(p.links) && p.links.length ? p.links : (CTX.preset?.navLinks || ['Home', 'Features', 'Pricing', 'Contact']));
+      const items = rawItems.map((it) => typeof it === 'string' ? { label: it } : it);
+      const mode = p.drawer || p.menuMode || '';
+      const hasDropdown = items.some((it) => Array.isArray(it.children) && it.children.length);
+
+      const desktopNav = (useDropdown) => `<nav class="live-nav" style="display:flex;gap:${p.layout === 'vertical' ? 10 : 24}px;flex-direction:${p.layout === 'vertical' ? 'column' : 'row'};font-weight:500;align-items:${p.layout === 'vertical' ? 'stretch' : 'center'};flex-wrap:wrap">${items.map((it) => {
+        if (useDropdown && Array.isArray(it.children) && it.children.length) {
+          return `<div class="live-dd"><button type="button" class="live-dd-btn" aria-expanded="false">${esc(it.label)} <span class="live-dd-caret">▾</span></button><div class="live-dd-panel" hidden>${it.children.map((c) => `<a href="#" class="demo-link live-dd-link">${esc(typeof c === 'string' ? c : c.label)}</a>`).join('')}</div></div>`;
+        }
+        return `<a href="#" class="demo-link" style="color:inherit;text-decoration:none">${esc(it.label)}</a>`;
+      }).join('')}</nav>`;
+
+      if (!mode) {
+        return desktopNav(hasDropdown);
+      }
+
+      const panelItems = (Array.isArray(p.menuItems) && p.menuItems.length ? p.menuItems : defaultMenu).map((it) => typeof it === 'string' ? { label: it } : it);
+      const isLeft = mode.startsWith('left');
+      const isTop = mode.startsWith('top');
+      const isFull = mode.endsWith('full');
+      const posCls = isTop ? 'pos-top' : isLeft ? 'pos-left' : 'pos-right';
+      const sizeCls = isFull ? 'size-full' : 'size-partial';
+      const triggerLabel = p.triggerLabel || (isTop ? '☰ Menu' : '☰');
+      const triggerAria = p.triggerAria || 'Open menu';
+      const inlineLinks = p.showInline !== false && !isTop ? desktopNav(hasDropdown) : (p.showInline === true ? desktopNav(hasDropdown) : '');
+
+      const drawerBody = panelItems.map((it) => {
+        if (Array.isArray(it.children) && it.children.length) {
+          return `<details class="live-m-acc"><summary class="live-m-acc-h"><span>${esc(it.label)}</span><span class="acc-icon"></span></summary><div class="live-m-acc-body">${it.children.map((c) => `<a href="#" class="demo-link live-m-sub">${esc(typeof c === 'string' ? c : c.label)}</a>`).join('')}</div></details>`;
+        }
+        return `<a href="#" class="demo-link live-m-link">${esc(it.label)}</a>`;
+      }).join('');
+
+      const drawerTitle = p.drawerTitle || (CTX.brand || 'Menu');
+      const drawerHtml = `<div class="live-menu-wrap" style="display:flex;align-items:center;gap:18px;justify-content:flex-end">${inlineLinks}<button type="button" class="live-menu-trigger" data-open-menu aria-label="${esc(triggerAria)}">${esc(triggerLabel)}</button><div class="live-drawer-backdrop" hidden><aside class="live-drawer ${posCls} ${sizeCls}" role="dialog" aria-modal="true" aria-label="${esc(drawerTitle)}"><div class="live-drawer-head"><strong>${esc(drawerTitle)}</strong><button type="button" class="live-drawer-close" data-close-menu aria-label="Close menu">×</button></div><div class="live-drawer-body">${drawerBody}</div>${p.drawerCta ? `<div class="live-drawer-foot">${btn(p.drawerCta, 'primary', 'md')}</div>` : ''}</aside></div></div>`;
+      return drawerHtml;
     },
     'site-logo': (p) => {
       const markBg = CTX.colorCount >= 3
@@ -2476,6 +2518,43 @@ body.center-v{min-height:100vh;display:flex;flex-direction:column;justify-conten
 .site-page-btn:hover{border-color:${st.colors.primary}}
 .site-page-btn.on{background:${st.colors.primary};color:${st.colors.onPrimary || '#fff'};border-color:${st.colors.primary}}
 .site-page-view[hidden]{display:none}
+.live-dd{position:relative;display:inline-flex;align-items:center}
+.live-dd-btn{background:none;border:0;color:inherit;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:4px 2px}
+.live-dd-btn:hover{color:${st.colors.primary}}
+.live-dd-caret{font-size:11px;transition:transform .15s ease}
+.live-dd-btn[aria-expanded="true"] .live-dd-caret{transform:rotate(180deg)}
+.live-dd-panel{position:absolute;top:calc(100% + 8px);left:0;min-width:190px;background:${st.colors.surface || '#fff'};color:${st.colors.text};border:1px solid ${st.colors.border};border-radius:${Math.max(8, st.radius ?? 10)}px;box-shadow:0 12px 28px rgba(15,23,42,.16);padding:6px;z-index:60;display:flex;flex-direction:column;gap:2px}
+.live-dd-panel[hidden]{display:none}
+.live-dd-link{padding:8px 12px;border-radius:6px;color:inherit;text-decoration:none;font-size:14px;font-weight:500}
+.live-dd-link:hover{background:${st.colors.surface2 || 'rgba(79,70,229,.08)'};color:${st.colors.primary}}
+.live-menu-trigger{background:transparent;border:1.5px solid ${st.colors.border};color:inherit;border-radius:8px;padding:6px 12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;line-height:1.2}
+.live-menu-trigger:hover{border-color:${st.colors.primary};color:${st.colors.primary}}
+.live-drawer-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.52);z-index:80;display:flex}
+.live-drawer-backdrop[hidden]{display:none}
+.live-drawer{background:${st.colors.bg};color:${st.colors.text};display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.32);overflow-y:auto;animation:drawerIn .2s ease}
+.live-drawer.pos-left{margin-right:auto;height:100%}
+.live-drawer.pos-right{margin-left:auto;height:100%}
+.live-drawer.pos-top{width:100%;align-self:flex-start;border-bottom:1px solid ${st.colors.border}}
+.live-drawer.pos-left.size-partial,.live-drawer.pos-right.size-partial{width:320px;max-width:85vw}
+.live-drawer.pos-left.size-full,.live-drawer.pos-right.size-full{width:100%}
+.live-drawer.pos-top.size-partial{max-height:60vh}
+.live-drawer.pos-top.size-full{height:100%}
+@keyframes drawerIn{from{opacity:.5;transform:scale(.98)}to{opacity:1;transform:none}}
+.live-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid ${st.colors.border};font-size:18px}
+.live-drawer-close{background:none;border:1px solid ${st.colors.border};border-radius:8px;width:36px;height:36px;font-size:22px;line-height:1;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center}
+.live-drawer-close:hover{border-color:${st.colors.primary};color:${st.colors.primary}}
+.live-drawer-body{padding:16px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.live-drawer-foot{padding:16px 20px;border-top:1px solid ${st.colors.border}}
+.live-m-link{padding:12px 4px;border-bottom:1px solid ${st.colors.border};color:inherit;text-decoration:none;font-size:16px;font-weight:600}
+.live-m-acc{border-bottom:1px solid ${st.colors.border}}
+.live-m-acc-h{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;font-size:16px;font-weight:600;cursor:pointer;list-style:none}
+.live-m-acc-h::-webkit-details-marker{display:none}
+.live-m-acc[open] .acc-icon::before{content:'−'}
+.live-m-acc-body{display:flex;flex-direction:column;padding:0 0 10px 14px;gap:4px}
+.live-m-sub{padding:6px 4px;color:${st.colors.muted};text-decoration:none;font-size:14px;font-weight:500}
+.live-m-sub:hover{color:${st.colors.primary}}
+.blk:has(.live-dd){overflow:visible!important}
+.el:has(.live-dd){overflow:visible!important}
 </style></head><body${centerV ? ' class="center-v"' : ''}>${body}<div id="demo-toast" class="demo-toast"></div><script>
 const toast = (msg) => {
   const el = document.getElementById('demo-toast');
@@ -2534,6 +2613,33 @@ document.addEventListener('click', (e) => {
     openPop.closest('.live-modal-wrap').querySelector('.live-popup-overlay').hidden = false;
     return;
   }
+  const ddBtn = e.target.closest('.live-dd-btn');
+  if (ddBtn) {
+    const dd = ddBtn.closest('.live-dd');
+    const panel = dd.querySelector('.live-dd-panel');
+    const willOpen = panel.hidden;
+    document.querySelectorAll('.live-dd-panel').forEach((p) => { p.hidden = true; });
+    document.querySelectorAll('.live-dd-btn').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    panel.hidden = !willOpen;
+    ddBtn.setAttribute('aria-expanded', String(willOpen));
+    return;
+  }
+  if (!e.target.closest('.live-dd')) {
+    document.querySelectorAll('.live-dd-panel').forEach((p) => { p.hidden = true; });
+    document.querySelectorAll('.live-dd-btn').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  }
+  const openMenu = e.target.closest('[data-open-menu]');
+  if (openMenu) {
+    const bd = openMenu.closest('.live-menu-wrap').querySelector('.live-drawer-backdrop');
+    if (bd) bd.hidden = false;
+    return;
+  }
+  const closeMenu = e.target.closest('[data-close-menu]');
+  if (closeMenu || e.target.classList.contains('live-drawer-backdrop')) {
+    const bd = closeMenu ? closeMenu.closest('.live-drawer-backdrop') : e.target;
+    if (bd) bd.hidden = true;
+    return;
+  }
   const closePop = e.target.closest('.live-popup-close');
   if (closePop || e.target.classList.contains('live-popup-overlay')) {
     (closePop ? closePop.closest('.live-popup-overlay') : e.target).hidden = true;
@@ -2559,6 +2665,13 @@ document.addEventListener('click', (e) => {
 document.addEventListener('submit', (e) => {
   e.preventDefault();
   toast('Form submitted (interactive preview)');
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.live-drawer-backdrop').forEach((bd) => { bd.hidden = true; });
+    document.querySelectorAll('.live-dd-panel').forEach((p) => { p.hidden = true; });
+    document.querySelectorAll('.live-dd-btn').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  }
 });
 setInterval(() => {
   document.querySelectorAll('.live-countdown').forEach((cd) => {

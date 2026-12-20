@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "slug": "header-offcanvas-left-full",
+    "kind": "section",
+    "category": "header",
+    "title": "Header with full-screen left off-canvas menu",
+    "description": "Triggers a full-width slide-in off-canvas menu from the left with accordion submenus and close (×) button.",
+    "tags": [
+      "header",
+      "off-canvas",
+      "drawer",
+      "menu",
+      "accordion",
+      "dropdown"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": { "desktop": "row", "mobile": "row" },
+          "gap": { "desktop": 20, "mobile": 12 },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center",
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Left Trigger",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "drawer": "left-full",
+                "triggerLabel": "☰ Menu",
+                "showInline": false,
+                "drawerTitle": "Full Left Menu",
+                "drawerCta": "Get started",
+                "menuItems": [
+                  { "label": "Products", "children": ["Platform", "Templates", "Pricing"] },
+                  { "label": "Solutions", "children": ["Teams", "Agencies", "Enterprise"] },
+                  { "label": "Resources", "children": ["Documentation", "Tutorials", "Blog"] },
+                  { "label": "Contact" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Brand",
+          "width": 8,
+          "blocks": [
+            { "blockType": "element", "elementType": "site-logo", "props": { "text": "Studio" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

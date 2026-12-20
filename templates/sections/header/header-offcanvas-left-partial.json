@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "slug": "header-offcanvas-left-partial",
+    "kind": "section",
+    "category": "header",
+    "title": "Header with partial left off-canvas drawer",
+    "description": "Opens a 320px left slide-in off-canvas drawer that stops short of full width, with accordion submenus and close (×) button.",
+    "tags": [
+      "header",
+      "off-canvas",
+      "drawer",
+      "menu",
+      "accordion",
+      "dropdown"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": { "desktop": "row", "mobile": "row" },
+          "gap": { "desktop": 20, "mobile": 12 },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center",
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Left Drawer",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "drawer": "left-partial",
+                "triggerLabel": "☰ Open left",
+                "showInline": false,
+                "drawerTitle": "Quick Navigation",
+                "drawerCta": "Start free",
+                "menuItems": [
+                  { "label": "Shop", "children": ["New Arrivals", "Collections", "Sale"] },
+                  { "label": "Learn", "children": ["Guides", "Videos", "FAQ"] },
+                  { "label": "About" },
+                  { "label": "Support" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Logo",
+          "width": 6,
+          "blocks": [
+            { "blockType": "element", "elementType": "site-logo", "props": { "text": "Studio" } }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "blocks": [
+            { "blockType": "element", "elementType": "button", "props": { "text": "Sign in", "variant": "secondary", "size": "sm", "align": "right" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "slug": "header-top-accordion-partial",
+    "kind": "section",
+    "category": "header",
+    "title": "Header with partial top-down accordion menu",
+    "description": "Drops a compact top-down accordion menu stopping short of full screen height, with expandable groups and close (×) button.",
+    "tags": [
+      "header",
+      "accordion",
+      "menu",
+      "dropdown",
+      "off-canvas"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": { "desktop": "row", "mobile": "row" },
+          "gap": { "desktop": 20, "mobile": 12 },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center",
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 6,
+          "blocks": [
+            { "blockType": "element", "elementType": "site-logo", "props": { "text": "Studio" } }
+          ]
+        },
+        {
+          "label": "Top Accordion",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "drawer": "top-accordion-partial",
+                "triggerLabel": "☰ Accordion",
+                "showInline": false,
+                "drawerTitle": "Top Accordion Menu",
+                "drawerCta": "Get started",
+                "menuItems": [
+                  { "label": "Solutions", "children": ["Marketing", "Sales", "Support"] },
+                  { "label": "Platform", "children": ["Templates", "Design tokens", "Integrations"] },
+                  { "label": "Pricing" },
+                  { "label": "Contact" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
