@@ -136,6 +136,18 @@
     .tpl-modal-live[hidden] {
       display: none;
     }
+    .tpl-modal-live.is-mobile {
+      box-sizing: border-box;
+      width: 410px;
+      max-width: 100%;
+      height: 68vh;
+      min-height: 520px;
+      margin: 0 auto;
+      border: 10px solid #0f172a;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, .25);
+    }
+    .tpl-modal-preview.is-mobile .tpl-modal-img { display: none; }
     .tpl-json {
       max-height: 260px;
       overflow: auto;
@@ -271,7 +283,14 @@
       </form>
     </div>
     <div class="modal-body stack" style="gap:1rem">
-      <div class="tpl-modal-preview">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1" role="group" aria-label="Preview device">
+          <button id="device-desktop-btn" type="button" class="btn btn-xs" aria-pressed="true">🖥 Desktop</button>
+          <button id="device-mobile-btn" type="button" class="btn btn-xs btn-outline" aria-pressed="false">📱 Mobile</button>
+        </div>
+        <span id="device-hint" class="text-xs text-muted">Desktop preview</span>
+      </div>
+      <div class="tpl-modal-preview" id="modal-preview-box">
         <img id="modal-img" class="tpl-modal-img" src="" alt="">
         <iframe id="modal-live-frame" class="tpl-modal-live" sandbox="allow-scripts" hidden title="Interactive template preview"></iframe>
       </div>
@@ -323,6 +342,8 @@
       activeItemRawJson: '',
       liveMode: false,
       manualLive: false,
+      screenshotOnly: false,
+      device: 'desktop',
       modalLoadGen: 0,
       renderGen: 0,
       styles: null
@@ -731,10 +752,12 @@
       els.modalDesc.textContent = adapted.description;
       updateModalMeta(item);
 
-      state.liveMode = needsLivePreview() || state.manualLive;
-
-      els.modalImg.hidden = state.liveMode;
-      els.modalLiveFrame.hidden = !state.liveMode;
+      state.liveMode = !state.screenshotOnly || state.device === 'mobile';
+      applyDeviceUi();
+      if (!state.liveMode) {
+        els.modalImg.hidden = false;
+        els.modalLiveFrame.hidden = true;
+      }
       els.toggleLiveBtn.textContent = state.liveMode ? 'Show Original Screenshot' : 'Interact Live';
 
       if (state.activeItemData) {
@@ -747,12 +770,50 @@
           : JSON.stringify(exportData, null, 2);
 
         if (state.liveMode && typeof window.renderLiveTemplate === 'function') {
-          els.modalLiveFrame.srcdoc = window.renderLiveTemplate(adaptedData, styles);
+          loadLiveFrame(window.renderLiveTemplate(adaptedData, styles));
         } else if (!state.liveMode) {
           els.modalLiveFrame.srcdoc = '';
         }
       }
     }
+
+    function loadLiveFrame(html) {
+      const f = els.modalLiveFrame;
+      let revealed = false;
+      const reveal = () => {
+        if (revealed || !state.liveMode) return;
+        revealed = true;
+        els.modalImg.hidden = true;
+        f.hidden = false;
+      };
+      f.onload = reveal;
+      f.srcdoc = html;
+      if (state.device === 'mobile') reveal();
+      else setTimeout(reveal, 1500);
+    }
+
+    function applyDeviceUi() {
+      const mobile = state.device === 'mobile';
+      els.modalLiveFrame.classList.toggle('is-mobile', mobile);
+      document.getElementById('modal-preview-box').classList.toggle('is-mobile', mobile);
+      const d = document.getElementById('device-desktop-btn');
+      const m = document.getElementById('device-mobile-btn');
+      d.classList.toggle('btn-outline', mobile);
+      m.classList.toggle('btn-outline', !mobile);
+      d.setAttribute('aria-pressed', String(!mobile));
+      m.setAttribute('aria-pressed', String(mobile));
+      document.getElementById('device-hint').textContent = mobile ? 'Mobile preview · 390px wide' : 'Desktop preview';
+    }
+
+    function setDevice(device) {
+      if (state.device === device) return;
+      state.device = device;
+      if (device === 'mobile') state.screenshotOnly = false;
+      if (state.activeItem) syncModalContent();
+      else applyDeviceUi();
+    }
+    document.getElementById('device-desktop-btn').addEventListener('click', () => setDevice('desktop'));
+    document.getElementById('device-mobile-btn').addEventListener('click', () => setDevice('mobile'));
 
     async function switchModalToItem(item) {
       const gen = ++state.modalLoadGen;
@@ -760,12 +821,13 @@
       state.activeItemData = null;
       state.activeItemRawJson = '';
       state.manualLive = false;
-      const autoLive = needsLivePreview();
-      state.liveMode = autoLive;
-      els.modalImg.hidden = autoLive;
-      els.modalLiveFrame.hidden = !autoLive;
+      state.screenshotOnly = false;
+      state.liveMode = true;
+      els.modalImg.hidden = state.device === 'mobile';
+      els.modalLiveFrame.hidden = state.device !== 'mobile';
       els.modalLiveFrame.srcdoc = '';
-      els.toggleLiveBtn.textContent = autoLive ? 'Show Original Screenshot' : 'Interact Live';
+      applyDeviceUi();
+      els.toggleLiveBtn.textContent = 'Show Original Screenshot';
       els.toggleLiveBtn.disabled = true;
       els.copyHtmlBtn.disabled = true;
       els.copyHtmlBtn.textContent = 'Copy HTML';
@@ -812,23 +874,18 @@
 
     els.toggleLiveBtn.addEventListener('click', async () => {
       if (!state.activeItemData) return;
-      state.liveMode = !state.liveMode;
-      state.manualLive = state.liveMode;
-      if (state.liveMode) {
-        const styles = await ensureStyles();
-        if (typeof window.renderLiveTemplate !== 'function') {
-          els.modalLiveFrame.srcdoc = '<body style="font-family:sans-serif;padding:24px;color:#334155">Live renderer still loading — hard-refresh (Cmd+Shift+R) and retry.</body>';
-        } else {
-          els.modalLiveFrame.srcdoc = window.renderLiveTemplate(getAdaptedItemData(), styles);
-        }
-        els.modalImg.hidden = true;
-        els.modalLiveFrame.hidden = false;
-        els.toggleLiveBtn.textContent = 'Show Original Screenshot';
-      } else {
-        els.modalLiveFrame.hidden = true;
-        els.modalLiveFrame.srcdoc = '';
-        els.modalImg.hidden = false;
-        els.toggleLiveBtn.textContent = 'Interact Live';
+      state.screenshotOnly = state.liveMode;
+      if (state.screenshotOnly && state.device === 'mobile') state.device = 'desktop';
+      await syncModalContent();
+    });
+
+    // Prefetch item JSON + styles so Inspect opens live instantly
+    ensureStyles();
+    els.grid.addEventListener('pointerover', (e) => {
+      const card = e.target.closest('#grid > .card');
+      if (card && card._active && !card._prefetched) {
+        card._prefetched = true;
+        fetchItemJson(card._active.file).catch(() => {});
       }
     });
 

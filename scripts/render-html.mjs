@@ -208,7 +208,13 @@ const E = {
   tabs: (p) => `<div><div class="tabbar">${(p.items || []).map((it, i) => `<span class="${i ? '' : 'on'}">${esc(it.title)}</span>`).join('')}</div><p class="muted">${esc(p.items?.[0]?.content)}</p></div>`,
   toggle: (p) => E.accordion({ openFirst: p.openFirst, items: lines(p.items).map((l) => ({ heading: l.split('|')[0], content: l.split('|')[1] })) }),
   'social-icons': (p) => `<div style="${flexAl(p.align)};gap:10px">${(p.items || []).map((it) => `<span style="width:${num(p.size, 20) + 20}px;height:${num(p.size, 20) + 20}px;border-radius:${p.shape === 'square' ? 6 : 50}%;background:${p.shape === 'plain' ? 'transparent' : CTX.primary};color:${p.shape === 'plain' ? CTX.primary : CTX.c.onPrimary || '#fff'};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${num(p.size, 20) * 0.7}px">${esc((it.network || '?')[0].toUpperCase())}</span>`).join('')}</div>`,
-  'nav-menu': (p) => `<nav style="display:flex;gap:${p.layout === 'vertical' ? 10 : 28}px;flex-direction:${p.layout === 'vertical' ? 'column' : 'row'};font-weight:500">${['Home', 'Features', 'Pricing', 'Contact'].map((t) => `<span>${t}</span>`).join('')}</nav>`,
+  'nav-menu': (p) => {
+    const items = Array.isArray(p.menuItems) && p.menuItems.length ? p.menuItems.map((it) => (typeof it === 'string' ? { label: it } : it)) : ['Home', 'Features', 'Pricing', 'Contact'].map((label) => ({ label }))
+    const links = `<nav style="display:flex;gap:${p.layout === 'vertical' ? 10 : 24}px;flex-direction:${p.layout === 'vertical' ? 'column' : 'row'};font-weight:500;align-items:center">${items.map((it) => `<span>${esc(it.label)}${it.children && it.children.length ? ' \u25be' : ''}</span>`).join('')}</nav>`
+    if (!p.drawer) return links
+    const trigger = `<span style="border:1.5px solid ${CTX.c.border || '#cbd5e1'};border-radius:8px;padding:6px 12px;font-size:15px;font-weight:700">${esc(p.triggerLabel || '\u2630')}</span>`
+    return `<div style="display:flex;align-items:center;gap:18px;justify-content:flex-end">${p.showInline === true ? links : ''}${trigger}</div>`
+  },
   'site-logo': () => `<div class="logo"><span style="background:${CTX.primary};width:28px;height:28px;border-radius:8px;display:inline-block"></span>Brand</div>`,
   'site-title': () => `<div class="logo">Brand</div>`,
   map: () => `<div class="imgph" style="min-height:280px;display:flex;align-items:center;justify-content:center;border-radius:${CTX.radius}px;color:#64748b">${icon('pin', 44, CTX.primary)}</div>`,
