@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "slug": "team-card-horizontal-social",
+    "kind": "loop",
+    "title": "Horizontal team profile card with bio and social links",
+    "category": "team-card",
+    "description": "4/8 split team member card pairing a portrait photo with role eyebrow, bio, highlight bullets, and social links.",
+    "tags": [
+      "team-card",
+      "horizontal",
+      "split",
+      "multi-color",
+      "photo"
+    ],
+    "industry": [
+      "agency",
+      "saas",
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 20,
+        "paddingBottom": 20,
+        "paddingLeft": 20,
+        "paddingRight": 20,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 22,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 680
+        }
+      },
+      "columns": [
+        {
+          "label": "Portrait",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:portrait-m2@600|Devon Brooks portrait",
+                "alt": "Devon Brooks portrait",
+                "ratio": "3:4",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Details",
+          "width": 8,
+          "layout": {
+            "gap": 8
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Principal Systems Architect",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Devon Brooks",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Leads distributed platform architecture, design tokens, and developer reliability.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "10+ years in cloud platforms"
+                  },
+                  {
+                    "text": "San Francisco · Hybrid"
+                  }
+                ],
+                "marker": "dash",
+                "iconColour": "{{color.accent}}",
+                "gap": 4,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com"
+                  },
+                  {
+                    "network": "x",
+                    "address": "https://x.com"
+                  },
+                  {
+                    "network": "email",
+                    "address": "mailto:devon@example.com"
+                  }
+                ],
+                "shape": "circle",
+                "size": 16,
+                "align": "left",
+                "mode": "follow"
+              },
+              "design": {
+                "textColor": "{{color.secondary}}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

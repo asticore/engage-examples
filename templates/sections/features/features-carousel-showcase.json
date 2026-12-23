@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "slug": "features-carousel-showcase",
+    "kind": "section",
+    "category": "features",
+    "title": "Split feature showcase with interactive image carousel",
+    "description": "Two-column feature highlight pairing an interactive slide carousel with a checked capability list and CTA.",
+    "tags": ["features", "carousel", "split", "checklist", "multi-color"],
+    "industry": ["general"],
+    "style": "shine-light",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 84,
+        "paddingBottom": 84,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": { "desktop": "row", "mobile": "column" },
+          "gap": { "desktop": 40, "mobile": 24 },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Carousel",
+          "width": 6,
+          "blocks": [
+            { "blockType": "element", "elementType": "image-carousel", "props": { "visible": 1, "ratio": "16:9", "images": ["img:workspace", "img:office", "img:laptop"] } }
+          ]
+        },
+        {
+          "label": "Checklist",
+          "width": 6,
+          "layout": { "gap": 14 },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Interactive workflow", "tag": "h6" }, "design": { "textColor": "{{color.accent}}", "textTransform": "uppercase", "letterSpacing": 2, "fontSize": 12, "fontWeight": 700 } },
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Inspect every view before launch", "tag": "h2" }, "design": { "fontSize": 34, "fontWeight": 800 } },
+            { "blockType": "element", "elementType": "icon-list", "props": { "icon": "check", "items": [{ "text": "Instant desktop and mobile preview" }, { "text": "Live multi-color palette overrides" }, { "text": "Clean HTML and JSON export" }] } },
+            { "blockType": "element", "elementType": "button", "props": { "text": "Explore features", "variant": "primary", "size": "md" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

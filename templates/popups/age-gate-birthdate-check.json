@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "slug": "age-gate-birthdate-check",
+    "kind": "popup",
+    "title": "Split age gate modal with birthdate check",
+    "category": "age-gate",
+    "description": "Two-column age verification modal pairing a privacy assurance panel with birthdate, region select, and remember-device inputs.",
+    "tags": [
+      "age-gate",
+      "split",
+      "multi-color",
+      "modal",
+      "form",
+      "button"
+    ],
+    "industry": [
+      "restaurant",
+      "ecommerce",
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 28,
+        "paddingBottom": 28,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "mobile": {
+          "paddingTop": 22,
+          "paddingBottom": 22,
+          "paddingLeft": 18,
+          "paddingRight": 18
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Verify Birthdate",
+          "modalWidth": 720,
+          "modalStyle": "button",
+          "popupDelay": 0,
+          "popupFrequency": "days",
+          "popupDays": 30,
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 720
+        }
+      },
+      "columns": [
+        {
+          "label": "Compliance",
+          "width": 6,
+          "layout": {
+            "gap": 12,
+            "vAlign": "middle"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface2}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.secondary}}",
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "icon",
+              "props": {
+                "icon": "shield",
+                "size": 44,
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.primary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Age Verification Required",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 22,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "You must be of legal drinking age in your country or state to browse our cellar catalog.",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "info",
+                "title": "Local Check Only",
+                "text": "Your birth date is verified in your browser and never saved to a profile.",
+                "placement": "inline"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Birthdate Form",
+          "width": 6,
+          "layout": {
+            "gap": 12,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Confirm your date of birth",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "ff-date",
+              "props": {
+                "label": "Date of birth",
+                "name": "birthdate",
+                "width": "full",
+                "required": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "ff-select",
+              "props": {
+                "label": "Country / Region",
+                "name": "region",
+                "placeholder": "Select region",
+                "options": "United States (21+)\nUnited Kingdom (18+)\nAustralia (18+)\nCanada (19+)",
+                "width": "full",
+                "required": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "ff-checkbox",
+              "props": {
+                "label": "Browser preference",
+                "name": "remember",
+                "options": "Remember me on this device for 30 days",
+                "width": "full"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 12,
+                    "mobile": 8
+                  },
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Verify & enter",
+                        "url": "#enter",
+                        "variant": "primary",
+                        "size": "md",
+                        "align": "left"
+                      },
+                      "design": {}
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Exit site",
+                        "url": "https://example.com",
+                        "variant": "secondary",
+                        "size": "md",
+                        "align": "right"
+                      },
+                      "design": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

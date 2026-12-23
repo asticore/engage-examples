@@ -1,0 +1,420 @@
+{
+  "meta": {
+    "slug": "faq-animated-wave-split",
+    "kind": "section",
+    "title": "Sticky intro FAQ split with top waves divider",
+    "category": "faq",
+    "description": "Two-column FAQ section framed by an animated top waves divider, pairing a sticky support card on the left with grouped accordion panels on the right.",
+    "tags": [
+      "faq",
+      "animated",
+      "multi-color",
+      "shape-divider",
+      "split",
+      "accordion",
+      "sticky"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 112,
+        "paddingBottom": 96,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "dividerTop": "waves",
+        "dividerTopColor": "{{color.surface2}}",
+        "dividerTopHeight": 56,
+        "dividerTopAnim": "drift",
+        "mobile": {
+          "paddingTop": 80,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Sticky Intro",
+          "width": 4,
+          "layout": {
+            "gap": 16,
+            "vAlign": "top"
+          },
+          "design": {
+            "position": "sticky",
+            "posTop": 32,
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderRadius": "{{radius}}",
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "{{color.primary}}",
+            "paddingTop": 28,
+            "paddingBottom": 28,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "boxShadow": "md"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Help Center",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Answers for teams getting started",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 34,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 26
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Browse common questions on onboarding, billing, and security. Need a tailored walkthrough? Our team replies within one business day.",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 16,
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "icon",
+              "props": {
+                "icon": "mail",
+                "size": 24,
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.secondary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "**Direct support:** support@yourcompany.example",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "{{color.text}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Ask a specialist",
+                "url": "/contact",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "FAQ Accordions",
+          "width": 8,
+          "layout": {
+            "gap": 24
+          },
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface}}",
+                "borderRadius": "{{radius}}",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}",
+                "paddingTop": 24,
+                "paddingBottom": 24,
+                "paddingLeft": 24,
+                "paddingRight": 24,
+                "reveal": "fade-up",
+                "revealDelay": 1,
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "column",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 12
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Setup & Workflow",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}",
+                        "fontWeight": 700,
+                        "fontSize": 18
+                      }
+                    },
+                    {
+                      "blockType": "section",
+                      "design": {
+                        "layout": {
+                          "display": "accordion",
+                          "tabsColor": "{{color.primary}}"
+                        }
+                      },
+                      "columns": [
+                        {
+                          "label": "How long does initial onboarding take?",
+                          "width": 12,
+                          "blocks": [
+                            {
+                              "blockType": "element",
+                              "elementType": "text-editor",
+                              "props": {
+                                "content": "Most teams connect their domain, select a color palette, and publish their first sections within twenty minutes.",
+                                "align": "left"
+                              },
+                              "design": {
+                                "textColor": "{{color.muted}}",
+                                "fontSize": 15,
+                                "lineHeight": 1.65
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "label": "Can we import existing content and media?",
+                          "width": 12,
+                          "blocks": [
+                            {
+                              "blockType": "element",
+                              "elementType": "text-editor",
+                              "props": {
+                                "content": "Yes. Structured JSON and markdown imports preserve headings, images, and metadata without manual re-entry.",
+                                "align": "left"
+                              },
+                              "design": {
+                                "textColor": "{{color.muted}}",
+                                "fontSize": 15,
+                                "lineHeight": 1.65
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "label": "Do sections adapt automatically on mobile?",
+                          "width": 12,
+                          "blocks": [
+                            {
+                              "blockType": "element",
+                              "elementType": "text-editor",
+                              "props": {
+                                "content": "Every layout includes mobile stacking rules, responsive typography sizes, and tuned vertical spacing for 375 px screens.",
+                                "align": "left"
+                              },
+                              "design": {
+                                "textColor": "{{color.muted}}",
+                                "fontSize": 15,
+                                "lineHeight": 1.65
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface2}}",
+                "borderRadius": "{{radius}}",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.secondary}}",
+                "paddingTop": 24,
+                "paddingBottom": 24,
+                "paddingLeft": 24,
+                "paddingRight": 24,
+                "reveal": "fade-up",
+                "revealDelay": 3,
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "column",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 12
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Plans & Compliance",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "textColor": "{{color.secondary}}",
+                        "fontWeight": 700,
+                        "fontSize": 18
+                      }
+                    },
+                    {
+                      "blockType": "section",
+                      "design": {
+                        "layout": {
+                          "display": "accordion",
+                          "tabsColor": "{{color.secondary}}"
+                        }
+                      },
+                      "columns": [
+                        {
+                          "label": "Can we switch billing tiers mid-cycle?",
+                          "width": 12,
+                          "blocks": [
+                            {
+                              "blockType": "element",
+                              "elementType": "text-editor",
+                              "props": {
+                                "content": "Upgrades take effect immediately with prorated billing, and downgrades apply cleanly at the next renewal date.",
+                                "align": "left"
+                              },
+                              "design": {
+                                "textColor": "{{color.muted}}",
+                                "fontSize": 15,
+                                "lineHeight": 1.65
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "label": "Is single sign-on included on team plans?",
+                          "width": 12,
+                          "blocks": [
+                            {
+                              "blockType": "element",
+                              "elementType": "text-editor",
+                              "props": {
+                                "content": "SAML 2.0 SSO is available on Growth and Scale plans, with automated SCIM directory sync on Scale.",
+                                "align": "left"
+                              },
+                              "design": {
+                                "textColor": "{{color.muted}}",
+                                "fontSize": 15,
+                                "lineHeight": 1.65
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "label": "What uptime guarantee do you offer?",
+                          "width": 12,
+                          "blocks": [
+                            {
+                              "blockType": "element",
+                              "elementType": "text-editor",
+                              "props": {
+                                "content": "Production sites are backed by a 99.95% to 99.99% multi-region SLA depending on your selected plan.",
+                                "align": "left"
+                              },
+                              "design": {
+                                "textColor": "{{color.muted}}",
+                                "fontSize": 15,
+                                "lineHeight": 1.65
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

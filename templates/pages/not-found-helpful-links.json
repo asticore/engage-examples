@@ -1,0 +1,429 @@
+{
+  "meta": {
+    "slug": "not-found-helpful-links",
+    "kind": "page",
+    "title": "404 page with site search & helpful destination cards",
+    "category": "not-found-page",
+    "description": "Friendly 404 recovery page pairing a split search hero with a 4-column grid of quick destination cards.",
+    "tags": [
+      "not-found-page",
+      "split",
+      "search",
+      "cards",
+      "grid",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Site Home"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nav",
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Back home",
+                "url": "/",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 24
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1140
+        }
+      },
+      "columns": [
+        {
+          "label": "Recovery Search",
+          "width": 6,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Error 404 · Page moved or missing",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "We could not find that page",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 44,
+                "fontWeight": 800,
+                "lineHeight": 1.12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "The link may be outdated or typed incorrectly. Search the site below or jump straight to one of our popular sections."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {
+                "placeholder": "Search pages, docs, or articles...",
+                "buttonLabel": "Search",
+                "liveResults": true,
+                "maxResults": 6,
+                "showType": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Return to homepage",
+                "url": "/",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "404 Artwork",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:gradient1@800|Abstract geometric gradient",
+                "alt": "Abstract geometric gradient",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 52,
+        "paddingBottom": 60,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "grid",
+          "gridColumns": 4,
+          "gridColumnsTablet": 2,
+          "gridColumnsMobile": 1,
+          "gridGap": 20,
+          "contentWidth": "boxed",
+          "boxedWidth": 1140
+        }
+      },
+      "columns": [
+        {
+          "label": "Home Link",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "home",
+                "title": "Homepage",
+                "titleTag": "h4",
+                "text": "Start fresh from our main overview and product showcase.",
+                "link": {
+                  "url": "/"
+                },
+                "linkLabel": "Go home",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Docs Link",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "info",
+                "title": "Documentation",
+                "titleTag": "h4",
+                "text": "Explore setup guides, API references, and FAQs.",
+                "link": {
+                  "url": "/docs"
+                },
+                "linkLabel": "Read docs",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Pricing Link",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "star",
+                "title": "Plans & Pricing",
+                "titleTag": "h4",
+                "text": "Compare starter, team, and enterprise packages.",
+                "link": {
+                  "url": "/pricing"
+                },
+                "linkLabel": "See plans",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Support Link",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "mail",
+                "title": "Contact Support",
+                "titleTag": "h4",
+                "text": "Still stuck? Reach out and we will point you there.",
+                "link": {
+                  "url": "/contact"
+                },
+                "linkLabel": "Get help",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Brand",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 120,
+                "alt": "Site Home"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

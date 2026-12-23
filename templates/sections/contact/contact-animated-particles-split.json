@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "slug": "contact-animated-particles-split",
+    "kind": "section",
+    "category": "contact",
+    "title": "Split contact form over animated particles",
+    "description": "Two-column contact section pairing office details and business hours with an inquiry form over floating particles.",
+    "tags": ["contact", "animated", "particles", "form", "split", "multi-color"],
+    "industry": ["general"],
+    "style": "shine-light",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "particles",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectIntensity": 50,
+        "layout": {
+          "display": "columns",
+          "direction": { "desktop": "row", "mobile": "column" },
+          "gap": { "desktop": 40, "mobile": 24 },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Details",
+          "width": 6,
+          "layout": { "gap": 14 },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Get in touch", "tag": "h6" }, "design": { "textColor": "{{color.accent}}", "textTransform": "uppercase", "letterSpacing": 2, "fontSize": 12, "fontWeight": 700 } },
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Talk with our team today", "tag": "h2" }, "design": { "fontSize": 34, "fontWeight": 800 } },
+            { "blockType": "element", "elementType": "business-hours", "props": { "title": "Support hours", "rows": [{ "day": "Mon – Fri", "open": "9:00", "close": "18:00" }, { "day": "Saturday", "open": "10:00", "close": "14:00" }, { "day": "Sunday", "closed": true }] } }
+          ]
+        },
+        {
+          "label": "Form",
+          "width": 6,
+          "blocks": [
+            { "blockType": "form", "heading": "Send a message", "intro": "We reply within one business day.", "submitLabel": "Send message", "design": { "bgColor": "{{color.bg}}", "paddingTop": 24, "paddingBottom": 24, "paddingLeft": 24, "paddingRight": 24, "borderRadius": 12, "borderWidth": 1, "borderColor": "{{color.border}}" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

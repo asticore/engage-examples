@@ -1,0 +1,531 @@
+{
+  "meta": {
+    "slug": "thank-you-next-steps",
+    "kind": "page",
+    "title": "Thank you page with confirmation card, next steps & resources",
+    "category": "thank-you",
+    "description": "Post-conversion confirmation page featuring a success banner, welcome reward code, 3-step onboarding cards, and community links.",
+    "tags": [
+      "thank-you",
+      "confirmation",
+      "cards",
+      "grid",
+      "alert",
+      "coupon"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Welcome"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nav",
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Go to dashboard",
+                "url": "/dashboard",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 14
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 760
+        }
+      },
+      "columns": [
+        {
+          "label": "Confirmation",
+          "width": 12,
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "boxShadow": "sm",
+            "paddingTop": 36,
+            "paddingBottom": 36,
+            "paddingLeft": 36,
+            "paddingRight": 36,
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "icon",
+              "props": {
+                "icon": "check",
+                "size": 44,
+                "label": "Confirmed",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.primary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Request confirmed",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "You are all set — check your inbox",
+                "tag": "h1",
+                "align": "center"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 800,
+                "lineHeight": 1.15
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "success",
+                "title": "Receipt & confirmation sent",
+                "text": "We have emailed your summary, setup checklist, and calendar link. Reference #ENG-2048.",
+                "placement": "inline"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "center",
+                "content": "While your workspace provisions, save your welcome credit below or jump directly into the three quickstart steps."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 16
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "coupon-code",
+              "props": {
+                "label": "Member welcome perk",
+                "code": "WELCOME20",
+                "note": "Apply at checkout for 20% off your first annual upgrade."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 18
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1140
+        }
+      },
+      "columns": [
+        {
+          "label": "Step 1",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "mail",
+                "title": "1. Verify your email",
+                "titleTag": "h3",
+                "text": "Click the verification link in your inbox to unlock team invites and custom domains.",
+                "link": {
+                  "url": "/docs/verification"
+                },
+                "linkLabel": "Resend email",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "none",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Step 2",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "bolt",
+                "title": "2. Pick a starter kit",
+                "titleTag": "h3",
+                "text": "Clone a curated template pack and customize your palette tokens in two minutes.",
+                "link": {
+                  "url": "/templates"
+                },
+                "linkLabel": "Browse templates",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "none",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Step 3",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "user",
+                "title": "3. Invite your team",
+                "titleTag": "h3",
+                "text": "Add editors and reviewers with role-based permissions and instant previews.",
+                "link": {
+                  "url": "/account/team"
+                },
+                "linkLabel": "Manage members",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "none",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 48,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1140
+        }
+      },
+      "columns": [
+        {
+          "label": "Resources",
+          "width": 6,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Helpful resources while you get started",
+                "tag": "h3",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 26,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "marker": "arrow",
+                "items": [
+                  {
+                    "text": "Watch the 4-minute onboarding tour",
+                    "href": "/guides/tour"
+                  },
+                  {
+                    "text": "Join weekly live office hours",
+                    "href": "/events"
+                  },
+                  {
+                    "text": "Read customer launch playbooks",
+                    "href": "/blog"
+                  }
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "title": "Follow our community",
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/example"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/@example"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/example"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "left",
+                "mode": "follow"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Studio Preview",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:office@800|Modern team collaboration office",
+                "alt": "Modern team collaboration office",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Brand",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 120,
+                "alt": "Welcome"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

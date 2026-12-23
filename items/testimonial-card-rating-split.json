@@ -1,0 +1,196 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "loop",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 20,
+        "paddingBottom": 20,
+        "paddingLeft": 20,
+        "paddingRight": 20,
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#e2e8f0",
+        "mobile": {
+          "paddingTop": 16,
+          "paddingBottom": 16,
+          "paddingLeft": 16,
+          "paddingRight": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 14
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 680
+        }
+      },
+      "columns": [
+        {
+          "label": "Reviewer",
+          "width": 4,
+          "layout": {
+            "gap": 10,
+            "vAlign": "middle"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#eef2ff",
+            "paddingTop": 18,
+            "paddingBottom": 18,
+            "paddingLeft": 14,
+            "paddingRight": 14,
+            "borderRadius": 12,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#0ea5e9",
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80&auto=format&fit=crop",
+                  "alt": "Elena Vance portrait"
+                },
+                "alt": "Elena Vance portrait",
+                "ratio": "1:1",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "maskShape": "circle",
+                "selfWidth": "custom",
+                "selfWidthPercent": 60,
+                "selfAlign": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 5,
+                "scale": 5,
+                "title": "4.9 / 5 Verified",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "#f59e0b"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Quote",
+          "width": 8,
+          "layout": {
+            "gap": 10,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Verified Enterprise Review",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "We consolidated three legacy tools in two weeks and gave every marketing team self-serve publishing.",
+                "cite": "Elena Vance · VP Operations, Northstar",
+                "style": "bar",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 16,
+                "lineHeight": 1.5
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "42% faster weekly campaign launches"
+                  },
+                  {
+                    "text": "Zero engineering handoffs required"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "#0ea5e9",
+                "gap": 6,
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "testimonial-card-rating-split",
+    "title": "Split testimonial card with verified rating sidebar",
+    "category": "testimonial-card",
+    "description": "Two-column testimonial card pairing a tinted portrait and star rating sidebar with quote and outcome bullets.",
+    "tags": [
+      "testimonial-card",
+      "split",
+      "multi-color",
+      "rating",
+      "photo"
+    ],
+    "industry": [
+      "saas",
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "portrait-w2",
+        "url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "slug": "newsletter-animated-wave-card",
+    "kind": "section",
+    "category": "newsletter",
+    "title": "Newsletter signup over aurora and animated wave",
+    "description": "Centered email subscription block with drifting aurora backdrop and animated bottom wave shape divider.",
+    "tags": ["newsletter", "animated", "aurora", "shape-divider", "form", "multi-color"],
+    "industry": ["general"],
+    "style": "shine-light",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 116,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "aurora",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectColor2": "{{color.accent}}",
+        "bgEffectIntensity": 50,
+        "dividerBottom": "waves",
+        "dividerBottomHeight": 56,
+        "dividerBottomColor": "{{color.surface2}}",
+        "layout": {
+          "display": "columns",
+          "direction": { "desktop": "row", "mobile": "column" },
+          "gap": { "desktop": 24, "mobile": 16 },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 720
+        }
+      },
+      "columns": [
+        {
+          "label": "Signup",
+          "width": 12,
+          "layout": { "gap": 14 },
+          "design": { "textAlign": "center" },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Weekly digest", "tag": "h6", "align": "center" }, "design": { "textColor": "{{color.accent}}", "textTransform": "uppercase", "letterSpacing": 2, "fontSize": 12, "fontWeight": 700 } },
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Stay ahead of every release", "tag": "h2", "align": "center" }, "design": { "fontSize": 34, "fontWeight": 800 } },
+            { "blockType": "form", "submitLabel": "Subscribe now" }
+          ]
+        }
+      ]
+    }
+  ]
+}

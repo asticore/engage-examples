@@ -1,0 +1,565 @@
+{
+  "meta": {
+    "slug": "contact-page-department-cards",
+    "kind": "page",
+    "title": "Contact page with 4 department cards, inquiry form & studio hours",
+    "category": "contact-page",
+    "description": "Multi-channel contact page featuring a 4-column department directory, primary message form, live business hours, and interactive office map.",
+    "tags": [
+      "contact-page",
+      "cards",
+      "grid",
+      "form",
+      "map",
+      "business-hours"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Company Contact"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nav",
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Send a message",
+                "url": "#contact-form",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 44,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 10
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 760
+        }
+      },
+      "columns": [
+        {
+          "label": "Hero Intro",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Contact · Global Desk",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Route your question to the right team",
+                "tag": "h1",
+                "align": "center"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 42,
+                "fontWeight": 800,
+                "lineHeight": 1.15
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "center",
+                "content": "Choose a specialized department below for immediate routing, or send a general note using our form."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 16
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Sales",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "bolt",
+                "title": "Sales & Demos",
+                "titleTag": "h4",
+                "text": "Custom pricing, security reviews, and live walkthroughs.",
+                "link": {
+                  "url": "mailto:sales@example.com"
+                },
+                "linkLabel": "sales@example.com",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "none",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Support",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "shield",
+                "title": "Technical Support",
+                "titleTag": "h4",
+                "text": "Workspace troubleshooting, billing questions, and bugs.",
+                "link": {
+                  "url": "mailto:support@example.com"
+                },
+                "linkLabel": "support@example.com",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "none",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Partnerships",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "sparkle",
+                "title": "Agency Partners",
+                "titleTag": "h4",
+                "text": "Co-marketing, certified partner perks, and referrals.",
+                "link": {
+                  "url": "mailto:partners@example.com"
+                },
+                "linkLabel": "partners@example.com",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "none",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Press",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "mail",
+                "title": "Press & Media",
+                "titleTag": "h4",
+                "text": "Brand kits, executive interviews, and media inquiries.",
+                "link": {
+                  "url": "mailto:press@example.com"
+                },
+                "linkLabel": "press@example.com",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "none",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "anchorId": "contact-form",
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 64,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 24
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Message Form",
+          "width": 8,
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 32,
+            "paddingBottom": 32,
+            "paddingLeft": 32,
+            "paddingRight": 32
+          },
+          "blocks": [
+            {
+              "blockType": "form",
+              "showTitle": true,
+              "heading": "Send a direct message",
+              "intro": "Tell us about your project or question and a specialist will reply within one business day."
+            }
+          ]
+        },
+        {
+          "label": "Office Hours & Map",
+          "width": 4,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "business-hours",
+              "props": {
+                "title": "Support Desk Hours",
+                "timezone": "America/New_York",
+                "showStatus": true,
+                "rows": [
+                  {
+                    "day": "mon",
+                    "open": "09:00",
+                    "close": "18:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "tue",
+                    "open": "09:00",
+                    "close": "18:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "wed",
+                    "open": "09:00",
+                    "close": "18:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "thu",
+                    "open": "09:00",
+                    "close": "18:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "fri",
+                    "open": "09:00",
+                    "close": "17:00",
+                    "closed": false
+                  },
+                  {
+                    "day": "sat",
+                    "open": "10:00",
+                    "close": "14:00",
+                    "closed": true
+                  },
+                  {
+                    "day": "sun",
+                    "open": "10:00",
+                    "close": "14:00",
+                    "closed": true
+                  }
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "map",
+              "props": {
+                "address": "420 Market St, San Francisco, CA",
+                "zoom": 14,
+                "height": 220,
+                "title": "Headquarters map"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/example"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/example"
+                  },
+                  {
+                    "network": "phone",
+                    "address": "tel:+14155550199"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "left",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Brand",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 120,
+                "alt": "Company Contact"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Address",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "right",
+                "content": "420 Market St, San Francisco, CA 94105"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

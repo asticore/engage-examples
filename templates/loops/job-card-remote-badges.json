@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "slug": "job-card-remote-badges",
+    "kind": "loop",
+    "title": "Three-column remote job card with perks and dual actions",
+    "category": "job-card",
+    "description": "Structured three-column job listing row with role overview, tinted compensation summary panel, and apply/details buttons.",
+    "tags": [
+      "job-card",
+      "multi-color",
+      "horizontal",
+      "list",
+      "button"
+    ],
+    "industry": [
+      "saas",
+      "devtools",
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 20,
+        "paddingBottom": 20,
+        "paddingLeft": 22,
+        "paddingRight": 22,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 14
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 960
+        }
+      },
+      "columns": [
+        {
+          "label": "Role",
+          "width": 6,
+          "layout": {
+            "gap": 6
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Remote · Core Engineering",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.secondary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Staff Frontend Engineer",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Own our visual canvas renderer, keyboard ergonomics, and collaborative editing state.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Compensation",
+          "width": 3,
+          "layout": {
+            "gap": 6,
+            "vAlign": "middle"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface2}}",
+            "paddingTop": 12,
+            "paddingBottom": 12,
+            "paddingLeft": 14,
+            "paddingRight": 14,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.primary}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "$165k – $195k base"
+                  },
+                  {
+                    "text": "Async-first timezone"
+                  },
+                  {
+                    "text": "0.25% – 0.5% equity"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "{{color.accent}}",
+                "gap": 6,
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Actions",
+          "width": 3,
+          "layout": {
+            "gap": 8,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Apply now",
+                "url": "/careers/staff-frontend",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Read role specs",
+                "url": "/careers/staff-frontend#specs",
+                "variant": "plain",
+                "size": "sm",
+                "align": "right"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

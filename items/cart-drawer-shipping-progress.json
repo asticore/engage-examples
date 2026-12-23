@@ -1,0 +1,231 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "popup",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 26,
+        "paddingBottom": 26,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#e2e8f0",
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Open Shopping Bag",
+          "modalWidth": 480,
+          "modalStyle": "button",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 480
+        }
+      },
+      "columns": [
+        {
+          "label": "Bag",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Your Bag · 2 Items",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Add $18 more for free express shipping",
+                "percent": 76,
+                "showPercent": true,
+                "shape": "bar"
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "#eef2ff",
+                "textColor": "#0ea5e9",
+                "paddingTop": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 12,
+                "paddingRight": 12,
+                "borderRadius": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "striped": true,
+                "rows": "Product | Qty | Subtotal\nMerino Crewneck | 1 | $42.00\nCanvas Carryall | 1 | $15.00"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80&auto=format&fit=crop",
+                  "alt": "Minimalist leather strap accessory"
+                },
+                "imageRatio": "1:1",
+                "imageFit": "cover",
+                "title": "Pair with Braided Watch Strap",
+                "titleTag": "h5",
+                "text": "Unlocks free express shipping · $24.00",
+                "link": {
+                  "url": "/shop/braided-strap",
+                  "newTab": false
+                },
+                "linkLabel": "Add to bag +",
+                "layout": "left",
+                "align": "left",
+                "bgColour": "#f8fafc",
+                "shadow": "sm",
+                "hoverEffect": "none"
+              },
+              "design": {
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "#f59e0b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "showLine": true,
+                "gap": 4,
+                "style": "solid",
+                "weight": 1,
+                "width": 100,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 12,
+                    "mobile": 8
+                  },
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Subtotal: $57.00",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "inter",
+                        "fontWeight": 700
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Checkout now",
+                        "url": "/checkout",
+                        "variant": "primary",
+                        "size": "md",
+                        "align": "right"
+                      },
+                      "design": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "cart-drawer-shipping-progress",
+    "title": "Cart drawer with free shipping progress and upsell",
+    "category": "cart-drawer",
+    "description": "Shopping bag drawer displaying a free-shipping progress bar, itemized cart table, recommended accessory upsell card, and subtotal row.",
+    "tags": [
+      "cart-drawer",
+      "multi-color",
+      "modal",
+      "progress-bar",
+      "table",
+      "button"
+    ],
+    "industry": [
+      "ecommerce",
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "watch",
+        "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

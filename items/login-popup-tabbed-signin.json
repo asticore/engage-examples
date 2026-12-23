@@ -1,0 +1,257 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "popup",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 28,
+        "paddingBottom": 28,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#e2e8f0",
+        "mobile": {
+          "paddingTop": 22,
+          "paddingBottom": 22,
+          "paddingLeft": 18,
+          "paddingRight": 18
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Member Access",
+          "modalWidth": 520,
+          "modalStyle": "button",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 520
+        }
+      },
+      "columns": [
+        {
+          "label": "Auth Modal",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Member Portal",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Access your workspace",
+                "tag": "h3",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 26,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "#f8fafc",
+                "paddingTop": 18,
+                "paddingBottom": 18,
+                "paddingLeft": 18,
+                "paddingRight": 18,
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "#0ea5e9",
+                "layout": {
+                  "display": "tabs",
+                  "tabsAlign": "center",
+                  "tabsColor": "#4f46e5",
+                  "contentWidth": "boxed",
+                  "boxedWidth": 460
+                }
+              },
+              "columns": [
+                {
+                  "label": "Sign In",
+                  "width": 12,
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "paddingTop": 14
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "ff-email",
+                      "props": {
+                        "label": "Work email",
+                        "name": "loginEmail",
+                        "placeholder": "you@company.com",
+                        "width": "full",
+                        "required": true
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "ff-text",
+                      "props": {
+                        "label": "Password",
+                        "name": "loginPassword",
+                        "placeholder": "Enter your password",
+                        "width": "full",
+                        "required": true
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "ff-checkbox",
+                      "props": {
+                        "label": "Session",
+                        "name": "staySignedIn",
+                        "options": "Keep me signed in for 14 days",
+                        "width": "full"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Sign in",
+                        "url": "#signin",
+                        "variant": "primary",
+                        "size": "md",
+                        "align": "center"
+                      },
+                      "design": {}
+                    }
+                  ]
+                },
+                {
+                  "label": "Create Account",
+                  "width": 12,
+                  "layout": {
+                    "gap": 12
+                  },
+                  "design": {
+                    "paddingTop": 14
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "alert",
+                      "props": {
+                        "kind": "info",
+                        "title": "14-Day Free Trial",
+                        "text": "No credit card required to open a team workspace.",
+                        "placement": "inline"
+                      },
+                      "design": {
+                        "borderColor": "#f59e0b"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "ff-text",
+                      "props": {
+                        "label": "Full name",
+                        "name": "fullName",
+                        "placeholder": "Jordan Ellis",
+                        "width": "full",
+                        "required": true
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "ff-email",
+                      "props": {
+                        "label": "Work email",
+                        "name": "signupEmail",
+                        "placeholder": "jordan@company.com",
+                        "width": "full",
+                        "required": true
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Create free account",
+                        "url": "#register",
+                        "variant": "primary",
+                        "size": "md",
+                        "align": "center"
+                      },
+                      "design": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "login-popup-tabbed-signin",
+    "title": "Tabbed sign-in and account creation modal",
+    "category": "login-popup",
+    "description": "Authentication modal with interactive Sign In and Create Account tabs using native form field elements.",
+    "tags": [
+      "login-popup",
+      "tabs",
+      "multi-color",
+      "modal",
+      "form"
+    ],
+    "industry": [
+      "saas",
+      "education",
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

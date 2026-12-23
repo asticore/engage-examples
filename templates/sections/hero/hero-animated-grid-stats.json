@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "slug": "hero-animated-grid-stats",
+    "kind": "section",
+    "category": "hero",
+    "title": "Grid pattern hero with curve divider and inline stats",
+    "description": "Split hero over a subtle grid backdrop with curved bottom divider, dual buttons, and three KPI counters.",
+    "tags": ["hero", "animated", "grid-pattern", "shape-divider", "stats", "multi-color"],
+    "industry": ["general"],
+    "style": "shine-light",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0",
+    "theme": "light"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 88,
+        "paddingBottom": 112,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "grid",
+        "bgEffectColor": "{{color.border}}",
+        "dividerBottom": "curve",
+        "dividerBottomHeight": 56,
+        "dividerBottomColor": "{{color.surface}}",
+        "layout": {
+          "display": "columns",
+          "direction": { "desktop": "row", "mobile": "column" },
+          "gap": { "desktop": 36, "mobile": 24 },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Hero Copy",
+          "width": 6,
+          "layout": { "gap": 16 },
+          "blocks": [
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Platform metrics", "tag": "h6" }, "design": { "textColor": "{{color.accent}}", "textTransform": "uppercase", "letterSpacing": 2, "fontSize": 12, "fontWeight": 700 } },
+            { "blockType": "element", "elementType": "heading", "props": { "text": "Built for speed, clarity, and scale", "tag": "h1" }, "design": { "fontSize": 44, "fontWeight": 800 } },
+            { "blockType": "element", "elementType": "text-editor", "props": { "content": "Ship consistent layouts across every device with live palette adaptation." }, "design": { "textColor": "{{color.muted}}" } },
+            { "blockType": "element", "elementType": "button", "props": { "text": "Get started", "variant": "primary", "size": "lg" } }
+          ]
+        },
+        {
+          "label": "Stats Column",
+          "width": 6,
+          "layout": { "gap": 16 },
+          "blocks": [
+            { "blockType": "element", "elementType": "counter", "props": { "number": 99.9, "decimals": 1, "suffix": "%", "title": "Uptime SLA", "align": "center" } },
+            { "blockType": "element", "elementType": "counter", "props": { "number": 4.9, "decimals": 1, "suffix": "/5", "title": "Customer rating", "align": "center" } },
+            { "blockType": "element", "elementType": "counter", "props": { "number": 180, "suffix": "+", "title": "Ready sections", "align": "center" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

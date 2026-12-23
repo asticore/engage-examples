@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "slug": "cta-animated-marquee-split",
+    "kind": "section",
+    "title": "Tricolor CTA band with animated marquee and dual buttons",
+    "category": "cta",
+    "description": "High-contrast tricolor call-to-action band pairing a top accent text-ticker marquee with a split headline and dual action buttons over a primary-to-secondary gradient.",
+    "tags": [
+      "cta",
+      "animated",
+      "multi-color",
+      "marquee",
+      "ticker",
+      "split",
+      "gradient",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "gradient",
+        "bgGradientAngle": 135,
+        "bgGradientFrom": "{{color.primary}}",
+        "bgGradientTo": "{{color.secondary}}",
+        "textColor": "{{color.onPrimary}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 80,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Accent Marquee",
+          "width": 12,
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.accent}}",
+            "textColor": "{{color.text}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 10,
+            "paddingBottom": 10,
+            "paddingLeft": 20,
+            "paddingRight": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "No credit card required\nLaunch in under 5 minutes\nFull design token portability\nSwitch or cancel anytime",
+                "speed": 24,
+                "direction": "left",
+                "pauseOnHover": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA Split Row",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 32,
+                    "mobile": 20
+                  },
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "label": "CTA Copy",
+                  "width": 8,
+                  "layout": {
+                    "gap": 10
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Ready to ship cohesive pages in minutes?",
+                        "tag": "h2",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 38,
+                        "fontWeight": 800,
+                        "lineHeight": 1.14,
+                        "textColor": "{{color.onPrimary}}",
+                        "mobile": {
+                          "fontSize": 28
+                        }
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Start with animated, theme-aware sections that adapt cleanly across desktop, tablet, and mobile viewports.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 17,
+                        "textColor": "{{color.onPrimary}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "CTA Buttons",
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "section",
+                      "design": {
+                        "layout": {
+                          "display": "columns",
+                          "direction": {
+                            "desktop": "row",
+                            "mobile": "row"
+                          },
+                          "gap": {
+                            "desktop": 12,
+                            "mobile": 12
+                          },
+                          "justify": "end",
+                          "wrap": true
+                        }
+                      },
+                      "columns": [
+                        {
+                          "widthDesktop": {
+                            "value": 0,
+                            "unit": "auto"
+                          },
+                          "blocks": [
+                            {
+                              "blockType": "element",
+                              "elementType": "button",
+                              "props": {
+                                "text": "Start free trial",
+                                "url": "/signup",
+                                "variant": "secondary",
+                                "size": "lg",
+                                "align": "center"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "widthDesktop": {
+                            "value": 0,
+                            "unit": "auto"
+                          },
+                          "blocks": [
+                            {
+                              "blockType": "element",
+                              "elementType": "button",
+                              "props": {
+                                "text": "Book a demo",
+                                "url": "/demo",
+                                "variant": "secondary",
+                                "size": "lg",
+                                "align": "center"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

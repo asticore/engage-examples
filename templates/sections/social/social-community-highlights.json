@@ -1,0 +1,332 @@
+{
+  "meta": {
+    "slug": "social-community-highlights",
+    "kind": "section",
+    "title": "Community highlights with featured spotlight and stream",
+    "category": "social",
+    "description": "Two-band social proof section combining a counter-backed community header with an asymmetric featured spotlight and stacked horizontal post cards.",
+    "tags": [
+      "social",
+      "split",
+      "multi-color",
+      "card",
+      "photo",
+      "stats"
+    ],
+    "industry": [
+      "saas",
+      "media",
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 64,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 44,
+          "paddingBottom": 28
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Community Intro",
+          "width": 8,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "@buildwithshine · Community",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Built in public by product teams",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 36,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Weekly launches, design token breakdowns, and live community Q&A sessions shared across our channels.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 16,
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Reach",
+          "width": 4,
+          "layout": {
+            "gap": 12,
+            "vAlign": "middle"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface2}}",
+            "paddingTop": 20,
+            "paddingBottom": 20,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.secondary}}",
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 48,
+                "decimals": 0,
+                "suffix": "K+",
+                "title": "Active community builders",
+                "separator": false,
+                "animate": false,
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "fontSize": 36
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x"
+                  },
+                  {
+                    "network": "instagram"
+                  },
+                  {
+                    "network": "linkedin"
+                  },
+                  {
+                    "network": "youtube"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "center",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 40,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 28,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Featured Highlight",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:conference@800|Community summit keynote stage",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Spring Community Demo Day Recap",
+                "titleTag": "h3",
+                "text": "Twelve teams demoed custom workflows, multi-brand themes, and interactive onboarding drawers in 45 minutes.",
+                "link": {
+                  "url": "/community/demo-day",
+                  "newTab": false
+                },
+                "linkLabel": "Watch recap thread",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              },
+              "design": {
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Stream",
+          "width": 6,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:team-laptop@600|Designers pairing on components",
+                "imageRatio": "4:3",
+                "imageFit": "cover",
+                "title": "@northstar_ui · Design Token Kit",
+                "titleTag": "h4",
+                "text": "Shared a starter pack with 18 accessible surface and border pairings.",
+                "link": {
+                  "url": "/community/tokens",
+                  "newTab": false
+                },
+                "linkLabel": "Inspect kit",
+                "layout": "left",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "shadow": "sm",
+                "hoverEffect": "none"
+              },
+              "design": {
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.secondary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:meeting2@600|Product workshop collaboration",
+                "imageRatio": "4:3",
+                "imageFit": "cover",
+                "title": "@kestrel_studio · Weekly AMA",
+                "titleTag": "h4",
+                "text": "How we migrate client marketing sites to modular section loops in one afternoon.",
+                "link": {
+                  "url": "/community/ama",
+                  "newTab": false
+                },
+                "linkLabel": "Read notes",
+                "layout": "left",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "shadow": "sm",
+                "hoverEffect": "none"
+              },
+              "design": {
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.primary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "Every Friday thread gives our studio a reusable layout idea we can ship immediately.",
+                "cite": "Samira Patel · Creative Director",
+                "style": "bar",
+                "align": "left"
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface2}}",
+                "paddingTop": 14,
+                "paddingBottom": 14,
+                "paddingLeft": 16,
+                "paddingRight": 16,
+                "borderRadius": "{{radius}}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

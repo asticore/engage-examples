@@ -1,0 +1,328 @@
+{
+  "meta": {
+    "slug": "coming-soon-aurora-countdown",
+    "kind": "page",
+    "title": "Coming soon page with aurora split countdown & sneak-peek bento",
+    "category": "coming-soon",
+    "description": "Pre-launch teaser page featuring an aurora background split hero, live launch countdown, early-access waitlist form, feature ticker, and sneak-peek bento grid.",
+    "tags": [
+      "coming-soon",
+      "aurora",
+      "countdown",
+      "split",
+      "bento",
+      "form"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "row"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Brand",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Launch Preview"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Follow",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/example"
+                  },
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/example"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/example"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "aurora",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectColor2": "{{color.secondary}}",
+        "bgEffectIntensity": 45,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 24
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Countdown & Waitlist",
+          "width": 6,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Early Access · Winter 2027",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "A faster studio for modern web teams is almost here",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 44,
+                "fontWeight": 800,
+                "lineHeight": 1.12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "Reserve your handle now to get first-wave beta invites, lifetime founding perks, and migration support."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "countdown",
+              "props": {
+                "target": "2027-03-01T16:00",
+                "expiredText": "Now live!",
+                "units": 4
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": false
+            }
+          ]
+        },
+        {
+          "label": "Teaser Visual",
+          "width": 6,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:abstract3d@800|3D launch teaser artwork",
+                "alt": "3D launch teaser artwork",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}",
+                "boxShadow": "lg"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "4,200+ on the waitlist\nPrivate beta opens soon\nFounding pricing locked for life\nZero setup fees",
+                "speed": 26,
+                "direction": "left",
+                "pauseOnHover": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 64,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 16
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Sneak Peek Bento",
+          "width": 12,
+          "layout": {
+            "gap": 18
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "What is launching in Release 1.0",
+                "tag": "h2",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 30,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "bento-grid",
+              "props": {
+                "tiles": [
+                  {
+                    "title": "Real-Time Visual Canvas",
+                    "text": "Edit responsive grids, typography, and motion presets live without context switching.",
+                    "colspan": "2",
+                    "rowspan": "1",
+                    "background": "{{color.bg}}"
+                  },
+                  {
+                    "title": "Edge Publishing",
+                    "text": "Global CDN deployment in under 3 seconds per publish.",
+                    "colspan": "1",
+                    "rowspan": "1",
+                    "background": "{{color.bg}}"
+                  },
+                  {
+                    "title": "Token Sync",
+                    "text": "One palette controls light, dark, and brand variations.",
+                    "colspan": "1",
+                    "rowspan": "1",
+                    "background": "{{color.bg}}"
+                  },
+                  {
+                    "title": "Built-In Team Reviews",
+                    "text": "Share password-protected staging links with inline stakeholder comments.",
+                    "colspan": "2",
+                    "rowspan": "1",
+                    "background": "{{color.bg}}"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

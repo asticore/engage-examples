@@ -1,0 +1,376 @@
+{
+  "meta": {
+    "slug": "social-creator-masonry-strip",
+    "kind": "section",
+    "title": "Four-column staggered creator showcase with live ticker",
+    "category": "social",
+    "description": "Social showcase pairing a full-width creator handle ticker band with a four-column staggered masonry-style strip of cards, quotes, and counters.",
+    "tags": [
+      "social",
+      "grid",
+      "multi-color",
+      "marquee",
+      "photo",
+      "card"
+    ],
+    "industry": [
+      "media",
+      "agency",
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 36,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 40,
+          "paddingBottom": 24
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Header",
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Creator Spotlight Wall",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.secondary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "See what creators are sharing this week",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 34,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "@mayastudio\n@liamaudio\n@sorajournal\n@kaidesk\n@northstar_ui\n@kestrel_studio",
+                "speed": 28,
+                "direction": "left",
+                "pauseOnHover": true
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "fontSize": 15,
+                "fontWeight": 600
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 40,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 28,
+          "paddingBottom": 48
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:camera@600|Creator camera gear flatlay",
+                "imageRatio": "4:3",
+                "imageFit": "cover",
+                "title": "@mayastudio",
+                "titleTag": "h5",
+                "text": "Behind the lens on our autumn campaign shoot.",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              },
+              "design": {
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 5,
+                "scale": 5,
+                "title": "Featured Creator Pick",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "Switched our entire podcast landing kit in a single afternoon.",
+                "cite": "@liamaudio",
+                "style": "bar",
+                "align": "left"
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface2}}",
+                "textColor": "{{color.primary}}",
+                "paddingTop": 14,
+                "paddingBottom": 14,
+                "paddingLeft": 14,
+                "paddingRight": 14,
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:podcast@600|Podcast studio microphone setup",
+                "imageRatio": "1:1",
+                "imageFit": "cover",
+                "title": "Episode 42 Live",
+                "titleTag": "h5",
+                "text": "Recording field notes with independent founders.",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "shadow": "sm",
+                "hoverEffect": "none"
+              },
+              "design": {
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:coffee-shop@600|Independent coffee workspace",
+                "imageRatio": "4:3",
+                "imageFit": "cover",
+                "title": "@sorajournal",
+                "titleTag": "h5",
+                "text": "Morning design sprints from Lisbon coffee houses.",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              },
+              "design": {
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram"
+                  },
+                  {
+                    "network": "tiktok"
+                  },
+                  {
+                    "network": "youtube"
+                  }
+                ],
+                "shape": "square",
+                "size": 16,
+                "align": "left",
+                "mode": "follow"
+              },
+              "design": {
+                "textColor": "{{color.secondary}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 4",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 1240,
+                "decimals": 0,
+                "suffix": "+",
+                "title": "Shared creator builds",
+                "separator": true,
+                "animate": false,
+                "align": "left"
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.primary}}",
+                "textColor": "{{color.onPrimary}}",
+                "paddingTop": 16,
+                "paddingBottom": 16,
+                "paddingLeft": 16,
+                "paddingRight": 16,
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:desk@600|Minimal creative desk setup",
+                "imageRatio": "1:1",
+                "imageFit": "cover",
+                "title": "@kaidesk",
+                "titleTag": "h5",
+                "text": "Clean desk hardware and studio lighting tour.",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "shadow": "sm",
+                "hoverEffect": "none"
+              },
+              "design": {
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "{{color.border}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Tag #builtwithshine",
+                "url": "/community",
+                "variant": "secondary",
+                "size": "sm",
+                "align": "left"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

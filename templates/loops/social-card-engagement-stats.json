@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "slug": "social-card-engagement-stats",
+    "kind": "loop",
+    "title": "Social post card with author box and engagement counters",
+    "category": "social-card",
+    "description": "Community update card pairing an author header, post copy, wide media preview, three engagement counters, and share buttons.",
+    "tags": [
+      "social-card",
+      "multi-color",
+      "stats",
+      "photo",
+      "icon"
+    ],
+    "industry": [
+      "media",
+      "saas",
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 20,
+        "paddingBottom": 20,
+        "paddingLeft": 20,
+        "paddingRight": 20,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 10
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 420
+        }
+      },
+      "columns": [
+        {
+          "label": "Post",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "author-box",
+              "props": {
+                "name": "Nadia Kouri",
+                "label": "@nadiakouri · 3h ago",
+                "bio": "Design Systems & Motion Lead",
+                "avatarUrl": "img:portrait-w3@240"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Shipped our tokenized spacing scale across 40+ responsive blocks today — zero custom mobile overrides needed.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "lineHeight": 1.55
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:workspace@800|Design system workspace preview",
+                "alt": "Design system workspace preview",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface}}",
+                "paddingTop": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 12,
+                "paddingRight": 12,
+                "borderRadius": "{{radius}}",
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 12,
+                    "mobile": 8
+                  },
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 428,
+                        "decimals": 0,
+                        "title": "Likes",
+                        "separator": false,
+                        "animate": false,
+                        "align": "center"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}",
+                        "fontSize": 18
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 64,
+                        "decimals": 0,
+                        "title": "Replies",
+                        "separator": false,
+                        "animate": false,
+                        "align": "center"
+                      },
+                      "design": {
+                        "textColor": "{{color.secondary}}",
+                        "fontSize": 18
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 92,
+                        "decimals": 0,
+                        "title": "Reposts",
+                        "separator": false,
+                        "animate": false,
+                        "align": "center"
+                      },
+                      "design": {
+                        "textColor": "{{color.accent}}",
+                        "fontSize": 18
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x"
+                  },
+                  {
+                    "network": "linkedin"
+                  },
+                  {
+                    "network": "instagram"
+                  }
+                ],
+                "shape": "circle",
+                "size": 16,
+                "align": "left",
+                "mode": "share"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

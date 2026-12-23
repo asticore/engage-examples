@@ -1,0 +1,566 @@
+{
+  "meta": {
+    "slug": "blog-archive-sidebar-featured",
+    "kind": "page",
+    "title": "Blog archive with featured spotlight & filter sidebar",
+    "category": "blog-archive",
+    "description": "Editorial blog archive pairing a featured spotlight story, sticky filter rail, 3-column post grid, pagination, and newsletter strip.",
+    "tags": [
+      "blog-archive",
+      "sidebar",
+      "featured",
+      "grid",
+      "search",
+      "filter"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Editorial Journal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nav",
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal",
+                "label": "Main navigation",
+                "mobileBreakpoint": "768",
+                "mobileStyle": "offcanvas",
+                "submenuStyle": "dropdown",
+                "sticky": false,
+                "onePage": false
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Subscribe",
+                "url": "#newsletter",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Featured Story",
+          "width": 8,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:laptop-code@800|Featured engineering article",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "How high-output teams structure their quarterly roadmap",
+                "titleTag": "h2",
+                "text": "A practical breakdown of planning rituals, async specs, and release cadences across distributed product groups.",
+                "link": {
+                  "url": "/blog/quarterly-roadmap-structure"
+                },
+                "linkLabel": "Read featured essay",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Issue Summary",
+          "width": 4,
+          "layout": {
+            "gap": 14,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Editor's Pick · Issue 42",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Stories & field notes",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 36,
+                "fontWeight": 800,
+                "lineHeight": 1.15
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "Deep dives on design systems, operations, and customer research published every Tuesday."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 16
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Browse all topics",
+                "url": "#archive-feed",
+                "variant": "secondary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "anchorId": "archive-feed",
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 64,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 24
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Filter Sidebar",
+          "width": 3,
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 20,
+            "paddingBottom": 20,
+            "paddingLeft": 20,
+            "paddingRight": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Filter articles",
+                "tag": "h4",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 18,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {
+                "placeholder": "Search essays...",
+                "buttonLabel": "Go",
+                "liveResults": true,
+                "maxResults": 6,
+                "showType": false
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "archive-filter",
+              "props": {
+                "showSearch": false,
+                "showCategory": true,
+                "showTag": true,
+                "showPrice": false,
+                "showSort": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "marker": "arrow",
+                "items": [
+                  {
+                    "text": "Product Strategy",
+                    "href": "/blog/category/strategy"
+                  },
+                  {
+                    "text": "Engineering Culture",
+                    "href": "/blog/category/engineering"
+                  },
+                  {
+                    "text": "Design Systems",
+                    "href": "/blog/category/design"
+                  },
+                  {
+                    "text": "Customer Stories",
+                    "href": "/blog/category/customers"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Post Grid",
+          "width": 9,
+          "layout": {
+            "gap": 28
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "archive-grid",
+              "props": {
+                "columns": "3",
+                "showImage": true,
+                "showExcerpt": true,
+                "showDate": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "pagination",
+              "props": {
+                "current": 1,
+                "total": 6,
+                "baseUrl": "/blog/page/",
+                "maxLinks": 5,
+                "prevLabel": "Previous",
+                "nextLabel": "Next",
+                "align": "centre"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "anchorId": "newsletter",
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Newsletter Copy",
+          "width": 8,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Get the weekly editorial digest",
+                "tag": "h3",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 28,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "Join 18,000+ readers receiving curated essays, release notes, and playbooks directly in their inbox."
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Newsletter Form",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "form",
+              "showTitle": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 36,
+        "paddingBottom": 36,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Brand",
+          "width": 4,
+          "layout": {
+            "gap": 8
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 124,
+                "alt": "Editorial Journal"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "Independent writing on software and craft."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 14
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Social",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/example"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/example"
+                  },
+                  {
+                    "network": "email",
+                    "address": "mailto:editors@example.com"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,675 @@
+{
+  "meta": {
+    "slug": "case-study-outcomes-grid",
+    "kind": "page",
+    "title": "Case study page with KPI counters, bar chart & client quote",
+    "category": "case-study",
+    "description": "Customer case study pairing an executive snapshot card, 4-column outcome counters, progress indicators, performance bar chart, and verified client review.",
+    "tags": [
+      "case-study",
+      "outcomes",
+      "chart",
+      "counter",
+      "quote",
+      "progress-bar"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Customer Stories"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nav",
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Book a demo",
+                "url": "/contact",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 48,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Story Headline",
+          "width": 8,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "breadcrumbs",
+              "props": {
+                "items": [
+                  {
+                    "label": "Customers",
+                    "url": "/customers"
+                  },
+                  {
+                    "label": "Northstar Logistics",
+                    "url": ""
+                  }
+                ],
+                "separator": "/"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Case Study · Enterprise Operations",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "How Northstar cut onboarding cycles by 64% across 18 hubs",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 800,
+                "lineHeight": 1.15
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "Consolidating fragmented spreadsheets into automated intake workflows unlocked faster turnaround times and real-time regional visibility."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17
+              }
+            }
+          ]
+        },
+        {
+          "label": "Company Snapshot",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "bolt",
+                "title": "Northstar Snapshot",
+                "titleTag": "h4",
+                "text": "Industry: Regional Logistics\nTeam Size: 420+ operators\nRollout Time: 3 weeks\nStack: Core Platform + Webhooks",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.surface}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "none"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 40,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "KPI 1",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 64,
+                "decimals": 0,
+                "suffix": "%",
+                "title": "Faster hub onboarding",
+                "animate": true,
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "KPI 2",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 18,
+                "decimals": 0,
+                "title": "Connected regional hubs",
+                "animate": true,
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "KPI 3",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 320,
+                "decimals": 0,
+                "suffix": " hrs",
+                "title": "Saved per month",
+                "animate": true,
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "KPI 4",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 99.4,
+                "decimals": 1,
+                "suffix": "%",
+                "title": "SLA accuracy",
+                "animate": true,
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 24
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Challenge & Solution",
+          "width": 6,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Replacing manual handoffs with unified pipelines",
+                "tag": "h2",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 28,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "Before migrating, each regional depot maintained its own spreadsheet templates and weekly status emails.\n\nWithin three weeks of deployment, Northstar standardized intake validation, automated exception alerts, and connected ERP reporting directly through webhooks."
+              },
+              "design": {
+                "fontSize": 16,
+                "lineHeight": 1.65
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Manual entry eliminated",
+                "percent": 88,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Team adoption within 30 days",
+                "percent": 96,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Performance Chart & Quote",
+          "width": 6,
+          "layout": {
+            "gap": 20
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "chart",
+              "props": {
+                "chartType": "bar",
+                "title": "Average cycle time (hours)",
+                "data": "Q1 Baseline | 44\nQ2 Pilot | 26\nQ3 Rollout | 18\nQ4 Steady State | 15",
+                "colors": "{{color.primary}},{{color.secondary}}",
+                "showLegend": false,
+                "showValues": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "Our regional managers gained back an entire morning every Monday because exceptions surface automatically.",
+                "cite": "Claire Bennett, Director of Operations",
+                "style": "bar",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 48,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 18
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1100
+        }
+      },
+      "columns": [
+        {
+          "label": "Visual Proof",
+          "width": 12,
+          "layout": {
+            "gap": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:analytics@800|Operations analytics dashboard",
+                "alt": "Operations analytics dashboard",
+                "ratio": "21:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "reviews",
+              "props": {
+                "layout": "grid",
+                "showStars": true,
+                "items": [
+                  {
+                    "name": "Claire Bennett",
+                    "rating": "5",
+                    "text": "Rollout across 18 hubs finished ahead of schedule with zero downtime.",
+                    "source": "Director of Operations"
+                  },
+                  {
+                    "name": "Trevor Morales",
+                    "rating": "5",
+                    "text": "Webhook logs and role controls gave our IT security team immediate confidence.",
+                    "source": "IT Systems Lead"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.primary}}",
+        "textColor": "{{color.onPrimary}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 48,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "CTA Copy",
+          "width": 8,
+          "layout": {
+            "gap": 8
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Ready to deliver results like Northstar?",
+                "tag": "h2",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.onPrimary}}",
+                "fontSize": 30,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "Schedule a tailored architecture walkthrough with our solutions team."
+              },
+              "design": {
+                "textColor": "{{color.onPrimary}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA Action",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Schedule walkthrough",
+                "url": "/contact",
+                "variant": "secondary",
+                "size": "lg",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Brand",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 120,
+                "alt": "Customer Stories"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

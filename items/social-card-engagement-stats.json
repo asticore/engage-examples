@@ -1,0 +1,268 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "loop",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 20,
+        "paddingBottom": 20,
+        "paddingLeft": 20,
+        "paddingRight": 20,
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#e2e8f0",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 12,
+            "mobile": 10
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 420
+        }
+      },
+      "columns": [
+        {
+          "label": "Post",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "author-box",
+              "props": {
+                "name": "Nadia Kouri",
+                "label": "@nadiakouri · 3h ago",
+                "bio": "Design Systems & Motion Lead",
+                "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&q=80&auto=format&fit=crop"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Shipped our tokenized spacing scale across 40+ responsive blocks today — zero custom mobile overrides needed.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "lineHeight": 1.55
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Design system workspace preview"
+                },
+                "alt": "Design system workspace preview",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": 12
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "#f8fafc",
+                "paddingTop": 10,
+                "paddingBottom": 10,
+                "paddingLeft": 12,
+                "paddingRight": 12,
+                "borderRadius": 12,
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "row"
+                  },
+                  "gap": {
+                    "desktop": 12,
+                    "mobile": 8
+                  },
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 428,
+                        "decimals": 0,
+                        "title": "Likes",
+                        "separator": false,
+                        "animate": false,
+                        "align": "center"
+                      },
+                      "design": {
+                        "textColor": "#4f46e5",
+                        "fontSize": 18
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 64,
+                        "decimals": 0,
+                        "title": "Replies",
+                        "separator": false,
+                        "animate": false,
+                        "align": "center"
+                      },
+                      "design": {
+                        "textColor": "#0ea5e9",
+                        "fontSize": 18
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 92,
+                        "decimals": 0,
+                        "title": "Reposts",
+                        "separator": false,
+                        "animate": false,
+                        "align": "center"
+                      },
+                      "design": {
+                        "textColor": "#f59e0b",
+                        "fontSize": 18
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x"
+                  },
+                  {
+                    "network": "linkedin"
+                  },
+                  {
+                    "network": "instagram"
+                  }
+                ],
+                "shape": "circle",
+                "size": 16,
+                "align": "left",
+                "mode": "share"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "social-card-engagement-stats",
+    "title": "Social post card with author box and engagement counters",
+    "category": "social-card",
+    "description": "Community update card pairing an author header, post copy, wide media preview, three engagement counters, and share buttons.",
+    "tags": [
+      "social-card",
+      "multi-color",
+      "stats",
+      "photo",
+      "icon"
+    ],
+    "industry": [
+      "media",
+      "saas",
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "portrait-w3",
+        "url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "workspace",
+        "url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

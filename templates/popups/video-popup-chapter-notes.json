@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "slug": "video-popup-chapter-notes",
+    "kind": "popup",
+    "title": "Split video popup with timestamped chapter notes",
+    "category": "video-popup",
+    "description": "Wide 8/4 split video modal pairing an embedded product walkthrough with timestamped chapter list and demo CTA.",
+    "tags": [
+      "video-popup",
+      "split",
+      "multi-color",
+      "modal",
+      "video",
+      "list"
+    ],
+    "industry": [
+      "saas",
+      "education",
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 26,
+        "paddingBottom": 26,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "mobile": {
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 16,
+          "paddingRight": 16
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Watch Walkthrough",
+          "modalWidth": 880,
+          "modalStyle": "button",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 880
+        }
+      },
+      "columns": [
+        {
+          "label": "Player",
+          "width": 8,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "video",
+              "props": {
+                "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+                "poster": "img:laptop-code@800|Platform walkthrough video poster",
+                "title": "Platform Architecture Walkthrough",
+                "caption": "4m 20s · Full HD with English captions"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Chapters",
+          "width": 4,
+          "layout": {
+            "gap": 12,
+            "vAlign": "middle"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface2}}",
+            "paddingTop": 18,
+            "paddingBottom": 18,
+            "paddingLeft": 18,
+            "paddingRight": 18,
+            "borderRadius": "{{radius}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.secondary}}"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Chapter Notes",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Inside this walkthrough",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "00:00 Workspace tokens setup"
+                  },
+                  {
+                    "text": "01:15 Reusable loop templates"
+                  },
+                  {
+                    "text": "02:40 Responsive grid controls"
+                  },
+                  {
+                    "text": "03:50 One-click global publish"
+                  }
+                ],
+                "marker": "numbers",
+                "iconColour": "{{color.accent}}",
+                "gap": 8,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Book live demo",
+                "url": "/demo",
+                "variant": "primary",
+                "size": "sm",
+                "align": "left"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

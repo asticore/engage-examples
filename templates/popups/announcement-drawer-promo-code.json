@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "slug": "announcement-drawer-promo-code",
+    "kind": "popup",
+    "title": "Announcement drawer with promo code and countdown",
+    "category": "announcement-drawer",
+    "description": "Promotional announcement drawer featuring a status banner, copyable coupon code block, countdown timer, and dual CTAs.",
+    "tags": [
+      "announcement-drawer",
+      "multi-color",
+      "modal",
+      "countdown",
+      "button"
+    ],
+    "industry": [
+      "ecommerce",
+      "saas",
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 28,
+        "paddingBottom": 28,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": "{{radius}}",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.primary}}",
+        "mobile": {
+          "paddingTop": 22,
+          "paddingBottom": 22,
+          "paddingLeft": 18,
+          "paddingRight": 18
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "View Seasonal Offer",
+          "modalWidth": 520,
+          "modalStyle": "button",
+          "popupDelay": 3,
+          "popupFrequency": "session",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 520
+        }
+      },
+      "columns": [
+        {
+          "label": "Drawer Content",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "success",
+                "title": "Spring Studio Release",
+                "text": "New member benefits and annual savings are live this week.",
+                "placement": "inline"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Save 20% on annual studio plans",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 26,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Unlock unlimited shared workspaces, custom brand tokens, and priority asset hosting.",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "coupon-code",
+              "props": {
+                "label": "Promo Code:",
+                "code": "SPRING20",
+                "note": "Valid on any annual plan until Sunday midnight."
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "{{color.surface2}}",
+                "textColor": "{{color.accent}}",
+                "paddingTop": 12,
+                "paddingBottom": 12,
+                "paddingLeft": 16,
+                "paddingRight": 16,
+                "borderRadius": "{{radius}}",
+                "borderWidth": 1,
+                "borderStyle": "dashed",
+                "borderColor": "{{color.secondary}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "countdown",
+              "props": {
+                "target": "2027-05-01T23:59",
+                "expiredText": "This promotion has ended.",
+                "units": 3
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 12,
+                    "mobile": 8
+                  },
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Apply code & upgrade",
+                        "url": "/checkout?promo=SPRING20",
+                        "variant": "primary",
+                        "size": "md",
+                        "align": "left"
+                      },
+                      "design": {}
+                    }
+                  ]
+                },
+                {
+                  "width": 6,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                        "props": {
+                        "text": "Compare plans",
+                        "url": "/pricing",
+                        "variant": "secondary",
+                        "size": "md",
+                        "align": "right"
+                      },
+                      "design": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

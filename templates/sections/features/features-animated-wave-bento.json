@@ -1,0 +1,529 @@
+{
+  "meta": {
+    "slug": "features-animated-wave-bento",
+    "kind": "section",
+    "title": "Three-column bento feature grid with top wave and aurora backdrop",
+    "category": "features",
+    "description": "Three-column bento grid over a drifting aurora backdrop with an animated top wave divider, multi-color feature tiles, progress meter, and checklist.",
+    "tags": [
+      "features",
+      "animated",
+      "multi-color",
+      "aurora",
+      "shape-divider",
+      "bento",
+      "grid",
+      "card"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 112,
+        "paddingBottom": 96,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "aurora",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectColor2": "{{color.secondary}}",
+        "bgEffectIntensity": 45,
+        "dividerTop": "wave",
+        "dividerTopColor": "{{color.surface}}",
+        "dividerTopHeight": 56,
+        "dividerTopAnim": "drift",
+        "mobile": {
+          "paddingTop": 80,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Header",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Modular Capabilities",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Everything aligned in one three-column bento",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": "Combine telemetry, collaboration, and automated safeguards in balanced tiles that stack gracefully on smaller screens.",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17,
+                "lineHeight": 1.65
+              }
+            }
+          ]
+        },
+        {
+          "label": "Bento Grid",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 3,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 24,
+                  "gridGapMobile": 18
+                }
+              },
+              "columns": [
+                {
+                  "label": "Tile 1",
+                  "layout": {
+                    "gap": 16
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "boxShadow": "sm",
+                    "pointerFx": "spotlight",
+                    "spotlightColor": "{{color.primary}}",
+                    "reveal": "fade-up",
+                    "revealDelay": 0
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "icon",
+                      "props": {
+                        "icon": "bolt",
+                        "size": 32,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Instant provisioning",
+                        "tag": "h3",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 22,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Spin up isolated preview environments on every pull request without manual scripts.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.muted}}",
+                        "fontSize": 15
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "progress-bar",
+                      "props": {
+                        "title": "Build cache hit rate",
+                        "percent": 94,
+                        "showPercent": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Tile 2",
+                  "layout": {
+                    "gap": 16
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.primary}}",
+                    "textColor": "{{color.onPrimary}}",
+                    "borderRadius": "{{radius}}",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "boxShadow": "md",
+                    "hoverLift": true,
+                    "reveal": "fade-up",
+                    "revealDelay": 2
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "icon",
+                      "props": {
+                        "icon": "sparkle",
+                        "size": 34,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.accent}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Token-driven themes",
+                        "tag": "h3",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 22,
+                        "fontWeight": 700,
+                        "textColor": "{{color.onPrimary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "list",
+                      "props": {
+                        "items": [
+                          {
+                            "text": "Synchronized light and dark tokens"
+                          },
+                          {
+                            "text": "Accessible contrast checks"
+                          },
+                          {
+                            "text": "Zero-runtime CSS variables"
+                          }
+                        ],
+                        "marker": "check",
+                        "iconColour": "{{color.accent}}",
+                        "gap": 10,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.onPrimary}}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Tile 3",
+                  "layout": {
+                    "gap": 16
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface2}}",
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.secondary}}",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "boxShadow": "sm",
+                    "reveal": "fade-up",
+                    "revealDelay": 4
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "image",
+                      "props": {
+                        "image": "img:workspace@800|Design and engineering workspace",
+                        "alt": "Design and engineering workspace",
+                        "ratio": "16:9",
+                        "fit": "cover",
+                        "width": 100,
+                        "align": "center"
+                      },
+                      "design": {
+                        "borderRadius": "{{radius}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Shared review rooms",
+                        "tag": "h3",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 22,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Comment directly on live layouts and sign off before publishing.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.muted}}",
+                        "fontSize": 15
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Tile 4",
+                  "layout": {
+                    "gap": 14
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface2}}",
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "reveal": "fade-up",
+                    "revealDelay": 1
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "icon",
+                      "props": {
+                        "icon": "shield",
+                        "size": 30,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.secondary}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Granular permissions",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 20,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Role-based approvals keep production releases safe.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.muted}}",
+                        "fontSize": 15
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Tile 5",
+                  "layout": {
+                    "gap": 14
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "reveal": "fade-up",
+                    "revealDelay": 3
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "counter",
+                      "props": {
+                        "number": 120,
+                        "decimals": 0,
+                        "prefix": "<",
+                        "suffix": "ms",
+                        "title": "Global edge response across 34 regions",
+                        "separator": false,
+                        "animate": true,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.primary}}",
+                        "fontSize": 32,
+                        "fontWeight": 800
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Tile 6",
+                  "layout": {
+                    "gap": 14
+                  },
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderRadius": "{{radius}}",
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.accent}}",
+                    "paddingTop": 24,
+                    "paddingBottom": 24,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "reveal": "fade-up",
+                    "revealDelay": 5
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "icon",
+                      "props": {
+                        "icon": "clock",
+                        "size": 30,
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.accent}}"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Scheduled rollouts",
+                        "tag": "h4",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "{{font.heading}}",
+                        "fontSize": 20,
+                        "fontWeight": 700
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": "Queue campaigns and revert any snapshot in one click.",
+                        "align": "left"
+                      },
+                      "design": {
+                        "textColor": "{{color.muted}}",
+                        "fontSize": 15
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "meta": {
+    "slug": "blog-post-split-toc",
+    "kind": "page",
+    "title": "Blog post with sticky table of contents & related grid",
+    "category": "blog-post",
+    "description": "Long-form article page featuring breadcrumbs, author card, sticky table of contents sidebar, code snippet, callout alert, and related posts.",
+    "tags": [
+      "blog-post",
+      "sidebar",
+      "split",
+      "toc",
+      "article",
+      "grid"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Editorial Journal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nav",
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "All articles",
+                "url": "/blog",
+                "variant": "secondary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1100
+        }
+      },
+      "columns": [
+        {
+          "label": "Article Header",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "breadcrumbs",
+              "props": {
+                "items": [
+                  {
+                    "label": "Home",
+                    "url": "/"
+                  },
+                  {
+                    "label": "Blog",
+                    "url": "/blog"
+                  },
+                  {
+                    "label": "Architecture",
+                    "url": "/blog/architecture"
+                  }
+                ],
+                "separator": ">"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Engineering · 8 min read · Dec 2026",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Designing resilient component tokens at scale",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 42,
+                "fontWeight": 800,
+                "lineHeight": 1.15
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "author-box",
+              "props": {
+                "name": "Elena Vance",
+                "label": "Staff Design Engineer",
+                "bio": "Leads design system architecture and accessibility tooling.",
+                "avatarUrl": "img:portrait-w2@400|Elena Vance"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 64,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 36,
+            "mobile": 24
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1100
+        }
+      },
+      "columns": [
+        {
+          "label": "Sticky Outline",
+          "width": 4,
+          "layout": {
+            "gap": 20
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 20,
+            "paddingBottom": 20,
+            "paddingLeft": 20,
+            "paddingRight": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "toc",
+              "props": {
+                "title": "On this page",
+                "items": "Why semantic tokens matter | semantic-tokens\nStructuring light and dark themes | theme-layers\nShipping tokens in code | code-example\nKey takeaways | takeaways",
+                "style": "numbered",
+                "sticky": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "showLine": true,
+                "gap": 8,
+                "style": "solid",
+                "weight": 1,
+                "width": 100
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "title": "Share article",
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/intent/tweet"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/sharing/share-offsite"
+                  },
+                  {
+                    "network": "email",
+                    "address": "mailto:?subject=Article"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "left",
+                "mode": "share"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Article Body",
+          "width": 8,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:workspace@800|Modern design studio workspace",
+                "alt": "Modern design studio workspace",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100,
+                "align": "center"
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "When design systems grow past a handful of components, raw hex values quickly become maintenance liabilities.\n\nBy separating primitive palette scales from semantic intent tokens like surface, border, and muted copy, product teams can ship new themes without touching a single component template."
+              },
+              "design": {
+                "fontSize": 17,
+                "lineHeight": 1.7
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "quote",
+              "props": {
+                "text": "Tokens are the contract between design decisions and production stylesheets.",
+                "cite": "Design Systems Handbook",
+                "style": "bar",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": ":root {\n  --color-bg: #ffffff;\n  --color-surface: #f8fafc;\n  --color-primary: #4f46e5;\n}",
+                "language": "css",
+                "lineNumbers": true,
+                "copy": true
+              },
+              "design": {
+                "borderRadius": "{{radius}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "Keep semantic aliases small, documented, and audited in CI so every surface maintains accessible contrast ratios across light and dark modes."
+              },
+              "design": {
+                "fontSize": 17,
+                "lineHeight": 1.7
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "info",
+                "title": "Download the token starter",
+                "text": "Clone our open-source token starter kit to test contrast ratios and CSS custom property exports locally.",
+                "placement": "inline",
+                "buttonText": "View starter",
+                "buttonUrl": {
+                  "url": "/docs/tokens"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "grid",
+          "gridColumns": 3,
+          "gridColumnsTablet": 2,
+          "gridColumnsMobile": 1,
+          "gridGap": 24,
+          "contentWidth": "boxed",
+          "boxedWidth": 1100
+        }
+      },
+      "columns": [
+        {
+          "label": "Related 1",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:code@800|Code review",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Auditing contrast in automated builds",
+                "titleTag": "h4",
+                "text": "Catch AA/AAA regressions before merge with lightweight build checks.",
+                "link": {
+                  "url": "/blog/contrast-audits"
+                },
+                "linkLabel": "Read more",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Related 2",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:meeting@800|Product workshop",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Running cross-functional design critiques",
+                "titleTag": "h4",
+                "text": "A 30-minute format that keeps feedback focused and actionable.",
+                "link": {
+                  "url": "/blog/design-critiques"
+                },
+                "linkLabel": "Read more",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Related 3",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:desk@800|Minimal desk setup",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "Typography scales for long-form reading",
+                "titleTag": "h4",
+                "text": "Choosing line heights, measure widths, and optical weights.",
+                "link": {
+                  "url": "/blog/typography-scales"
+                },
+                "linkLabel": "Read more",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "sm",
+                "hoverEffect": "lift"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Brand",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 120,
+                "alt": "Editorial Journal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

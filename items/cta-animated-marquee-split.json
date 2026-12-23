@@ -1,0 +1,254 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "gradient",
+        "bgGradientAngle": 135,
+        "bgGradientFrom": "#4f46e5",
+        "bgGradientTo": "#0ea5e9",
+        "textColor": "#ffffff",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 80,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Accent Marquee",
+          "width": 12,
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f59e0b",
+            "textColor": "#0f172a",
+            "borderRadius": 12,
+            "paddingTop": 10,
+            "paddingBottom": 10,
+            "paddingLeft": 20,
+            "paddingRight": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "No credit card required\nLaunch in under 5 minutes\nFull design token portability\nSwitch or cancel anytime",
+                "speed": 24,
+                "direction": "left",
+                "pauseOnHover": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA Split Row",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 32,
+                    "mobile": 20
+                  },
+                  "alignItems": "center"
+                }
+              },
+              "columns": [
+                {
+                  "label": "CTA Copy",
+                  "width": 8,
+                  "layout": {
+                    "gap": 10
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Ready to ship cohesive pages in minutes?",
+                        "tag": "h2",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "inter",
+                        "fontSize": 38,
+                        "fontWeight": 800,
+                        "lineHeight": 1.14,
+                        "textColor": "#ffffff",
+                        "mobile": {
+                          "fontSize": 28
+                        }
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": {
+                          "root": {
+                            "type": "root",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "version": 1,
+                                    "text": "Start with animated, theme-aware sections that adapt cleanly across desktop, tablet, and mobile viewports.",
+                                    "format": 0,
+                                    "style": "",
+                                    "mode": "normal",
+                                    "detail": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 17,
+                        "textColor": "#ffffff"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "CTA Buttons",
+                  "width": 4,
+                  "blocks": [
+                    {
+                      "blockType": "section",
+                      "design": {
+                        "layout": {
+                          "display": "columns",
+                          "direction": {
+                            "desktop": "row",
+                            "mobile": "row"
+                          },
+                          "gap": {
+                            "desktop": 12,
+                            "mobile": 12
+                          },
+                          "justify": "end",
+                          "wrap": true
+                        }
+                      },
+                      "columns": [
+                        {
+                          "widthDesktop": {
+                            "value": 0,
+                            "unit": "auto"
+                          },
+                          "blocks": [
+                            {
+                              "blockType": "element",
+                              "elementType": "button",
+                              "props": {
+                                "text": "Start free trial",
+                                "url": "/signup",
+                                "variant": "secondary",
+                                "size": "lg",
+                                "align": "center"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "widthDesktop": {
+                            "value": 0,
+                            "unit": "auto"
+                          },
+                          "blocks": [
+                            {
+                              "blockType": "element",
+                              "elementType": "button",
+                              "props": {
+                                "text": "Book a demo",
+                                "url": "/demo",
+                                "variant": "secondary",
+                                "size": "lg",
+                                "align": "center"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "cta-animated-marquee-split",
+    "title": "Tricolor CTA band with animated marquee and dual buttons",
+    "category": "cta",
+    "description": "High-contrast tricolor call-to-action band pairing a top accent text-ticker marquee with a split headline and dual action buttons over a primary-to-secondary gradient.",
+    "tags": [
+      "cta",
+      "animated",
+      "multi-color",
+      "marquee",
+      "ticker",
+      "split",
+      "gradient",
+      "button"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

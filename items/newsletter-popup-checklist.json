@@ -1,0 +1,250 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "popup",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 24,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#e2e8f0",
+        "mobile": {
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 16,
+          "paddingRight": 16
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Join Dispatch",
+          "modalWidth": 720,
+          "modalStyle": "button",
+          "popupDelay": 8,
+          "popupFrequency": "session",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 720
+        }
+      },
+      "columns": [
+        {
+          "label": "Benefits",
+          "width": 4,
+          "layout": {
+            "gap": 12,
+            "vAlign": "middle"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#4f46e5",
+            "textColor": "#ffffff",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 20,
+            "paddingRight": 20,
+            "borderRadius": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "icon",
+              "props": {
+                "icon": "mail",
+                "size": 36,
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Inside each issue",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontWeight": 700,
+                "textColor": "#ffffff"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Weekly teardown playbooks"
+                  },
+                  {
+                    "text": "Curated UI & token patterns"
+                  },
+                  {
+                    "text": "Early access to releases"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "#0ea5e9",
+                "gap": 8,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 24500,
+                "decimals": 0,
+                "suffix": "+",
+                "title": "Active readers",
+                "separator": true,
+                "animate": false,
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "fontSize": 22
+              }
+            }
+          ]
+        },
+        {
+          "label": "Signup Form",
+          "width": 8,
+          "layout": {
+            "gap": 12,
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Tuesday Design Dispatch",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#0ea5e9",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Get the checklist & weekly notes",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 24,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "ff-email",
+              "props": {
+                "label": "Email address",
+                "name": "email",
+                "placeholder": "you@studio.com",
+                "width": "full",
+                "required": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "ff-select",
+              "props": {
+                "label": "Primary topic",
+                "name": "topic",
+                "placeholder": "Choose a track",
+                "options": "Design Systems\nGrowth & Conversion\nEngineering Notes",
+                "width": "full"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "ff-consent",
+              "props": {
+                "label": "Send me the weekly digest and free checklist. Unsubscribe anytime.",
+                "name": "consent",
+                "required": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Subscribe & download",
+                "url": "#subscribe",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "newsletter-popup-checklist",
+    "title": "Split newsletter modal with benefits checklist",
+    "category": "newsletter-popup",
+    "description": "Asymmetric 4/8 newsletter modal pairing a primary-tinted subscriber perks checklist column with topic-select signup inputs.",
+    "tags": [
+      "newsletter-popup",
+      "split",
+      "multi-color",
+      "modal",
+      "list",
+      "form"
+    ],
+    "industry": [
+      "media",
+      "saas",
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

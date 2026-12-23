@@ -1,0 +1,196 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "popup",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 26,
+        "paddingBottom": 26,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#e2e8f0",
+        "mobile": {
+          "paddingTop": 20,
+          "paddingBottom": 20,
+          "paddingLeft": 16,
+          "paddingRight": 16
+        },
+        "layout": {
+          "display": "modal",
+          "modalLabel": "Watch Walkthrough",
+          "modalWidth": 880,
+          "modalStyle": "button",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 880
+        }
+      },
+      "columns": [
+        {
+          "label": "Player",
+          "width": 8,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "video",
+              "props": {
+                "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+                "poster": {
+                  "url": "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=800&q=80&auto=format&fit=crop",
+                  "alt": "Platform walkthrough video poster"
+                },
+                "title": "Platform Architecture Walkthrough",
+                "caption": "4m 20s · Full HD with English captions"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Chapters",
+          "width": 4,
+          "layout": {
+            "gap": 12,
+            "vAlign": "middle"
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#eef2ff",
+            "paddingTop": 18,
+            "paddingBottom": 18,
+            "paddingLeft": 18,
+            "paddingRight": 18,
+            "borderRadius": 12,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#0ea5e9"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Chapter Notes",
+                "tag": "h6",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Inside this walkthrough",
+                "tag": "h4",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "00:00 Workspace tokens setup"
+                  },
+                  {
+                    "text": "01:15 Reusable loop templates"
+                  },
+                  {
+                    "text": "02:40 Responsive grid controls"
+                  },
+                  {
+                    "text": "03:50 One-click global publish"
+                  }
+                ],
+                "marker": "numbers",
+                "iconColour": "#f59e0b",
+                "gap": 8,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Book live demo",
+                "url": "/demo",
+                "variant": "primary",
+                "size": "sm",
+                "align": "left"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "video-popup-chapter-notes",
+    "title": "Split video popup with timestamped chapter notes",
+    "category": "video-popup",
+    "description": "Wide 8/4 split video modal pairing an embedded product walkthrough with timestamped chapter list and demo CTA.",
+    "tags": [
+      "video-popup",
+      "split",
+      "multi-color",
+      "modal",
+      "video",
+      "list"
+    ],
+    "industry": [
+      "saas",
+      "education",
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [
+      {
+        "id": "laptop-code",
+        "url": "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

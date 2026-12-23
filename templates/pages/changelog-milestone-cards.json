@@ -1,0 +1,754 @@
+{
+  "meta": {
+    "slug": "changelog-milestone-cards",
+    "kind": "page",
+    "title": "Changelog page with milestone cards, release tabs & subscribe form",
+    "category": "changelog",
+    "description": "Product release notes page featuring a release ticker, 2-column milestone cards with highlight checklists, tabbed track breakdown, and email subscription.",
+    "tags": [
+      "changelog",
+      "cards",
+      "grid",
+      "tabs",
+      "ticker",
+      "form"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "Product Releases"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nav",
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Get updates",
+                "url": "#subscribe",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 40,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1140
+        }
+      },
+      "columns": [
+        {
+          "label": "Release Intro",
+          "width": 8,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Changelog · Product Updates",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.primary}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "New features, improvements & fixes",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 40,
+                "fontWeight": 800,
+                "lineHeight": 1.15
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "Follow major milestones, SDK releases, and performance upgrades shipped by our engineering team."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 17
+              }
+            }
+          ]
+        },
+        {
+          "label": "Release Actions",
+          "width": 4,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Subscribe to release notes",
+                "url": "#subscribe",
+                "variant": "primary",
+                "size": "md",
+                "align": "right"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "View API deprecation schedule",
+                "url": "/docs/changelog",
+                "variant": "secondary",
+                "size": "md",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1140
+        }
+      },
+      "columns": [
+        {
+          "label": "Ticker",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "v3.4 Visual Diff Inspector\nv3.3 Multi-Region Edge Cache\nv3.2 SAML & SCIM Provisioning\nv3.1 Custom Token Themes",
+                "speed": 28,
+                "direction": "left",
+                "pauseOnHover": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 52,
+        "paddingBottom": 52,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "grid",
+          "gridColumns": 2,
+          "gridColumnsTablet": 2,
+          "gridColumnsMobile": 1,
+          "gridGap": 24,
+          "contentWidth": "boxed",
+          "boxedWidth": 1140
+        }
+      },
+      "columns": [
+        {
+          "label": "Milestone v3.4",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:analytics@800|Release v3.4 visual inspector",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "v3.4 — Visual Diff & Audit Stream",
+                "titleTag": "h3",
+                "text": "Compare layout revisions side-by-side and inspect live schema changes before publishing.",
+                "link": {
+                  "url": "/changelog/v3-4"
+                },
+                "linkLabel": "Read v3.4 notes",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 10,
+                "shadow": "none",
+                "hoverEffect": "lift"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "items": [
+                  {
+                    "text": "Side-by-side breakpoint comparison view"
+                  },
+                  {
+                    "text": "One-click rollback to any tagged snapshot"
+                  },
+                  {
+                    "text": "40% faster preview bundle compilation"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Milestone v3.3",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "image": "img:network@800|Global edge distribution",
+                "imageRatio": "16:9",
+                "imageFit": "cover",
+                "title": "v3.3 — Global Edge Cache & Webhooks",
+                "titleTag": "h3",
+                "text": "Sub-50ms asset delivery across 32 edge regions with signed webhook replay.",
+                "link": {
+                  "url": "/changelog/v3-3"
+                },
+                "linkLabel": "Read v3.3 notes",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 10,
+                "shadow": "none",
+                "hoverEffect": "lift"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "items": [
+                  {
+                    "text": "Automatic stale-while-revalidate purging"
+                  },
+                  {
+                    "text": "Per-event webhook retry inspector"
+                  },
+                  {
+                    "text": "EU & APAC residency routing options"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Milestone v3.2",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "shield",
+                "title": "v3.2 — Enterprise SSO & Role Policies",
+                "titleTag": "h3",
+                "text": "Fine-grained workspace permissions with Okta, Entra ID, and Google Workspace SCIM.",
+                "link": {
+                  "url": "/changelog/v3-2"
+                },
+                "linkLabel": "Read v3.2 notes",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 10,
+                "shadow": "none",
+                "hoverEffect": "lift"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "items": [
+                  {
+                    "text": "Automated group-to-role syncing"
+                  },
+                  {
+                    "text": "Exportable CSV audit trails"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Milestone v3.1",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "sparkle",
+                "title": "v3.1 — Semantic Theme Tokens",
+                "titleTag": "h3",
+                "text": "Switch palettes across entire page sets with zero manual overrides.",
+                "link": {
+                  "url": "/changelog/v3-1"
+                },
+                "linkLabel": "Read v3.1 notes",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 10,
+                "shadow": "none",
+                "hoverEffect": "lift"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "marker": "check",
+                "iconColour": "{{color.primary}}",
+                "items": [
+                  {
+                    "text": "8 curated light and dark style presets"
+                  },
+                  {
+                    "text": "Live token contrast checker"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 48,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "tabs",
+          "tabsAlign": "start",
+          "tabsColor": "{{color.primary}}",
+          "contentWidth": "boxed",
+          "boxedWidth": 1140
+        }
+      },
+      "columns": [
+        {
+          "label": "Platform & UI",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "striped": true,
+                "rows": "Version | Date | Highlight\nv3.4.2 | Dec 18, 2026 | Keyboard shortcuts for block reordering\nv3.4.0 | Dec 10, 2026 | Visual Diff Inspector & Audit Stream\nv3.3.1 | Nov 24, 2026 | Faster image asset optimization"
+              }
+            }
+          ]
+        },
+        {
+          "label": "API & SDK",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "striped": true,
+                "rows": "Version | Date | Highlight\nsdk-3.2.0 | Dec 15, 2026 | Added typed pagination helpers\nsdk-3.1.4 | Nov 29, 2026 | Automatic idempotency key generation\napi-2026-11 | Nov 12, 2026 | Batch webhook verification endpoint"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Security & Ops",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "striped": true,
+                "rows": "Version | Date | Highlight\nsec-2.8 | Dec 05, 2026 | Added SCIM group sync for Okta\nsec-2.7 | Nov 18, 2026 | Hardware passkey enforcement option"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "anchorId": "subscribe",
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 52,
+        "paddingBottom": 52,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 16,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 720
+        }
+      },
+      "columns": [
+        {
+          "label": "Subscribe",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Never miss a release",
+                "tag": "h2",
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 30,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "form",
+              "showTitle": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 32,
+        "paddingBottom": 32,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Brand",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 120,
+                "alt": "Product Releases"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Social",
+          "width": 4,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/example"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/company/example"
+                  }
+                ],
+                "shape": "circle",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

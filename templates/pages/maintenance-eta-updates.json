@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "slug": "maintenance-eta-updates",
+    "kind": "page",
+    "title": "Maintenance status page with ETA countdown, service meters & updates",
+    "category": "maintenance",
+    "description": "Service maintenance window page featuring a warning banner, ETA countdown, live upgrade progress bars, subsystem status table, and alert signup.",
+    "tags": [
+      "maintenance",
+      "split",
+      "countdown",
+      "progress-bar",
+      "table",
+      "alert"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "row"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 12
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1120
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 136,
+                "alt": "System Status"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Status Link",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Live incident log",
+                "url": "#notify",
+                "variant": "secondary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 56,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 24
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1120
+        }
+      },
+      "columns": [
+        {
+          "label": "ETA Column",
+          "width": 6,
+          "layout": {
+            "gap": 16
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "kind": "warning",
+                "title": "Scheduled Database Upgrade in Progress",
+                "text": "Read-only caches remain online. Interactive writes will resume as soon as verification completes.",
+                "placement": "inline"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "We are upgrading core infrastructure",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontFamily": "{{font.heading}}",
+                "fontSize": 38,
+                "fontWeight": 800,
+                "lineHeight": 1.15
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "left",
+                "content": "All customer projects and media assets are safely replicated. Expected completion countdown is shown below."
+              },
+              "design": {
+                "textColor": "{{color.muted}}",
+                "fontSize": 16
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "countdown",
+              "props": {
+                "target": "2027-01-15T06:00",
+                "expiredText": "Maintenance complete — refreshing services",
+                "units": 3
+              }
+            }
+          ]
+        },
+        {
+          "label": "Upgrade Progress",
+          "width": 6,
+          "layout": {
+            "gap": 16
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Migration checklist",
+                "tag": "h3",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 22,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Primary snapshot verification",
+                "percent": 100,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Schema index migration",
+                "percent": 78,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Edge cache warm-up",
+                "percent": 40,
+                "showPercent": true,
+                "shape": "bar"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "striped": true,
+                "rows": "Service | Status | Region\nPublic Marketing Sites | Operational | Global CDN\nEditor & API Writes | Maintenance | US & EU\nWebhook Delivery | Queued (no loss) | Multi-region"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "anchorId": "notify",
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 48,
+        "paddingBottom": 56,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "{{color.border}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 32,
+            "mobile": 20
+          },
+          "alignItems": "stretch",
+          "contentWidth": "boxed",
+          "boxedWidth": 1120
+        }
+      },
+      "columns": [
+        {
+          "label": "Notify Form",
+          "width": 6,
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "{{color.border}}",
+            "borderRadius": "{{radius}}",
+            "paddingTop": 24,
+            "paddingBottom": 24,
+            "paddingLeft": 24,
+            "paddingRight": 24
+          },
+          "blocks": [
+            {
+              "blockType": "form",
+              "showTitle": true,
+              "heading": "Get notified when we are back online",
+              "intro": "Enter your email to receive a single confirmation message once maintenance finishes."
+            }
+          ]
+        },
+        {
+          "label": "Support Card",
+          "width": 6,
+          "layout": {
+            "gap": 18
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "mail",
+                "title": "Need urgent enterprise assistance?",
+                "titleTag": "h4",
+                "text": "On-call reliability engineers are monitoring support@example.com throughout the maintenance window.",
+                "link": {
+                  "url": "mailto:support@example.com"
+                },
+                "linkLabel": "Contact on-call support",
+                "layout": "top",
+                "align": "left",
+                "bgColour": "{{color.bg}}",
+                "borderRadius": 12,
+                "shadow": "none",
+                "hoverEffect": "none"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "title": "Status updates on social",
+                "items": [
+                  {
+                    "network": "x",
+                    "address": "https://x.com/example"
+                  },
+                  {
+                    "network": "website",
+                    "address": "https://status.example.com"
+                  }
+                ],
+                "shape": "square",
+                "size": 18,
+                "align": "left",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
