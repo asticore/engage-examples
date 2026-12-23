@@ -2150,15 +2150,25 @@
       const mode = p.drawer || p.menuMode || '';
       const hasDropdown = items.some((it) => Array.isArray(it.children) && it.children.length);
 
-      const desktopNav = (useDropdown) => `<nav class="live-nav" style="display:flex;gap:${p.layout === 'vertical' ? 10 : 24}px;flex-direction:${p.layout === 'vertical' ? 'column' : 'row'};font-weight:500;align-items:${p.layout === 'vertical' ? 'stretch' : 'center'};flex-wrap:wrap">${items.map((it) => {
+      const desktopNav = (useDropdown, cls = 'live-nav') => `<nav class="${cls}" style="display:flex;gap:${p.layout === 'vertical' ? 10 : 24}px;flex-direction:${p.layout === 'vertical' ? 'column' : 'row'};font-weight:500;align-items:${p.layout === 'vertical' ? 'stretch' : 'center'};flex-wrap:wrap">${items.map((it) => {
         if (useDropdown && Array.isArray(it.children) && it.children.length) {
           return `<div class="live-dd"><button type="button" class="live-dd-btn" aria-expanded="false">${esc(it.label)} <span class="live-dd-caret">▾</span></button><div class="live-dd-panel" hidden>${it.children.map((c) => `<a href="#" class="demo-link live-dd-link">${esc(typeof c === 'string' ? c : c.label)}</a>`).join('')}</div></div>`;
         }
         return `<a href="#" class="demo-link" style="color:inherit;text-decoration:none">${esc(it.label)}</a>`;
       }).join('')}</nav>`;
 
+      const renderDrawerBody = (list) => list.map((it) => {
+        if (Array.isArray(it.children) && it.children.length) {
+          return `<details class="live-m-acc"><summary class="live-m-acc-h"><span>${esc(it.label)}</span><span class="acc-icon"></span></summary><div class="live-m-acc-body">${it.children.map((c) => `<a href="#" class="demo-link live-m-sub">${esc(typeof c === 'string' ? c : c.label)}</a>`).join('')}</div></details>`;
+        }
+        return `<a href="#" class="demo-link live-m-link">${esc(it.label)}</a>`;
+      }).join('');
+
+      const drawerTitle = p.drawerTitle || (CTX.brand || 'Menu');
+
       if (!mode) {
-        return desktopNav(hasDropdown);
+        if (p.layout === 'vertical') return desktopNav(hasDropdown);
+        return `<div class="live-menu-wrap live-nav-responsive" style="display:flex;align-items:center;justify-content:flex-end;gap:14px">${desktopNav(hasDropdown, 'live-nav live-nav-desktop')}<button type="button" class="live-menu-trigger live-mobile-only" data-open-menu aria-label="Open mobile menu">☰</button><div class="live-drawer-backdrop" hidden><aside class="live-drawer pos-right size-partial" role="dialog" aria-modal="true" aria-label="${esc(drawerTitle)}"><div class="live-drawer-head"><strong>${esc(drawerTitle)}</strong><button type="button" class="live-drawer-close" data-close-menu aria-label="Close menu">×</button></div><div class="live-drawer-body">${renderDrawerBody(items)}</div></aside></div></div>`;
       }
 
       const panelItems = (Array.isArray(p.menuItems) && p.menuItems.length ? p.menuItems : defaultMenu).map((it) => typeof it === 'string' ? { label: it } : it);
@@ -2169,18 +2179,9 @@
       const sizeCls = isFull ? 'size-full' : 'size-partial';
       const triggerLabel = p.triggerLabel || (isTop ? '☰ Menu' : '☰');
       const triggerAria = p.triggerAria || 'Open menu';
-      const inlineLinks = p.showInline !== false && !isTop ? desktopNav(hasDropdown) : (p.showInline === true ? desktopNav(hasDropdown) : '');
+      const inlineLinks = p.showInline !== false && !isTop ? desktopNav(hasDropdown, 'live-nav live-nav-desktop') : (p.showInline === true ? desktopNav(hasDropdown, 'live-nav live-nav-desktop') : '');
 
-      const drawerBody = panelItems.map((it) => {
-        if (Array.isArray(it.children) && it.children.length) {
-          return `<details class="live-m-acc"><summary class="live-m-acc-h"><span>${esc(it.label)}</span><span class="acc-icon"></span></summary><div class="live-m-acc-body">${it.children.map((c) => `<a href="#" class="demo-link live-m-sub">${esc(typeof c === 'string' ? c : c.label)}</a>`).join('')}</div></details>`;
-        }
-        return `<a href="#" class="demo-link live-m-link">${esc(it.label)}</a>`;
-      }).join('');
-
-      const drawerTitle = p.drawerTitle || (CTX.brand || 'Menu');
-      const drawerHtml = `<div class="live-menu-wrap" style="display:flex;align-items:center;gap:18px;justify-content:flex-end">${inlineLinks}<button type="button" class="live-menu-trigger" data-open-menu aria-label="${esc(triggerAria)}">${esc(triggerLabel)}</button><div class="live-drawer-backdrop" hidden><aside class="live-drawer ${posCls} ${sizeCls}" role="dialog" aria-modal="true" aria-label="${esc(drawerTitle)}"><div class="live-drawer-head"><strong>${esc(drawerTitle)}</strong><button type="button" class="live-drawer-close" data-close-menu aria-label="Close menu">×</button></div><div class="live-drawer-body">${drawerBody}</div>${p.drawerCta ? `<div class="live-drawer-foot">${btn(p.drawerCta, 'primary', 'md')}</div>` : ''}</aside></div></div>`;
-      return drawerHtml;
+      return `<div class="live-menu-wrap" style="display:flex;align-items:center;gap:18px;justify-content:flex-end">${inlineLinks}<button type="button" class="live-menu-trigger" data-open-menu aria-label="${esc(triggerAria)}">${esc(triggerLabel)}</button><div class="live-drawer-backdrop" hidden><aside class="live-drawer ${posCls} ${sizeCls}" role="dialog" aria-modal="true" aria-label="${esc(drawerTitle)}"><div class="live-drawer-head"><strong>${esc(drawerTitle)}</strong><button type="button" class="live-drawer-close" data-close-menu aria-label="Close menu">×</button></div><div class="live-drawer-body">${renderDrawerBody(panelItems)}</div>${p.drawerCta ? `<div class="live-drawer-foot">${btn(p.drawerCta, 'primary', 'md')}</div>` : ''}</aside></div></div>`;
     },
     'site-logo': (p) => {
       const markBg = CTX.colorCount >= 3
@@ -2480,7 +2481,7 @@
     CTX = { c: st.colors, primary: st.colors.primary, radius: st.radius ?? 12, brand, preset, colorCount, postImgIdx: 0, postTitleIdx: 0, postExcerptIdx: 0, counterIdx: 0, cardIdx: 0, iconBoxIdx: 0, pbIdx: 0 };
     const isMultiPage = Array.isArray(item.pages) && item.pages.length > 1;
     const body = isMultiPage
-      ? `<div class="site-page-bar"><strong>Pages:</strong> ${item.pages.map((pg, i) => `<button type="button" class="site-page-btn${i === 0 ? ' on' : ''}" data-site-page="${i}">${esc(pg.title || ('Page ' + (i + 1)))}</button>`).join('')}</div>` +
+      ? `<div class="site-page-bar"><strong>Pages:</strong> ${item.pages.map((pg, i) => `<button type="button" class="site-page-btn${i === 0 ? ' on' : ''}" data-site-page="${i}">${esc(pg.title || ('Page ' + (i + 1)))}${pg.pageType ? `<span class="site-page-type">${esc(pg.pageType)}</span>` : ''}</button>`).join('')}</div>` +
         item.pages.map((pg, i) => `<div class="site-page-view" data-site-page-view="${i}"${i ? ' hidden' : ''}>${(pg.tree || []).map((s) => section(s)).join('')}</div>`).join('')
       : (item.tree || []).map((s) => section(s)).join('');
     const kind = item.kind || item.meta?.kind || '';
@@ -2572,6 +2573,21 @@ body.center-v{min-height:100vh;display:flex;flex-direction:column;justify-conten
 .live-m-sub:hover{color:${st.colors.primary}}
 .blk:has(.live-dd){overflow:visible!important}
 .el:has(.live-dd){overflow:visible!important}
+.site-page-type{font-size:10px;opacity:.7;margin-left:5px;font-weight:500}
+.live-mobile-only{display:none}
+@media (max-width:768px){
+  body{overflow-x:hidden}
+  .live-nav-desktop{display:none!important}
+  .live-mobile-only{display:inline-flex!important;align-items:center;justify-content:center}
+  .blk>div>div[style*="display:flex"]:not(:has(.live-menu-wrap)){flex-direction:column!important;align-items:stretch!important}
+  .blk:has(.live-menu-wrap)>div>div[style*="display:flex"]{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important}
+  .blk:has(.live-menu-wrap) .col{flex:0 1 auto!important;width:auto!important;max-width:none!important}
+  .blk:has(.live-menu-wrap) .col:has(.search-box),.blk:has(.live-menu-wrap) .col:has(input[type="search"]),.blk:has(.live-menu-wrap) .col:has(.btn-primary){display:none!important}
+  .col:not(.blk:has(.live-menu-wrap) .col){flex:1 1 100%!important;width:100%!important;max-width:100%!important}
+  [style*="grid-template-columns:repeat(3"],[style*="grid-template-columns:repeat(4"],[style*="grid-template-columns: repeat(3"],[style*="grid-template-columns: repeat(4"]{grid-template-columns:1fr!important}
+  h1,.h[style*="font-size:4"],.h[style*="font-size:5"],.h[style*="font-size:6"]{font-size:clamp(26px,7vw,36px)!important}
+  .tbl{display:block;overflow-x:auto}
+}
 </style></head><body${centerV ? ' class="center-v"' : ''}>${body}<div id="demo-toast" class="demo-toast"></div><script>
 const toast = (msg) => {
   const el = document.getElementById('demo-toast');
@@ -2647,8 +2663,13 @@ document.addEventListener('click', (e) => {
   }
   const openMenu = e.target.closest('[data-open-menu]');
   if (openMenu) {
-    const bd = openMenu.closest('.live-menu-wrap').querySelector('.live-drawer-backdrop');
-    if (bd) bd.hidden = false;
+    const wrap = openMenu.closest('.live-menu-wrap');
+    let bd = wrap._drawerEl || wrap.querySelector('.live-drawer-backdrop');
+    if (bd) {
+      wrap._drawerEl = bd;
+      if (bd.parentElement !== document.body) document.body.appendChild(bd);
+      bd.hidden = false;
+    }
     return;
   }
   const closeMenu = e.target.closest('[data-close-menu]');

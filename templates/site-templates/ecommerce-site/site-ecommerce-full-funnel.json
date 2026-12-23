@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "slug": "site-ecommerce-full-funnel",
+    "kind": "site-template",
+    "siteKind": "ecommerce-site",
+    "title": "Full-funnel retail store website with cart and checkout",
+    "category": "ecommerce-site",
+    "description": "5-page retail ecommerce website featuring storefront header, shop catalog, product detail showcase, cart summary, and checkout form.",
+    "tags": ["ecommerce-site", "multi-page", "shop", "cart", "checkout", "multi-color"],
+    "industry": ["general"],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    { "$section": "header-store-utility-bar" },
+    { "$section": "commerce-collection-banner" },
+    { "$section": "commerce-category-cards" },
+    { "$section": "commerce-four-col-grid" },
+    { "$section": "footer-newsletter-columns" }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "path": "/",
+      "pageType": "landing",
+      "tree": [
+        { "$section": "header-store-utility-bar" },
+        { "$section": "commerce-collection-banner" },
+        { "$section": "commerce-category-cards" },
+        { "$section": "commerce-four-col-grid" },
+        { "$section": "footer-newsletter-columns" }
+      ]
+    },
+    {
+      "slug": "shop",
+      "title": "Shop All",
+      "path": "/shop",
+      "pageType": "shop",
+      "tree": [
+        { "$section": "header-store-utility-bar" },
+        { "$section": "commerce-promo-split" },
+        { "$section": "commerce-products-load-more" },
+        { "$section": "footer-newsletter-columns" }
+      ]
+    },
+    {
+      "slug": "product",
+      "title": "Product Detail",
+      "path": "/product",
+      "pageType": "product-page",
+      "tree": [
+        { "$section": "header-store-utility-bar" },
+        { "$section": "commerce-product-featured" },
+        { "$section": "commerce-bundle-split" },
+        { "$section": "testimonials-customer-cards" },
+        { "$section": "footer-newsletter-columns" }
+      ]
+    },
+    {
+      "slug": "cart",
+      "title": "Shopping Cart",
+      "path": "/cart",
+      "pageType": "cart",
+      "tree": [
+        { "$section": "header-store-utility-bar" },
+        { "$section": "commerce-product-cards" },
+        { "$section": "cta-animated-particles-band" },
+        { "$section": "footer-newsletter-columns" }
+      ]
+    },
+    {
+      "slug": "checkout",
+      "title": "Checkout",
+      "path": "/checkout",
+      "pageType": "checkout",
+      "tree": [
+        { "$section": "header-store-utility-bar" },
+        { "$section": "contact-multistep-wizard" },
+        { "$section": "faq-accordion-centered" },
+        { "$section": "footer-newsletter-columns" }
+      ]
+    }
+  ]
+}

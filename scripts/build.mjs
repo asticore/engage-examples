@@ -205,6 +205,55 @@ const kindDir = { section: (m) => `templates/sections/${m.category}/`, page: () 
 const assetFiles = new Map() // items/<slug>/images/<name> -> source file
 
 
+const VALID_PAGE_TYPES = new Set(taxonomy.categories.pages.map((c) => c.id))
+const SITE_HOME_PAGE_TYPE = {
+  'agency-site': 'landing',
+  'ecommerce-site': 'shop',
+  'saas-site': 'landing',
+  'single-page-site': 'landing',
+  'lms-site': 'courses',
+  'membership-site': 'membership',
+  'forum-site': 'forum',
+  'business-site': 'business',
+  'hospitality-site': 'hospitality',
+  'portfolio-site': 'portfolio',
+  'blog-media-site': 'blog-archive',
+  'events-site': 'events',
+  'health-site': 'health',
+  'directory-site': 'directory-detail',
+  'docs-site': 'documentation',
+}
+function resolvePageType(pg, siteKind) {
+  if (pg.pageType && VALID_PAGE_TYPES.has(pg.pageType)) return pg.pageType
+  const s = `${pg.slug || ''} ${pg.path || ''} ${pg.title || ''}`.toLowerCase()
+  if (pg.slug === 'home' || pg.path === '/') return SITE_HOME_PAGE_TYPE[siteKind] || 'landing'
+  if (/\bcart\b/.test(s)) return 'cart'
+  if (/\bcheckout\b/.test(s)) return 'checkout'
+  if (/\bproduct\b/.test(s) && !/products/.test(s)) return 'product-page'
+  if (/\b(shop|store|collections|featured|merch)\b/.test(s)) return 'shop'
+  if (/\b(book|booking|reserve|reservations)\b/.test(s)) return 'booking-page'
+  if (/\b(contact|support|ask|submit|post-job|join|subscribe|admissions|quote|intake)\b/.test(s)) return 'contact-page'
+  if (/\b(pricing|passes|tickets|plans)\b/.test(s)) return 'pricing-page'
+  if (/\b(article|post|episode|story|thread)\b/.test(s) && !/articles|episodes/.test(s)) return 'blog-post'
+  if (/\b(blog|journal|articles|insights|news|episodes|shows)\b/.test(s)) return 'blog-archive'
+  if (/\b(course-detail|cohort)\b/.test(s)) return 'course-detail'
+  if (/\b(courses|curriculum|programs)\b/.test(s)) return 'courses'
+  if (/\b(docs|kb|quickstart|api|guides|getting-started)\b/.test(s)) return 'documentation'
+  if (/\bchangelog\b/.test(s)) return 'changelog'
+  if (/\b(faq|troubleshooting|help)\b/.test(s)) return 'help-center'
+  if (/\b(case|cases|case-study)\b/.test(s)) return 'case-study'
+  if (/\b(work|projects|gallery|films|portfolio)\b/.test(s)) return 'portfolio'
+  if (/\b(services|capabilities|practices|treatments|dining|rooms|menu|private-dining|experiences)\b/.test(s)) return 'services'
+  if (/\b(about|team|hosts|coaches|instructors|practitioners|bio)\b/.test(s)) return 'about'
+  if (/\b(events|lineup|workshops|schedule|speakers|venue|travel)\b/.test(s)) return 'events'
+  if (/\b(forum|discussions|categories|topics|questions|tags|leaderboard)\b/.test(s)) return 'forum'
+  if (/\b(directory|browse|listing|members|companies|roles|salaries)\b/.test(s)) return 'member-directory'
+  if (/\b(dashboard|account|library|community)\b/.test(s)) return 'account'
+  if (/\b(membership|benefits)\b/.test(s)) return 'membership'
+  if (/\b(guidelines|legal|privacy|terms)\b/.test(s)) return 'legal-page'
+  return 'business'
+}
+
 for (const [slug, { file, data }] of sources) {
   const metaErrors = validateMeta(data.meta, file)
   if (metaErrors.length) {
@@ -223,6 +272,10 @@ for (const [slug, { file, data }] of sources) {
     tree = compileTree(data.tree, ctx)
     if (meta.kind === 'site-template' && Array.isArray(data.pages)) {
       compiledPages = data.pages.map((pg) => {
+        if (pg.pageType && !VALID_PAGE_TYPES.has(pg.pageType)) {
+          errors.push(`${slug}/${pg.slug}: invalid pageType "${pg.pageType}"`)
+        }
+        const pageType = resolvePageType(pg, meta.siteKind)
         const compiledPageTree = compileTree(pg.tree, ctx)
         const pgResult = validateItem(
           { format: 'engage-template', schemaVersion: 2, kind: 'page', tree: compiledPageTree },
@@ -234,6 +287,7 @@ for (const [slug, { file, data }] of sources) {
           slug: pg.slug,
           title: pg.title,
           path: pg.path,
+          pageType,
           tree: compiledPageTree,
         }
       })
@@ -331,7 +385,10 @@ for (const [slug, { file, data }] of sources) {
   const extra = extractColorsAndEffects(tree, style, item.meta.theme, meta, compiledPages)
   const pageCount = compiledPages ? compiledPages.length : undefined
   const pageNames = compiledPages ? compiledPages.map((p) => p.title) : undefined
-  items.push({ libraryEntry, meta: item.meta, nodes: result.nodes, extra, pageCount, pageNames })
+  const pageSummaries = compiledPages ? compiledPages.map((p) => ({ slug: p.slug, title: p.title, path: p.path, pageType: p.pageType })) : undefined
+  const pageTypes = compiledPages ? [...new Set(compiledPages.map((p) => p.pageType))] : undefined
+  if (pageSummaries) libraryEntry.pages = pageSummaries
+  items.push({ libraryEntry, meta: item.meta, nodes: result.nodes, extra, pageCount, pageNames, pageSummaries, pageTypes })
   outputs.set(`items/${slug}.json`, JSON.stringify(item, null, 2) + '\n')
 }
 
@@ -379,7 +436,7 @@ const catalog = {
   },
   colourSets: taxonomy.colourSets,
   styles: taxonomy.styles.map(({ id, label, theme, colors, fonts }) => ({ id, label, theme, colors, fonts })),
-  items: items.map(({ libraryEntry, meta, extra, pageCount, pageNames }) => ({
+  items: items.map(({ libraryEntry, meta, extra, pageCount, pageNames, pageSummaries, pageTypes }) => ({
     slug: meta.slug,
     kind: libraryEntry.kind,
     title: meta.title,
@@ -400,7 +457,7 @@ const catalog = {
     ...(meta.pairWith ? { pairWith: meta.pairWith } : {}),
     ...(meta.colourSet ? { colourSet: meta.colourSet } : {}),
     ...(meta.sections ? { sections: meta.sections } : {}),
-    ...(pageCount !== undefined ? { pageCount, pageNames } : {}),
+    ...(pageCount !== undefined ? { pageCount, pageNames, pageTypes, pages: pageSummaries } : {}),
     preview: libraryEntry.preview,
     previewDark: `previews/${meta.slug}--dark.png`,
     file: libraryEntry.file,

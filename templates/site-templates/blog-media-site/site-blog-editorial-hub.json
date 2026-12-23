@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "slug": "site-blog-editorial-hub",
+    "kind": "site-template",
+    "siteKind": "blog-media-site",
+    "title": "Editorial publication website with articles and newsletter",
+    "category": "blog-media-site",
+    "description": "5-page editorial media website with dropdown navigation, featured stories, full article archive, individual post reader, and newsletter signup.",
+    "tags": ["blog-media-site", "multi-page", "blog", "editorial", "multi-color"],
+    "industry": ["general"],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": ["shine", "effix"],
+    "version": "1.0.0"
+  },
+  "tree": [
+    { "$section": "header-dropdown-nav" },
+    { "$section": "blog-featured-split" },
+    { "$section": "blog-four-col-compact" },
+    { "$section": "newsletter-animated-wave-card" },
+    { "$section": "footer-four-column" }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "path": "/",
+      "pageType": "landing",
+      "tree": [
+        { "$section": "header-dropdown-nav" },
+        { "$section": "blog-featured-split" },
+        { "$section": "blog-four-col-compact" },
+        { "$section": "newsletter-animated-wave-card" },
+        { "$section": "footer-four-column" }
+      ]
+    },
+    {
+      "slug": "articles",
+      "title": "Articles",
+      "path": "/articles",
+      "pageType": "blog-archive",
+      "tree": [
+        { "$section": "header-dropdown-nav" },
+        { "$section": "blog-latest-posts" },
+        { "$section": "blog-horizontal-list" },
+        { "$section": "footer-four-column" }
+      ]
+    },
+    {
+      "slug": "article-detail",
+      "title": "Article Reader",
+      "path": "/articles/design-systems",
+      "pageType": "blog-post",
+      "tree": [
+        { "$section": "header-dropdown-nav" },
+        { "$section": "content-architecture" },
+        { "$section": "testimonials-animated-aurora-quote" },
+        { "$section": "newsletter-animated-wave-card" },
+        { "$section": "footer-four-column" }
+      ]
+    },
+    {
+      "slug": "about",
+      "title": "About",
+      "path": "/about",
+      "pageType": "about",
+      "tree": [
+        { "$section": "header-dropdown-nav" },
+        { "$section": "team-carousel-leadership" },
+        { "$section": "stats-animated-particles-kpi" },
+        { "$section": "footer-four-column" }
+      ]
+    },
+    {
+      "slug": "contact",
+      "title": "Pitch & Contact",
+      "path": "/contact",
+      "pageType": "contact-page",
+      "tree": [
+        { "$section": "header-dropdown-nav" },
+        { "$section": "contact-centered-form" },
+        { "$section": "footer-four-column" }
+      ]
+    }
+  ]
+}
