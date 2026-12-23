@@ -5,7 +5,7 @@
     "siteKind": "saas-site",
     "title": "Revenue operations SaaS website",
     "category": "saas-site",
-    "description": "Full 5-page B2B SaaS website with split product hero, live KPI counters, workflow cards, comparison table, pricing tiers, and demo page.",
+    "description": "Full 6-page B2B SaaS website with split product hero, live KPI counters, workflow cards, comparison table, pricing tiers, and demo page.",
     "tags": [
       "saas-site",
       "multi-page",
@@ -4927,6 +4927,228 @@
               ]
             }
           ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 PulseFlow. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "integrations",
+      "title": "Integrations",
+      "path": "/integrations",
+      "pageType": "integrations-page",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.bg}}",
+            "textColor": "{{color.text}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "{{color.surface}}",
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "{{color.border}}",
+                    "borderRadius": 999,
+                    "boxShadow": "sm",
+                    "paddingTop": 10,
+                    "paddingBottom": 10,
+                    "paddingLeft": 20,
+                    "paddingRight": 16,
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 16,
+                        "mobile": 12
+                      },
+                      "alignItems": "center",
+                      "justify": "between"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "site-logo",
+                          "props": {
+                            "width": 132,
+                            "alt": "PulseFlow"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 6,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "nav-menu",
+                          "props": {
+                            "layout": "horizontal",
+                            "label": "Main menu",
+                            "mobileBreakpoint": "768",
+                            "mobileStyle": "offcanvas",
+                            "submenuStyle": "dropdown",
+                            "sticky": false,
+                            "onePage": false
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "width": 3,
+                      "layout": {
+                        "gap": 0,
+                        "vAlign": "middle"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Start free trial",
+                            "url": "/pricing",
+                            "variant": "primary",
+                            "align": "right",
+                            "size": "sm"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "$section": "hero-centered-logos"
+        },
+        {
+          "$section": "integrations-3col-grid"
+        },
+        {
+          "$section": "cta-gradient-band"
         },
         {
           "blockType": "section",

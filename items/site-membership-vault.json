@@ -3844,6 +3844,1763 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "billing",
+      "title": "Billing & Subscriptions",
+      "path": "/billing",
+      "pageType": "billing-subscriptions",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Signal Vault"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {
+                    "placeholder": "Search Signal Vault...",
+                    "buttonLabel": "Go",
+                    "liveResults": true,
+                    "maxResults": 5,
+                    "showType": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 48,
+              "paddingBottom": 48
+            },
+            "layout": {
+              "display": "grid",
+              "gridColumns": 3,
+              "gridColumnsTablet": 2,
+              "gridColumnsMobile": 1,
+              "gridGap": 20,
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "#f8fafc",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "#e2e8f0",
+                "borderRadius": 12,
+                "paddingTop": 24,
+                "paddingBottom": 24,
+                "paddingLeft": 24,
+                "paddingRight": 24
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 18,
+                    "decimals": 0,
+                    "prefix": "",
+                    "suffix": " / 25",
+                    "title": "Active Downloads Used",
+                    "separator": true,
+                    "animate": true,
+                    "align": "left"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "progress-bar",
+                  "props": {
+                    "title": "Monthly download allowance",
+                    "percent": 72,
+                    "showPercent": true,
+                    "shape": "bar"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Browse downloads",
+                    "url": "#downloads",
+                    "variant": "plain",
+                    "size": "sm",
+                    "align": "left"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "#f8fafc",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "#e2e8f0",
+                "borderRadius": 12,
+                "paddingTop": 24,
+                "paddingBottom": 24,
+                "paddingLeft": 24,
+                "paddingRight": 24
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 4,
+                    "decimals": 0,
+                    "prefix": "",
+                    "suffix": " / 5",
+                    "title": "Collaborator Seats",
+                    "separator": true,
+                    "animate": true,
+                    "align": "left"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "progress-bar",
+                  "props": {
+                    "title": "Seat capacity",
+                    "percent": 80,
+                    "showPercent": true,
+                    "shape": "bar"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Invite teammate",
+                    "url": "#team",
+                    "variant": "plain",
+                    "size": "sm",
+                    "align": "left"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "#f8fafc",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "#e2e8f0",
+                "borderRadius": 12,
+                "paddingTop": 24,
+                "paddingBottom": 24,
+                "paddingLeft": 24,
+                "paddingRight": 24
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 12,
+                    "decimals": 0,
+                    "prefix": "",
+                    "suffix": " / 20",
+                    "title": "Saved Collections",
+                    "separator": true,
+                    "animate": true,
+                    "align": "left"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "progress-bar",
+                  "props": {
+                    "title": "Bookmark storage",
+                    "percent": 60,
+                    "showPercent": true,
+                    "shape": "bar"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Open bookmarks",
+                    "url": "#bookmarks",
+                    "variant": "plain",
+                    "size": "sm",
+                    "align": "left"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 96,
+            "paddingBottom": 96,
+            "mobile": {
+              "paddingTop": 56,
+              "paddingBottom": 56
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 48,
+                "mobile": 32
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 960
+            }
+          },
+          "columns": [
+            {
+              "label": "Heading",
+              "width": 12,
+              "layout": {
+                "gap": 10
+              },
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Pricing",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#4f46e5",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Two straightforward plans",
+                    "tag": "h2",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 40,
+                    "fontWeight": 700,
+                    "mobile": {
+                      "fontSize": 28
+                    },
+                    "reveal": "fade-up"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Cards",
+              "width": 12,
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "grid",
+                      "gridColumns": 2,
+                      "gridColumnsTablet": 2,
+                      "gridColumnsMobile": 1,
+                      "gridGap": 24,
+                      "gridGapMobile": 20
+                    }
+                  },
+                  "columns": [
+                    {
+                      "label": "Essential",
+                      "width": 6,
+                      "layout": {
+                        "gap": 16
+                      },
+                      "design": {
+                        "bgType": "color",
+                        "bgColor": "#ffffff",
+                        "paddingTop": 32,
+                        "paddingBottom": 32,
+                        "paddingLeft": 28,
+                        "paddingRight": 28,
+                        "borderRadius": 12,
+                        "borderWidth": 1,
+                        "borderStyle": "solid",
+                        "borderColor": "#e2e8f0"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Essential",
+                            "tag": "h4",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontSize": 20,
+                            "fontWeight": 700
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "$15 / mo",
+                            "tag": "h2",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontSize": 36,
+                            "fontWeight": 800
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "list",
+                          "props": {
+                            "items": [
+                              {
+                                "text": "Single site & custom domain"
+                              },
+                              {
+                                "text": "All standard sections"
+                              },
+                              {
+                                "text": "Email support"
+                              }
+                            ],
+                            "marker": "check",
+                            "iconColour": "#4f46e5",
+                            "gap": 10,
+                            "align": "left"
+                          },
+                          "design": {
+                            "fontSize": 15
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Get Essential",
+                            "url": "/signup?plan=essential",
+                            "variant": "secondary",
+                            "size": "lg",
+                            "align": "left"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Studio",
+                      "width": 6,
+                      "layout": {
+                        "gap": 16
+                      },
+                      "design": {
+                        "bgType": "color",
+                        "bgColor": "#ffffff",
+                        "paddingTop": 32,
+                        "paddingBottom": 32,
+                        "paddingLeft": 28,
+                        "paddingRight": 28,
+                        "borderRadius": 12,
+                        "borderWidth": 2,
+                        "borderStyle": "solid",
+                        "borderColor": "#4f46e5",
+                        "boxShadow": "md"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Studio",
+                            "tag": "h4",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontSize": 20,
+                            "fontWeight": 700,
+                            "textColor": "#4f46e5"
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "$39 / mo",
+                            "tag": "h2",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontSize": 36,
+                            "fontWeight": 800
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "list",
+                          "props": {
+                            "items": [
+                              {
+                                "text": "Unlimited client sites"
+                              },
+                              {
+                                "text": "Shared team library"
+                              },
+                              {
+                                "text": "Priority live chat"
+                              }
+                            ],
+                            "marker": "check",
+                            "iconColour": "#4f46e5",
+                            "gap": 10,
+                            "align": "left"
+                          },
+                          "design": {
+                            "fontSize": 15
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "button",
+                          "props": {
+                            "text": "Get Studio",
+                            "url": "/signup?plan=studio",
+                            "variant": "primary",
+                            "size": "lg",
+                            "align": "left"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 96,
+            "paddingBottom": 96,
+            "mobile": {
+              "paddingTop": 56,
+              "paddingBottom": 56
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1000
+            }
+          },
+          "columns": [
+            {
+              "label": "Heading",
+              "width": 12,
+              "layout": {
+                "gap": 10
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Questions",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#4f46e5",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Frequently asked questions",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 38,
+                    "fontWeight": 700,
+                    "mobile": {
+                      "fontSize": 28
+                    },
+                    "reveal": "fade-up"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Rows",
+              "width": 12,
+              "layout": {
+                "gap": 20
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "divider",
+                  "props": {
+                    "showLine": true,
+                    "gap": 8,
+                    "style": "solid",
+                    "weight": 1,
+                    "width": 100
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "How quickly can we launch a new site?",
+                    "tag": "h5",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontSize": 18,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "Most teams go live the same day by combining a page template with their own copy and photos.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "#64748b",
+                    "lineHeight": 1.6
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "divider",
+                  "props": {
+                    "showLine": true,
+                    "gap": 8,
+                    "style": "solid",
+                    "weight": 1,
+                    "width": 100
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Can we customise colours and fonts?",
+                    "tag": "h5",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontSize": 18,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "Yes. Every template reads your global theme tokens so colours and fonts update everywhere at once.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "#64748b",
+                    "lineHeight": 1.6
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "divider",
+                  "props": {
+                    "showLine": true,
+                    "gap": 8,
+                    "style": "solid",
+                    "weight": 1,
+                    "width": 100
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Is priority support included?",
+                    "tag": "h5",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontSize": 18,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "Email and chat support are included on all plans, with dedicated onboarding on Team.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "#64748b",
+                    "lineHeight": 1.6
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "Signal Vault"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "Deep-dive benchmarks, teardown templates, and subscriber-only briefings.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#64748b",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Library",
+                        "href": "/library"
+                      },
+                      {
+                        "text": "Membership",
+                        "href": "/membership"
+                      },
+                      {
+                        "text": "Briefings",
+                        "href": "/community"
+                      },
+                      {
+                        "text": "Account",
+                        "href": "/account"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "© 2026 Signal Vault. All rights reserved.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#64748b",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "settings",
+      "title": "Member Settings",
+      "path": "/settings",
+      "pageType": "member-settings",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 20,
+                "mobile": 12
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 140,
+                    "alt": "Signal Vault"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal",
+                    "label": "Main menu",
+                    "mobileBreakpoint": "768",
+                    "mobileStyle": "offcanvas",
+                    "submenuStyle": "dropdown",
+                    "sticky": false,
+                    "onePage": false
+                  }
+                }
+              ]
+            },
+            {
+              "width": 3,
+              "layout": {
+                "gap": 0,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {
+                    "placeholder": "Search Signal Vault...",
+                    "buttonLabel": "Go",
+                    "liveResults": true,
+                    "maxResults": 5,
+                    "showType": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 32,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 48,
+              "paddingBottom": 48
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            },
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0"
+          },
+          "columns": [
+            {
+              "width": 8,
+              "layout": {
+                "gap": 10
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Member Workspace · Pro Plan",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#4f46e5",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 12
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Welcome back — ready to continue?",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontWeight": 700,
+                    "fontSize": 30
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "You have 2 unread workshop updates and 1 upcoming live office hour this week.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#64748b",
+                    "fontSize": 15,
+                    "lineHeight": 1.6
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Resume last session",
+                    "url": "#resume",
+                    "variant": "primary",
+                    "size": "md",
+                    "align": "left"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "#ffffff",
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "#e2e8f0",
+                "borderRadius": 12,
+                "paddingTop": 24,
+                "paddingBottom": 24,
+                "paddingLeft": 24,
+                "paddingRight": 24
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Monthly Usage Quota",
+                    "tag": "h4",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontWeight": 700,
+                    "fontSize": 18
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "progress-bar",
+                  "props": {
+                    "title": "Storage & Exports (7.4 / 10 GB)",
+                    "percent": 74,
+                    "showPercent": true,
+                    "shape": "bar"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "progress-bar",
+                  "props": {
+                    "title": "Team Seats Used (4 / 5)",
+                    "percent": 80,
+                    "showPercent": true,
+                    "shape": "bar"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Manage plan limits",
+                    "url": "#billing",
+                    "variant": "plain",
+                    "size": "sm",
+                    "align": "left"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 96,
+            "paddingBottom": 96,
+            "mobile": {
+              "paddingTop": 56,
+              "paddingBottom": 56
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 700
+            }
+          },
+          "columns": [
+            {
+              "label": "Heading",
+              "width": 12,
+              "layout": {
+                "gap": 10
+              },
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Contact",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#4f46e5",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Send us a message",
+                    "tag": "h2",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 40,
+                    "fontWeight": 700,
+                    "mobile": {
+                      "fontSize": 28
+                    }
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "We reply to every message within one business day.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontSize": 16,
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Form",
+              "width": 12,
+              "design": {
+                "bgType": "color",
+                "bgColor": "#f8fafc",
+                "paddingTop": 28,
+                "paddingBottom": 28,
+                "paddingLeft": 28,
+                "paddingRight": 28,
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "borderStyle": "solid",
+                "borderColor": "#e2e8f0",
+                "boxShadow": "sm"
+              },
+              "blocks": [
+                {
+                  "blockType": "form",
+                  "showTitle": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 56,
+            "paddingBottom": 40,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 32,
+                "mobile": 24
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 4,
+              "layout": {
+                "gap": 14,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "width": 136,
+                    "alt": "Signal Vault"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "Deep-dive benchmarks, teardown templates, and subscriber-only briefings.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#64748b",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Navigation",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Home",
+                        "href": "/"
+                      },
+                      {
+                        "text": "Library",
+                        "href": "/library"
+                      },
+                      {
+                        "text": "Membership",
+                        "href": "/membership"
+                      },
+                      {
+                        "text": "Briefings",
+                        "href": "/community"
+                      },
+                      {
+                        "text": "Account",
+                        "href": "/account"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 10,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "width": 4,
+              "layout": {
+                "gap": 12,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Connect",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textTransform": "uppercase",
+                    "letterSpacing": 1.5,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "© 2026 Signal Vault. All rights reserved.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#64748b",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "assets": [],
@@ -3852,7 +5609,7 @@
     "slug": "site-membership-vault",
     "title": "Research vault membership website",
     "category": "membership-site",
-    "description": "Gated 5-page research & playbook membership vault with searchable resource library, membership pricing, community briefings, and member account page.",
+    "description": "Gated 7-page research & playbook membership vault with searchable resource library, membership pricing, community briefings, and member account page.",
     "tags": [
       "membership-site",
       "multi-page",
@@ -3870,6 +5627,13 @@
     "frameworks": [
       "shine",
       "effix"
+    ],
+    "sections": [
+      "member-widgets-usage-meters",
+      "pricing-two-plan",
+      "faq-divided-list",
+      "member-widgets-welcome-quota",
+      "contact-centered-form"
     ],
     "images": [
       {

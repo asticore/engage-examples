@@ -212,8 +212,11 @@ const E = {
     const items = Array.isArray(p.menuItems) && p.menuItems.length ? p.menuItems.map((it) => (typeof it === 'string' ? { label: it } : it)) : ['Home', 'Features', 'Pricing', 'Contact'].map((label) => ({ label }))
     const links = `<nav style="display:flex;gap:${p.layout === 'vertical' ? 10 : 24}px;flex-direction:${p.layout === 'vertical' ? 'column' : 'row'};font-weight:500;align-items:center">${items.map((it) => `<span>${esc(it.label)}${it.children && it.children.length ? ' \u25be' : ''}</span>`).join('')}</nav>`
     if (!p.drawer) return links
-    const trigger = `<span style="border:1.5px solid ${CTX.c.border || '#cbd5e1'};border-radius:8px;padding:6px 12px;font-size:15px;font-weight:700">${esc(p.triggerLabel || '\u2630')}</span>`
-    return `<div style="display:flex;align-items:center;gap:18px;justify-content:flex-end">${p.showInline === true ? links : ''}${trigger}</div>`
+    const isLeft = typeof p.drawer === 'string' && p.drawer.startsWith('left')
+    const hamburgerSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>'
+    const trigger = `<span aria-label="${esc(p.triggerAria || 'Open menu')}" style="display:inline-flex;align-items:center;justify-content:center;border:1.5px solid ${CTX.c.border || '#cbd5e1'};border-radius:8px;padding:7px 9px;line-height:1">${hamburgerSvg}</span>`
+    const inline = p.showInline === true ? links : ''
+    return `<div style="display:flex;align-items:center;gap:18px;justify-content:${isLeft ? 'flex-start' : 'flex-end'}">${isLeft ? `${trigger}${inline}` : `${inline}${trigger}`}</div>`
   },
   'site-logo': () => `<div class="logo"><span style="background:${CTX.primary};width:28px;height:28px;border-radius:8px;display:inline-block"></span>Brand</div>`,
   'site-title': () => `<div class="logo">Brand</div>`,

@@ -114,6 +114,15 @@
       border-radius: var(--sh-radius, 8px);
       padding: 12px;
     }
+    .tpl-modal-preview.is-desktop-live {
+      position: relative;
+      max-height: none;
+      overflow: hidden;
+    }
+    .tpl-modal-preview.is-mobile {
+      max-height: 76vh;
+      overflow-y: auto;
+    }
     .tpl-modal-img {
       width: 100%;
       max-width: 640px;
@@ -125,18 +134,22 @@
       display: none;
     }
     .tpl-modal-live {
-      width: 100%;
-      height: 60vh;
-      min-height: 420px;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 1280px;
+      height: 760px;
       border: 0;
       border-radius: calc(var(--sh-radius, 8px) - 2px);
       background: #fff;
       display: block;
+      transform-origin: top left;
     }
     .tpl-modal-live[hidden] {
       display: none;
     }
     .tpl-modal-live.is-mobile {
+      position: static;
       box-sizing: border-box;
       width: 410px;
       max-width: 100%;
@@ -146,6 +159,7 @@
       border: 10px solid #0f172a;
       border-radius: 30px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, .25);
+      transform: none;
     }
     .tpl-modal-preview.is-mobile .tpl-modal-img { display: none; }
     .tpl-json {
@@ -288,7 +302,7 @@
           <button id="device-desktop-btn" type="button" class="btn btn-xs" aria-pressed="true">🖥 Desktop</button>
           <button id="device-mobile-btn" type="button" class="btn btn-xs btn-outline" aria-pressed="false">📱 Mobile</button>
         </div>
-        <span id="device-hint" class="text-xs text-muted">Desktop preview</span>
+        <span id="device-hint" class="text-xs text-muted">Desktop preview · 1280px</span>
       </div>
       <div class="tpl-modal-preview" id="modal-preview-box">
         <img id="modal-img" class="tpl-modal-img" src="" alt="">
@@ -757,6 +771,7 @@
       if (!state.liveMode) {
         els.modalImg.hidden = false;
         els.modalLiveFrame.hidden = true;
+        scaleModalLiveFrame();
       }
       els.toggleLiveBtn.textContent = state.liveMode ? 'Show Original Screenshot' : 'Interact Live';
 
@@ -777,6 +792,34 @@
       }
     }
 
+    function scaleModalLiveFrame() {
+      const box = document.getElementById('modal-preview-box');
+      const f = els.modalLiveFrame;
+      if (!box || !f) return;
+      if (state.device === 'mobile' || !state.liveMode || f.hidden) {
+        f.style.transform = '';
+        f.style.width = '';
+        f.style.height = '';
+        box.style.height = '';
+        box.style.boxSizing = '';
+        box.classList.remove('is-desktop-live');
+        return;
+      }
+      box.classList.add('is-desktop-live');
+      const cs = getComputedStyle(box);
+      const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      const borderY = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+      const availW = Math.max(320, box.clientWidth - padX);
+      const scale = availW / 1280;
+      const targetH = Math.max(420, Math.round(window.innerHeight * 0.6));
+      f.style.width = '1280px';
+      f.style.height = `${Math.round(targetH / scale)}px`;
+      f.style.transform = `scale(${scale})`;
+      box.style.boxSizing = 'border-box';
+      box.style.height = `${targetH + padY + borderY}px`;
+    }
+
     function loadLiveFrame(html) {
       const f = els.modalLiveFrame;
       let revealed = false;
@@ -785,6 +828,7 @@
         revealed = true;
         els.modalImg.hidden = true;
         f.hidden = false;
+        scaleModalLiveFrame();
       };
       f.onload = reveal;
       f.srcdoc = html;
@@ -802,7 +846,8 @@
       m.classList.toggle('btn-outline', !mobile);
       d.setAttribute('aria-pressed', String(!mobile));
       m.setAttribute('aria-pressed', String(mobile));
-      document.getElementById('device-hint').textContent = mobile ? 'Mobile preview · 390px wide' : 'Desktop preview';
+      document.getElementById('device-hint').textContent = mobile ? 'Mobile preview · 390px' : 'Desktop preview · 1280px';
+      scaleModalLiveFrame();
     }
 
     function setDevice(device) {
@@ -1005,6 +1050,7 @@
         const wrap = iframe.parentElement;
         if (wrap) scaleCardLiveFrame(wrap, iframe);
       }
+      if (els.modal.open) scaleModalLiveFrame();
     });
 
     initHeaderSwatches();

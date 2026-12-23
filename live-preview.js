@@ -2165,10 +2165,11 @@
       }).join('');
 
       const drawerTitle = p.drawerTitle || (CTX.brand || 'Menu');
+      const hamburgerSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
 
       if (!mode) {
         if (p.layout === 'vertical') return desktopNav(hasDropdown);
-        return `<div class="live-menu-wrap live-nav-responsive" style="display:flex;align-items:center;justify-content:flex-end;gap:14px">${desktopNav(hasDropdown, 'live-nav live-nav-desktop')}<button type="button" class="live-menu-trigger live-mobile-only" data-open-menu aria-label="Open mobile menu">☰</button><div class="live-drawer-backdrop" hidden><aside class="live-drawer pos-right size-partial" role="dialog" aria-modal="true" aria-label="${esc(drawerTitle)}"><div class="live-drawer-head"><strong>${esc(drawerTitle)}</strong><button type="button" class="live-drawer-close" data-close-menu aria-label="Close menu">×</button></div><div class="live-drawer-body">${renderDrawerBody(items)}</div></aside></div></div>`;
+        return `<div class="live-menu-wrap live-nav-responsive" style="display:flex;align-items:center;justify-content:flex-end;gap:14px">${desktopNav(hasDropdown, 'live-nav live-nav-desktop')}<button type="button" class="live-menu-trigger live-mobile-only" data-open-menu aria-label="Open menu">${hamburgerSvg}</button><div class="live-drawer-backdrop" hidden><aside class="live-drawer pos-right size-partial" role="dialog" aria-modal="true" aria-label="${esc(drawerTitle)}"><div class="live-drawer-head"><strong>${esc(drawerTitle)}</strong><button type="button" class="live-drawer-close" data-close-menu aria-label="Close menu">×</button></div><div class="live-drawer-body">${renderDrawerBody(items)}</div></aside></div></div>`;
       }
 
       const panelItems = (Array.isArray(p.menuItems) && p.menuItems.length ? p.menuItems : defaultMenu).map((it) => typeof it === 'string' ? { label: it } : it);
@@ -2177,11 +2178,13 @@
       const isFull = mode.endsWith('full');
       const posCls = isTop ? 'pos-top' : isLeft ? 'pos-left' : 'pos-right';
       const sizeCls = isFull ? 'size-full' : 'size-partial';
-      const triggerLabel = p.triggerLabel || (isTop ? '☰ Menu' : '☰');
       const triggerAria = p.triggerAria || 'Open menu';
       const inlineLinks = p.showInline !== false && !isTop ? desktopNav(hasDropdown, 'live-nav live-nav-desktop') : (p.showInline === true ? desktopNav(hasDropdown, 'live-nav live-nav-desktop') : '');
+      const triggerBtn = `<button type="button" class="live-menu-trigger" data-open-menu aria-label="${esc(triggerAria)}">${hamburgerSvg}</button>`;
+      const wrapJustify = isLeft ? 'flex-start' : 'flex-end';
+      const wrapContent = isLeft ? `${triggerBtn}${inlineLinks}` : `${inlineLinks}${triggerBtn}`;
 
-      return `<div class="live-menu-wrap" style="display:flex;align-items:center;gap:18px;justify-content:flex-end">${inlineLinks}<button type="button" class="live-menu-trigger" data-open-menu aria-label="${esc(triggerAria)}">${esc(triggerLabel)}</button><div class="live-drawer-backdrop" hidden><aside class="live-drawer ${posCls} ${sizeCls}" role="dialog" aria-modal="true" aria-label="${esc(drawerTitle)}"><div class="live-drawer-head"><strong>${esc(drawerTitle)}</strong><button type="button" class="live-drawer-close" data-close-menu aria-label="Close menu">×</button></div><div class="live-drawer-body">${renderDrawerBody(panelItems)}</div>${p.drawerCta ? `<div class="live-drawer-foot">${btn(p.drawerCta, 'primary', 'md')}</div>` : ''}</aside></div></div>`;
+      return `<div class="live-menu-wrap${isLeft ? ' is-left' : ''}" style="display:flex;align-items:center;gap:18px;justify-content:${wrapJustify}">${wrapContent}<div class="live-drawer-backdrop" hidden><aside class="live-drawer ${posCls} ${sizeCls}" role="dialog" aria-modal="true" aria-label="${esc(drawerTitle)}"><div class="live-drawer-head"><strong>${esc(drawerTitle)}</strong><button type="button" class="live-drawer-close" data-close-menu aria-label="Close menu">×</button></div><div class="live-drawer-body">${renderDrawerBody(panelItems)}</div>${p.drawerCta ? `<div class="live-drawer-foot">${btn(p.drawerCta, 'primary', 'md')}</div>` : ''}</aside></div></div>`;
     },
     'site-logo': (p) => {
       const markBg = CTX.colorCount >= 3
@@ -2545,7 +2548,7 @@ body.center-v{min-height:100vh;display:flex;flex-direction:column;justify-conten
 .live-dd-panel[hidden]{display:none}
 .live-dd-link{padding:8px 12px;border-radius:6px;color:inherit;text-decoration:none;font-size:14px;font-weight:500}
 .live-dd-link:hover{background:${st.colors.surface2 || 'rgba(79,70,229,.08)'};color:${st.colors.primary}}
-.live-menu-trigger{background:transparent;border:1.5px solid ${st.colors.border};color:inherit;border-radius:8px;padding:6px 12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;line-height:1.2}
+.live-menu-trigger{display:inline-flex;align-items:center;justify-content:center;flex:none;background:transparent;border:1.5px solid ${st.colors.border};color:inherit;border-radius:8px;padding:7px 9px;min-width:38px;min-height:38px;font:inherit;cursor:pointer;line-height:1}
 .live-menu-trigger:hover{border-color:${st.colors.primary};color:${st.colors.primary}}
 .live-drawer-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.52);z-index:80;display:flex}
 .live-drawer-backdrop[hidden]{display:none}
@@ -2580,9 +2583,11 @@ body.center-v{min-height:100vh;display:flex;flex-direction:column;justify-conten
   .live-nav-desktop{display:none!important}
   .live-mobile-only{display:inline-flex!important;align-items:center;justify-content:center}
   .blk>div>div[style*="display:flex"]:not(:has(.live-menu-wrap)){flex-direction:column!important;align-items:stretch!important}
-  .blk:has(.live-menu-wrap)>div>div[style*="display:flex"]{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important}
-  .blk:has(.live-menu-wrap) .col{flex:0 1 auto!important;width:auto!important;max-width:none!important}
+  .blk:has(.live-menu-wrap)>div>div[style*="display:flex"]{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+  .blk:has(.live-menu-wrap) .col{flex:0 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important}
+  .blk:has(.live-menu-wrap) .col:has(.live-menu-wrap){flex:0 0 auto!important}
   .blk:has(.live-menu-wrap) .col:has(.search-box),.blk:has(.live-menu-wrap) .col:has(input[type="search"]),.blk:has(.live-menu-wrap) .col:has(.btn-primary){display:none!important}
+  .blk:has(.live-menu-wrap) .logo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .col:not(.blk:has(.live-menu-wrap) .col){flex:1 1 100%!important;width:100%!important;max-width:100%!important}
   [style*="grid-template-columns:repeat(3"],[style*="grid-template-columns:repeat(4"],[style*="grid-template-columns: repeat(3"],[style*="grid-template-columns: repeat(4"]{grid-template-columns:1fr!important}
   h1,.h[style*="font-size:4"],.h[style*="font-size:5"],.h[style*="font-size:6"]{font-size:clamp(26px,7vw,36px)!important}

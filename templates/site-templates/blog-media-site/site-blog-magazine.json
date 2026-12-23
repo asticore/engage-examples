@@ -5,7 +5,7 @@
     "siteKind": "blog-media-site",
     "title": "Independent editorial magazine website",
     "category": "blog-media-site",
-    "description": "Editorial 5-page online magazine website with breaking ticker, masthead search, featured essay hero, post-list grid, topic cards, and newsletter.",
+    "description": "Editorial 6-page online magazine website with breaking ticker, masthead search, featured essay hero, post-list grid, topic cards, and newsletter.",
     "tags": [
       "blog-media-site",
       "multi-page",
@@ -4244,6 +4244,152 @@
               ]
             }
           ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.surface}}",
+            "textColor": "{{color.muted}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 16,
+            "paddingBottom": 32,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column-reverse"
+              },
+              "gap": {
+                "desktop": 16,
+                "mobile": 16
+              },
+              "alignItems": "center",
+              "justify": "between",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": "© 2026 The Dispatch. Built with Engage.",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "{{color.muted}}",
+                    "fontSize": 14,
+                    "lineHeight": 1.65
+                  }
+                }
+              ]
+            },
+            {
+              "width": 6,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      },
+                      {
+                        "network": "youtube",
+                        "address": "https://youtube.com/"
+                      }
+                    ],
+                    "shape": "circle",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "article",
+      "title": "Featured Essay",
+      "path": "/article",
+      "pageType": "blog-post",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "{{color.primary}}",
+            "textColor": "{{color.onPrimary}}",
+            "fontFamily": "{{font.body}}",
+            "paddingTop": 10,
+            "paddingBottom": 10,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "width": 12,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-ticker",
+                  "props": {
+                    "items": "Weekend Issue #142 Out Now  •  The Quiet Return of Local Manufacturing  •  Read 100% Ad-Free",
+                    "speed": 32,
+                    "direction": "left",
+                    "pauseOnHover": true
+                  },
+                  "design": {
+                    "fontSize": 13,
+                    "fontWeight": 600
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "$section": "blog-featured-split"
+        },
+        {
+          "$section": "content-long-form-guide"
+        },
+        {
+          "$section": "cta-centered-newsletter"
         },
         {
           "blockType": "section",
