@@ -1,0 +1,749 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "page",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "row"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 12
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center",
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "text": "Studio"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Top Accordion",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "drawer": "top-accordion-partial",
+                "triggerLabel": "☰",
+                "triggerAria": "Open navigation menu",
+                "showInline": false,
+                "drawerTitle": "Top Accordion Menu",
+                "drawerCta": "Get started",
+                "menuItems": [
+                  {
+                    "label": "Solutions",
+                    "children": [
+                      "Marketing",
+                      "Sales",
+                      "Support"
+                    ]
+                  },
+                  {
+                    "label": "Platform",
+                    "children": [
+                      "Templates",
+                      "Design tokens",
+                      "Integrations"
+                    ]
+                  },
+                  {
+                    "label": "Pricing"
+                  },
+                  {
+                    "label": "Contact"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "grain",
+        "borderWidth": 1,
+        "borderColor": "#e2e8f0"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 9,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Keyboard-first workspace",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Your shortcut to everything",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 50,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Launch apps, run scripts, query AI agents, and search extensions without lifting your hands."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#64748b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": "brew install --cask launcher-cli",
+                "language": "bash"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Download for desktop",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "archive-filter",
+              "props": {
+                "categories": [
+                  "All Extensions",
+                  "AI Agents",
+                  "DevOps",
+                  "Design",
+                  "Productivity"
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "clock",
+                "image": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1600&q=80&auto=format&fit=crop",
+                "title": "Quick AI & Snippets",
+                "text": "Trigger context-aware commands across every window.",
+                "linkLabel": "Explore"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#eef2ff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "dividerTop": "wave",
+        "dividerTopHeight": 40,
+        "dividerTopColor": "#ffffff"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Single origin · Washed",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Small-batch harvests roasted to order",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 44,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "content-switcher",
+              "props": {
+                "leftLabel": "Every 2 weeks",
+                "rightLabel": "Monthly",
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "product-price",
+              "props": {
+                "price": "$22.00"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "add-to-cart",
+              "props": {
+                "label": "Subscribe & save",
+                "showQuantity": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 8,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Citrus brightness",
+                "percent": 85,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Cocoa sweetness",
+                "percent": 78,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Silky body",
+                "percent": 70,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1600&q=80&auto=format&fit=crop",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 14
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "dividerBottom": "wave",
+        "dividerBottomHeight": 48,
+        "dividerBottomColor": "#f8fafc"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 8,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "New seasonal collection",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Everyday essentials built from natural materials",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 44,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "product-price",
+              "props": {
+                "price": "$128.00",
+                "compareAt": "$155.00"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "add-to-cart",
+              "props": {
+                "label": "Quick add",
+                "showQuantity": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1600&q=80&auto=format&fit=crop",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 14
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "icon": "star",
+                "image": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1600&q=80&auto=format&fit=crop",
+                "title": "Natural Merino",
+                "text": "Breathable, temperature-regulating comfort for all-day wear.",
+                "linkLabel": "Explore"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "icon": "check",
+                "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1600&q=80&auto=format&fit=crop",
+                "title": "Carbon Measured",
+                "text": "Every pair labeled with verified lifecycle footprint.",
+                "linkLabel": "Explore"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "paddingTop": 64,
+        "paddingBottom": 40,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 32
+        },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 900
+        }
+      },
+      "columns": [
+        {
+          "label": "Footer",
+          "width": 12,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 140,
+                "alt": ""
+              },
+              "design": {
+                "selfAlign": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "center",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Made with care, shared with joy.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "textColor": "#64748b",
+                "fontSize": 17
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 20,
+                "align": "center",
+                "mode": "follow"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "showLine": true,
+                "gap": 8,
+                "style": "solid",
+                "weight": 1,
+                "width": 100,
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "center",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "© 2026 Your Business. All rights reserved.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "fontSize": 13,
+                "textColor": "#64748b"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "portfolio-editorial-retail-4",
+    "title": "Warm Editorial Retail Portfolio pages page",
+    "category": "portfolio",
+    "description": "5-section portfolio pages page modeled on warm editorial retail (rounded lifestyle photography, 4-tile categories, quick-add commerce & sustainability strip).",
+    "tags": [
+      "portfolio",
+      "editorial-retail",
+      "fudge-inspired",
+      "multi-color",
+      "responsive"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "sections": [
+      "header-top-accordion-partial",
+      "metrics-charts-launcher-devtools-feature-9-3-12",
+      "process-specialty-roastery-rail-4-8-13",
+      "booking-editorial-retail-wide-8-4-3",
+      "footer-centered-social"
+    ],
+    "images": [
+      {
+        "id": "fashion",
+        "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "fitness",
+        "url": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "laptop",
+        "url": "https://images.unsplash.com/photo-1531297484001-80022131f5a1",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "podcast",
+        "url": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

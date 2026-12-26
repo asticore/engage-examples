@@ -1,0 +1,808 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "page",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderColor": "#e2e8f0",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "row"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 12
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center",
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "text": "Studio"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Dropdown Nav",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "menuItems": [
+                  {
+                    "label": "Products",
+                    "children": [
+                      "Overview",
+                      "Templates",
+                      "Integrations",
+                      "Changelog"
+                    ]
+                  },
+                  {
+                    "label": "Solutions",
+                    "children": [
+                      "Agencies",
+                      "Startups",
+                      "Enterprise"
+                    ]
+                  },
+                  {
+                    "label": "Resources",
+                    "children": [
+                      "Docs",
+                      "Guides",
+                      "Community"
+                    ]
+                  },
+                  {
+                    "label": "Pricing"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Action",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Get started",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "dividerBottom": "wave",
+        "dividerBottomHeight": 44,
+        "dividerBottomColor": "#f8fafc"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Research & safety",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Interpretable intelligence built for real work",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 46,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Technical reports, alignment evaluations, and open benchmarks from our research group."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#64748b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Read research paper",
+                "variant": "primary",
+                "size": "md",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "toc",
+              "props": {
+                "title": "Contents",
+                "items": [
+                  "Abstract",
+                  "Architecture",
+                  "Safety evaluations",
+                  "Benchmarks",
+                  "Limitations"
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Benchmark | Reasoning | Coding | Speed\nModel A | 94.2% | 91.8% | Fast\nModel B | 96.4% | 95.1% | Balanced"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "particles",
+        "bgEffectColor": "#4f46e5",
+        "bgEffectIntensity": 40
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Real-time intelligence",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "See every market signal in one view",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 46,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "chart",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Open live workspace",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 8,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Index | 24h Change | Volume | Trend\nTech Leaders | +2.84% | $14.2B | Bullish\nCloud SaaS | +1.92% | $8.7B | Bullish\nFintech Core | +1.15% | $5.4B | Steady"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "particles",
+        "bgEffectColor": "#4f46e5",
+        "bgEffectIntensity": 42
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Financial infrastructure",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Modular payments for internet commerce",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 48,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Accept cards, wallets, and local bank transfers with a single unified API."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#64748b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Start integration",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": "const intent = await payments.create({\n  amount: 4900,\n  currency: \"usd\",\n  automatic_methods: true\n});",
+                "language": "js"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 99.999,
+                "suffix": "%",
+                "title": "API uptime",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Method | Settlement | Coverage\nCards | Instant | 195 countries\nLocal Wallets | T+1 | 45 markets\nBank Debits | T+2 | 35 markets"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "particles",
+        "bgEffectColor": "#4f46e5",
+        "bgEffectIntensity": 42
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Financial infrastructure",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Modular payments for internet commerce",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 48,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Accept cards, wallets, and local bank transfers with a single unified API."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#64748b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Start integration",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": "const intent = await payments.create({\n  amount: 4900,\n  currency: \"usd\",\n  automatic_methods: true\n});",
+                "language": "js"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 99.999,
+                "suffix": "%",
+                "title": "API uptime",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Method | Settlement | Coverage\nCards | Instant | 195 countries\nLocal Wallets | T+1 | 45 markets\nBank Debits | T+2 | 35 markets"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "paddingTop": 40,
+        "paddingBottom": 40,
+        "mobile": {
+          "paddingTop": 32,
+          "paddingBottom": 32,
+          "textAlign": "center"
+        },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#64748b",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Site title",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-title",
+              "props": {
+                "tag": "p",
+                "showTagline": false
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 20,
+                "fontWeight": 700,
+                "textColor": "#0f172a"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Privacy",
+                    "href": "/privacy"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  },
+                  {
+                    "text": "Contact",
+                    "href": "/contact"
+                  }
+                ],
+                "marker": "none",
+                "gap": 8,
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "#64748b"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Social",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  }
+                ],
+                "shape": "plain",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "shop-market-analytics-2",
+    "title": "Data & SEO Analytics Shop pages page",
+    "category": "shop",
+    "description": "6-section shop pages page modeled on data & seo analytics (data-dense KPI chart hero, live performance table & multi-tier comparison).",
+    "tags": [
+      "shop",
+      "market-analytics",
+      "fudge-inspired",
+      "multi-color",
+      "responsive"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "sections": [
+      "header-dropdown-nav",
+      "timeline-roadmap-ai-research-split-6-6-6",
+      "stats-market-analytics-rail-4-8-9",
+      "banner-cta-strip-payments-api-sidebar-3-6-3-8",
+      "contact-payments-api-trio-4-4-4-9",
+      "footer-minimal"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

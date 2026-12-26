@@ -1,0 +1,680 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "page",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "borderWidth": 1,
+        "borderColor": "#e2e8f0"
+      },
+      "columns": [
+        {
+          "label": "Drawer",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "drawer": "left-partial",
+                "triggerLabel": "☰",
+                "triggerAria": "Open sidebar navigation",
+                "showInline": false,
+                "drawerTitle": "Workspace",
+                "menuItems": [
+                  {
+                    "label": "Dashboard"
+                  },
+                  {
+                    "label": "Projects",
+                    "children": [
+                      "Active",
+                      "Archived"
+                    ]
+                  },
+                  {
+                    "label": "Analytics"
+                  },
+                  {
+                    "label": "Settings"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Logo",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "text": "Console"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Search",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#eef2ff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "dividerBottom": "curve",
+        "dividerBottomHeight": 44,
+        "dividerBottomColor": "#ffffff",
+        "bgEffect": "particles",
+        "bgEffectColor": "#4f46e5",
+        "bgEffectIntensity": 42
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "International transfers",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Money without borders",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 52,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Real mid-market exchange rate with transparent upfront fees across 40+ currencies."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#64748b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Send money now",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 8,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "ff-calculation",
+              "props": {
+                "label": "Recipient gets (EUR)",
+                "value": "€918.40 · Fee $4.12"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Provider | Exchange rate | Fee\nDirect Transfer | 0.9225 | $4.12\nLegacy Bank A | 0.8910 | $24.00\nLegacy Bank B | 0.8840 | $30.00"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 80,
+        "paddingBottom": 80,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Issue 48 · Culture & Craft",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Dispatches on technology, art, and architecture",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 48,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "author-box",
+              "props": {
+                "name": "Editorial Desk",
+                "bio": "Independent journalism published weekly from London and New York."
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1600&q=80&auto=format&fit=crop",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 14
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "toc",
+              "props": {
+                "title": "Contents",
+                "items": [
+                  "Cover Story",
+                  "Field Notes",
+                  "Interviews",
+                  "Archive Index"
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "pagination",
+              "props": {}
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "New issue out now\nLong-form essays\nVisual archives\nSubscriber editions"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "particles",
+        "bgEffectColor": "#4f46e5",
+        "bgEffectIntensity": 42
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Selected work · 2024–2026",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Identity systems & digital flagships",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 56,
+                "fontWeight": 800,
+                "lineHeight": 1.04
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Partnering with founders and cultural institutions to craft enduring visual languages."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#64748b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Start a conversation",
+                "variant": "secondary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1600&q=80&auto=format&fit=crop",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 14
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "icon": "bolt",
+                "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1600&q=80&auto=format&fit=crop",
+                "title": "Global Rebrand",
+                "text": "Complete typography, packaging, and web platform redesign.",
+                "linkLabel": "Explore"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "paddingTop": 40,
+        "paddingBottom": 40,
+        "mobile": {
+          "paddingTop": 32,
+          "paddingBottom": 32,
+          "textAlign": "center"
+        },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#64748b",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Site title",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-title",
+              "props": {
+                "tag": "p",
+                "showTagline": false
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 20,
+                "fontWeight": 700,
+                "textColor": "#0f172a"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Privacy",
+                    "href": "/privacy"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  },
+                  {
+                    "text": "Contact",
+                    "href": "/contact"
+                  }
+                ],
+                "marker": "none",
+                "gap": 8,
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "#64748b"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Social",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  }
+                ],
+                "shape": "plain",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "account-course-marketplace-10",
+    "title": "Learning & Tutor Marketplace Account & dashboard pages page",
+    "category": "account",
+    "description": "5-section account & dashboard pages page modeled on learning & tutor marketplace (filterable tutor/course catalog, curriculum progress, verified ratings & booking split).",
+    "tags": [
+      "account",
+      "course-marketplace",
+      "fudge-inspired",
+      "multi-color",
+      "responsive"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "sections": [
+      "header-top-side-app-shell",
+      "header-fx-fintech-rail-4-8-6",
+      "faq-editorial-magazine-trio-4-4-4-9",
+      "downloads-resources-agency-editorial-split-6-6-9",
+      "footer-minimal"
+    ],
+    "images": [
+      {
+        "id": "house2",
+        "url": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "shoe",
+        "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "yoga",
+        "url": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

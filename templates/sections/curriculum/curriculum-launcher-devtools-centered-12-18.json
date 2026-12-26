@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "slug": "curriculum-launcher-devtools-centered-12-18",
+    "kind": "section",
+    "category": "curriculum",
+    "title": "Keyboard Dev Launcher — Curriculum & Syllabus (centered 12)",
+    "description": "Keyboard Dev Launcher inspired curriculum & syllabus section: grainy high-contrast hero, monospace install command, extension store & AI bento.",
+    "tags": [
+      "curriculum",
+      "launcher-devtools",
+      "centered",
+      "fudge-inspired",
+      "multi-color",
+      "animated"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "grain",
+        "borderWidth": 1,
+        "borderColor": "{{color.border}}"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Keyboard-first workspace",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Your shortcut to everything",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 50,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Launch apps, run scripts, query AI agents, and search extensions without lifting your hands."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": "brew install --cask launcher-cli",
+                "language": "bash"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Download for desktop",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "archive-filter",
+              "props": {
+                "categories": [
+                  "All Extensions",
+                  "AI Agents",
+                  "DevOps",
+                  "Design",
+                  "Productivity"
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "clock",
+                "image": "img:party",
+                "title": "Quick AI & Snippets",
+                "text": "Trigger context-aware commands across every window.",
+                "linkLabel": "Explore"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1030 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "page",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 18,
+        "paddingBottom": 18,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "row"
+          },
+          "gap": {
+            "desktop": 20,
+            "mobile": 12
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center",
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "text": "Studio"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nav and Drawer",
+          "width": 9,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "drawer": "right-partial",
+                "triggerLabel": "☰",
+                "triggerAria": "Open navigation menu",
+                "showInline": true,
+                "drawerTitle": "Menu",
+                "drawerCta": "Get started",
+                "menuItems": [
+                  {
+                    "label": "Products",
+                    "children": [
+                      "Overview",
+                      "Templates",
+                      "Pricing"
+                    ]
+                  },
+                  {
+                    "label": "Resources",
+                    "children": [
+                      "Docs",
+                      "Blog",
+                      "Help Center"
+                    ]
+                  },
+                  {
+                    "label": "About"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "particles",
+        "bgEffectColor": "#4f46e5",
+        "bgEffectIntensity": 42
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Financial infrastructure",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Modular payments for internet commerce",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 48,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Accept cards, wallets, and local bank transfers with a single unified API."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#64748b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Start integration",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": "const intent = await payments.create({\n  amount: 4900,\n  currency: \"usd\",\n  automatic_methods: true\n});",
+                "language": "js"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 99.999,
+                "suffix": "%",
+                "title": "API uptime",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Method | Settlement | Coverage\nCards | Instant | 195 countries\nLocal Wallets | T+1 | 45 markets\nBank Debits | T+2 | 35 markets"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#eef2ff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "dividerTop": "wave",
+        "dividerTopHeight": 40,
+        "dividerTopColor": "#ffffff"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Single origin · Washed",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Small-batch harvests roasted to order",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 44,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "content-switcher",
+              "props": {
+                "leftLabel": "Every 2 weeks",
+                "rightLabel": "Monthly",
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "product-price",
+              "props": {
+                "price": "$22.00"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "add-to-cart",
+              "props": {
+                "label": "Subscribe & save",
+                "showQuantity": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Citrus brightness",
+                "percent": 85,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Cocoa sweetness",
+                "percent": 78,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Silky body",
+                "percent": 70,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1600&q=80&auto=format&fit=crop",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 14
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "marker": "check",
+                "items": [
+                  {
+                    "text": "Harvested at 1,950m elevation"
+                  },
+                  {
+                    "text": "Roasted within 24h of dispatch"
+                  },
+                  {
+                    "text": "Compostable valve packaging"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 80,
+        "paddingBottom": 80,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Issue 48 · Culture & Craft",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Dispatches on technology, art, and architecture",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 48,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "author-box",
+              "props": {
+                "name": "Editorial Desk",
+                "bio": "Independent journalism published weekly from London and New York."
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80&auto=format&fit=crop",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 14
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "toc",
+              "props": {
+                "title": "Contents",
+                "items": [
+                  "Cover Story",
+                  "Field Notes",
+                  "Interviews",
+                  "Archive Index"
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "pagination",
+              "props": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "grain",
+        "borderWidth": 1,
+        "borderColor": "#e2e8f0"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Keyboard-first workspace",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Your shortcut to everything",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 50,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Launch apps, run scripts, query AI agents, and search extensions without lifting your hands."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#64748b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": "brew install --cask launcher-cli",
+                "language": "bash"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Download for desktop",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "archive-filter",
+              "props": {
+                "categories": [
+                  "All Extensions",
+                  "AI Agents",
+                  "DevOps",
+                  "Design",
+                  "Productivity"
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "clock",
+                "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80&auto=format&fit=crop",
+                "title": "Quick AI & Snippets",
+                "text": "Trigger context-aware commands across every window.",
+                "linkLabel": "Explore"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Shortcut | Command | Latency\n⌘ Space | Global Launcher | 4ms\n⌘ ⇧ K | AI Quick Ask | 120ms\n⌘ E | Extension Store | 8ms"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "dots",
+        "bgEffectColor": "#e2e8f0"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 9,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Series 03 · Hardware",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Engineered down to the millimeter",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 46,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=1600&q=80&auto=format&fit=crop",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 14
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "product-price",
+              "props": {
+                "price": "$349.00"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "add-to-cart",
+              "props": {
+                "label": "Pre-order now",
+                "showQuantity": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Specification | Detail\nChassis | CNC anodized aluminum\nBattery | 42 hours continuous\nWeight | 184g\nConnectivity | USB-C & BT 5.4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "paddingTop": 64,
+        "paddingBottom": 40,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 32
+        },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 900
+        }
+      },
+      "columns": [
+        {
+          "label": "Footer",
+          "width": 12,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 140,
+                "alt": ""
+              },
+              "design": {
+                "selfAlign": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "center",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Made with care, shared with joy.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "textColor": "#64748b",
+                "fontSize": 17
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 20,
+                "align": "center",
+                "mode": "follow"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "showLine": true,
+                "gap": 8,
+                "style": "solid",
+                "weight": 1,
+                "width": 100,
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "center",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "© 2026 Your Business. All rights reserved.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "fontSize": 13,
+                "textColor": "#64748b"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "shop-editorial-magazine-5",
+    "title": "Long-Form Magazine & Culture Shop pages page",
+    "category": "shop",
+    "description": "7-section shop pages page modeled on long-form magazine & culture (3-col editorial grid, featured essay with right-rail TOC & auction/archive pagination).",
+    "tags": [
+      "shop",
+      "editorial-magazine",
+      "fudge-inspired",
+      "multi-color",
+      "responsive"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "sections": [
+      "header-offcanvas-right-partial",
+      "contact-payments-api-trio-4-4-4-9",
+      "member-widgets-specialty-roastery-sidebar-3-6-3-11",
+      "awards-trust-editorial-magazine-centered-12-13",
+      "content-launcher-devtools-trio-4-4-4-14",
+      "gallery-industrial-hardware-feature-9-3-2",
+      "footer-centered-social"
+    ],
+    "images": [
+      {
+        "id": "analytics",
+        "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "office",
+        "url": "https://images.unsplash.com/photo-1497366216548-37526070297c",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "payment",
+        "url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "portrait-m4",
+        "url": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

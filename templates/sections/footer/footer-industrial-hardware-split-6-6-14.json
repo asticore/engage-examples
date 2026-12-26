@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "slug": "footer-industrial-hardware-split-6-6-14",
+    "kind": "section",
+    "category": "footer",
+    "title": "Industrial Hardware Tech — Footer (split 6 6)",
+    "description": "Industrial Hardware Tech inspired footer section: dot-matrix pattern, monospace specs, minimalist hardware gallery & technical table.",
+    "tags": [
+      "footer",
+      "industrial-hardware",
+      "split",
+      "fudge-inspired",
+      "multi-color",
+      "animated"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "dots",
+        "bgEffectColor": "{{color.border}}"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Series 03 · Hardware",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Engineered down to the millimeter",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 46,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:restaurant",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 14
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "product-price",
+              "props": {
+                "price": "$349.00"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "add-to-cart",
+              "props": {
+                "label": "Pre-order now",
+                "showQuantity": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Specification | Detail\nChassis | CNC anodized aluminum\nBattery | 42 hours continuous\nWeight | 184g\nConnectivity | USB-C & BT 5.4"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

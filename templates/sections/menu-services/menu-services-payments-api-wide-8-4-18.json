@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "slug": "menu-services-payments-api-wide-8-4-18",
+    "kind": "section",
+    "category": "menu-services",
+    "title": "Payments Infrastructure — Menus & Service Lists (wide 8 4)",
+    "description": "Payments Infrastructure inspired menus & service lists section: modular payment suite, live API code + checkout split & global uptime counters.",
+    "tags": [
+      "menu-services",
+      "payments-api",
+      "wide",
+      "fudge-inspired",
+      "multi-color",
+      "animated"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "particles",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectIntensity": 42
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 8,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Financial infrastructure",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Modular payments for internet commerce",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 48,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Accept cards, wallets, and local bank transfers with a single unified API."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Start integration",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": "const intent = await payments.create({\n  amount: 4900,\n  currency: \"usd\",\n  automatic_methods: true\n});",
+                "language": "js"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 99.999,
+                "suffix": "%",
+                "title": "API uptime",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "slug": "booking-specialty-roastery-feature-9-3-17",
+    "kind": "section",
+    "category": "booking",
+    "title": "Craft Coffee & Tasting — Booking & Scheduling (feature 9 3)",
+    "description": "Craft Coffee & Tasting inspired booking & scheduling section: tasting-note flavor bars, roast subscription switcher & origin story split.",
+    "tags": [
+      "booking",
+      "specialty-roastery",
+      "feature",
+      "fudge-inspired",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "dividerTop": "wave",
+        "dividerTopHeight": 40,
+        "dividerTopColor": "{{color.bg}}"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 9,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Single origin · Washed",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Small-batch harvests roasted to order",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 44,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "content-switcher",
+              "props": {
+                "leftLabel": "Every 2 weeks",
+                "rightLabel": "Monthly",
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "product-price",
+              "props": {
+                "price": "$22.00"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "add-to-cart",
+              "props": {
+                "label": "Subscribe & save",
+                "showQuantity": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Citrus brightness",
+                "percent": 85,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Cocoa sweetness",
+                "percent": 78,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Silky body",
+                "percent": 70,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:education",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 14
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

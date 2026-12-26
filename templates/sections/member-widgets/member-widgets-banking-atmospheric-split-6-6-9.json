@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "slug": "member-widgets-banking-atmospheric-split-6-6-9",
+    "kind": "section",
+    "category": "member-widgets",
+    "title": "Startup Banking — Post-Login Member Blocks (split 6 6)",
+    "description": "Startup Banking inspired post-login member blocks section: atmospheric aurora surface, inline capture, 2x2 capability bento & compliance strip.",
+    "tags": [
+      "member-widgets",
+      "banking-atmospheric",
+      "split",
+      "fudge-inspired",
+      "multi-color",
+      "animated"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "bgEffect": "aurora",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectColor2": "{{color.secondary}}",
+        "bgEffectIntensity": 50,
+        "dividerBottom": "wave",
+        "dividerBottomHeight": 44,
+        "dividerBottomColor": "{{color.surface}}"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Business banking",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Banking engineered for ambitious teams",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 48,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Checking, treasury yield, corporate cards, and automated bill pay in one calm workspace."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "form",
+              "heading": "Open an account in 10 minutes",
+              "submitLabel": "Open account",
+              "design": {
+                "bgColor": "{{color.surface}}",
+                "paddingTop": 20,
+                "paddingBottom": 20,
+                "paddingLeft": 20,
+                "paddingRight": 20,
+                "borderRadius": 14,
+                "borderWidth": 1,
+                "borderColor": "{{color.border}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "bento-grid",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Treasury APY yield",
+                "percent": 88,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "title": "FDIC coverage",
+                "text": "Deposits swept across partner banks for multi-million protection."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

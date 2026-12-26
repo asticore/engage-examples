@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "slug": "speakers-hosts-fx-fintech-centered-12-9",
+    "kind": "section",
+    "category": "speakers-hosts",
+    "title": "Global FX Fintech — Speakers & Hosts (centered 12)",
+    "description": "Global FX Fintech inspired speakers & hosts section: color-block pill bento with live FX calculator & rate matrix.",
+    "tags": [
+      "speakers-hosts",
+      "fx-fintech",
+      "centered",
+      "fudge-inspired",
+      "multi-color",
+      "animated"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "dividerBottom": "curve",
+        "dividerBottomHeight": 44,
+        "dividerBottomColor": "{{color.bg}}",
+        "bgEffect": "particles",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectIntensity": 42
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "International transfers",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Money without borders",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 52,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Real mid-market exchange rate with transparent upfront fees across 40+ currencies."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Send money now",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "ff-calculation",
+              "props": {
+                "label": "Recipient gets (EUR)",
+                "value": "€918.40 · Fee $4.12"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Provider | Exchange rate | Fee\nDirect Transfer | 0.9225 | $4.12\nLegacy Bank A | 0.8910 | $24.00\nLegacy Bank B | 0.8840 | $30.00"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "slug": "blog-course-marketplace-rail-4-8-8",
+    "kind": "section",
+    "category": "blog",
+    "title": "Learning & Tutor Marketplace — Blog (rail 4 8)",
+    "description": "Learning & Tutor Marketplace inspired blog section: filterable tutor/course catalog, curriculum progress, verified ratings & booking split.",
+    "tags": [
+      "blog",
+      "course-marketplace",
+      "rail",
+      "fudge-inspired",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "dividerBottom": "wave",
+        "dividerBottomHeight": 44,
+        "dividerBottomColor": "{{color.surface}}"
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Live 1-on-1 & cohort courses",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Master practical skills with verified mentors",
+                "tag": "h1",
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 44,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "archive-filter",
+              "props": {
+                "categories": [
+                  "All",
+                  "Design",
+                  "Engineering",
+                  "Languages",
+                  "Business"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 8,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "icon": "clock",
+                "image": "img:portrait-w2",
+                "title": "Systems Design Track",
+                "text": "6-week live cohort with weekly project critiques.",
+                "linkLabel": "Explore"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 5,
+                "scale": 5,
+                "align": "left"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Completion rate",
+                "percent": 94,
+                "showPercent": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
