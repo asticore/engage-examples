@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "slug": "downloads-resources-sidebar-trio-aurora-7",
+    "kind": "section",
+    "category": "downloads-resources",
+    "title": "Downloads & Resources — sidebar trio (aurora)",
+    "description": "Responsive downloads & resources section using sidebar trio layout with multi-color tokens.",
+    "tags": [
+      "downloads-resources",
+      "split",
+      "multi-color",
+      "animated",
+      "aurora"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 68,
+        "paddingBottom": 68,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "aurora",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectColor2": "{{color.secondary}}",
+        "bgEffectIntensity": 48,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Downloads & Resources",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Downloads & Resources crafted for clarity",
+                "tag": "h3",
+                "align": "left"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Flexible downloads & resources section designed with responsive columns and multi-color tokens."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:camera",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 12
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "countdown",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "label": "Downloads & Resources",
+                "width": 100,
+                "showLine": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

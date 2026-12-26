@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "slug": "features-four-col-grid-aurora-9",
+    "kind": "section",
+    "category": "features",
+    "title": "Features — four col grid (aurora)",
+    "description": "Responsive features section using four col grid layout with multi-color tokens.",
+    "tags": [
+      "features",
+      "split",
+      "multi-color",
+      "animated",
+      "aurora"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 68,
+        "paddingBottom": 68,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "aurora",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectColor2": "{{color.secondary}}",
+        "bgEffectIntensity": 48,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Features",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Features crafted for clarity",
+                "tag": "h3",
+                "align": "center"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Flexible features section designed with responsive columns and multi-color tokens."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "icon": "sparkle",
+                "image": "img:car",
+                "title": "Features insight",
+                "text": "Clear structure that adapts across desktop and mobile.",
+                "linkLabel": "Learn more"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "label": "Features",
+                "width": 100,
+                "showLine": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "marker": "check",
+                "items": [
+                  {
+                    "text": "Fast features setup"
+                  },
+                  {
+                    "text": "Multi-color ready"
+                  },
+                  {
+                    "text": "Mobile responsive"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 4",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "title": "Features highlight",
+                "text": "Updates automatically with your selected palette."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

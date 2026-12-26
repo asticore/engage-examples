@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "slug": "schedule-agenda-three-col-grid-surface-9",
+    "kind": "section",
+    "category": "schedule-agenda",
+    "title": "Schedules & Agendas — three col grid (surface)",
+    "description": "Responsive schedules & agendas section using three col grid layout with multi-color tokens.",
+    "tags": [
+      "schedule-agenda",
+      "split",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 68,
+        "paddingBottom": 68,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Schedules & Agendas",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Schedules & Agendas crafted for clarity",
+                "tag": "h3",
+                "align": "left"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Flexible schedules & agendas section designed with responsive columns and multi-color tokens."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 62,
+                "suffix": "%",
+                "title": "Schedules & Agendas metric",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "accordion",
+              "props": {
+                "openFirst": true,
+                "items": [
+                  {
+                    "heading": "How does schedules & agendas work?",
+                    "content": "Drop the block into any layout and customize tokens."
+                  },
+                  {
+                    "heading": "Is it responsive?",
+                    "content": "Yes, stacks cleanly on mobile."
+                  }
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-ticker",
+              "props": {
+                "items": "Live preview ready\nMulti-color tokens\nResponsive layouts\nZero bloat"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

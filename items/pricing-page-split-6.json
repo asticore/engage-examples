@@ -1,0 +1,826 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "page",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 20,
+        "paddingBottom": 20,
+        "mobile": {
+          "paddingTop": 16,
+          "paddingBottom": 16
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "row"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "alignItems": "center",
+          "justify": "between",
+          "wrap": false
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {},
+              "design": {}
+            }
+          ]
+        },
+        {
+          "label": "Menu",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "bgType": "color",
+                "bgColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "inter",
+                "paddingTop": 0,
+                "paddingBottom": 0,
+                "mobile": {
+                  "paddingTop": 0,
+                  "paddingBottom": 0
+                },
+                "layout": {
+                  "display": "modal",
+                  "direction": {
+                    "desktop": "column",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 48,
+                    "mobile": 28
+                  },
+                  "contentWidth": "boxed",
+                  "boxedWidth": 1200,
+                  "alignItems": "center",
+                  "modalLabel": "Menu",
+                  "modalWidth": 420,
+                  "modalStyle": "button"
+                }
+              },
+              "columns": [
+                {
+                  "label": "Links",
+                  "width": 12,
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Home",
+                        "url": "/",
+                        "variant": "plain",
+                        "align": "left",
+                        "size": "lg"
+                      },
+                      "design": {}
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Services",
+                        "url": "/services",
+                        "variant": "plain",
+                        "align": "left",
+                        "size": "lg"
+                      },
+                      "design": {}
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "About",
+                        "url": "/about",
+                        "variant": "plain",
+                        "align": "left",
+                        "size": "lg"
+                      },
+                      "design": {}
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "button",
+                      "props": {
+                        "text": "Contact",
+                        "url": "/contact",
+                        "variant": "plain",
+                        "align": "left",
+                        "size": "lg"
+                      },
+                      "design": {}
+                    }
+                  ],
+                  "layout": {
+                    "gap": 12
+                  }
+                }
+              ]
+            }
+          ],
+          "layout": {
+            "hAlign": "end"
+          }
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Plan Card",
+          "width": 6,
+          "layout": {
+            "gap": 18
+          },
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "paddingTop": 32,
+            "paddingBottom": 32,
+            "paddingLeft": 28,
+            "paddingRight": 28,
+            "borderRadius": 12,
+            "borderWidth": 2,
+            "borderStyle": "solid",
+            "borderColor": "#4f46e5",
+            "boxShadow": "md"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Pro Workspace",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 24,
+                "fontWeight": 700,
+                "textColor": "#4f46e5"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "$39 / month",
+                "tag": "h2",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 40,
+                "fontWeight": 800
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Unlimited pages and custom domains"
+                  },
+                  {
+                    "text": "Full template and section library"
+                  },
+                  {
+                    "text": "Priority email & chat support"
+                  }
+                ],
+                "marker": "check",
+                "iconColour": "#4f46e5",
+                "gap": 10,
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Start 14-day free trial",
+                "url": "/signup?plan=pro",
+                "variant": "primary",
+                "size": "lg",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Billing FAQ",
+          "width": 6,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Billing questions",
+                "tag": "h3",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 26,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Can I switch between monthly and annual?",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontSize": 17,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Yes, switch anytime in billing settings and any remaining balance is prorated.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "#64748b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Do you offer team or agency discounts?",
+                "tag": "h5",
+                "align": "left",
+                "effect": "none"
+              },
+              "design": {
+                "fontSize": 17,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Yes, agencies managing five or more sites qualify for volume pricing.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "fontSize": 15,
+                "textColor": "#64748b"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "mobile": {
+          "paddingTop": 52,
+          "paddingBottom": 52
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 20
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1160
+        }
+      },
+      "columns": [
+        {
+          "label": "Header",
+          "width": 12,
+          "layout": {
+            "gap": 10
+          },
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Compare Tiers",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Full capability breakdown",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 38,
+                "fontWeight": 700
+              }
+            }
+          ]
+        },
+        {
+          "label": "Tier Highlights",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 20,
+                    "mobile": 14
+                  }
+                }
+              },
+              "columns": [
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#f8fafc",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": 12,
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "#0ea5e9"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Starter — $19/mo",
+                        "tag": "h4",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontWeight": 700,
+                        "textColor": "#0ea5e9"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#4f46e5",
+                    "textColor": "#ffffff",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": 12
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Growth — $49/mo",
+                        "tag": "h4",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontWeight": 700,
+                        "textColor": "#ffffff"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "width": 4,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#eef2ff",
+                    "paddingTop": 20,
+                    "paddingBottom": 20,
+                    "paddingLeft": 20,
+                    "paddingRight": 20,
+                    "borderRadius": 12,
+                    "borderWidth": 2,
+                    "borderStyle": "solid",
+                    "borderColor": "#f59e0b"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Scale — $99/mo",
+                        "tag": "h4",
+                        "align": "center",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontWeight": 700,
+                        "textColor": "#f59e0b"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Matrix Table",
+          "width": 12,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "striped": true,
+                "caption": "Plan comparison",
+                "rows": "Capability | Starter | Growth | Scale\nActive projects | 3 | Unlimited | Unlimited\nMulti-palette tokens | Included | Included | Custom presets\nTeam seats | 1 | 5 | 25\nPriority support | Email | Live chat | Dedicated SLA"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Select your plan",
+                "url": "/pricing",
+                "variant": "primary",
+                "size": "lg",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "paddingTop": 64,
+        "paddingBottom": 40,
+        "mobile": {
+          "paddingTop": 48,
+          "paddingBottom": 32
+        },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 48,
+            "mobile": 32
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 900
+        }
+      },
+      "columns": [
+        {
+          "label": "Footer",
+          "width": 12,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "width": 140,
+                "alt": ""
+              },
+              "design": {
+                "selfAlign": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "center",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "Made with care, shared with joy.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "textColor": "#64748b",
+                "fontSize": 17
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  },
+                  {
+                    "network": "youtube",
+                    "address": "https://youtube.com/"
+                  }
+                ],
+                "shape": "circle",
+                "size": 20,
+                "align": "center",
+                "mode": "follow"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "divider",
+              "props": {
+                "showLine": true,
+                "gap": 8,
+                "style": "solid",
+                "weight": 1,
+                "width": 100,
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "align": "center",
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "version": 1,
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "text",
+                            "version": 1,
+                            "text": "© 2026 Your Business. All rights reserved.",
+                            "format": 0,
+                            "style": "",
+                            "mode": "normal",
+                            "detail": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "design": {
+                "fontSize": 13,
+                "textColor": "#64748b"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "pricing-page-split-6",
+    "title": "Pricing pages page — split layout 6",
+    "category": "pricing-page",
+    "description": "Complete 4-section pricing pages page with responsive navigation header and footer.",
+    "tags": [
+      "pricing-page",
+      "split",
+      "multi-color",
+      "responsive"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "sections": [
+      "header-drawer-menu",
+      "pricing-tier-with-faq",
+      "comparison-tricolor-matrix",
+      "footer-centered-social"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

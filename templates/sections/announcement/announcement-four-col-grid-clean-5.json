@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "slug": "announcement-four-col-grid-clean-5",
+    "kind": "section",
+    "category": "announcement",
+    "title": "Announcement — four col grid (clean)",
+    "description": "Responsive announcement section using four col grid layout with multi-color tokens.",
+    "tags": [
+      "announcement",
+      "split",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 68,
+        "paddingBottom": 68,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Announcement",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Announcement crafted for clarity",
+                "tag": "h3",
+                "align": "center"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Flexible announcement section designed with responsive columns and multi-color tokens."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "image",
+                "icon": "sparkle",
+                "image": "img:pizza",
+                "title": "Announcement insight",
+                "text": "Clear structure that adapts across desktop and mobile.",
+                "linkLabel": "Learn more"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "countdown",
+              "props": {}
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "marker": "check",
+                "items": [
+                  {
+                    "text": "Fast announcement setup"
+                  },
+                  {
+                    "text": "Multi-color ready"
+                  },
+                  {
+                    "text": "Mobile responsive"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 4",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "title": "Announcement highlight",
+                "text": "Updates automatically with your selected palette."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

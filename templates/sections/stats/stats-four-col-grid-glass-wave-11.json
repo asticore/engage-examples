@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "slug": "stats-four-col-grid-glass-wave-11",
+    "kind": "section",
+    "category": "stats",
+    "title": "Stats — four col grid (glass wave)",
+    "description": "Responsive stats section using four col grid layout with multi-color tokens.",
+    "tags": [
+      "stats",
+      "split",
+      "multi-color",
+      "animated",
+      "particles",
+      "shape-divider"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 68,
+        "paddingBottom": 96,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "particles",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectColor2": "{{color.secondary}}",
+        "bgEffectIntensity": 48,
+        "dividerBottom": "wave",
+        "dividerBottomHeight": 52,
+        "dividerBottomColor": "{{color.bg}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Stats",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Stats crafted for clarity",
+                "tag": "h3",
+                "align": "center"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Flexible stats section designed with responsive columns and multi-color tokens."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 2",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:construction",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 37,
+                "suffix": "%",
+                "title": "Stats metric",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Col 3",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "countdown",
+              "props": {}
+            }
+          ]
+        },
+        {
+          "label": "Col 4",
+          "width": 3,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 4,
+                "scale": 5,
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

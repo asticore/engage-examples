@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "slug": "newsletter-centered-stack-surface-5",
+    "kind": "section",
+    "category": "newsletter",
+    "title": "Newsletter — centered stack (surface)",
+    "description": "Responsive newsletter section using centered stack layout with multi-color tokens.",
+    "tags": [
+      "newsletter",
+      "centered",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 68,
+        "paddingBottom": 68,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 920
+        }
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Newsletter",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Newsletter crafted for clarity",
+                "tag": "h2",
+                "align": "center"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Flexible newsletter section designed with responsive columns and multi-color tokens."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Learn more",
+                "variant": "primary",
+                "size": "md",
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "form",
+              "heading": "Newsletter inquiry",
+              "intro": "Complete the form below and our team will respond promptly.",
+              "submitLabel": "Continue",
+              "design": {
+                "bgColor": "{{color.surface}}",
+                "paddingTop": 20,
+                "paddingBottom": 20,
+                "paddingLeft": 20,
+                "paddingRight": 20,
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "borderColor": "{{color.border}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "star-rating",
+              "props": {
+                "rating": 5,
+                "scale": 5,
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

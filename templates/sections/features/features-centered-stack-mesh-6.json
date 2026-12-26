@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "slug": "features-centered-stack-mesh-6",
+    "kind": "section",
+    "category": "features",
+    "title": "Features — centered stack (mesh)",
+    "description": "Responsive features section using centered stack layout with multi-color tokens.",
+    "tags": [
+      "features",
+      "centered",
+      "multi-color",
+      "animated",
+      "aurora",
+      "shape-divider"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface2}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 68,
+        "paddingBottom": 96,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "bgEffect": "mesh",
+        "bgEffectColor": "{{color.primary}}",
+        "bgEffectColor2": "{{color.secondary}}",
+        "bgEffectIntensity": 48,
+        "dividerBottom": "curve",
+        "dividerBottomHeight": 52,
+        "dividerBottomColor": "{{color.bg}}",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 920
+        }
+      },
+      "columns": [
+        {
+          "label": "Col 1",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Features",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Features crafted for clarity",
+                "tag": "h2",
+                "align": "center"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Flexible features section designed with responsive columns and multi-color tokens."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Get started",
+                "variant": "primary",
+                "size": "md",
+                "align": "center"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "img:skyscraper",
+                "ratio": "4:3",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 12
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

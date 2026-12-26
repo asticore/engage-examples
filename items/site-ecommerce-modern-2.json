@@ -1,0 +1,4689 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "site-template",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderColor": "#e2e8f0",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 28,
+            "mobile": 18
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Logo",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {}
+            }
+          ]
+        },
+        {
+          "label": "Nav",
+          "width": 6,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "layout": "horizontal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "CTA",
+          "width": 3,
+          "layout": {
+            "vAlign": "middle"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Claim 7-day pass",
+                "url": "/start",
+                "variant": "primary",
+                "size": "sm",
+                "align": "right"
+              },
+              "design": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          }
+        }
+      },
+      "columns": [
+        {
+          "label": "Products",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Shop the range",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "mobile": {
+                  "fontSize": 30
+                },
+                "reveal": "fade-up",
+                "revealDelay": 1
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "loop",
+              "props": {
+                "source": "products",
+                "count": 8,
+                "orderBy": "date",
+                "order": "desc",
+                "layout": "grid",
+                "columns": 4,
+                "showImage": true,
+                "showExcerpt": false,
+                "showDate": false,
+                "emptyText": "Nothing to show yet.",
+                "loadMore": true,
+                "pagination": false,
+                "showPrice": true
+              },
+              "design": {}
+            }
+          ],
+          "layout": {
+            "gap": 32
+          }
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 96,
+        "paddingBottom": 96,
+        "mobile": {
+          "paddingTop": 56,
+          "paddingBottom": 56
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Intro and tiles",
+          "width": 12,
+          "layout": {
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Loyalty, simplified",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13,
+                "reveal": "fade-up",
+                "revealDelay": 0
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Small touches that bring people back",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 42,
+                "fontWeight": 700,
+                "lineHeight": 1.15,
+                "letterSpacing": -0.5,
+                "mobile": {
+                  "fontSize": 30
+                },
+                "reveal": "fade-up",
+                "revealDelay": 1
+              }
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 20,
+                    "mobile": 16
+                  },
+                  "alignItems": "stretch"
+                }
+              },
+              "columns": [
+                {
+                  "label": "Points that feel like a thank-you",
+                  "width": 6,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#4f46e5",
+                    "borderRadius": 12,
+                    "paddingTop": 32,
+                    "paddingBottom": 32,
+                    "paddingLeft": 32,
+                    "paddingRight": 32,
+                    "mobile": {
+                      "paddingTop": 24,
+                      "paddingBottom": 24,
+                      "paddingLeft": 24,
+                      "paddingRight": 24
+                    },
+                    "boxShadow": "sm",
+                    "reveal": "fade-up",
+                    "revealDelay": 0
+                  },
+                  "layout": {
+                    "gap": 12,
+                    "vAlign": "between"
+                  },
+                  "widthDesktop": {
+                    "value": 8,
+                    "unit": "fraction"
+                  },
+                  "widthTablet": {
+                    "value": 12,
+                    "unit": "fraction"
+                  },
+                  "widthMobile": {
+                    "value": 12,
+                    "unit": "fraction"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Rewards",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "textColor": "#f59e0b",
+                        "textTransform": "uppercase",
+                        "letterSpacing": 2,
+                        "fontWeight": 700,
+                        "fontSize": 13
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Points that feel like a thank-you",
+                        "tag": "h3",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "inter",
+                        "fontSize": 28,
+                        "fontWeight": 700,
+                        "lineHeight": 1.25,
+                        "mobile": {
+                          "fontSize": 22
+                        },
+                        "textColor": "#ffffff"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "align": "left",
+                        "content": {
+                          "root": {
+                            "type": "root",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "version": 1,
+                                    "text": "Customers earn on every visit and spend them on what they actually want.",
+                                    "format": 0,
+                                    "style": "",
+                                    "mode": "normal",
+                                    "detail": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "design": {
+                        "textColor": "#ffffff",
+                        "fontSize": 17,
+                        "lineHeight": 1.65,
+                        "opacity": 90
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Give a little joy",
+                  "width": 6,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#eef2ff",
+                    "borderRadius": 12,
+                    "paddingTop": 32,
+                    "paddingBottom": 32,
+                    "paddingLeft": 32,
+                    "paddingRight": 32,
+                    "mobile": {
+                      "paddingTop": 24,
+                      "paddingBottom": 24,
+                      "paddingLeft": 24,
+                      "paddingRight": 24
+                    },
+                    "boxShadow": "sm",
+                    "reveal": "fade-up",
+                    "revealDelay": 2
+                  },
+                  "layout": {
+                    "gap": 12,
+                    "vAlign": "between"
+                  },
+                  "widthDesktop": {
+                    "value": 4,
+                    "unit": "fraction"
+                  },
+                  "widthTablet": {
+                    "value": 12,
+                    "unit": "fraction"
+                  },
+                  "widthMobile": {
+                    "value": 12,
+                    "unit": "fraction"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Gift cards",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "textColor": "#4f46e5",
+                        "textTransform": "uppercase",
+                        "letterSpacing": 2,
+                        "fontWeight": 700,
+                        "fontSize": 13
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Give a little joy",
+                        "tag": "h3",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "inter",
+                        "fontSize": 28,
+                        "fontWeight": 700,
+                        "lineHeight": 1.25,
+                        "mobile": {
+                          "fontSize": 22
+                        },
+                        "textColor": "#0f172a"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "align": "left",
+                        "content": {
+                          "root": {
+                            "type": "root",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "version": 1,
+                                    "text": "Digital cards in under a minute.",
+                                    "format": 0,
+                                    "style": "",
+                                    "mode": "normal",
+                                    "detail": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "design": {
+                        "textColor": "#64748b",
+                        "fontSize": 17,
+                        "lineHeight": 1.65
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "columns",
+                  "direction": {
+                    "desktop": "row",
+                    "mobile": "column"
+                  },
+                  "gap": {
+                    "desktop": 20,
+                    "mobile": 16
+                  },
+                  "alignItems": "stretch"
+                }
+              },
+              "columns": [
+                {
+                  "label": "Know your regulars",
+                  "width": 6,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#f8fafc",
+                    "borderRadius": 12,
+                    "paddingTop": 32,
+                    "paddingBottom": 32,
+                    "paddingLeft": 32,
+                    "paddingRight": 32,
+                    "mobile": {
+                      "paddingTop": 24,
+                      "paddingBottom": 24,
+                      "paddingLeft": 24,
+                      "paddingRight": 24
+                    },
+                    "boxShadow": "sm",
+                    "reveal": "fade-up",
+                    "revealDelay": 0
+                  },
+                  "layout": {
+                    "gap": 12,
+                    "vAlign": "between"
+                  },
+                  "widthDesktop": {
+                    "value": 4,
+                    "unit": "fraction"
+                  },
+                  "widthTablet": {
+                    "value": 12,
+                    "unit": "fraction"
+                  },
+                  "widthMobile": {
+                    "value": 12,
+                    "unit": "fraction"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Insights",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "textColor": "#4f46e5",
+                        "textTransform": "uppercase",
+                        "letterSpacing": 2,
+                        "fontWeight": 700,
+                        "fontSize": 13
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Know your regulars",
+                        "tag": "h3",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "inter",
+                        "fontSize": 28,
+                        "fontWeight": 700,
+                        "lineHeight": 1.25,
+                        "mobile": {
+                          "fontSize": 22
+                        },
+                        "textColor": "#0f172a"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "align": "left",
+                        "content": {
+                          "root": {
+                            "type": "root",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "version": 1,
+                                    "text": "See who comes back, and when.",
+                                    "format": 0,
+                                    "style": "",
+                                    "mode": "normal",
+                                    "detail": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "design": {
+                        "textColor": "#64748b",
+                        "fontSize": 17,
+                        "lineHeight": 1.65
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Offers that send themselves",
+                  "width": 6,
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#0ea5e9",
+                    "borderRadius": 12,
+                    "paddingTop": 32,
+                    "paddingBottom": 32,
+                    "paddingLeft": 32,
+                    "paddingRight": 32,
+                    "mobile": {
+                      "paddingTop": 24,
+                      "paddingBottom": 24,
+                      "paddingLeft": 24,
+                      "paddingRight": 24
+                    },
+                    "boxShadow": "sm",
+                    "reveal": "fade-up",
+                    "revealDelay": 2
+                  },
+                  "layout": {
+                    "gap": 12,
+                    "vAlign": "between"
+                  },
+                  "widthDesktop": {
+                    "value": 8,
+                    "unit": "fraction"
+                  },
+                  "widthTablet": {
+                    "value": 12,
+                    "unit": "fraction"
+                  },
+                  "widthMobile": {
+                    "value": 12,
+                    "unit": "fraction"
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Campaigns",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "textColor": "#f59e0b",
+                        "textTransform": "uppercase",
+                        "letterSpacing": 2,
+                        "fontWeight": 700,
+                        "fontSize": 13
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Offers that send themselves",
+                        "tag": "h3",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontFamily": "inter",
+                        "fontSize": 28,
+                        "fontWeight": 700,
+                        "lineHeight": 1.25,
+                        "mobile": {
+                          "fontSize": 22
+                        },
+                        "textColor": "#ffffff"
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "align": "left",
+                        "content": {
+                          "root": {
+                            "type": "root",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "version": 1,
+                                    "text": "Birthday treats, quiet-day deals and win-back notes run on autopilot once you set them.",
+                                    "format": 0,
+                                    "style": "",
+                                    "mode": "normal",
+                                    "detail": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "design": {
+                        "textColor": "#ffffff",
+                        "fontSize": 17,
+                        "lineHeight": 1.65,
+                        "opacity": 90
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 88,
+        "paddingBottom": 88,
+        "mobile": {
+          "paddingTop": 53,
+          "paddingBottom": 53
+        },
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "column",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 40,
+            "mobile": 28
+          },
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Head",
+          "width": 12,
+          "design": {
+            "textAlign": "center"
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Customer love",
+                "tag": "h6",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "textColor": "#4f46e5",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontWeight": 700,
+                "fontSize": 13
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Trusted by teams everywhere",
+                "tag": "h2",
+                "align": "center",
+                "effect": "none"
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 40,
+                "fontWeight": 700,
+                "lineHeight": 1.12,
+                "mobile": {
+                  "fontSize": 28
+                },
+                "reveal": "fade-up"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Cards",
+          "width": 12,
+          "blocks": [
+            {
+              "blockType": "section",
+              "design": {
+                "layout": {
+                  "display": "grid",
+                  "gridColumns": 4,
+                  "gridColumnsTablet": 2,
+                  "gridColumnsMobile": 1,
+                  "gridGap": 20
+                }
+              },
+              "columns": [
+                {
+                  "label": "Q1",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#f8fafc",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "#e2e8f0"
+                  },
+                  "layout": {
+                    "gap": 12
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": {
+                          "root": {
+                            "type": "root",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "version": 1,
+                                    "text": "\"Super clean layouts.\"",
+                                    "format": 0,
+                                    "style": "",
+                                    "mode": "normal",
+                                    "detail": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Liam Patel · Brightpath",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "fontWeight": 700,
+                        "textColor": "#4f46e5"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Q2",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#f8fafc",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "#e2e8f0"
+                  },
+                  "layout": {
+                    "gap": 12
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": {
+                          "root": {
+                            "type": "root",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "version": 1,
+                                    "text": "\"Easy for clients to edit.\"",
+                                    "format": 0,
+                                    "style": "",
+                                    "mode": "normal",
+                                    "detail": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Sofia Alvarez · Verve",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "fontWeight": 700,
+                        "textColor": "#4f46e5"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Q3",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#f8fafc",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "#e2e8f0"
+                  },
+                  "layout": {
+                    "gap": 12
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": {
+                          "root": {
+                            "type": "root",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "version": 1,
+                                    "text": "\"Fastest site we have shipped.\"",
+                                    "format": 0,
+                                    "style": "",
+                                    "mode": "normal",
+                                    "detail": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Noah Brooks · Oakridge",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "fontWeight": 700,
+                        "textColor": "#4f46e5"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "label": "Q4",
+                  "design": {
+                    "bgType": "color",
+                    "bgColor": "#f8fafc",
+                    "paddingTop": 28,
+                    "paddingBottom": 28,
+                    "paddingLeft": 24,
+                    "paddingRight": 24,
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "borderStyle": "solid",
+                    "borderColor": "#e2e8f0"
+                  },
+                  "layout": {
+                    "gap": 12
+                  },
+                  "blocks": [
+                    {
+                      "blockType": "element",
+                      "elementType": "text-editor",
+                      "props": {
+                        "content": {
+                          "root": {
+                            "type": "root",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "version": 1,
+                                    "text": "\"Great dark mode support.\"",
+                                    "format": 0,
+                                    "style": "",
+                                    "mode": "normal",
+                                    "detail": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "align": "left"
+                      },
+                      "design": {
+                        "fontSize": 16,
+                        "lineHeight": 1.6
+                      }
+                    },
+                    {
+                      "blockType": "element",
+                      "elementType": "heading",
+                      "props": {
+                        "text": "Maya Chen · Kestrel",
+                        "tag": "h6",
+                        "align": "left",
+                        "effect": "none"
+                      },
+                      "design": {
+                        "fontSize": 13,
+                        "fontWeight": 700,
+                        "textColor": "#4f46e5"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "paddingTop": 40,
+        "paddingBottom": 40,
+        "mobile": {
+          "paddingTop": 32,
+          "paddingBottom": 32,
+          "textAlign": "center"
+        },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#64748b",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Site title",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-title",
+              "props": {
+                "tag": "p",
+                "showTagline": false
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 20,
+                "fontWeight": 700,
+                "textColor": "#0f172a"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Privacy",
+                    "href": "/privacy"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  },
+                  {
+                    "text": "Contact",
+                    "href": "/contact"
+                  }
+                ],
+                "marker": "none",
+                "gap": 8,
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "#64748b"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Social",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  }
+                ],
+                "shape": "plain",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "path": "/",
+      "pageType": "shop",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 18
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Logo",
+              "width": 3,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {}
+                }
+              ]
+            },
+            {
+              "label": "Nav",
+              "width": 6,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "CTA",
+              "width": 3,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Claim 7-day pass",
+                    "url": "/start",
+                    "variant": "primary",
+                    "size": "sm",
+                    "align": "right"
+                  },
+                  "design": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 96,
+            "paddingBottom": 96,
+            "mobile": {
+              "paddingTop": 56,
+              "paddingBottom": 56
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              }
+            }
+          },
+          "columns": [
+            {
+              "label": "Products",
+              "width": 12,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Shop the range",
+                    "tag": "h2",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 40,
+                    "fontWeight": 700,
+                    "lineHeight": 1.15,
+                    "mobile": {
+                      "fontSize": 30
+                    },
+                    "reveal": "fade-up",
+                    "revealDelay": 1
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "loop",
+                  "props": {
+                    "source": "products",
+                    "count": 8,
+                    "orderBy": "date",
+                    "order": "desc",
+                    "layout": "grid",
+                    "columns": 4,
+                    "showImage": true,
+                    "showExcerpt": false,
+                    "showDate": false,
+                    "emptyText": "Nothing to show yet.",
+                    "loadMore": true,
+                    "pagination": false,
+                    "showPrice": true
+                  },
+                  "design": {}
+                }
+              ],
+              "layout": {
+                "gap": 32
+              }
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 96,
+            "paddingBottom": 96,
+            "mobile": {
+              "paddingTop": 56,
+              "paddingBottom": 56
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 40,
+                "mobile": 28
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Intro and tiles",
+              "width": 12,
+              "layout": {
+                "gap": 20
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Loyalty, simplified",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#4f46e5",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13,
+                    "reveal": "fade-up",
+                    "revealDelay": 0
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Small touches that bring people back",
+                    "tag": "h2",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 42,
+                    "fontWeight": 700,
+                    "lineHeight": 1.15,
+                    "letterSpacing": -0.5,
+                    "mobile": {
+                      "fontSize": 30
+                    },
+                    "reveal": "fade-up",
+                    "revealDelay": 1
+                  }
+                },
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 20,
+                        "mobile": 16
+                      },
+                      "alignItems": "stretch"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "label": "Points that feel like a thank-you",
+                      "width": 6,
+                      "design": {
+                        "bgType": "color",
+                        "bgColor": "#4f46e5",
+                        "borderRadius": 12,
+                        "paddingTop": 32,
+                        "paddingBottom": 32,
+                        "paddingLeft": 32,
+                        "paddingRight": 32,
+                        "mobile": {
+                          "paddingTop": 24,
+                          "paddingBottom": 24,
+                          "paddingLeft": 24,
+                          "paddingRight": 24
+                        },
+                        "boxShadow": "sm",
+                        "reveal": "fade-up",
+                        "revealDelay": 0
+                      },
+                      "layout": {
+                        "gap": 12,
+                        "vAlign": "between"
+                      },
+                      "widthDesktop": {
+                        "value": 8,
+                        "unit": "fraction"
+                      },
+                      "widthTablet": {
+                        "value": 12,
+                        "unit": "fraction"
+                      },
+                      "widthMobile": {
+                        "value": 12,
+                        "unit": "fraction"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Rewards",
+                            "tag": "h6",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "textColor": "#f59e0b",
+                            "textTransform": "uppercase",
+                            "letterSpacing": 2,
+                            "fontWeight": 700,
+                            "fontSize": 13
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Points that feel like a thank-you",
+                            "tag": "h3",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontFamily": "inter",
+                            "fontSize": 28,
+                            "fontWeight": 700,
+                            "lineHeight": 1.25,
+                            "mobile": {
+                              "fontSize": 22
+                            },
+                            "textColor": "#ffffff"
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "align": "left",
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "Customers earn on every visit and spend them on what they actually want.",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "design": {
+                            "textColor": "#ffffff",
+                            "fontSize": 17,
+                            "lineHeight": 1.65,
+                            "opacity": 90
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Give a little joy",
+                      "width": 6,
+                      "design": {
+                        "bgType": "color",
+                        "bgColor": "#eef2ff",
+                        "borderRadius": 12,
+                        "paddingTop": 32,
+                        "paddingBottom": 32,
+                        "paddingLeft": 32,
+                        "paddingRight": 32,
+                        "mobile": {
+                          "paddingTop": 24,
+                          "paddingBottom": 24,
+                          "paddingLeft": 24,
+                          "paddingRight": 24
+                        },
+                        "boxShadow": "sm",
+                        "reveal": "fade-up",
+                        "revealDelay": 2
+                      },
+                      "layout": {
+                        "gap": 12,
+                        "vAlign": "between"
+                      },
+                      "widthDesktop": {
+                        "value": 4,
+                        "unit": "fraction"
+                      },
+                      "widthTablet": {
+                        "value": 12,
+                        "unit": "fraction"
+                      },
+                      "widthMobile": {
+                        "value": 12,
+                        "unit": "fraction"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Gift cards",
+                            "tag": "h6",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "textColor": "#4f46e5",
+                            "textTransform": "uppercase",
+                            "letterSpacing": 2,
+                            "fontWeight": 700,
+                            "fontSize": 13
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Give a little joy",
+                            "tag": "h3",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontFamily": "inter",
+                            "fontSize": 28,
+                            "fontWeight": 700,
+                            "lineHeight": 1.25,
+                            "mobile": {
+                              "fontSize": 22
+                            },
+                            "textColor": "#0f172a"
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "align": "left",
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "Digital cards in under a minute.",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "design": {
+                            "textColor": "#64748b",
+                            "fontSize": 17,
+                            "lineHeight": 1.65
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "columns",
+                      "direction": {
+                        "desktop": "row",
+                        "mobile": "column"
+                      },
+                      "gap": {
+                        "desktop": 20,
+                        "mobile": 16
+                      },
+                      "alignItems": "stretch"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "label": "Know your regulars",
+                      "width": 6,
+                      "design": {
+                        "bgType": "color",
+                        "bgColor": "#f8fafc",
+                        "borderRadius": 12,
+                        "paddingTop": 32,
+                        "paddingBottom": 32,
+                        "paddingLeft": 32,
+                        "paddingRight": 32,
+                        "mobile": {
+                          "paddingTop": 24,
+                          "paddingBottom": 24,
+                          "paddingLeft": 24,
+                          "paddingRight": 24
+                        },
+                        "boxShadow": "sm",
+                        "reveal": "fade-up",
+                        "revealDelay": 0
+                      },
+                      "layout": {
+                        "gap": 12,
+                        "vAlign": "between"
+                      },
+                      "widthDesktop": {
+                        "value": 4,
+                        "unit": "fraction"
+                      },
+                      "widthTablet": {
+                        "value": 12,
+                        "unit": "fraction"
+                      },
+                      "widthMobile": {
+                        "value": 12,
+                        "unit": "fraction"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Insights",
+                            "tag": "h6",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "textColor": "#4f46e5",
+                            "textTransform": "uppercase",
+                            "letterSpacing": 2,
+                            "fontWeight": 700,
+                            "fontSize": 13
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Know your regulars",
+                            "tag": "h3",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontFamily": "inter",
+                            "fontSize": 28,
+                            "fontWeight": 700,
+                            "lineHeight": 1.25,
+                            "mobile": {
+                              "fontSize": 22
+                            },
+                            "textColor": "#0f172a"
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "align": "left",
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "See who comes back, and when.",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "design": {
+                            "textColor": "#64748b",
+                            "fontSize": 17,
+                            "lineHeight": 1.65
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Offers that send themselves",
+                      "width": 6,
+                      "design": {
+                        "bgType": "color",
+                        "bgColor": "#0ea5e9",
+                        "borderRadius": 12,
+                        "paddingTop": 32,
+                        "paddingBottom": 32,
+                        "paddingLeft": 32,
+                        "paddingRight": 32,
+                        "mobile": {
+                          "paddingTop": 24,
+                          "paddingBottom": 24,
+                          "paddingLeft": 24,
+                          "paddingRight": 24
+                        },
+                        "boxShadow": "sm",
+                        "reveal": "fade-up",
+                        "revealDelay": 2
+                      },
+                      "layout": {
+                        "gap": 12,
+                        "vAlign": "between"
+                      },
+                      "widthDesktop": {
+                        "value": 8,
+                        "unit": "fraction"
+                      },
+                      "widthTablet": {
+                        "value": 12,
+                        "unit": "fraction"
+                      },
+                      "widthMobile": {
+                        "value": 12,
+                        "unit": "fraction"
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Campaigns",
+                            "tag": "h6",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "textColor": "#f59e0b",
+                            "textTransform": "uppercase",
+                            "letterSpacing": 2,
+                            "fontWeight": 700,
+                            "fontSize": 13
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Offers that send themselves",
+                            "tag": "h3",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontFamily": "inter",
+                            "fontSize": 28,
+                            "fontWeight": 700,
+                            "lineHeight": 1.25,
+                            "mobile": {
+                              "fontSize": 22
+                            },
+                            "textColor": "#ffffff"
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "align": "left",
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "Birthday treats, quiet-day deals and win-back notes run on autopilot once you set them.",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "design": {
+                            "textColor": "#ffffff",
+                            "fontSize": 17,
+                            "lineHeight": 1.65,
+                            "opacity": 90
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 88,
+            "paddingBottom": 88,
+            "mobile": {
+              "paddingTop": 53,
+              "paddingBottom": 53
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 40,
+                "mobile": 28
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Head",
+              "width": 12,
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Customer love",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#4f46e5",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Trusted by teams everywhere",
+                    "tag": "h2",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 40,
+                    "fontWeight": 700,
+                    "lineHeight": 1.12,
+                    "mobile": {
+                      "fontSize": 28
+                    },
+                    "reveal": "fade-up"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Cards",
+              "width": 12,
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "grid",
+                      "gridColumns": 4,
+                      "gridColumnsTablet": 2,
+                      "gridColumnsMobile": 1,
+                      "gridGap": 20
+                    }
+                  },
+                  "columns": [
+                    {
+                      "label": "Q1",
+                      "design": {
+                        "bgType": "color",
+                        "bgColor": "#f8fafc",
+                        "paddingTop": 28,
+                        "paddingBottom": 28,
+                        "paddingLeft": 24,
+                        "paddingRight": 24,
+                        "borderRadius": 12,
+                        "borderWidth": 1,
+                        "borderStyle": "solid",
+                        "borderColor": "#e2e8f0"
+                      },
+                      "layout": {
+                        "gap": 12
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "\"Super clean layouts.\"",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "align": "left"
+                          },
+                          "design": {
+                            "fontSize": 16,
+                            "lineHeight": 1.6
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Liam Patel · Brightpath",
+                            "tag": "h6",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontSize": 13,
+                            "fontWeight": 700,
+                            "textColor": "#4f46e5"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Q2",
+                      "design": {
+                        "bgType": "color",
+                        "bgColor": "#f8fafc",
+                        "paddingTop": 28,
+                        "paddingBottom": 28,
+                        "paddingLeft": 24,
+                        "paddingRight": 24,
+                        "borderRadius": 12,
+                        "borderWidth": 1,
+                        "borderStyle": "solid",
+                        "borderColor": "#e2e8f0"
+                      },
+                      "layout": {
+                        "gap": 12
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "\"Easy for clients to edit.\"",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "align": "left"
+                          },
+                          "design": {
+                            "fontSize": 16,
+                            "lineHeight": 1.6
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Sofia Alvarez · Verve",
+                            "tag": "h6",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontSize": 13,
+                            "fontWeight": 700,
+                            "textColor": "#4f46e5"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Q3",
+                      "design": {
+                        "bgType": "color",
+                        "bgColor": "#f8fafc",
+                        "paddingTop": 28,
+                        "paddingBottom": 28,
+                        "paddingLeft": 24,
+                        "paddingRight": 24,
+                        "borderRadius": 12,
+                        "borderWidth": 1,
+                        "borderStyle": "solid",
+                        "borderColor": "#e2e8f0"
+                      },
+                      "layout": {
+                        "gap": 12
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "\"Fastest site we have shipped.\"",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "align": "left"
+                          },
+                          "design": {
+                            "fontSize": 16,
+                            "lineHeight": 1.6
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Noah Brooks · Oakridge",
+                            "tag": "h6",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontSize": 13,
+                            "fontWeight": 700,
+                            "textColor": "#4f46e5"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Q4",
+                      "design": {
+                        "bgType": "color",
+                        "bgColor": "#f8fafc",
+                        "paddingTop": 28,
+                        "paddingBottom": 28,
+                        "paddingLeft": 24,
+                        "paddingRight": 24,
+                        "borderRadius": 12,
+                        "borderWidth": 1,
+                        "borderStyle": "solid",
+                        "borderColor": "#e2e8f0"
+                      },
+                      "layout": {
+                        "gap": 12
+                      },
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "\"Great dark mode support.\"",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "align": "left"
+                          },
+                          "design": {
+                            "fontSize": 16,
+                            "lineHeight": 1.6
+                          }
+                        },
+                        {
+                          "blockType": "element",
+                          "elementType": "heading",
+                          "props": {
+                            "text": "Maya Chen · Kestrel",
+                            "tag": "h6",
+                            "align": "left",
+                            "effect": "none"
+                          },
+                          "design": {
+                            "fontSize": 13,
+                            "fontWeight": 700,
+                            "textColor": "#4f46e5"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "mobile": {
+              "paddingTop": 32,
+              "paddingBottom": 32,
+              "textAlign": "center"
+            },
+            "fontFamily": "inter",
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#64748b",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200,
+              "justify": "between"
+            }
+          },
+          "columns": [
+            {
+              "label": "Site title",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-title",
+                  "props": {
+                    "tag": "p",
+                    "showTagline": false
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 20,
+                    "fontWeight": 700,
+                    "textColor": "#0f172a"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Links",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 8,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontSize": 14,
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Social",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "facebook",
+                        "address": "https://facebook.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      }
+                    ],
+                    "shape": "plain",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shop",
+      "title": "Shop",
+      "path": "/shop",
+      "pageType": "shop",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 18
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Logo",
+              "width": 3,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {}
+                }
+              ]
+            },
+            {
+              "label": "Nav",
+              "width": 6,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "CTA",
+              "width": 3,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Claim 7-day pass",
+                    "url": "/start",
+                    "variant": "primary",
+                    "size": "sm",
+                    "align": "right"
+                  },
+                  "design": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 96,
+            "paddingBottom": 96,
+            "mobile": {
+              "paddingTop": 56,
+              "paddingBottom": 56
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 48,
+                "mobile": 32
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1160
+            }
+          },
+          "columns": [
+            {
+              "label": "Product Image",
+              "width": 6,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "image",
+                  "props": {
+                    "image": {
+                      "url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200&q=80&auto=format&fit=crop",
+                      "alt": "Studio wireless headphones"
+                    },
+                    "alt": "Studio wireless headphones",
+                    "ratio": "4:3",
+                    "fit": "cover",
+                    "width": 100,
+                    "align": "center"
+                  },
+                  "design": {
+                    "borderRadius": 12,
+                    "boxShadow": "lg",
+                    "reveal": "zoom",
+                    "pointerFx": "tilt",
+                    "pointerFxStrength": 15
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Product Details",
+              "width": 6,
+              "layout": {
+                "gap": 16,
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Bestseller",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#4f46e5",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Studio Wireless Headphones",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 38,
+                    "fontWeight": 700,
+                    "lineHeight": 1.12,
+                    "mobile": {
+                      "fontSize": 28
+                    },
+                    "reveal": "fade-up"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "$249.00",
+                    "tag": "h3",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 26,
+                    "fontWeight": 700,
+                    "textColor": "#4f46e5"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "Balanced acoustic tuning, active noise cancellation, and 40-hour battery life in a lightweight aluminum frame.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 16,
+                    "textColor": "#64748b",
+                    "lineHeight": 1.65
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "40-hour battery with fast USB-C charging"
+                      },
+                      {
+                        "text": "Memory foam ear cushions for all-day comfort"
+                      },
+                      {
+                        "text": "Free express shipping & 30-day returns"
+                      }
+                    ],
+                    "marker": "check",
+                    "iconColour": "#4f46e5",
+                    "gap": 8,
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Add to bag",
+                    "url": "/shop/headphones",
+                    "variant": "primary",
+                    "size": "lg",
+                    "align": "left"
+                  },
+                  "design": {
+                    "pointerFx": "magnetic"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 56,
+            "paddingBottom": 56,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 40,
+              "paddingBottom": 40
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 18
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Scrolling Highlights",
+              "width": 12,
+              "design": {
+                "bgType": "color",
+                "bgColor": "#4f46e5",
+                "textColor": "#ffffff",
+                "borderRadius": 12,
+                "paddingTop": 12,
+                "paddingBottom": 12,
+                "paddingLeft": 20,
+                "paddingRight": 20
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "text-ticker",
+                  "props": {
+                    "items": "Trusted by 4,200+ product teams\n99.99% global uptime SLA\nSOC 2 Type II verified\nRated 4.9/5 across customer reviews\n24/7 engineering support",
+                    "speed": 28,
+                    "direction": "left",
+                    "pauseOnHover": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Partner Caption",
+              "width": 12,
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Powering high-velocity teams across every region",
+                    "tag": "h6",
+                    "align": "center",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#f59e0b",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 12
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Logo Strip",
+              "width": 12,
+              "design": {
+                "bgType": "color",
+                "bgColor": "#ffffff",
+                "borderRadius": 12,
+                "borderWidth": 2,
+                "borderStyle": "solid",
+                "borderColor": "#0ea5e9",
+                "paddingTop": 28,
+                "paddingBottom": 28,
+                "paddingLeft": 24,
+                "paddingRight": 24,
+                "reveal": "fade-up"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "logo-strip",
+                  "props": {
+                    "items": [
+                      {
+                        "alt": "NORTHSTAR"
+                      },
+                      {
+                        "alt": "VERIDIAN"
+                      },
+                      {
+                        "alt": "ALDER & CO"
+                      },
+                      {
+                        "alt": "KINETIC LABS"
+                      },
+                      {
+                        "alt": "BRAMBLE"
+                      },
+                      {
+                        "alt": "CRESTLINE"
+                      }
+                    ],
+                    "height": 36,
+                    "grayscale": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "mobile": {
+              "paddingTop": 32,
+              "paddingBottom": 32,
+              "textAlign": "center"
+            },
+            "fontFamily": "inter",
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#64748b",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200,
+              "justify": "between"
+            }
+          },
+          "columns": [
+            {
+              "label": "Site title",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-title",
+                  "props": {
+                    "tag": "p",
+                    "showTagline": false
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 20,
+                    "fontWeight": 700,
+                    "textColor": "#0f172a"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Links",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 8,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontSize": 14,
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Social",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "facebook",
+                        "address": "https://facebook.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      }
+                    ],
+                    "shape": "plain",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "product",
+      "title": "Product",
+      "path": "/product",
+      "pageType": "product-page",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 18
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Logo",
+              "width": 3,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {}
+                }
+              ]
+            },
+            {
+              "label": "Nav",
+              "width": 6,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "CTA",
+              "width": 3,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Claim 7-day pass",
+                    "url": "/start",
+                    "variant": "primary",
+                    "size": "sm",
+                    "align": "right"
+                  },
+                  "design": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 88,
+            "paddingBottom": 88,
+            "mobile": {
+              "paddingTop": 53,
+              "paddingBottom": 53
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 40,
+                "mobile": 28
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Head",
+              "width": 12,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Shop",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#4f46e5",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Featured collection",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 40,
+                    "fontWeight": 700,
+                    "lineHeight": 1.12,
+                    "mobile": {
+                      "fontSize": 28
+                    },
+                    "reveal": "fade-up"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Products",
+              "width": 12,
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "grid",
+                      "gridColumns": 3,
+                      "gridColumnsTablet": 2,
+                      "gridColumnsMobile": 1,
+                      "gridGap": 20
+                    }
+                  },
+                  "columns": [
+                    {
+                      "label": "Apparel & Outerwear",
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80&auto=format&fit=crop",
+                            "imageRatio": "4:3",
+                            "imageFit": "cover",
+                            "title": "Apparel & Outerwear",
+                            "titleTag": "h4",
+                            "text": "In stock · Free shipping over $75.",
+                            "link": {
+                              "url": "/shop"
+                            },
+                            "linkLabel": "View item",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "#f8fafc",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Footwear",
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80&auto=format&fit=crop",
+                            "imageRatio": "4:3",
+                            "imageFit": "cover",
+                            "title": "Footwear",
+                            "titleTag": "h4",
+                            "text": "In stock · Free shipping over $75.",
+                            "link": {
+                              "url": "/shop"
+                            },
+                            "linkLabel": "View item",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "#f8fafc",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Everyday Accessories",
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80&auto=format&fit=crop",
+                            "imageRatio": "4:3",
+                            "imageFit": "cover",
+                            "title": "Everyday Accessories",
+                            "titleTag": "h4",
+                            "text": "In stock · Free shipping over $75.",
+                            "link": {
+                              "url": "/shop"
+                            },
+                            "linkLabel": "View item",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "#f8fafc",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 80,
+            "paddingBottom": 80,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 18
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1080
+            }
+          },
+          "columns": [
+            {
+              "label": "Header",
+              "width": 12,
+              "layout": {
+                "gap": 10
+              },
+              "design": {
+                "textAlign": "center"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Plan breakdown",
+                    "tag": "h6",
+                    "align": "center"
+                  },
+                  "design": {
+                    "textColor": "#f59e0b",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Compare every capability",
+                    "tag": "h2",
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontSize": 34,
+                    "fontWeight": 800
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "tabs",
+                  "props": {
+                    "items": [
+                      {
+                        "title": "Core Builder",
+                        "content": "Includes visual section composer, responsive breakpoints, and multi-color palette overrides."
+                      },
+                      {
+                        "title": "Performance",
+                        "content": "Static-first output with zero heavy runtime dependencies and instant asset caching."
+                      },
+                      {
+                        "title": "Security",
+                        "content": "Role-based permissions, audit logs, and automated backups on Team plans."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "headerRow": true,
+                    "rows": "Capability | Starter | Pro | Team\nProjects | 3 | Unlimited | Unlimited\nCustom Palettes | Included | Included | Included\nTeam Seats | 1 | 3 | 10+"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 96,
+            "paddingBottom": 96,
+            "mobile": {
+              "paddingTop": 56,
+              "paddingBottom": 56
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 48,
+                "mobile": 32
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Intro",
+              "width": 4,
+              "layout": {
+                "gap": 16,
+                "vAlign": "top"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Support",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#4f46e5",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Common questions before you start",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 38,
+                    "fontWeight": 700,
+                    "lineHeight": 1.12,
+                    "mobile": {
+                      "fontSize": 28
+                    },
+                    "reveal": "fade-up"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "Still deciding or need help migrating an existing site? Send us a quick note and we will reply today.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#64748b",
+                    "fontSize": 16,
+                    "lineHeight": 1.65,
+                    "reveal": "fade-up",
+                    "revealDelay": 2
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Ask our team",
+                    "url": "/contact",
+                    "variant": "secondary",
+                    "size": "md",
+                    "align": "left"
+                  },
+                  "design": {
+                    "reveal": "fade-up",
+                    "revealDelay": 3
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Questions",
+              "width": 8,
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "reveal": "fade-up",
+                    "revealDelay": 2,
+                    "layout": {
+                      "display": "accordion",
+                      "tabsColor": "#4f46e5"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "label": "Can I use my own domain name?",
+                      "width": 12,
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "Yes. Connect any custom domain in your site settings and SSL certificates are issued automatically.",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "align": "left"
+                          },
+                          "design": {
+                            "textColor": "#64748b",
+                            "fontSize": 16,
+                            "lineHeight": 1.65
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Do sections adapt to my brand colours?",
+                      "width": 12,
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "Every section uses your site theme tokens, so colours, fonts, and corner radii update everywhere at once.",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "align": "left"
+                          },
+                          "design": {
+                            "textColor": "#64748b",
+                            "fontSize": 16,
+                            "lineHeight": 1.65
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Can I invite teammates or clients?",
+                      "width": 12,
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "Yes. Add editors or reviewers with role-based permissions on any Growth or Studio plan.",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "align": "left"
+                          },
+                          "design": {
+                            "textColor": "#64748b",
+                            "fontSize": 16,
+                            "lineHeight": 1.65
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "What happens if I cancel?",
+                      "width": 12,
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "You keep access through the end of your billing period and can export your content anytime.",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "align": "left"
+                          },
+                          "design": {
+                            "textColor": "#64748b",
+                            "fontSize": 16,
+                            "lineHeight": 1.65
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Do you offer annual discounts?",
+                      "width": 12,
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "text-editor",
+                          "props": {
+                            "content": {
+                              "root": {
+                                "type": "root",
+                                "version": 1,
+                                "direction": "ltr",
+                                "format": "",
+                                "indent": 0,
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "version": 1,
+                                    "direction": "ltr",
+                                    "format": "",
+                                    "indent": 0,
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "version": 1,
+                                        "text": "Annual billing saves two months compared to paying month by month.",
+                                        "format": 0,
+                                        "style": "",
+                                        "mode": "normal",
+                                        "detail": 0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "align": "left"
+                          },
+                          "design": {
+                            "textColor": "#64748b",
+                            "fontSize": 16,
+                            "lineHeight": 1.65
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "mobile": {
+              "paddingTop": 32,
+              "paddingBottom": 32,
+              "textAlign": "center"
+            },
+            "fontFamily": "inter",
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#64748b",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200,
+              "justify": "between"
+            }
+          },
+          "columns": [
+            {
+              "label": "Site title",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-title",
+                  "props": {
+                    "tag": "p",
+                    "showTagline": false
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 20,
+                    "fontWeight": 700,
+                    "textColor": "#0f172a"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Links",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 8,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontSize": 14,
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Social",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "facebook",
+                        "address": "https://facebook.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      }
+                    ],
+                    "shape": "plain",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cart",
+      "title": "Cart",
+      "path": "/cart",
+      "pageType": "cart",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 16,
+            "paddingBottom": 16,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "borderWidth": 1,
+            "borderStyle": "solid",
+            "borderColor": "#e2e8f0",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 28,
+                "mobile": 18
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Logo",
+              "width": 3,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {}
+                }
+              ]
+            },
+            {
+              "label": "Nav",
+              "width": 6,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "layout": "horizontal"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "CTA",
+              "width": 3,
+              "layout": {
+                "vAlign": "middle"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Claim 7-day pass",
+                    "url": "/start",
+                    "variant": "primary",
+                    "size": "sm",
+                    "align": "right"
+                  },
+                  "design": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 88,
+            "paddingBottom": 88,
+            "mobile": {
+              "paddingTop": 53,
+              "paddingBottom": 53
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "column",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 40,
+                "mobile": 28
+              },
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Head",
+              "width": 12,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Shop",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#4f46e5",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Featured collection",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 40,
+                    "fontWeight": 700,
+                    "lineHeight": 1.12,
+                    "mobile": {
+                      "fontSize": 28
+                    },
+                    "reveal": "fade-up"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Products",
+              "width": 12,
+              "blocks": [
+                {
+                  "blockType": "section",
+                  "design": {
+                    "layout": {
+                      "display": "grid",
+                      "gridColumns": 4,
+                      "gridColumnsTablet": 2,
+                      "gridColumnsMobile": 1,
+                      "gridGap": 20
+                    }
+                  },
+                  "columns": [
+                    {
+                      "label": "Minimalist Watch · $189",
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80&auto=format&fit=crop",
+                            "imageRatio": "4:3",
+                            "imageFit": "cover",
+                            "title": "Minimalist Watch · $189",
+                            "titleTag": "h4",
+                            "text": "In stock · Free shipping over $75.",
+                            "link": {
+                              "url": "/shop"
+                            },
+                            "linkLabel": "View item",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "#f8fafc",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Studio Headphones · $249",
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80&auto=format&fit=crop",
+                            "imageRatio": "4:3",
+                            "imageFit": "cover",
+                            "title": "Studio Headphones · $249",
+                            "titleTag": "h4",
+                            "text": "In stock · Free shipping over $75.",
+                            "link": {
+                              "url": "/shop"
+                            },
+                            "linkLabel": "View item",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "#f8fafc",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Everyday Runner · $145",
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80&auto=format&fit=crop",
+                            "imageRatio": "4:3",
+                            "imageFit": "cover",
+                            "title": "Everyday Runner · $145",
+                            "titleTag": "h4",
+                            "text": "In stock · Free shipping over $75.",
+                            "link": {
+                              "url": "/shop"
+                            },
+                            "linkLabel": "View item",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "#f8fafc",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Compact Camera · $599",
+                      "blocks": [
+                        {
+                          "blockType": "element",
+                          "elementType": "card",
+                          "props": {
+                            "media": "image",
+                            "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=80&auto=format&fit=crop",
+                            "imageRatio": "4:3",
+                            "imageFit": "cover",
+                            "title": "Compact Camera · $599",
+                            "titleTag": "h4",
+                            "text": "In stock · Free shipping over $75.",
+                            "link": {
+                              "url": "/shop"
+                            },
+                            "linkLabel": "View item",
+                            "layout": "top",
+                            "align": "left",
+                            "bgColour": "#f8fafc",
+                            "borderRadius": 12,
+                            "shadow": "sm",
+                            "hoverEffect": "lift"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 88,
+            "paddingBottom": 88,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "mobile": {
+              "paddingTop": 52,
+              "paddingBottom": 52
+            },
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 20
+              },
+              "alignItems": "stretch",
+              "contentWidth": "boxed",
+              "boxedWidth": 1160
+            }
+          },
+          "columns": [
+            {
+              "label": "Primary Action Panel",
+              "width": 8,
+              "layout": {
+                "gap": 18,
+                "vAlign": "middle"
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "#4f46e5",
+                "textColor": "#ffffff",
+                "paddingTop": 40,
+                "paddingBottom": 40,
+                "paddingLeft": 36,
+                "paddingRight": 36,
+                "borderRadius": 12,
+                "boxShadow": "md"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Ready to switch?",
+                    "tag": "h6",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "textColor": "#f59e0b",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontWeight": 700,
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Move your team over in a single afternoon",
+                    "tag": "h2",
+                    "align": "left",
+                    "effect": "none"
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 34,
+                    "fontWeight": 800,
+                    "textColor": "#ffffff"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Guided migration checklist"
+                      },
+                      {
+                        "text": "14-day full workspace trial"
+                      }
+                    ],
+                    "marker": "check",
+                    "iconColour": "#f59e0b",
+                    "gap": 8
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Start free trial",
+                    "url": "/signup",
+                    "variant": "secondary",
+                    "size": "lg",
+                    "align": "left"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Secondary Stat Panel",
+              "width": 4,
+              "layout": {
+                "gap": 16,
+                "vAlign": "center"
+              },
+              "design": {
+                "bgType": "color",
+                "bgColor": "#f8fafc",
+                "paddingTop": 36,
+                "paddingBottom": 36,
+                "paddingLeft": 32,
+                "paddingRight": 32,
+                "borderRadius": 12,
+                "borderWidth": 2,
+                "borderStyle": "solid",
+                "borderColor": "#0ea5e9"
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "counter",
+                  "props": {
+                    "number": 15,
+                    "suffix": " min",
+                    "title": "Average onboarding setup",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#0ea5e9"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "version": 1,
+                        "direction": "ltr",
+                        "format": "",
+                        "indent": 0,
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "version": 1,
+                            "direction": "ltr",
+                            "format": "",
+                            "indent": 0,
+                            "children": [
+                              {
+                                "type": "text",
+                                "version": 1,
+                                "text": "Includes live template previews, palette switching, and team permissions out of the box.",
+                                "format": 0,
+                                "style": "",
+                                "mode": "normal",
+                                "detail": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "fontSize": 15,
+                    "textColor": "#64748b"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "button",
+                  "props": {
+                    "text": "Talk to sales",
+                    "url": "/contact",
+                    "variant": "primary",
+                    "size": "md",
+                    "align": "left"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "mobile": {
+              "paddingTop": 32,
+              "paddingBottom": 32,
+              "textAlign": "center"
+            },
+            "fontFamily": "inter",
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#64748b",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200,
+              "justify": "between"
+            }
+          },
+          "columns": [
+            {
+              "label": "Site title",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-title",
+                  "props": {
+                    "tag": "p",
+                    "showTagline": false
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 20,
+                    "fontWeight": 700,
+                    "textColor": "#0f172a"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Links",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 8,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontSize": 14,
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Social",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "facebook",
+                        "address": "https://facebook.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      }
+                    ],
+                    "shape": "plain",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "site-ecommerce-modern-2",
+    "title": "Ecommerce & store websites — modern website (4 pages)",
+    "category": "ecommerce-site",
+    "description": "Complete 4-page ecommerce & store websites website with explicit CMS pageType metadata, responsive navigation header, and footer.",
+    "tags": [
+      "ecommerce-site",
+      "multi-page",
+      "modern",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "siteKind": "ecommerce-site",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "sections": [
+      "header",
+      "commerce-products-load-more",
+      "features-bento-cards",
+      "testimonials-four-grid",
+      "footer-minimal",
+      "header",
+      "commerce-products-load-more",
+      "features-bento-cards",
+      "testimonials-four-grid",
+      "footer-minimal",
+      "header",
+      "commerce-product-featured",
+      "logos-animated-ticker-band",
+      "footer-minimal",
+      "header",
+      "commerce-category-cards",
+      "comparison-tabbed-specs",
+      "faq-split-intro",
+      "footer-minimal",
+      "header",
+      "commerce-four-col-grid",
+      "cta-duotone-split-card",
+      "footer-minimal"
+    ],
+    "images": [
+      {
+        "id": "camera",
+        "url": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "fashion",
+        "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "headphones",
+        "url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "shoe",
+        "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      },
+      {
+        "id": "watch",
+        "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

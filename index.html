@@ -626,14 +626,14 @@
       iframe.style.height = `${Math.max(750, Math.round(h / scale))}px`;
     }
 
-    async function renderCardLivePreview(card, gen) {
-      if (gen !== state.renderGen || !needsLivePreview() || !card.isConnected) return;
+    async function renderCardLivePreview(card, gen, force = false) {
+      if (gen !== state.renderGen || (!force && !needsLivePreview()) || !card.isConnected) return;
       const item = card._active;
       const wrap = card.querySelector('.tpl-preview-wrap');
       if (!item || !wrap) return;
       try {
         const [{ data }, styles] = await Promise.all([fetchItemJson(item.file), ensureStyles()]);
-        if (gen !== state.renderGen || !needsLivePreview() || !card.isConnected || card._active !== item) return;
+        if (gen !== state.renderGen || (!force && !needsLivePreview()) || !card.isConnected || card._active !== item) return;
         const adaptedData = applyHeaderOverrides(data, item);
         if (typeof window.renderLiveTemplate !== 'function') return;
         let iframe = wrap.querySelector('.tpl-card-live');
@@ -712,6 +712,10 @@
         `;
         const img = card.querySelector('.tpl-preview-wrap img');
         setPreviewImg(img, item, adapted.title);
+        img.addEventListener('error', () => {
+          img.style.visibility = 'hidden';
+          renderCardLivePreview(card, gen, true);
+        }, { once: true });
         card.querySelector('.card-title').textContent = adapted.title;
         card.querySelector('.tpl-desc').textContent = adapted.description;
         card.querySelector('.tpl-inspect-btn').addEventListener('click', () => openModal(card._active));
