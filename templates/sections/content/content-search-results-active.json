@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "slug": "content-search-results-active",
+    "kind": "section",
+    "category": "content",
+    "title": "Active search results view with facet filters",
+    "description": "Search-active application state displaying query bar, active facet pills, result table, and pagination.",
+    "tags": [
+      "content",
+      "search-results",
+      "filter",
+      "application"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Results",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Search · 24 matches",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "archive-filter",
+              "props": {
+                "categories": [
+                  "All (24)",
+                  "Pages (9)",
+                  "Sections (12)",
+                  "Docs (3)"
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Result | Type | Updated\nHero oversized display | Section | Today\nAPI reference split | Docs | 2d ago\nCRM pipeline dashboard | Page | 5d ago"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "pagination",
+              "props": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "slug": "content-data-table-workspace",
+    "kind": "section",
+    "category": "content",
+    "title": "Filterable data table workspace with toolbar",
+    "description": "Application data view with search box, active filter pills, dense data table, and pagination.",
+    "tags": [
+      "content",
+      "data-table",
+      "application",
+      "filter"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Workspace",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Data View",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Customer Accounts",
+                "tag": "h3",
+                "align": "left"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "archive-filter",
+              "props": {
+                "categories": [
+                  "All",
+                  "Active",
+                  "Enterprise",
+                  "Trial",
+                  "Past Due"
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Account | Plan | MRR | Status\nNorthstar Labs | Enterprise | $4,200 | Active\nHelios Studio | Pro | $890 | Active\nCinder Cloud | Trial | $0 | Onboarding\nAtlas Retail | Enterprise | $6,500 | Active"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "pagination",
+              "props": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

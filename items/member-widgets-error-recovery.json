@@ -1,0 +1,114 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Error",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Connection error",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Unable to load latest records",
+                "tag": "h3",
+                "align": "center"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "title": "HTTP 503",
+                "text": "Upstream service timed out. Your local changes are safely cached."
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "button",
+              "props": {
+                "text": "Retry connection",
+                "variant": "primary",
+                "size": "md",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "member-widgets-error-recovery",
+    "title": "Interaction state: error recovery panel",
+    "category": "member-widgets",
+    "description": "Application error state section with clear diagnostic notice, retry CTA, and support link.",
+    "tags": [
+      "member-widgets",
+      "error-state",
+      "application",
+      "feedback"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#eef2ff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Loading",
+          "width": 12,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "title": "Syncing workspace data",
+                "text": "Fetching latest analytics and records. This takes a few seconds."
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Loading records",
+                "percent": 68,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Indexing search",
+                "percent": 84,
+                "showPercent": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "member-widgets-loading-skeleton",
+    "title": "Interaction state: loading and syncing banner",
+    "category": "member-widgets",
+    "description": "Clean loading/sync state card with progress indicator and status alert for application views.",
+    "tags": [
+      "member-widgets",
+      "loading-state",
+      "application",
+      "feedback"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

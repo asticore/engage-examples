@@ -1,0 +1,138 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Preview",
+          "width": 6,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Component · Card",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "sparkle",
+                "title": "Tokenized Card",
+                "text": "Adapts automatically to light, dark, and multi-color themes.",
+                "linkLabel": "Explore"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Prop | Type | Default\nmedia | icon / image | icon\nshadow | sm / md / lg | md"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Code",
+          "width": 6,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Usage",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": "<article class=\"card\">\n  <h3>Tokenized Card</h3>\n  <p>Adapts to active palette.</p>\n</article>",
+                "language": "html"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "content-component-docs-block",
+    "title": "Component docs with preview, props table, and code",
+    "category": "content",
+    "description": "Interactive component documentation block pairing live preview card, props table, and copyable code snippet.",
+    "tags": [
+      "content",
+      "documentation",
+      "code",
+      "developer-docs"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

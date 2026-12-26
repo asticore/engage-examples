@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "slug": "pricing-compact-card-grid",
+    "kind": "section",
+    "category": "pricing",
+    "title": "Compact pricing card grid with billing switcher",
+    "description": "Dense four-tier compact pricing layout with monthly/annual content switcher and highlight badge.",
+    "tags": [
+      "pricing",
+      "compact",
+      "switcher",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Top",
+          "width": 12,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Transparent pricing",
+                "tag": "h6",
+                "align": "center"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Compact plans for every stage",
+                "tag": "h2",
+                "align": "center"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "content-switcher",
+              "props": {
+                "leftLabel": "Monthly",
+                "rightLabel": "Annual (Save 20%)",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 12,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Free",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "bolt",
+                "title": "Free · $0",
+                "text": "Core components, 1 workspace, community support.",
+                "linkLabel": "Explore"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Starter",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "shield",
+                "title": "Starter · $19",
+                "text": "Unlimited sections, custom palettes, email support.",
+                "linkLabel": "Explore"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Pro",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "sparkle",
+                "title": "Pro · $49",
+                "text": "Full websites, CMS export, priority support.",
+                "linkLabel": "Explore"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Scale",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "star",
+                "title": "Scale · $129",
+                "text": "Unlimited seats, SSO, dedicated SLA.",
+                "linkLabel": "Explore"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

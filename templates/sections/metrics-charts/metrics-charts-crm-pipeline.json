@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "slug": "metrics-charts-crm-pipeline",
+    "kind": "section",
+    "category": "metrics-charts",
+    "title": "CRM dashboard with KPI cards and revenue chart",
+    "description": "CRM analytics overview pairing four KPI tiles, revenue bar chart, and active deal pipeline table.",
+    "tags": [
+      "metrics-charts",
+      "crm",
+      "dashboard",
+      "charts",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "KPI 1",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 482,
+                "suffix": "k",
+                "title": "Pipeline value",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "KPI 2",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 38,
+                "suffix": "%",
+                "title": "Win rate",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "KPI 3",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 142,
+                "suffix": "",
+                "title": "Active deals",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "label": "KPI 4",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "counter",
+              "props": {
+                "number": 14,
+                "suffix": "d",
+                "title": "Avg cycle",
+                "align": "center"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.bg}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 16,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Chart",
+          "width": 6,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Revenue trend",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "chart",
+              "props": {}
+            }
+          ]
+        },
+        {
+          "label": "Deals",
+          "width": 6,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Top opportunities",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Company | Stage | Value\nVertex Corp | Proposal | $48k\nLooma Inc | Negotiation | $32k\nKite Systems | Discovery | $19k"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

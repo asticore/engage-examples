@@ -1,0 +1,122 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "borderWidth": 1,
+        "borderColor": "#e2e8f0"
+      },
+      "columns": [
+        {
+          "label": "Drawer",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "drawer": "left-partial",
+                "triggerLabel": "☰",
+                "triggerAria": "Open sidebar navigation",
+                "showInline": false,
+                "drawerTitle": "Workspace",
+                "menuItems": [
+                  {
+                    "label": "Dashboard"
+                  },
+                  {
+                    "label": "Projects",
+                    "children": [
+                      "Active",
+                      "Archived"
+                    ]
+                  },
+                  {
+                    "label": "Analytics"
+                  },
+                  {
+                    "label": "Settings"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Logo",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "text": "Console"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Search",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "header-top-side-app-shell",
+    "title": "Application header with search and side drawer",
+    "category": "header",
+    "description": "Top + side navigation shell pairing compact brand logo, global search input, and left off-canvas sidebar drawer.",
+    "tags": [
+      "header",
+      "app-shell",
+      "off-canvas",
+      "search"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}

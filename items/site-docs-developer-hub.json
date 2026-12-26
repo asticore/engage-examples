@@ -1,0 +1,1819 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "site-template",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 14,
+        "paddingBottom": 14,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        },
+        "borderWidth": 1,
+        "borderColor": "#e2e8f0"
+      },
+      "columns": [
+        {
+          "label": "Drawer",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "nav-menu",
+              "props": {
+                "drawer": "left-partial",
+                "triggerLabel": "☰",
+                "triggerAria": "Open sidebar navigation",
+                "showInline": false,
+                "drawerTitle": "Workspace",
+                "menuItems": [
+                  {
+                    "label": "Dashboard"
+                  },
+                  {
+                    "label": "Projects",
+                    "children": [
+                      "Active",
+                      "Archived"
+                    ]
+                  },
+                  {
+                    "label": "Analytics"
+                  },
+                  {
+                    "label": "Settings"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Logo",
+          "width": 3,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-logo",
+              "props": {
+                "text": "Console"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Search",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "search-box",
+              "props": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Article",
+          "width": 8,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Guide · 6 min read",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Building scalable design systems with semantic tokens",
+                "tag": "h2",
+                "align": "left"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Semantic tokens decouple visual themes from structural markup so teams can ship light, dark, and multi-color modes without duplicating layouts."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#64748b"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "image",
+              "props": {
+                "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80&auto=format&fit=crop",
+                "ratio": "16:9",
+                "fit": "cover",
+                "width": 100
+              },
+              "design": {
+                "borderRadius": 12
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Start with surface, text, border, primary, and accent roles before layering motion and surface effects."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#64748b"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Right Rail",
+          "width": 4,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "toc",
+              "props": {
+                "title": "On this page",
+                "items": [
+                  "Why semantic tokens",
+                  "Surface hierarchy",
+                  "Multi-color accents",
+                  "Migration checklist"
+                ]
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "alert",
+              "props": {
+                "title": "Pro tip",
+                "text": "Keep component structure identical across themes."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockType": "section",
+      "design": {
+        "paddingTop": 40,
+        "paddingBottom": 40,
+        "mobile": {
+          "paddingTop": 32,
+          "paddingBottom": 32,
+          "textAlign": "center"
+        },
+        "fontFamily": "inter",
+        "bgType": "color",
+        "bgColor": "#ffffff",
+        "textColor": "#64748b",
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 20
+          },
+          "alignItems": "center",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200,
+          "justify": "between"
+        }
+      },
+      "columns": [
+        {
+          "label": "Site title",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "site-title",
+              "props": {
+                "tag": "p",
+                "showTagline": false
+              },
+              "design": {
+                "fontFamily": "inter",
+                "fontSize": 20,
+                "fontWeight": 700,
+                "textColor": "#0f172a"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Links",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "list",
+              "props": {
+                "items": [
+                  {
+                    "text": "Privacy",
+                    "href": "/privacy"
+                  },
+                  {
+                    "text": "Terms",
+                    "href": "/terms"
+                  },
+                  {
+                    "text": "Contact",
+                    "href": "/contact"
+                  }
+                ],
+                "marker": "none",
+                "gap": 8,
+                "align": "center"
+              },
+              "design": {
+                "fontSize": 14,
+                "textColor": "#64748b"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Social",
+          "width": 4,
+          "layout": {
+            "gap": 0
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "social-icons",
+              "props": {
+                "items": [
+                  {
+                    "network": "instagram",
+                    "address": "https://instagram.com/"
+                  },
+                  {
+                    "network": "facebook",
+                    "address": "https://facebook.com/"
+                  },
+                  {
+                    "network": "linkedin",
+                    "address": "https://linkedin.com/"
+                  }
+                ],
+                "shape": "plain",
+                "size": 18,
+                "align": "right",
+                "mode": "follow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Overview",
+      "path": "/",
+      "pageType": "documentation",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 14,
+            "paddingBottom": 14,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 16
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            },
+            "borderWidth": 1,
+            "borderColor": "#e2e8f0"
+          },
+          "columns": [
+            {
+              "label": "Drawer",
+              "width": 3,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "drawer": "left-partial",
+                    "triggerLabel": "☰",
+                    "triggerAria": "Open sidebar navigation",
+                    "showInline": false,
+                    "drawerTitle": "Workspace",
+                    "menuItems": [
+                      {
+                        "label": "Dashboard"
+                      },
+                      {
+                        "label": "Projects",
+                        "children": [
+                          "Active",
+                          "Archived"
+                        ]
+                      },
+                      {
+                        "label": "Analytics"
+                      },
+                      {
+                        "label": "Settings"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Logo",
+              "width": 3,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "text": "Console"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Search",
+              "width": 6,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 16
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Article",
+              "width": 8,
+              "layout": {
+                "gap": 14
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Guide · 6 min read",
+                    "tag": "h6",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#f59e0b",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Building scalable design systems with semantic tokens",
+                    "tag": "h2",
+                    "align": "left"
+                  },
+                  "design": {}
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "Semantic tokens decouple visual themes from structural markup so teams can ship light, dark, and multi-color modes without duplicating layouts."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#64748b"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "image",
+                  "props": {
+                    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80&auto=format&fit=crop",
+                    "ratio": "16:9",
+                    "fit": "cover",
+                    "width": 100
+                  },
+                  "design": {
+                    "borderRadius": 12
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "Start with surface, text, border, primary, and accent roles before layering motion and surface effects."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Right Rail",
+              "width": 4,
+              "layout": {
+                "gap": 14
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "toc",
+                  "props": {
+                    "title": "On this page",
+                    "items": [
+                      "Why semantic tokens",
+                      "Surface hierarchy",
+                      "Multi-color accents",
+                      "Migration checklist"
+                    ]
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "alert",
+                  "props": {
+                    "title": "Pro tip",
+                    "text": "Keep component structure identical across themes."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "mobile": {
+              "paddingTop": 32,
+              "paddingBottom": 32,
+              "textAlign": "center"
+            },
+            "fontFamily": "inter",
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#64748b",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200,
+              "justify": "between"
+            }
+          },
+          "columns": [
+            {
+              "label": "Site title",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-title",
+                  "props": {
+                    "tag": "p",
+                    "showTagline": false
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 20,
+                    "fontWeight": 700,
+                    "textColor": "#0f172a"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Links",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 8,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontSize": 14,
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Social",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "facebook",
+                        "address": "https://facebook.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      }
+                    ],
+                    "shape": "plain",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "components",
+      "title": "Components",
+      "path": "/components",
+      "pageType": "documentation",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 14,
+            "paddingBottom": 14,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 16
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            },
+            "borderWidth": 1,
+            "borderColor": "#e2e8f0"
+          },
+          "columns": [
+            {
+              "label": "Drawer",
+              "width": 3,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "drawer": "left-partial",
+                    "triggerLabel": "☰",
+                    "triggerAria": "Open sidebar navigation",
+                    "showInline": false,
+                    "drawerTitle": "Workspace",
+                    "menuItems": [
+                      {
+                        "label": "Dashboard"
+                      },
+                      {
+                        "label": "Projects",
+                        "children": [
+                          "Active",
+                          "Archived"
+                        ]
+                      },
+                      {
+                        "label": "Analytics"
+                      },
+                      {
+                        "label": "Settings"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Logo",
+              "width": 3,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "text": "Console"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Search",
+              "width": 6,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 16
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Preview",
+              "width": 6,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Component · Card",
+                    "tag": "h6",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#f59e0b",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "card",
+                  "props": {
+                    "media": "icon",
+                    "icon": "sparkle",
+                    "title": "Tokenized Card",
+                    "text": "Adapts automatically to light, dark, and multi-color themes.",
+                    "linkLabel": "Explore"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "headerRow": true,
+                    "rows": "Prop | Type | Default\nmedia | icon / image | icon\nshadow | sm / md / lg | md"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Code",
+              "width": 6,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Usage",
+                    "tag": "h6",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#f59e0b",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "code-highlight",
+                  "props": {
+                    "code": "<article class=\"card\">\n  <h3>Tokenized Card</h3>\n  <p>Adapts to active palette.</p>\n</article>",
+                    "language": "html"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "mobile": {
+              "paddingTop": 32,
+              "paddingBottom": 32,
+              "textAlign": "center"
+            },
+            "fontFamily": "inter",
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#64748b",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200,
+              "justify": "between"
+            }
+          },
+          "columns": [
+            {
+              "label": "Site title",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-title",
+                  "props": {
+                    "tag": "p",
+                    "showTagline": false
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 20,
+                    "fontWeight": 700,
+                    "textColor": "#0f172a"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Links",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 8,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontSize": 14,
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Social",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "facebook",
+                        "address": "https://facebook.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      }
+                    ],
+                    "shape": "plain",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "api",
+      "title": "API Reference",
+      "path": "/api",
+      "pageType": "documentation",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 14,
+            "paddingBottom": 14,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 16
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            },
+            "borderWidth": 1,
+            "borderColor": "#e2e8f0"
+          },
+          "columns": [
+            {
+              "label": "Drawer",
+              "width": 3,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "drawer": "left-partial",
+                    "triggerLabel": "☰",
+                    "triggerAria": "Open sidebar navigation",
+                    "showInline": false,
+                    "drawerTitle": "Workspace",
+                    "menuItems": [
+                      {
+                        "label": "Dashboard"
+                      },
+                      {
+                        "label": "Projects",
+                        "children": [
+                          "Active",
+                          "Archived"
+                        ]
+                      },
+                      {
+                        "label": "Analytics"
+                      },
+                      {
+                        "label": "Settings"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Logo",
+              "width": 3,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "text": "Console"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Search",
+              "width": 6,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#f8fafc",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 16
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Endpoints",
+              "width": 3,
+              "layout": {
+                "gap": 10
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "toc",
+                  "props": {
+                    "title": "On this page",
+                    "items": [
+                      "POST /v1/items",
+                      "GET /v1/items/:id",
+                      "PATCH /v1/items/:id",
+                      "DELETE /v1/items/:id"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Spec",
+              "width": 6,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "POST /v1/items",
+                    "tag": "h6",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#f59e0b",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Create template item",
+                    "tag": "h3",
+                    "align": "left"
+                  },
+                  "design": {}
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "text-editor",
+                  "props": {
+                    "content": {
+                      "root": {
+                        "type": "root",
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "Creates a new compiled template item in your workspace library."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#64748b"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "headerRow": true,
+                    "rows": "Param | Type | Required\nslug | string | Yes\ncategory | string | Yes\ntags | string[] | No"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Code",
+              "width": 3,
+              "layout": {
+                "gap": 12
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "code-highlight",
+                  "props": {
+                    "code": "curl -X POST https://api.example.com/v1/items \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -d '{\"slug\":\"hero-main\",\"category\":\"hero\"}'",
+                    "language": "bash"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "code-highlight",
+                  "props": {
+                    "code": "{\n  \"id\": \"itm_9042\",\n  \"status\": \"published\"\n}",
+                    "language": "json"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "mobile": {
+              "paddingTop": 32,
+              "paddingBottom": 32,
+              "textAlign": "center"
+            },
+            "fontFamily": "inter",
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#64748b",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200,
+              "justify": "between"
+            }
+          },
+          "columns": [
+            {
+              "label": "Site title",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-title",
+                  "props": {
+                    "tag": "p",
+                    "showTagline": false
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 20,
+                    "fontWeight": 700,
+                    "textColor": "#0f172a"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Links",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 8,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontSize": 14,
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Social",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "facebook",
+                        "address": "https://facebook.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      }
+                    ],
+                    "shape": "plain",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "search",
+      "title": "Search",
+      "path": "/search",
+      "pageType": "help-center",
+      "tree": [
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 14,
+            "paddingBottom": 14,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 16
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            },
+            "borderWidth": 1,
+            "borderColor": "#e2e8f0"
+          },
+          "columns": [
+            {
+              "label": "Drawer",
+              "width": 3,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "nav-menu",
+                  "props": {
+                    "drawer": "left-partial",
+                    "triggerLabel": "☰",
+                    "triggerAria": "Open sidebar navigation",
+                    "showInline": false,
+                    "drawerTitle": "Workspace",
+                    "menuItems": [
+                      {
+                        "label": "Dashboard"
+                      },
+                      {
+                        "label": "Projects",
+                        "children": [
+                          "Active",
+                          "Archived"
+                        ]
+                      },
+                      {
+                        "label": "Analytics"
+                      },
+                      {
+                        "label": "Settings"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Logo",
+              "width": 3,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-logo",
+                  "props": {
+                    "text": "Console"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Search",
+              "width": 6,
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#0f172a",
+            "fontFamily": "inter",
+            "paddingTop": 72,
+            "paddingBottom": 72,
+            "paddingLeft": 24,
+            "paddingRight": 24,
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 16
+              },
+              "alignItems": "start",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200
+            }
+          },
+          "columns": [
+            {
+              "label": "Results",
+              "width": 12,
+              "layout": {
+                "gap": 14
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "heading",
+                  "props": {
+                    "text": "Search · 24 matches",
+                    "tag": "h6",
+                    "align": "left"
+                  },
+                  "design": {
+                    "textColor": "#f59e0b",
+                    "textTransform": "uppercase",
+                    "letterSpacing": 2,
+                    "fontSize": 12,
+                    "fontWeight": 700
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "search-box",
+                  "props": {}
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "archive-filter",
+                  "props": {
+                    "categories": [
+                      "All (24)",
+                      "Pages (9)",
+                      "Sections (12)",
+                      "Docs (3)"
+                    ]
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "table",
+                  "props": {
+                    "headerRow": true,
+                    "rows": "Result | Type | Updated\nHero oversized display | Section | Today\nAPI reference split | Docs | 2d ago\nCRM pipeline dashboard | Page | 5d ago"
+                  }
+                },
+                {
+                  "blockType": "element",
+                  "elementType": "pagination",
+                  "props": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blockType": "section",
+          "design": {
+            "paddingTop": 40,
+            "paddingBottom": 40,
+            "mobile": {
+              "paddingTop": 32,
+              "paddingBottom": 32,
+              "textAlign": "center"
+            },
+            "fontFamily": "inter",
+            "bgType": "color",
+            "bgColor": "#ffffff",
+            "textColor": "#64748b",
+            "layout": {
+              "display": "columns",
+              "direction": {
+                "desktop": "row",
+                "mobile": "column"
+              },
+              "gap": {
+                "desktop": 24,
+                "mobile": 20
+              },
+              "alignItems": "center",
+              "contentWidth": "boxed",
+              "boxedWidth": 1200,
+              "justify": "between"
+            }
+          },
+          "columns": [
+            {
+              "label": "Site title",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "site-title",
+                  "props": {
+                    "tag": "p",
+                    "showTagline": false
+                  },
+                  "design": {
+                    "fontFamily": "inter",
+                    "fontSize": 20,
+                    "fontWeight": 700,
+                    "textColor": "#0f172a"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Links",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "list",
+                  "props": {
+                    "items": [
+                      {
+                        "text": "Privacy",
+                        "href": "/privacy"
+                      },
+                      {
+                        "text": "Terms",
+                        "href": "/terms"
+                      },
+                      {
+                        "text": "Contact",
+                        "href": "/contact"
+                      }
+                    ],
+                    "marker": "none",
+                    "gap": 8,
+                    "align": "center"
+                  },
+                  "design": {
+                    "fontSize": 14,
+                    "textColor": "#64748b"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Social",
+              "width": 4,
+              "layout": {
+                "gap": 0
+              },
+              "blocks": [
+                {
+                  "blockType": "element",
+                  "elementType": "social-icons",
+                  "props": {
+                    "items": [
+                      {
+                        "network": "instagram",
+                        "address": "https://instagram.com/"
+                      },
+                      {
+                        "network": "facebook",
+                        "address": "https://facebook.com/"
+                      },
+                      {
+                        "network": "linkedin",
+                        "address": "https://linkedin.com/"
+                      }
+                    ],
+                    "shape": "plain",
+                    "size": 18,
+                    "align": "right",
+                    "mode": "follow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "site-docs-developer-hub",
+    "title": "Developer documentation & component hub website (4 pages)",
+    "category": "docs-site",
+    "description": "Complete 4-page docs-site guided by fudge.design patterns with explicit CMS pageTypes and responsive mobile navigation.",
+    "tags": [
+      "docs-site",
+      "multi-page",
+      "fudge-guided",
+      "multi-color"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "siteKind": "docs-site",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "sections": [
+      "header-top-side-app-shell",
+      "content-right-rail-toc-article",
+      "footer-minimal",
+      "header-top-side-app-shell",
+      "content-right-rail-toc-article",
+      "footer-minimal",
+      "header-top-side-app-shell",
+      "content-component-docs-block",
+      "footer-minimal",
+      "header-top-side-app-shell",
+      "content-api-reference-split",
+      "footer-minimal",
+      "header-top-side-app-shell",
+      "content-search-results-active",
+      "footer-minimal"
+    ],
+    "images": [
+      {
+        "id": "analytics",
+        "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+        "source": "unsplash",
+        "license": "Unsplash License"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "slug": "content-api-reference-split",
+    "kind": "section",
+    "category": "content",
+    "title": "Three-column API reference endpoint block",
+    "description": "Developer documentation section with left endpoint TOC, parameter table, and right syntax-highlighted curl/JSON response.",
+    "tags": [
+      "content",
+      "api-reference",
+      "developer-docs",
+      "code"
+    ],
+    "industry": [
+      "general"
+    ],
+    "style": "shine-light",
+    "theme": "light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "version": "1.0.0"
+  },
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "{{color.surface}}",
+        "textColor": "{{color.text}}",
+        "fontFamily": "{{font.body}}",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Endpoints",
+          "width": 3,
+          "layout": {
+            "gap": 10
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "toc",
+              "props": {
+                "title": "On this page",
+                "items": [
+                  "POST /v1/items",
+                  "GET /v1/items/:id",
+                  "PATCH /v1/items/:id",
+                  "DELETE /v1/items/:id"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Spec",
+          "width": 6,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "POST /v1/items",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.accent}}",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Create template item",
+                "tag": "h3",
+                "align": "left"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "text-editor",
+              "props": {
+                "content": {
+                  "root": {
+                    "type": "root",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Creates a new compiled template item in your workspace library."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "align": "left"
+              },
+              "design": {
+                "textColor": "{{color.muted}}"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "table",
+              "props": {
+                "headerRow": true,
+                "rows": "Param | Type | Required\nslug | string | Yes\ncategory | string | Yes\ntags | string[] | No"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Code",
+          "width": 3,
+          "layout": {
+            "gap": 12
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": "curl -X POST https://api.example.com/v1/items \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -d '{\"slug\":\"hero-main\",\"category\":\"hero\"}'",
+                "language": "bash"
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "code-highlight",
+              "props": {
+                "code": "{\n  \"id\": \"itm_9042\",\n  \"status\": \"published\"\n}",
+                "language": "json"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

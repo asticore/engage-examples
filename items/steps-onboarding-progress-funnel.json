@@ -1,0 +1,137 @@
+{
+  "format": "engage-template",
+  "schemaVersion": 2,
+  "kind": "section",
+  "tree": [
+    {
+      "blockType": "section",
+      "design": {
+        "bgType": "color",
+        "bgColor": "#f8fafc",
+        "textColor": "#0f172a",
+        "fontFamily": "inter",
+        "paddingTop": 72,
+        "paddingBottom": 72,
+        "paddingLeft": 24,
+        "paddingRight": 24,
+        "layout": {
+          "display": "columns",
+          "direction": {
+            "desktop": "row",
+            "mobile": "column"
+          },
+          "gap": {
+            "desktop": 24,
+            "mobile": 16
+          },
+          "alignItems": "start",
+          "contentWidth": "boxed",
+          "boxedWidth": 1200
+        }
+      },
+      "columns": [
+        {
+          "label": "Progress",
+          "width": 6,
+          "layout": {
+            "gap": 14
+          },
+          "blocks": [
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Step 2 of 4",
+                "tag": "h6",
+                "align": "left"
+              },
+              "design": {
+                "textColor": "#f59e0b",
+                "textTransform": "uppercase",
+                "letterSpacing": 2,
+                "fontSize": 12,
+                "fontWeight": 700
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "heading",
+              "props": {
+                "text": "Configure your workspace",
+                "tag": "h2",
+                "align": "left"
+              },
+              "design": {}
+            },
+            {
+              "blockType": "element",
+              "elementType": "progress-bar",
+              "props": {
+                "title": "Onboarding completion",
+                "percent": 50,
+                "showPercent": true
+              }
+            },
+            {
+              "blockType": "element",
+              "elementType": "card",
+              "props": {
+                "media": "icon",
+                "icon": "check",
+                "title": "Invite teammates",
+                "text": "Add editors and reviewers in one click.",
+                "linkLabel": "Explore"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Setup",
+          "width": 6,
+          "blocks": [
+            {
+              "blockType": "form",
+              "heading": "Workspace details",
+              "submitLabel": "Save & continue",
+              "design": {
+                "bgColor": "#f8fafc",
+                "paddingTop": 20,
+                "paddingBottom": 20,
+                "paddingLeft": 20,
+                "paddingRight": 20,
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "borderColor": "#e2e8f0"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "requires": {},
+  "meta": {
+    "slug": "steps-onboarding-progress-funnel",
+    "title": "Onboarding funnel with progress bar and form",
+    "category": "steps-onboarding",
+    "description": "Guided multi-step onboarding card showing live progress meter, checklist, and quick setup form.",
+    "tags": [
+      "steps-onboarding",
+      "onboarding",
+      "progress",
+      "form"
+    ],
+    "industry": [
+      "general"
+    ],
+    "theme": "light",
+    "style": "shine-light",
+    "frameworks": [
+      "shine",
+      "effix"
+    ],
+    "images": [],
+    "version": "1.0.0"
+  }
+}
